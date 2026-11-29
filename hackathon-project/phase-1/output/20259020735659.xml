@@ -1,0 +1,857 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document lang="japanese" reading_order_multicolumn_pages="" reading_order_layout_source="ocr">
+  <header>
+    <title>20259020735659</title>
+    <page num="1" height="841.89" width="595.28"/>
+    <h1 page="1" align="center" font_size="10.0" x0="0.00" y0="0.00" x1="0.00" y1="0.00" id="H1" kind="title">20259020735659</h1>
+    <p page="1" align="left" font_size="8.0" x0="60.94" y0="42.92" x1="365.35" y1="55.11" id="P1" kind="affiliation">[溶接学会論文集　第43 巻　第2 号　p. 151-161（2025）　DOI: 10.2207/qjjws.43.151]</p>
+    <p page="1" align="left" font_size="8.4" x0="538.44" y0="65.96" x1="546.84" y1="77.24" id="P2" kind="affiliation">＊</p>
+    <p page="1" align="center" font_size="14.0" x0="48.44" y0="66.69" x1="538.44" y1="85.48" id="P3" kind="affiliation">データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</p>
+    <p page="1" align="left" font_size="9.0" x0="264.58" y0="114.77" x1="530.08" y1="129.63" id="P4" kind="affiliation">山内　悠暉**，木谷　悠二***，生島　一樹****，柴原　正和****</p>
+    <p page="1" align="center" font_size="10.5" x0="78.58" y0="159.88" x1="516.69" y1="176.02" id="P5" kind="affiliation">Digital Twin System for Estimation of Creep Damage in Welded Piping Joint Using Data Assimilation.*</p>
+    <p page="1" align="center" font_size="8.8" x0="114.77" y0="191.41" x1="480.77" y1="206.24" id="P6" kind="affiliation">by YAMAUCHI Yuki**, KITANI Yuji***, IKUSHIMA Kazuki**** and SHIBAHARA Masakazu****</p>
+    <p page="1" align="center" font_size="8.0" x0="79.37" y0="220.78" x1="532.10" y1="231.56" id="P7" kind="affiliation">With the increasing adoption of renewable energy, thermal power plants are expected to shift from baseload power sources to load-adjusting</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="231.28" x1="532.08" y1="242.06" id="P8" kind="affiliation">power sources. This change in operating environment may lead to temperature and strain variations during load ﬂuctuations, including start-stop</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="241.78" x1="532.11" y1="252.56" id="P9" kind="affiliation">cycles, which can cause creep-fatigue damage in addition to creep damage due to internal pressure in large-diameter pipes of thermal power</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="252.28" x1="531.87" y1="263.06" id="P10" kind="affiliation">plants. As the damage mechanism may change with the operating conditions, it is crucial to develop a digital twin system that monitors</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="262.78" x1="532.16" y1="273.56" id="P11" kind="affiliation">temperature and strain during operation and estimates the remaining life of the components. In this study, we developed a system integrating data</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="273.28" x1="531.79" y1="284.06" id="P12" kind="affiliation">assimilation techniques with ﬁnite element method (FEM) to construct a digital twin for estimating the creep-fatigue life of high-temperature</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="283.78" x1="532.20" y1="294.56" id="P13" kind="affiliation">piping structures. We conducted numerical twin experiments using the developed system to estimate the state of a welded pipe structure</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="294.28" x1="532.31" y1="305.06" id="P14" kind="affiliation">subjected to internal pressure and bending loads, and verified the validity of the system. Additionally, we performed state estimation with</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="304.78" x1="532.07" y1="315.56" id="P15" kind="affiliation">measurement errors to demonstrate the robustness of the system against disturbances. When assuming errors in the measurement locations, the</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="315.28" x1="532.13" y1="326.06" id="P16" kind="affiliation">estimation errors increased compared to the case using simulated experimental data without errors. However, the system was able to estimate</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="325.78" x1="532.07" y1="336.56" id="P17" kind="affiliation">boundary conditions following the trend of the phenomenon. This trend was similar for both load estimation and creep-fatigue life estimation.</p>
+    <p page="1" align="center" font_size="8.0" x0="65.20" y0="336.28" x1="531.99" y1="347.06" id="P18" kind="affiliation">When assuming errors in the measurement range, a similar trend was observed as in the case of measurement location errors, but with larger</p>
+  </header>
+  <body>
+    <section level="2" kind="body">
+      <p page="1" align="center" font_size="8.0" x0="65.20" y0="346.78" x1="532.10" y1="385.64" id="P19" kind="body" sub_bboxes="65.20,346.78,532.10,357.56|65.20,357.28,446.75,368.06|65.20,374.35,402.86,385.64">estimation errors. When random noise of up to 10% of the maximum strain was added to the pseudo-measurement data, the creep-fatigue life estimation was not signiﬁcantly aﬀected. However, when biased noise was added, the impact was relatively signiﬁcant. Key Words: Creep damage analysis, Digital twin, Thermal power station, HAZ, Ensemble Kalman Filter</p>
+      <p page="1" align="left" font_size="9.0" x0="315.85" y0="415.66" x1="548.41" y1="428.59" id="P20" kind="body">従来の火力発電所における大口径ボイラ配管の残存寿命</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="430.06" x1="548.41" y1="457.39" id="P21" kind="body" sub_bboxes="306.85,430.06,548.41,442.99|306.85,444.46,548.41,457.39">を予測する方法において，数値計算を用いた残存寿命の評 価方法としては，計測された実機の温度や圧力などを解析</p>
+      <ol>
+        <li page="1" align="left" font_size="9.0" x0="128.22" y0="430.40" x1="206.97" y1="443.95" id="P22" kind="list_item">1.　緒　　　　　言</li>
+      </ol>
+      <p page="1" align="left" font_size="9.0" x0="128.22" y0="430.40" x1="206.97" y1="443.95" id="P23" kind="body">緒 言</p>
+      <p page="1" align="left" font_size="9.0" x0="55.77" y0="458.86" x1="288.43" y1="471.79" id="P24" kind="body">再生可能エネルギーの導入拡大により，火力発電所の運</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="458.86" x1="548.41" y1="471.79" id="P25" kind="body">条件として用いる方法がある．寿命評価の代表的な方法と</p>
+      <p page="1" align="left" font_size="8.8" x0="306.85" y0="469.19" x1="548.53" y1="486.19" id="P26" kind="body">しては，非線形累積損傷則3) をベースとした手法や，エネル</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="473.26" x1="288.43" y1="486.19" id="P27" kind="body">用形態は，従来のベースロード電源としてのものから，変</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="487.66" x1="288.42" y1="500.59" id="P28" kind="body">動する発電容量を吸収するための負荷調整用のものへと変</p>
+      <p page="1" align="left" font_size="8.8" x0="306.85" y0="487.66" x1="548.50" y1="514.99" id="P29" kind="body" sub_bboxes="306.85,487.66,548.50,500.86|306.85,497.99,548.50,514.99">ギー消耗則に基づく手法4)，延性消耗則とManson-Coﬃn 則 を組み合わせた寿命評価則5) があり，そのほかにも様々な手</p>
+      <p page="1" align="left" font_size="8.9" x0="46.77" y0="502.06" x1="292.96" y1="529.39" id="P30" kind="body" sub_bboxes="46.77,502.06,292.96,514.99|46.77,516.46,288.42,529.39">化する事が想定されている1)．負荷調整のための運用では， 出力の変動に伴い火力発電のボイラ配管設備は運転の停止</p>
+      <p page="1" align="left" font_size="8.4" x0="306.85" y0="516.46" x1="548.54" y1="529.39" id="P31" kind="body">法が提案されている6, 7)．これらの手法は，いずれも実機の</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="530.86" x1="288.33" y1="543.79" id="P32" kind="body">や再開を繰り返すことになるため，負荷変動時に生じる温</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="530.86" x1="552.95" y1="543.79" id="P33" kind="body">配管の時々刻々と変化する状態を考慮することが難しく，</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="545.26" x1="288.33" y1="558.19" id="P34" kind="body">度やひずみの変化が生じる．これによって発電所内の大径</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="545.26" x1="548.41" y1="558.19" id="P35" kind="body">負荷変動に対応した残存寿命を評価するためには，実機の</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="559.66" x1="288.33" y1="572.59" id="P36" kind="body">管には内圧によるクリープ変形に加えて，繰り返す負荷変</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="559.66" x1="553.00" y1="572.59" id="P37" kind="body">リアルタイム状態を反映できるようなシステムが望まれる．</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="574.06" x1="288.33" y1="586.99" id="P38" kind="body">動による疲労損傷が発生すると考えられる．このクリープ</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="574.06" x1="548.50" y1="586.99" id="P39" kind="body">また実験的には事前に作成したボイドおよびクリープひず</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="588.46" x1="288.33" y1="601.39" id="P40" kind="body">疲労環境下では，クリープ損傷に併せて疲労損傷が無視で</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="588.46" x1="548.50" y1="601.39" id="P41" kind="body">みのマスターカーブと実際の配管のボイド発生状態を照ら</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="602.86" x1="288.33" y1="615.79" id="P42" kind="body">きないものとなり，損傷形態がより悪化することが想定さ</p>
+      <p page="1" align="left" font_size="8.4" x0="306.85" y0="602.86" x1="548.51" y1="615.79" id="P43" kind="body">し合わせ，損傷状態を予測するというものがある8, 9)．この</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="617.26" x1="288.33" y1="630.19" id="P44" kind="body">れる．クリープ損傷と疲労損傷が同時に発生する状況にお</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="617.26" x1="548.41" y1="630.19" id="P45" kind="body">方法では，マスターカーブはボイドの発生を加速させる条</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="631.66" x1="288.43" y1="644.59" id="P46" kind="body">いては，配管の寿命が，それぞれの損傷の和として求まる</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="631.66" x1="548.41" y1="644.59" id="P47" kind="body">件で作成されるため，実機における損傷の状態の高精度な</p>
+      <p page="1" align="left" font_size="8.8" x0="46.77" y0="641.99" x1="288.42" y1="658.99" id="P48" kind="body">寿命に比べて短くなりうることが報告2) されており，クリー</p>
+      <p page="1" align="left" font_size="8.6" x0="306.85" y0="646.06" x1="548.50" y1="658.99" id="P49" kind="body">予測が困難となる10)．そのため，後続の残存寿命の評価にお</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="660.46" x1="288.42" y1="673.39" id="P50" kind="body">プ損傷と疲労損傷が同時に発生することを考慮する必要が</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="660.46" x1="548.57" y1="673.39" id="P51" kind="body">いて，精度が低下する可能性が懸念される．また，より精</p>
+      <p page="1" align="left" font_size="9.0" x0="46.77" y0="674.86" x1="127.77" y1="687.79" id="P52" kind="body">あると考えられる．</p>
+      <p page="1" align="left" font_size="8.6" x0="306.85" y0="674.86" x1="548.56" y1="702.19" id="P53" kind="body" sub_bboxes="306.85,674.86,548.51,687.79|306.85,685.19,548.56,702.19">度の高い方法として，配管の一部を使用する，破壊試験に よる残存寿命の評価方法11, 12) が存在するものの，大口径管で</p>
+      <p page="1" align="left" font_size="8.0" x0="46.77" y0="700.08" x1="242.77" y1="712.35" id="P54" kind="body">*受付日　2024年7月3日　受理日　2024年10月17日</p>
+      <p page="1" align="left" font_size="9.0" x0="306.72" y0="703.66" x1="430.26" y1="716.59" id="P55" kind="body">は適用が難しいと考えられる．</p>
+      <p page="1" align="left" font_size="8.0" x0="46.77" y0="710.58" x1="286.65" y1="733.35" id="P56" kind="body" sub_bboxes="46.77,710.58,286.65,722.85|94.77,722.58,246.08,733.35">**学生員　 大阪公立大学大学院　Student member, Graduate School of Engineering, Osaka Metropolitan University</p>
+      <p page="1" align="left" font_size="9.0" x0="315.85" y0="718.06" x1="548.51" y1="730.99" id="P57" kind="body">実現象により即した数値予測を行うためには，計算の途</p>
+      <p page="1" align="left" font_size="8.0" x0="46.77" y0="731.58" x1="282.08" y1="743.85" id="P58" kind="body">***      　 大阪公立大学大学院　Graduate School of Engineering,</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="732.46" x1="548.51" y1="745.39" id="P59" kind="body">中で計測データを取り込み，諸条件を更新し，解析の精度</p>
+      <p page="1" align="left" font_size="8.0" x0="94.77" y0="743.58" x1="194.32" y1="754.35" id="P60" kind="body">Osaka Metropolitan University</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="746.86" x1="548.41" y1="759.79" id="P61" kind="body">をより向上させる必要がある．こうした考え方の総称とし</p>
+      <p page="1" align="left" font_size="8.0" x0="46.77" y0="751.62" x1="269.76" y1="764.85" id="P62" kind="body">****正  員　 大阪公立大学大学院　Member, Graduate School of</p>
+      <p page="1" align="left" font_size="9.0" x0="306.85" y0="761.26" x1="553.09" y1="774.19" id="P63" kind="body">て近年，デジタルツインと呼ばれる技術が注目されている．</p>
+      <p page="1" align="left" font_size="8.0" x0="94.77" y0="764.58" x1="237.42" y1="775.35" id="P64" kind="body">Engineering, Osaka Metropolitan University</p>
+      <page num="2" height="841.89" width="595.28"/>
+      <page_header page="2" align="left" font_size="8.0" x0="68.03" y0="43.62" x1="80.03" y1="55.11" id="PH1" kind="publication_metadata">152</page_header>
+      <page_header page="2" align="left" font_size="8.0" x0="96.38" y0="43.62" x1="128.38" y1="55.04" id="PH2" kind="publication_metadata">研究論文</page_header>
+      <page_header page="2" align="center" font_size="8.0" x0="144.38" y0="43.62" x1="456.38" y1="55.11" id="PH3" kind="publication_metadata">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="70.06" x1="292.98" y1="97.66" id="P65" kind="body" sub_bboxes="46.77,70.06,292.98,82.99|46.77,84.46,288.42,97.66">デジタルツイン技術を用いることで，デジタル空間上に， 現実空間で取得した計測データを反映した双子( ツイン) と</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="84.16" x1="533.34" y1="96.28" id="P66" kind="body">(3)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="98.86" x1="288.43" y1="126.19" id="P67" kind="body" sub_bboxes="46.77,98.86,288.43,111.79|46.77,113.26,288.42,126.19">なるデジタルモデルを構築する．これにより，計測のみで は取得が難しい部位の物理量に関しても推定する事が可能</p>
+      <p page="2" align="left" font_size="8.7" x0="306.85" y0="113.22" x1="548.50" y1="141.46" id="P68" kind="body" sub_bboxes="306.85,113.22,548.50,126.71|306.85,123.59,548.50,141.46">ここで，B およびm は疲労損傷則1 つであるManson-Coﬃn 則20) のパラメータであり，Δεin は非弾性ひずみ振幅，Dc は</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="127.66" x1="288.43" y1="154.99" id="P69" kind="body" sub_bboxes="46.77,127.66,288.33,140.59|46.77,142.06,288.43,154.99">になるため，構造全体の寿命管理などへの活用が期待され ている．デジタルツイン技術において，計測データを数値</p>
+      <p page="2" align="left" font_size="8.5" x0="306.85" y0="142.06" x1="548.50" y1="155.86" id="P70" kind="body">粒界クリープ損傷Ddc と粒内クリープ損傷Dgb により求まる</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="156.46" x1="288.33" y1="169.39" id="P71" kind="body">解析モデルに反映する代表的な手法として，データ同化手</p>
+      <p page="2" align="left" font_size="8.5" x0="306.85" y0="156.46" x1="543.83" y1="170.26" id="P72" kind="body">損傷度である．Dc，Ddc，Dgb の算出式を式(4) ～(6) に示す．</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="170.86" x1="288.42" y1="184.06" id="P73" kind="body">法があげられる．データ同化手法とは，有限要素法(FEM)</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="180.00" x1="533.34" y1="192.12" id="P74" kind="body">(4)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="185.26" x1="288.43" y1="212.59" id="P75" kind="body" sub_bboxes="46.77,185.26,288.42,198.19|46.77,199.66,288.43,212.59">をはじめとする数値予測モデルにより得られる予測データ と，実現象の計測を通して得られる計測データに対し，誤</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="206.36" x1="533.34" y1="218.48" id="P76" kind="body">(5)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="214.06" x1="288.33" y1="255.79" id="P77" kind="body" sub_bboxes="46.77,214.06,288.33,226.99|46.77,228.46,288.33,241.39|46.77,242.86,288.33,255.79">差を最小化するよう仮定した重み付けを行うことで，デジ タルモデル全体の状態を推定する手法である．データ同化 手法を用いた状態推定としては，地盤における力学問題へ</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="241.56" x1="533.34" y1="253.68" id="P78" kind="body">(6)</p>
+      <p page="2" align="left" font_size="8.5" x0="46.77" y0="253.19" x1="288.42" y1="284.59" id="P79" kind="body" sub_bboxes="46.77,253.19,288.42,270.19|46.77,271.66,288.33,284.59">の適用13, 14) や，宇宙機の状態推定15) などの事例が挙げられ るが，主として気象予報での活用事例が多く報告されてい</p>
+      <p page="2" align="left" font_size="8.6" x0="306.85" y0="271.66" x1="548.47" y1="286.06" id="P80" kind="body">ここで，ε f は粒内破断延性ひずみ，ε r は粒界破断延性ひず</p>
+      <p page="2" align="left" font_size="8.3" x0="46.77" y0="286.06" x1="288.43" y1="298.99" id="P81" kind="body">る16-18)．しかしながら，対象のモデル全体の状態推定が可能</p>
+      <p page="2" align="left" font_size="8.6" x0="306.85" y0="286.06" x1="548.50" y1="300.06" id="P82" kind="body">み，Δεdc は粒内クリープひずみ増分，Δεgb は粒界クリープひ</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="300.46" x1="288.33" y1="313.39" id="P83" kind="body">な手法であることから，本研究で対象とする溶接配管継手</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="300.46" x1="548.51" y1="313.66" id="P84" kind="body">ずみ増分で，本研究で対象としている9Cr-1Mo 鋼の値は式(7)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="314.86" x1="288.33" y1="327.79" id="P85" kind="body">の残存寿命監視に対しても，データ同化技術は有用である</p>
+      <p page="2" align="left" font_size="8.5" x0="306.85" y0="314.86" x1="454.82" y1="328.06" id="P86" kind="body">および式(8) によって求められる21)．</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="329.26" x1="109.77" y1="342.19" id="P87" kind="body">と考えられる．</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="336.08" x1="533.34" y1="348.20" id="P88" kind="body">(7)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="343.66" x1="288.39" y1="370.99" id="P89" kind="body" sub_bboxes="55.77,343.66,288.39,356.86|46.77,358.06,288.33,370.99">本研究では，非線形FEM 解析手法とデータ同化手法を統 合したシステムを開発し，溶接配管構造物のクリープ疲労</p>
+      <p page="2" align="left" font_size="9.0" x0="522.85" y0="364.76" x1="533.34" y1="376.88" id="P90" kind="body">(8)</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="372.46" x1="288.42" y1="399.79" id="P91" kind="body" sub_bboxes="46.77,372.46,288.42,385.39|46.77,386.86,288.33,399.79">時の残存寿命を推定するデジタルツインを構築することを 目的とする．開発したシステムを双子実験に対して適用す</p>
+      <p page="2" align="left" font_size="8.8" x0="306.85" y0="386.53" x1="548.49" y1="400.86" id="P92" kind="body">ここでT は昇温時の温度を示しており，t h は1 サイクルあた</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="401.26" x1="288.49" y1="414.19" id="P93" kind="body">ることで，開発システムの妥当性を検証する．加えて，計</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="401.26" x1="396.85" y1="414.19" id="P94" kind="body">りの保持時間を表す．</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="415.66" x1="288.42" y1="428.59" id="P95" kind="body">測結果に種々の誤差を仮定した状態推定に対して開発シス</p>
+      <p page="2" align="left" font_size="9.0" x0="315.85" y0="415.66" x1="548.41" y1="428.59" id="P96" kind="body">以上のクリープ変形の構成式およびクリープ疲労寿命評</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="430.06" x1="288.33" y1="442.99" id="P97" kind="body">テムを適用することで，開発システムのロバスト性につい</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="430.06" x1="548.51" y1="442.99" id="P98" kind="body">価手法を用いて残存寿命評価を行う．なお，クリープひず</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="444.46" x1="288.43" y1="457.39" id="P99" kind="body">ても検討する．以上の検討により，溶接配管構造物のクリー</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="444.46" x1="548.41" y1="457.39" id="P100" kind="body">みの予測は非線形問題となるため，既存の力学解析手法で</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="458.86" x1="288.42" y1="471.79" id="P101" kind="body">プ疲労損傷時のリアルタイムの残存寿命の評価への開発シ</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="458.86" x1="553.00" y1="471.79" id="P102" kind="body">は，計算時間が問題となる．本研究においては，後述の通り，</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="473.26" x1="145.77" y1="486.19" id="P103" kind="body">ステムの適用性を示す．</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="473.26" x1="548.51" y1="500.59" id="P104" kind="body" sub_bboxes="306.85,473.26,548.50,486.19|306.85,487.66,548.51,500.59">アンサンブル解析を行うことからさらに計算時間が増大す るため，効率的な解析を達成するために，クリープひずみ</p>
+      <p page="2" align="left" font_size="8.7" x0="306.85" y0="502.06" x1="548.50" y1="529.66" id="P105" kind="body" sub_bboxes="306.85,502.06,548.50,514.99|306.85,512.39,435.15,529.66">の解析には著者らにより開発が進められている理想化陽解 法FEM22) を用いることとした．</p>
+      <ol>
+        <li page="2" align="left" font_size="9.0" x0="47.22" y0="502.40" x1="287.97" y1="515.95" id="P106" kind="list_item">2.　損傷解析による寿命評価及びデータ同化による高精度化</li>
+      </ol>
+      <p page="2" align="left" font_size="9.0" x0="47.22" y0="502.40" x1="287.97" y1="515.95" id="P107" kind="body">損傷解析による寿命評価及びデータ同化による高精度化</p>
+      <p page="2" align="left" font_size="9.0" x0="55.77" y0="524.00" x1="166.02" y1="537.55" id="P108" kind="body">2.1　クリープ疲労損傷解析</p>
+      <p page="2" align="left" font_size="9.0" x0="315.85" y0="538.40" x1="399.10" y1="551.95" id="P109" kind="body">2.2　データ同化手法</p>
+      <p page="2" align="left" font_size="8.8" x0="46.77" y0="545.26" x1="288.42" y1="572.86" id="P110" kind="body" sub_bboxes="55.77,545.26,288.33,558.19|46.77,555.59,288.42,572.86">クリープひずみおよびクリープ損傷度の算出に用いた手 法について説明する．本研究では，次式のNorton 則19) に基</p>
+      <p page="2" align="left" font_size="9.0" x0="315.85" y0="559.66" x1="553.09" y1="572.59" id="P111" kind="body">配管の残存寿命を数値計算で高精度に予測するためには，</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="574.06" x1="262.77" y1="586.99" id="P112" kind="body">づくクリープ構成則によりクリープひずみを求めた．</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="574.06" x1="548.50" y1="586.99" id="P113" kind="body">配管に作用する荷重や発生するひずみを正確にとらえる必</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="588.46" x1="548.51" y1="601.39" id="P114" kind="body">要がある．しかしながら，解析空間上で想定しているシス</p>
+      <p page="2" align="left" font_size="8.3" x0="55.77" y0="594.05" x1="104.56" y1="609.10" id="P115" kind="body">Δε－c＝Aσ－nΔt</p>
+      <p page="2" align="center" font_size="9.0" x0="262.77" y0="596.98" x1="273.27" y1="609.10" id="P116" kind="body">(1)</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="602.86" x1="552.93" y1="615.79" id="P117" kind="body">テム荷重と現実の荷重には，運転・停止を繰り返す中で，</p>
+      <p page="2" align="left" font_size="8.8" x0="46.77" y0="615.41" x1="288.43" y1="630.86" id="P118" kind="body">ここで，Δε－cは相当クリープひずみ増分，σ－ は相当応力，Δt</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="617.26" x1="548.41" y1="630.19" id="P119" kind="body">誤差が生じる可能性がある．実機において配管に生じてい</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="631.62" x1="288.43" y1="644.86" id="P120" kind="body">は時間増分でA およびn は材料定数である．また，3 次元の</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="631.66" x1="548.50" y1="644.86" id="P121" kind="body">る状態を予測モデルに反映するため，本研究ではFig.1 に示</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="646.06" x1="288.42" y1="658.99" id="P122" kind="body">多軸応力状態におけるクリープ構成式は弾塑性構成則にお</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="646.06" x1="548.50" y1="659.26" id="P123" kind="body">すような，FEM とデータ同化手法を用いたデジタルツイン</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="660.46" x1="240.87" y1="673.66" id="P124" kind="body">ける塑性ひずみ増分と同様に式(2) で表現する．</p>
+      <p page="2" align="left" font_size="9.0" x0="262.77" y0="660.46" x1="548.57" y1="702.08" id="P125" kind="body" sub_bboxes="306.85,660.46,548.57,673.39|306.85,674.86,548.49,688.06|262.77,689.96,273.27,702.08">システムを提案する．同図に示すように，本研究では，カ ルマンフィルタ(Kalman ﬁlter, KF) と呼ばれるデータ同化手 (2)</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="689.26" x1="550.76" y1="716.86" id="P126" kind="body" sub_bboxes="306.85,689.26,550.76,702.46|306.85,703.66,548.47,716.86">法の一種であるアンサンブルカルマンフィルタ(Ensemble KF, EnKF) を採用する．EnKF では，初期値にばらつきを持</p>
+      <p page="2" align="left" font_size="8.6" x0="93.53" y0="713.73" x1="288.42" y1="732.36" id="P127" kind="body">c はクリープひずみ増分テンソル，Sij は偏差応力</p>
+      <p page="2" align="left" font_size="8.1" x0="46.77" y0="718.06" x1="95.96" y1="731.63" id="P128" kind="body">ここで，Δεij</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="718.06" x1="548.54" y1="731.26" id="P129" kind="body">つ複数の数値予測( アンサンブル解析) を行うことで，予測</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="732.46" x1="288.43" y1="745.66" id="P130" kind="body">テンソルである．クリープ疲労余寿命の算出式を式(3) に示</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="732.46" x1="548.51" y1="745.39" id="P131" kind="body">対象とする物理現象のばらつきを表現する．これと，ばら</p>
+      <p page="2" align="left" font_size="8.7" x0="46.77" y0="746.86" x1="288.43" y1="759.79" id="P132" kind="body">す．本研究では緒方らによって提案されている累積損傷則3)</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="746.86" x1="553.00" y1="760.06" id="P133" kind="body">つきを持った計測データをKF によって同化させることで，</p>
+      <p page="2" align="left" font_size="9.0" x0="46.77" y0="761.26" x1="91.77" y1="774.19" id="P134" kind="body">を用いた．</p>
+      <p page="2" align="left" font_size="9.0" x0="306.85" y0="761.26" x1="548.41" y1="774.19" id="P135" kind="body">計測データと予測データを同化させた解析結果を得る．こ</p>
+      <page num="3" height="841.89" width="595.28"/>
+      <page_header page="3" align="left" font_size="8.0" x0="62.36" y0="43.62" x1="140.30" y1="55.11" id="PH4" kind="publication_metadata">溶接学会論文集</page_header>
+      <page_header page="3" align="left" font_size="8.0" x0="406.73" y0="43.62" x1="496.06" y1="55.11" id="PH5" kind="publication_metadata">第43 巻（2025）第2 号</page_header>
+      <page_header page="3" align="left" font_size="8.0" x0="516.66" y0="43.62" x1="528.66" y1="55.11" id="PH6" kind="publication_metadata">153</page_header>
+      <figure_wrap kind="image">
+        <img src="images/page_0003_image_001.png" id="IMG_P3_1" page="3" x0="157.78" y0="70.87" x1="437.49" y1="229.67" kind="image"/>
+      </figure_wrap>
+      <p page="3" align="left" font_size="6.3" x0="159.28" y0="73.86" x1="211.39" y1="80.16" id="P136" kind="body">State variable x</p>
+      <p page="3" align="left" font_size="7.2" x0="174.25" y0="98.13" x1="240.14" y1="126.00" id="P137" kind="body" sub_bboxes="174.55,98.13,240.14,104.13|174.25,108.32,217.38,115.81|177.25,117.91,215.58,126.00">Ensemble members (Initial state) ! 1</p>
+      <p page="3" align="left" font_size="7.7" x0="169.16" y0="128.40" x1="226.06" y1="155.66" id="P138" kind="body" sub_bboxes="207.20,128.40,215.58,134.39|170.66,133.49,226.06,148.47|169.16,146.37,194.92,152.37|174.25,152.67,179.05,155.66">ss! ea . vy *oe -</p>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="3" align="left" font_size="7.8" x0="172.76" y0="131.39" x1="215.58" y1="139.18" id="H2" kind="section_heading" level="2">1 Pr</h2>
+      <p page="3" align="left" font_size="6.9" x0="376.40" y0="176.34" x1="426.71" y1="193.12" id="P139" kind="body" sub_bboxes="376.40,176.34,420.12,183.53|376.40,186.53,426.71,193.12">$3 Prediction A Observation</p>
+      <p page="3" align="left" font_size="10.2" x0="168.56" y0="217.99" x1="246.43" y1="228.18" id="P140" kind="body">0 i eee tal</p>
+      <p page="3" align="center" font_size="8.0" x0="191.26" y0="233.94" x1="404.04" y1="245.01" id="P141" kind="body">Fig.1    Schematic illustration of the proposed digital twin system.</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="271.66" x1="288.40" y1="284.86" id="P142" kind="body">こでは，提案システムで用いたEnKF，および，その基礎と</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="271.66" x1="552.98" y1="284.86" id="P143" kind="body">トルの大きさをn とすると，その大きさは，n × n となり，</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="286.06" x1="196.87" y1="299.26" id="P144" kind="body">なるKF について，概略を説明する．</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="286.06" x1="548.55" y1="299.26" id="P145" kind="body">FEM の自由度数の2 乗を超えるサイズとなる．開発システ</p>
+      <p page="3" align="left" font_size="9.0" x0="55.77" y0="300.30" x1="154.77" y1="313.85" id="P146" kind="body">2.2.1　カルマンフィルタ</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="300.46" x1="548.50" y1="313.39" id="P147" kind="body">ムは実大構造物の状態推定に適用することを目的としてお</p>
+      <p page="3" align="left" font_size="9.0" x0="55.77" y0="314.86" x1="288.46" y1="328.06" id="P148" kind="body">KF は，数値予測と計測の共分散行列から，計測データに</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="314.86" x1="548.51" y1="327.79" id="P149" kind="body">り，予測誤差共分散行列のサイズが問題となる．次節で述</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="329.26" x1="292.92" y1="342.19" id="P150" kind="body">対して誤差が最も小さくなる解析値を推定する手法である．</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="329.26" x1="548.53" y1="342.46" id="P151" kind="body">べるEnKF では，アンサンブル近似を採用することでこの問</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="343.66" x1="288.42" y1="356.86" id="P152" kind="body">KF において，更新された状態変数は，次式(9) の様に表さ</p>
+      <p page="3" align="center" font_size="9.0" x0="306.85" y0="343.66" x1="369.85" y1="356.59" id="P153" kind="body">題を解決する．</p>
+      <p page="3" align="left" font_size="9.0" x0="315.85" y0="357.90" x1="548.45" y1="385.66" id="P154" kind="body" sub_bboxes="315.85,357.90,468.85,371.45|315.85,372.46,548.45,385.66">2.2.2　アンサンブルカルマンフィルタ EnKF では，予測誤差共分散行列をアンサンブル近似によ</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="358.06" x1="73.77" y1="370.99" id="P155" kind="body">れる．</p>
+      <p page="3" align="center" font_size="9.0" x0="262.77" y0="380.16" x1="273.27" y1="392.28" id="P156" kind="body">(9)</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="386.86" x1="548.51" y1="399.79" id="P157" kind="body">り表現する．アンサンブル近似では，初期値をばらつかせ</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="401.22" x1="288.40" y1="414.46" id="P158" kind="body">ここで，X は系の状態を表したベクトル( 状態変数ベクト</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="401.26" x1="548.53" y1="414.46" id="P159" kind="body">た多数の予測モデル( アンサンブルメンバー) により，誤差</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="415.62" x1="288.36" y1="428.86" id="P160" kind="body">ル) を表し，K は予測と計測の重みに相当するカルマンゲ</p>
+      <p page="3" align="left" font_size="8.8" x0="306.85" y0="415.66" x1="548.54" y1="443.22" id="P161" kind="body" sub_bboxes="306.85,415.66,548.54,428.86|306.85,425.73,446.45,443.22">共分散を表現する．そのため，EnKF においては，予測誤差 共分散行列P p は次式で表される．</p>
+      <p page="3" align="left" font_size="9.0" x0="46.66" y0="430.02" x1="288.42" y1="457.39" id="P162" kind="body" sub_bboxes="46.66,430.02,288.35,443.26|46.77,444.46,288.42,457.39">イン，Y は計測データを並べたベクトル( 計測ベクトル)，H は状態変数ベクトルを計測データに等価する量に変換する</p>
+      <p page="3" align="left" font_size="9.0" x0="522.85" y0="451.94" x1="537.84" y1="464.06" id="P163" kind="body">(12)</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="458.86" x1="291.80" y1="487.16" id="P164" kind="body" sub_bboxes="46.77,458.86,291.80,472.06|46.77,472.25,288.46,487.16">演算子( 観測行列) である．また，各ベクトルの右付きのa， p，o は，それぞれ，同化(assimilation)，予測(prediction)，計</p>
+      <p page="3" align="left" font_size="8.7" x0="306.85" y0="468.93" x1="490.15" y1="486.42" id="P165" kind="body">ただし，E p は次式で定義される行列である．</p>
+      <p page="3" align="left" font_size="9.0" x0="46.70" y0="487.66" x1="288.44" y1="500.86" id="P166" kind="body">測(observation) を表す．なお，同化は式(9) によるフィルタ</p>
+      <table id="T1" page="3" x0="320.97" y0="496.17" x1="433.09" y1="505.37" columns="2" source="pdf_structure">
+        <tr row="1">
+          <td page="3" column="1"></td>
+          <td page="3" column="2">… …</td>
+        </tr>
+      </table>
+      <p page="3" align="left" font_size="9.0" x0="522.85" y0="498.76" x1="537.84" y1="510.88" id="P167" kind="body">(13)</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="502.06" x1="292.91" y1="529.66" id="P168" kind="body" sub_bboxes="46.77,502.06,292.91,515.26|46.77,516.46,292.86,529.66">の適用を，予測はFEM などによる予測を意味する．また， 本研究では，FEM による構造解析を予測に用いることから，</p>
+      <p page="3" align="left" font_size="9.0" x0="522.85" y0="523.64" x1="537.84" y1="535.77" id="P169" kind="body">(14)</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="530.86" x1="199.77" y1="543.79" id="P170" kind="body">状態変数ベクトルを次式で定義する．</p>
+      <p page="3" align="left" font_size="8.8" x0="306.85" y0="545.22" x1="548.50" y1="559.66" id="P171" kind="body">ここで，m はアンサンブルメンバー数，δX i はi 番目のアン</p>
+      <p page="3" align="left" font_size="9.3" x0="499.13" y0="555.31" x1="548.50" y1="572.59" id="P172" kind="body">－は全アン</p>
+      <p page="3" align="left" font_size="8.9" x0="306.85" y0="559.66" x1="548.50" y1="601.62" id="P173" kind="body" sub_bboxes="306.85,559.66,507.68,572.92|306.85,574.06,548.41,586.99|306.85,584.13,548.50,601.62">サンブルメンバーに関するアンサンブル摂動，X サンブルメンバーの状態変数ベクトルの平均，すなわちア ンサンブル平均である．行列E p は，各アンサンブルメンバー</p>
+      <p page="3" align="center" font_size="9.0" x0="262.77" y0="560.36" x1="277.77" y1="572.48" id="P174" kind="body">(10)</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="588.42" x1="288.38" y1="616.02" id="P175" kind="body" sub_bboxes="46.77,588.42,288.38,601.66|46.77,602.82,288.37,616.02">ここで，u はFEM 予測における自由度，すなわち，変位ベ クトルであり，α は解析時に推定するパラメータを表す．式</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="602.86" x1="548.41" y1="615.79" id="P176" kind="body">の摂動ベクトルを並べたものであるため，状態変数ベクト</p>
+      <p page="3" align="left" font_size="8.8" x0="46.77" y0="613.33" x1="288.43" y1="630.46" id="P177" kind="body">(9) により，計測データY o と，予測により得られた計測量に</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="617.22" x1="548.51" y1="630.42" id="P178" kind="body">ルの大きさをn とすると，その大きさは，n×m となる．ア</p>
+      <p page="3" align="left" font_size="8.8" x0="46.77" y0="627.73" x1="288.43" y1="644.82" id="P179" kind="body">相当するデータHX p の差に対してカルマンゲインK を作用</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="631.62" x1="552.96" y1="644.82" id="P180" kind="body">ンサンブルメンバー数m は，同化対象の問題にもよるが，</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="646.06" x1="288.49" y1="658.99" id="P181" kind="body">させることで，フィルタ適用後の値，すなわち，計測と予</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="646.06" x1="548.41" y1="658.99" id="P182" kind="body">数十から数百程度とすることが一般的であり，本研究では</p>
+      <p page="3" align="left" font_size="8.7" x0="46.77" y0="656.13" x1="231.42" y1="673.62" id="P183" kind="body">測を同化させた状態変数ベクトルX a を得る．</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="660.46" x1="548.51" y1="673.66" id="P184" kind="body">20とした．これは，一度の時間発展を解析するために，20ケー</p>
+      <p page="3" align="left" font_size="9.0" x0="55.77" y0="674.82" x1="288.37" y1="688.02" id="P185" kind="body">カルマンゲインK は，同化後，の誤差共分散を最小化す</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="674.86" x1="490.95" y1="688.06" id="P186" kind="body">スのFEM による予測を行うことに相当する．</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="689.26" x1="191.03" y1="702.46" id="P187" kind="body">るよう，次式(11) によって求める．</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="689.26" x1="548.51" y1="716.59" id="P188" kind="body" sub_bboxes="315.85,689.26,548.51,702.19|306.85,703.66,495.85,716.59">予測誤差共分散行列をこのように近似することで，カル マンゲインは次式により近似的に計算される．</p>
+      <p page="3" align="center" font_size="9.0" x0="262.77" y0="710.36" x1="277.43" y1="722.48" id="P189" kind="body">(11)</p>
+      <p page="3" align="left" font_size="8.8" x0="46.77" y0="728.13" x1="288.45" y1="745.62" id="P190" kind="body">ここで，P p は予測誤差共分散行列，R は計測誤差共分散行</p>
+      <p page="3" align="left" font_size="9.0" x0="522.85" y0="732.66" x1="537.84" y1="744.78" id="P191" kind="body">(15)</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="746.86" x1="267.69" y1="759.79" id="P192" kind="body">列である．予測誤差共分散行列は，状態変数ベクトル</p>
+      <p page="3" align="center" font_size="9.0" x0="279.43" y0="746.86" x1="288.43" y1="759.79" id="P193" kind="body">の</p>
+      <p page="3" align="left" font_size="9.0" x0="46.77" y0="761.26" x1="288.33" y1="774.19" id="P194" kind="body">各成分同士の共分散を表すものとなるため，状態変数ベク</p>
+      <p page="3" align="left" font_size="9.0" x0="306.85" y0="761.26" x1="552.96" y1="774.46" id="P195" kind="body">式(15) において，予測誤差共分散行列が陽に現れないため，</p>
+      <page num="4" height="841.89" width="595.28"/>
+      <page_header page="4" align="left" font_size="8.0" x0="68.03" y0="43.62" x1="80.03" y1="55.11" id="PH7" kind="publication_metadata">154</page_header>
+      <page_header page="4" align="left" font_size="8.0" x0="96.38" y0="43.62" x1="128.38" y1="55.04" id="PH8" kind="publication_metadata">研究論文</page_header>
+      <page_header page="4" align="center" font_size="8.0" x0="144.38" y0="43.62" x1="456.38" y1="55.11" id="PH9" kind="publication_metadata">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="70.06" x1="288.49" y1="83.26" id="P196" kind="body">行列サイズをFEM における自由度数に比例する程度に削減</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="70.06" x1="548.46" y1="83.26" id="P197" kind="body">を求め，式(9) によりフィルタを適用し，データ同化結果と</p>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="84.46" x1="145.77" y1="97.39" id="P198" kind="body">することが可能になる．</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="84.46" x1="548.41" y1="97.39" id="P199" kind="body">している．データ同化結果によってアンサンブルメンバー</p>
+    <section level="3" kind="body">
+      <h4 page="4" align="left" font_size="9.0" x0="55.77" y0="98.70" x1="216.08" y1="112.25" id="H3" kind="section_heading" level="4">2.2.3　EnKF によるデータ同化システム</h4>
+      <p page="4" align="left" font_size="8.7" x0="306.85" y0="98.86" x1="553.00" y1="112.86" id="P200" kind="body">を更新し，解析空間上の終了時刻tend まで同手順を繰り返す．</p>
+      <p page="4" align="left" font_size="9.0" x0="55.77" y0="113.26" x1="288.45" y1="126.46" id="P201" kind="body">本研究で構築したEnKF によるデジタルツインシステムの</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="113.26" x1="548.41" y1="126.19" id="P202" kind="body">その後，解析空間上の各ステップにおける同化後の各メン</p>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="127.66" x1="292.93" y1="140.86" id="P203" kind="body">フローをFig.2 に示す．同図に示すように，本システムでは，</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="127.66" x1="548.50" y1="140.59" id="P204" kind="body">バーの状態変数のアンサンブル平均値より配管の残存寿命</p>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="142.02" x1="288.43" y1="155.26" id="P205" kind="body">まず式(10) のα で示される初期値をばらつかせたデータセッ</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="142.06" x1="548.57" y1="154.99" id="P206" kind="body">の計算を行う．また，本研究では，境界条件も合わせて推</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="156.42" x1="548.50" y1="169.66" id="P207" kind="body">定するため，式(10) の状態変数ベクトル中のα に，荷重条</p>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="156.46" x1="288.33" y1="169.39" id="P208" kind="body">トをアンサンブルメンバー数の分だけ作成する．そして各</p>
+      <p page="4" align="left" font_size="9.0" x0="46.77" y0="170.86" x1="288.40" y1="184.06" id="P209" kind="body">アンサンブルメンバーについてのFEM 予測を実施後，計測</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="170.86" x1="441.85" y1="183.79" id="P210" kind="body">件の内圧と負荷荷重を設定する．</p>
+      <p page="4" align="left" font_size="9.0" x0="46.68" y0="185.26" x1="288.43" y1="212.86" id="P211" kind="body" sub_bboxes="46.77,185.26,288.39,198.46|46.68,199.66,288.43,212.86">データに相当する物理量をFEM 予測結果から算出する．こ れと計測データを用いて，式(15) によってカルマンゲインK</p>
+      <ol>
+        <li page="4" align="left" font_size="9.0" x0="343.30" y0="200.00" x1="512.05" y1="213.55" id="P212" kind="list_item">3.　双子実験による提案手法の妥当性検証</li>
+      </ol>
+      <p page="4" align="left" font_size="9.0" x0="343.30" y0="200.00" x1="512.05" y1="213.55" id="P213" kind="body">双子実験による提案手法の妥当性検証</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="228.46" x1="553.01" y1="515.26" id="P214" kind="body" sub_bboxes="315.85,228.46,548.51,241.39|306.85,242.86,548.50,255.79|306.85,257.26,548.41,270.19|306.85,271.66,548.51,284.59|306.85,286.06,548.50,298.99|306.85,300.46,548.41,313.39|306.85,314.86,548.51,327.79|306.85,329.26,548.51,342.19|306.85,343.66,548.41,356.59|306.85,358.06,548.41,370.99|306.85,372.46,378.85,385.39|315.85,394.40,525.10,407.95|315.85,415.66,548.51,428.86|306.85,430.06,548.50,442.99|306.85,444.46,553.01,457.66|306.85,458.86,548.51,471.79|306.85,473.26,548.49,486.46|306.85,487.66,548.51,501.66|306.85,502.06,548.51,515.26">提案システムの妥当性を検証するために，火力発電所の 実機配管を模擬したエルボ管におけるクリープ疲労損傷度 の推定に対して提案システムを適用し，双子実験を通して 検討する．双子実験を行うために，内圧および曲げの複合 荷重を仮定した数値計算より模擬的な計測データを作成す る．取得した模擬ひずみ計測結果の時刻歴データを提案シ ステムに入力し，状態推定を行うことで，クリープ疲労損 傷度を求め残存寿命を予測する．なお本章以降，双子実験 において，計測データ取得のために行う解析を数値実験と 呼び，提案するシステムへの入力に使用したものを模擬計 測データと呼ぶ． 3.1　解析モデルおよび条件と模擬計測データの作成 本検討において使用した解析モデルをFig.3 に示す．本解 析モデルは火力発電所内の再熱蒸気管のエルボ部を模した ものであり，配管の外径は609.6mm，内径は529.6mm である． 本解析モデルには，六面体一次要素を使用し，要素分割の 結果，要素数は354,972，節点数は429,628 となった．荷重 条件として，配管内部からの内圧PI および曲げ荷重PB を付 与した．内圧と荷重については，負荷開始から200 秒かけ</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0004_image_001.png" id="IMG_P4_1" page="4" x0="47.98" y0="245.41" x1="289.11" y1="504.65" kind="image"/>
+      </figure_wrap>
+      <p page="4" align="left" font_size="10.8" x0="103.39" y0="247.81" x1="226.50" y1="361.09" id="P215" kind="body" sub_bboxes="143.53,247.81,194.15,273.28|123.46,279.27,213.92,284.67|122.56,288.56,215.12,295.76|103.39,315.24,226.50,330.82|166.89,330.22,170.79,337.72|120.47,344.31,224.71,351.50|120.47,353.90,213.62,361.09">== Initialize ensemble members (different loading conditions) | FE analysis with ensemble members ¥v Get strain data at measured point from (numerical) Experiment</p>
+      <p page="4" align="left" font_size="5.4" x0="141.13" y0="377.88" x1="196.55" y1="383.27" id="P216" kind="body">Data assimilation</p>
+      <p page="4" align="left" font_size="7.2" x0="127.06" y0="401.55" x1="210.33" y1="418.34" id="P217" kind="body" sub_bboxes="127.06,401.55,210.33,408.75|139.94,411.14,197.75,418.34">Update loading conditions from Kalman gain</p>
+      <p page="4" align="left" font_size="5.1" x0="176.18" y0="454.90" x1="187.26" y1="459.99" id="P218" kind="body">Yes</p>
+      <p page="4" align="left" font_size="8.1" x0="88.42" y0="466.89" x1="248.97" y1="474.98" id="P219" kind="body">Make creep damage map from inelastic strain</p>
+      <p page="4" align="left" font_size="8.0" x0="55.28" y0="508.91" x1="281.98" y1="529.62" id="P220" kind="body" sub_bboxes="55.28,508.91,281.98,519.98|81.38,518.84,172.02,529.62">Fig.2     Flow of the proposed digital twin system for estimating remaining creep fatigue life.</p>
+      <p page="4" align="left" font_size="9.0" x0="306.85" y0="516.46" x1="548.53" y1="529.66" id="P221" kind="body">て内圧10MPa および曲げ荷重100kN に達するまで荷重およ</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0004_image_002.png" id="IMG_P4_2" page="4" x0="86.50" y0="559.91" x1="508.78" y1="743.69" kind="image"/>
+      </figure_wrap>
+      <p page="4" align="left" font_size="8.1" x0="120.69" y0="562.01" x1="191.47" y1="570.10" id="P222" kind="body">Measurement point</p>
+      <p page="4" align="center" font_size="11.7" x0="292.84" y0="569.80" x1="358.22" y1="581.49" id="P223" kind="body">%outer (mm | 609.6</p>
+      <p page="4" align="left" font_size="8.1" x0="125.49" y0="572.50" x1="186.37" y1="580.59" id="P224" kind="body">(Elbow entrance)</p>
+      <p page="4" align="left" font_size="10.4" x0="292.84" y0="582.69" x1="454.49" y1="645.65" id="P225" kind="body" sub_bboxes="292.84,582.69,358.22,594.68|296.14,597.68,362.12,606.68|300.34,608.78,362.12,620.77|298.84,627.36,454.49,638.76|298.84,638.16,376.52,645.65">Pnor [tam] | 529.6 Elements | 354,972 Nodes | 429,628 P, : Bending load 30mm 286mm P, : Internal pressure —</p>
+      <p page="4" align="left" font_size="6.1" x0="125.19" y0="648.35" x1="191.17" y1="672.93" id="P226" kind="body" sub_bboxes="125.49,648.35,191.17,653.75|125.19,657.94,191.17,665.14|125.49,667.24,153.08,672.93">Entrance from boiler Constrained axial (z) direction</p>
+      <p page="4" align="left" font_size="6.9" x0="425.40" y0="665.74" x1="443.40" y1="672.63" id="P227" kind="body">WM</p>
+      <p page="4" align="left" font_size="22.8" x0="141.08" y0="672.03" x1="330.93" y1="694.82" id="P228" kind="body">I XX</p>
+      <p page="4" align="left" font_size="8.4" x0="182.17" y0="687.62" x1="252.95" y1="696.02" id="P229" kind="body">Measurement point</p>
+      <p page="4" align="left" font_size="8.1" x0="109.59" y0="698.12" x1="152.18" y1="706.21" id="P230" kind="body">Welded part</p>
+      <p page="4" align="left" font_size="8.8" x0="135.08" y0="698.42" x1="307.83" y1="729.29" id="P231" kind="body" sub_bboxes="195.37,698.42,239.45,706.51|135.08,719.70,307.83,729.29">(Elbow exit) x Zz Exit to turbine</p>
+      <p page="4" align="center" font_size="7.2" x0="262.55" y0="730.49" x1="358.82" y1="737.69" id="P232" kind="body">Constrained axial (x) direction</p>
+      <p page="4" align="left" font_size="8.0" x0="179.98" y0="748.07" x1="233.88" y1="758.85" id="P233" kind="body">(a) Overall view.</p>
+      <p page="4" align="left" font_size="8.0" x0="412.02" y0="748.07" x1="463.89" y1="758.85" id="P234" kind="body">(b) Welded part.</p>
+      <p page="4" align="center" font_size="8.0" x0="258.81" y0="764.45" x1="336.47" y1="775.52" id="P235" kind="body">Fig.3    Analysis model.</p>
+      <page num="5" height="841.89" width="595.28"/>
+      <page_header page="5" align="left" font_size="8.0" x0="62.36" y0="43.62" x1="140.30" y1="55.11" id="PH10" kind="publication_metadata">溶接学会論文集</page_header>
+      <page_header page="5" align="left" font_size="8.0" x0="406.73" y0="43.62" x1="496.06" y1="55.11" id="PH11" kind="publication_metadata">第43 巻（2025）第2 号</page_header>
+      <page_header page="5" align="left" font_size="8.0" x0="516.66" y0="43.62" x1="528.66" y1="55.11" id="PH12" kind="publication_metadata">155</page_header>
+      <p page="5" align="left" font_size="9.0" x0="306.85" y0="70.06" x1="553.01" y1="255.79" id="P236" kind="body" sub_bboxes="306.85,70.06,553.01,84.06|306.85,84.46,548.52,97.66|306.85,98.86,553.00,112.06|306.85,113.26,548.49,126.46|306.85,127.66,548.41,140.59|306.85,142.06,548.46,155.26|306.85,156.46,548.50,169.39|306.85,169.46,548.50,184.98|306.85,185.22,548.48,198.46|306.85,199.66,548.51,212.86|306.85,214.06,470.93,227.26|315.85,228.46,548.51,241.66|306.85,242.86,548.41,255.79">び圧力を増加させる．その後，曲げ荷重PB を200 秒ごとに， 25kN ずつ増加，800 秒から1000 秒までかけて内圧および曲 げ荷重を除荷する解析を実施した．運転温度は650℃とした． また，FEM 予測時の時間増分は1.0 秒とし，1000 秒までの 予測を実施した．配管エルボ部の入口と出口付近にそれぞ れ一点ずつ，計測点をFig.3 (a) に示すように配置し，計測 点が位置する要素の配管周方向および配管軸方向のひずみ を模擬計測データとした．計測位置は同図に○及び△で示さ れた，入口から1120mm の位置における，y 方向の座標値が 最大の箇所とした．材料は9Cr-1Mo 鋼を想定し，Fig.4 およ びTable 1 に示す材料定数を仮定した23)． 荷重および内圧の負荷開始から800 秒後，すなわち，曲 げ荷重が最大値であり，除荷直前の状態における相当応力</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0005_image_001.png" id="IMG_P5_1" page="5" x0="56.57" y0="72.78" x1="280.51" y1="247.80" kind="image"/>
+      </figure_wrap>
+      <p page="5" align="left" font_size="22.7" x0="57.47" y0="88.64" x1="224.23" y1="184.68" id="P237" kind="body" sub_bboxes="111.36,88.64,224.23,96.42|111.36,98.81,203.87,107.49|111.36,110.48,175.73,116.76|57.47,116.76,65.85,184.68">+--+ Young modulus (X10? GPa) - © Density (X10*kg/m?) --V-- Poisson ratio Material properties</p>
+      <p page="5" align="left" font_size="7.5" x0="111.36" y0="121.85" x1="247.58" y1="129.33" id="P238" kind="body">—O— Thermal expansion ratio (X10°/K)</p>
+      <p page="5" align="left" font_size="7.8" x0="77.53" y0="224.17" x1="95.49" y1="231.95" id="P239" kind="body">“0.0</p>
+      <p page="5" align="left" font_size="7.9" x0="109.56" y0="225.07" x1="279.32" y1="246.61" id="P240" kind="body" sub_bboxes="109.56,225.07,279.32,231.95|149.68,237.63,211.35,246.61">100.0 200.0 300.0 400.0 500.0 600.0 Temperature (C)</p>
+      <p page="5" align="left" font_size="8.0" x0="123.00" y0="252.10" x1="212.21" y1="263.17" id="P241" kind="body">Fig.4    Material properties.</p>
+      <p page="5" align="left" font_size="9.0" x0="306.85" y0="257.26" x1="548.55" y1="284.86" id="P242" kind="body" sub_bboxes="306.85,257.26,548.50,270.46|306.85,271.66,548.55,284.86">および相当クリープひずみの分布を，それぞれ，Fig.5 (a) お よび(b) に示す．Fig.5 (a) で灰色の枠線は変形前の配管の形</p>
+      <p page="5" align="left" font_size="9.0" x0="306.85" y0="286.06" x1="553.00" y1="385.39" id="P243" kind="body" sub_bboxes="306.85,286.06,548.50,299.26|306.85,300.46,548.52,313.66|306.85,314.86,548.51,327.79|306.85,329.26,548.41,342.19|306.85,343.66,486.85,356.59|315.85,358.06,553.00,371.26|306.85,372.46,548.50,385.39">状を示しており，Fig.5(a)(b) のいずれも変形倍率は50 倍に 拡大して示している．Fig.5 より，曲げ荷重が負荷されてい る入口側の変形量が大きいことがわかる．また，母材部に おいては生じている相当応力が大きい箇所ほど，生じる相 当クリープひずみ量も大きいことがわかる． Fig.6 に，荷重が完全に除荷された時点(1000 秒) における， エルボ中央付近の配管の内部および断面でのクリープ疲労</p>
+      <p page="5" align="left" font_size="8.0" x0="96.85" y0="288.44" x1="238.34" y1="299.51" id="P244" kind="body">Table 1    Creep properties for Norton's law.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0005_image_002.png" id="IMG_P5_2" page="5" x0="107.36" y0="303.52" x1="229.72" y1="388.08" kind="image"/>
+      </figure_wrap>
+      <figure_wrap kind="image">
+        <img src="images/page_0005_image_004.png" id="IMG_P5_4" page="5" x0="56.44" y0="411.55" x1="538.84" y1="539.71" kind="image"/>
+      </figure_wrap>
+      <p page="5" align="center" font_size="7.5" x0="59.44" y0="414.54" x1="505.56" y1="506.85" id="P245" kind="body" sub_bboxes="59.44,414.54,394.03,424.70|71.13,423.80,505.56,438.74|72.33,437.54,329.57,444.42|72.33,448.30,329.27,454.87|72.33,458.75,329.57,464.73|72.33,469.51,329.57,475.19|72.33,479.67,329.27,485.64|72.03,490.12,329.57,495.50|72.33,500.88,329.27,506.85">Equivalent stress Equivalent creep strain ( 10°) 100.0 (MPa) 1.0 y 90.0 0.9 80.0 08 70.0 0.7 60.0 0.6 50.0 0.5 40.0 0.4 30.0 . 0.3</p>
+    </section>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="5" align="center" font_size="10.5" x0="72.33" y0="505.96" x1="447.09" y1="516.41" id="H4" kind="section_heading" level="2">909 Deformation factor: x50 02 Deformation factor: x50</h2>
+      <p page="5" align="left" font_size="5.8" x0="73.23" y0="521.19" x1="329.57" y1="537.62" id="P246" kind="body" sub_bboxes="73.23,521.19,328.97,526.87|74.13,531.65,329.57,537.62">10.0 0.1 0.0 0.0</p>
+      <p page="5" align="left" font_size="8.0" x0="138.55" y0="544.10" x1="205.87" y1="554.88" id="P247" kind="body">(a) Equivalent stress.</p>
+      <p page="5" align="left" font_size="8.0" x0="379.53" y0="544.10" x1="466.62" y1="554.88" id="P248" kind="body">(b) Equivalent creep strain.</p>
+      <p page="5" align="center" font_size="8.0" x0="207.37" y0="560.48" x1="387.91" y1="571.55" id="P249" kind="body">Fig.5    Results of FEM analysis for pseudo experiment.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0005_image_003.png" id="IMG_P5_3" page="5" x0="91.96" y0="601.66" x1="503.31" y1="743.69" kind="image"/>
+      </figure_wrap>
+      <p page="5" align="left" font_size="6.3" x0="95.56" y0="606.45" x1="210.99" y1="714.92" id="P250" kind="body" sub_bboxes="108.45,606.45,203.80,620.23|141.43,619.33,210.99,625.03|95.56,621.13,109.65,624.13|105.16,630.42,130.64,636.11|100.96,641.81,130.64,647.50|105.16,652.89,130.64,658.59|106.06,664.28,130.64,669.97|106.06,675.37,130.64,681.06|106.06,686.75,130.64,692.45|105.46,698.14,130.64,703.83|105.46,709.23,130.64,714.92">(cy' ) SS r Entrance \ from boiler a 2.7X 10° + 2.4X 10° 2.1X 10° 1.8X 10° 1.5X 10° 1.2X 10° 9.0X 105 6.0X 105</p>
+      <p page="5" align="left" font_size="6.3" x0="93.76" y0="607.05" x1="142.63" y1="613.34" id="P251" kind="body">Life (cycles) §</p>
+      <p page="5" align="center" font_size="15.3" x0="274.55" y0="715.52" x1="300.94" y1="730.80" id="P252" kind="body">Exit a</p>
+      <p page="5" align="left" font_size="5.5" x0="105.46" y0="720.61" x1="130.64" y1="737.39" id="P253" kind="body" sub_bboxes="105.46,720.61,130.64,726.31|105.46,732.00,114.15,737.39">3.0X 105 0.0</p>
+      <p page="5" align="center" font_size="5.7" x0="274.55" y0="731.40" x1="303.63" y1="737.09" id="P254" kind="body">to turbine</p>
+      <p page="5" align="left" font_size="8.0" x0="125.80" y0="748.07" x1="244.12" y1="758.85" id="P255" kind="body">(a) Cutting view (Part A in Fig.3(a)).</p>
+      <p page="5" align="left" font_size="8.0" x0="385.58" y0="748.07" x1="435.05" y1="758.85" id="P256" kind="body">(b) Zoom view.</p>
+      <p page="5" align="center" font_size="8.0" x0="170.62" y0="764.45" x1="424.69" y1="775.52" id="P257" kind="body">Fig.6    Estimated creep fatigue life from FEM analysis for pseudo experiment.</p>
+      <page num="6" height="841.89" width="595.28"/>
+      <page_header page="6" align="left" font_size="8.0" x0="68.03" y0="43.62" x1="80.03" y1="55.11" id="PH13" kind="publication_metadata">156</page_header>
+      <page_header page="6" align="left" font_size="8.0" x0="96.38" y0="43.62" x1="128.38" y1="55.04" id="PH14" kind="publication_metadata">研究論文</page_header>
+      <page_header page="6" align="center" font_size="8.0" x0="144.38" y0="43.62" x1="456.38" y1="55.11" id="PH15" kind="publication_metadata">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="70.06" x1="288.43" y1="83.26" id="P258" kind="body">残存寿命の分布を示す．同図はエルボ配管のうち，Fig.3 (a)</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="70.06" x1="548.41" y1="82.99" id="P259" kind="body">方向における提案手法による同化後のデータである．同図</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="84.46" x1="292.97" y1="97.66" id="P260" kind="body">中の破線A 部で示すスロープとなっている配管中央部分を，</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="84.46" x1="553.06" y1="97.39" id="P261" kind="body">より，模擬計測データとして用いた全ての位置において，</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="98.86" x1="293.01" y1="111.79" id="P262" kind="body">その傾斜に沿って切断した断面図となっている．同図から，</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="98.86" x1="548.50" y1="111.79" id="P263" kind="body">解析空間上でその時間発展する状態を良好に推定できてい</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="113.26" x1="288.42" y1="126.19" id="P264" kind="body">溶接熱影響部において特に残存寿命が短くなっていること</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="113.26" x1="396.85" y1="126.19" id="P265" kind="body">ることが確認できた．</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="127.66" x1="109.77" y1="140.59" id="P266" kind="body">が確認できた．</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="127.66" x1="553.09" y1="154.99" id="P267" kind="body" sub_bboxes="315.85,127.66,548.54,140.86|306.85,142.06,553.09,154.99">Fig.8 に，エルボ配管に作用する内圧及び曲げ荷重のそれ ぞれについて，双子実験で入力した両者の時刻歴データと，</p>
+      <p page="6" align="left" font_size="9.0" x0="55.77" y0="149.60" x1="139.02" y1="163.15" id="P268" kind="body">3.2　データ同化結果</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="156.46" x1="548.50" y1="169.39" id="P269" kind="body">状態変数ベクトルを用いて推定された両者の時刻歴データ</p>
+      <p page="6" align="left" font_size="9.0" x0="55.77" y0="170.86" x1="288.44" y1="184.06" id="P270" kind="body">Fig.7 に，3.1 節で示したFEM による数値実験の結果得ら</p>
+      <p page="6" align="left" font_size="8.9" x0="306.85" y0="170.86" x1="552.99" y1="184.86" id="P271" kind="body">の比較を示す．数値実験における内圧PI の時刻歴を●で，</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="183.86" x1="548.50" y1="199.38" id="P272" kind="body">曲げ荷重の時刻歴を▲で示す．また，状態変数ベクトルを用</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="185.26" x1="288.39" y1="198.46" id="P273" kind="body">れた模擬計測データおよび，FEM とアンサンブル・カルマ</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="199.66" x1="292.87" y1="212.59" id="P274" kind="body">ンフィルタによって同化された後の時刻歴データを示す．</p>
+      <p page="6" align="left" font_size="8.8" x0="306.85" y0="199.66" x1="548.51" y1="213.66" id="P275" kind="body">いて推定された内圧PI の時刻歴を○で，曲げ荷重PB の推定</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="212.66" x1="548.50" y1="228.18" id="P276" kind="body">結果を△で示す．同図より，提案システムは，配管に作用す</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="214.06" x1="288.43" y1="227.26" id="P277" kind="body">同図(a) はエルボ入口側，(b) はエルボ出口側の時刻歴データ</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="228.46" x1="288.43" y1="241.39" id="P278" kind="body">である．同図の内，◆および■で示すのがそれぞれの地点</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="228.46" x1="531.85" y1="241.39" id="P279" kind="body">るシステム荷重の時刻歴を推定できることを確認した．</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="242.86" x1="292.92" y1="255.79" id="P280" kind="body">での配管の軸方向と周方向における模擬計測データである．</p>
+      <p page="6" align="left" font_size="9.0" x0="315.85" y0="242.86" x1="548.51" y1="256.06" id="P281" kind="body">Fig.9 に，Fig.6 (a) 中において点線で囲んだ残存寿命が最</p>
+      <p page="6" align="left" font_size="9.0" x0="46.77" y0="257.26" x1="288.33" y1="270.19" id="P282" kind="body">また同図の内，◇及び□で示すのがそれぞれの地点での各</p>
+      <p page="6" align="left" font_size="9.0" x0="306.85" y0="257.26" x1="548.50" y1="270.46" id="P283" kind="body">も小さかったA 部における，数値実験の結果および，提案</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0006_image_001.png" id="IMG_P6_1" page="6" x0="53.62" y0="311.80" x1="541.65" y1="502.59" kind="image"/>
+      </figure_wrap>
+      <p page="6" align="left" font_size="7.8" x0="76.71" y0="314.79" x1="328.51" y1="322.58" id="P284" kind="body">5.0 5.0</p>
+      <p page="6" align="left" font_size="15.0" x0="145.65" y0="332.46" x1="251.17" y1="347.44" id="P285" kind="body">HO FEO FY</p>
+      <p page="6" align="left" font_size="17.7" x0="76.41" y0="337.55" x1="328.51" y1="355.23" id="P286" kind="body">4.0 { = 40</p>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="6" align="left" font_size="90.5" x0="56.32" y0="345.94" x1="68.91" y1="436.39" id="H5" kind="section_heading" level="2">107 Total strain ( ) x</h2>
+      <p page="6" align="center" font_size="7.2" x0="299.14" y0="355.82" x1="306.63" y1="363.01" id="P287" kind="body">o</p>
+      <p page="6" align="center" font_size="12.0" x0="76.71" y0="364.81" x1="482.90" y1="416.03" id="P288" kind="body" sub_bboxes="139.06,364.81,306.33,376.49|76.71,375.89,328.51,385.18|141.46,388.47,449.62,400.45|76.71,401.05,482.90,416.03">Numerical experiment x 3.0 —- Circumferential direction — 3.0 —@ Axial direction = Numerical experiment 2.0 4 $ 2.0 —#-— Circumferential direction</p>
+      <p page="6" align="center" font_size="11.5" x0="82.10" y0="408.84" x1="451.42" y1="429.81" id="P289" kind="body" sub_bboxes="82.10,408.84,443.03,419.02|141.46,416.93,451.42,429.81">: Assimilate : cy ges --{]- Circumferential direction g aanelns</p>
+      <p page="6" align="center" font_size="10.2" x0="170.53" y0="413.63" x1="441.53" y1="423.81" id="P290" kind="body">; ~ ep ge os —@&amp; Axial direct</p>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="6" align="left" font_size="13.5" x0="77.60" y0="430.40" x1="417.55" y1="443.88" id="H6" kind="section_heading" level="2">10 Qe Axial direction = 10 Assimilated</h2>
+      <p page="6" align="center" font_size="6.6" x0="82.10" y0="443.28" x1="482.90" y1="449.87" id="P291" kind="body">. . +-{0-- Circumferential direction</p>
+      <p page="6" align="left" font_size="7.2" x0="383.37" y0="456.16" x1="451.12" y1="463.35" id="P292" kind="body">Axial direction</p>
+      <p page="6" align="left" font_size="6.9" x0="76.71" y0="467.54" x1="92.89" y1="474.43" id="P293" kind="body">0.0!</p>
+      <p page="6" align="center" font_size="7.2" x0="82.10" y0="467.54" x1="539.25" y1="482.52" id="P294" kind="body" sub_bboxes="82.10,467.54,328.51,474.73|88.70,475.33,539.25,482.52">: 0.0 0.0 200.0 400.0 600.0 800.0 1000.0 0.0 200.0 400.0 600.0 800.0 1000.0</p>
+      <p page="6" align="center" font_size="12.3" x0="169.04" y0="488.21" x1="449.92" y1="500.49" id="P295" kind="body">Time[sec] Time[sec]</p>
+      <p page="6" align="left" font_size="8.0" x0="152.12" y0="504.14" x1="214.98" y1="514.92" id="P296" kind="body">(a) Elbow entrance.</p>
+      <p page="6" align="left" font_size="8.0" x0="398.97" y0="504.14" x1="447.18" y1="514.92" id="P297" kind="body">(b) Elbow exit.</p>
+      <p page="6" align="center" font_size="8.0" x0="206.93" y0="520.52" x1="388.36" y1="531.59" id="P298" kind="body">Fig.7    Comparison of Input data and assimilated strain.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0006_image_002.png" id="IMG_P6_2" page="6" x0="168.66" y0="563.31" x1="427.82" y1="737.01" kind="image"/>
+      </figure_wrap>
+      <p page="6" align="left" font_size="6.9" x0="185.44" y0="566.00" x1="201.32" y1="572.89" id="P299" kind="body">12.0</p>
+      <p page="6" align="center" font_size="10.2" x0="313.67" y0="574.09" x1="351.72" y1="584.27" id="P300" kind="body">redo ey</p>
+      <p page="6" align="center" font_size="4.0" x0="313.37" y0="583.07" x1="351.72" y1="586.97" id="P301" kind="body">' ‘</p>
+      <p page="6" align="left" font_size="109.9" x0="171.66" y0="586.07" x1="180.65" y1="695.98" id="P302" kind="body">Internal ( ) P_ MPa pressure</p>
+      <p page="6" align="center" font_size="12.6" x0="240.87" y0="587.26" x1="356.51" y1="599.84" id="P303" kind="body">POTOTOAL] HOT</p>
+      <p page="6" align="left" font_size="6.9" x0="189.33" y0="589.96" x1="195.63" y1="596.85" id="P304" kind="body">S</p>
+      <p page="6" align="center" font_size="9.1" x0="196.82" y0="589.96" x1="356.81" y1="606.43" id="P305" kind="body" sub_bboxes="196.82,589.96,201.32,596.55|239.67,594.75,356.81,606.43">o t perme ay</p>
+      <p page="6" align="left" font_size="64.4" x0="415.54" y0="593.25" x1="424.52" y1="657.64" id="P306" kind="body">Surpulog d peo]</p>
+      <p page="6" align="left" font_size="6.9" x0="189.63" y0="613.92" x1="195.63" y1="620.81" id="P307" kind="body">2</p>
+      <p page="6" align="left" font_size="6.6" x0="196.82" y0="613.92" x1="201.32" y1="620.51" id="P308" kind="body">o</p>
+      <p page="6" align="left" font_size="4.0" x0="178.85" y0="618.71" x1="183.64" y1="620.81" id="P309" kind="body">i</p>
+      <p page="6" align="center" font_size="7.0" x0="189.33" y0="632.79" x1="328.35" y1="644.47" id="P310" kind="body" sub_bboxes="254.65,632.79,328.35,640.27|189.33,637.88,193.53,644.47">Numerical experiment a</p>
+      <p page="6" align="center" font_size="7.7" x0="196.82" y0="637.88" x1="345.13" y1="666.63" id="P311" kind="body" sub_bboxes="196.82,637.88,201.32,644.47|257.64,645.37,345.13,653.45|257.94,658.24,335.24,666.63">° —@ Internal pressure P, —A#— Bending load P,</p>
+      <p page="6" align="left" font_size="4.0" x0="412.54" y0="657.94" x1="417.03" y1="661.84" id="P312" kind="body">a</p>
+      <p page="6" align="left" font_size="6.6" x0="189.03" y0="661.84" x1="195.63" y1="668.43" id="P313" kind="body">-</p>
+      <p page="6" align="left" font_size="6.6" x0="196.82" y0="661.84" x1="201.32" y1="668.43" id="P314" kind="body">°</p>
+      <p page="6" align="left" font_size="23.4" x0="415.54" y0="664.53" x1="424.52" y1="687.89" id="P315" kind="body">(NY)</p>
+      <p page="6" align="center" font_size="7.2" x0="254.65" y0="671.72" x1="345.13" y1="689.99" id="P316" kind="body" sub_bboxes="254.65,671.72,293.60,677.41|257.34,681.30,345.13,689.99">Assimilated --O-- Internal pressure P,</p>
+      <p page="6" align="left" font_size="6.9" x0="189.33" y0="685.50" x1="195.63" y1="692.38" id="P317" kind="body">N</p>
+      <p page="6" align="center" font_size="7.4" x0="189.33" y0="685.50" x1="335.24" y1="716.34" id="P318" kind="body" sub_bboxes="196.82,685.50,201.32,692.09|257.34,694.18,335.24,702.87|189.33,709.46,201.32,716.34">° -2LZs- Bending load P; 0.0</p>
+      <p page="6" align="left" font_size="6.9" x0="387.97" y0="708.56" x1="399.66" y1="715.45" id="P319" kind="body">0.0</p>
+      <p page="6" align="center" font_size="6.9" x0="232.78" y0="716.64" x1="362.21" y1="723.53" id="P320" kind="body">200.0 400.0 600.0 800.0</p>
+      <p page="6" align="left" font_size="6.9" x0="374.79" y0="716.64" x1="400.26" y1="723.53" id="P321" kind="body">1000.0</p>
+      <p page="6" align="center" font_size="9.0" x0="277.42" y0="726.53" x1="316.67" y1="735.51" id="P322" kind="body">Time[sec]</p>
+      <p page="6" align="center" font_size="8.0" x0="180.27" y0="741.91" x1="415.03" y1="752.98" id="P323" kind="body">Fig.8    Comparison of history of input pressure/load and estimated ones.</p>
+      <page num="7" height="841.89" width="595.28"/>
+      <page_header page="7" align="left" font_size="8.0" x0="62.36" y0="43.62" x1="140.30" y1="55.11" id="PH16" kind="publication_metadata">溶接学会論文集</page_header>
+      <page_header page="7" align="left" font_size="8.0" x0="406.73" y0="43.62" x1="496.06" y1="55.11" id="PH17" kind="publication_metadata">第43 巻（2025）第2 号</page_header>
+      <page_header page="7" align="left" font_size="8.0" x0="516.66" y0="43.62" x1="528.66" y1="55.11" id="PH18" kind="publication_metadata">157</page_header>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="70.06" x1="288.49" y1="97.39" id="P324" kind="body" sub_bboxes="46.77,70.06,288.33,82.99|46.77,84.46,288.49,97.39">システムによって得られた，クリープ疲労残存寿命の分布 を示す．同図より，クリープ疲労残存寿命は，特に配管内</p>
+      <ol>
+        <li page="7" align="left" font_size="9.0" x0="347.80" y0="84.80" x1="507.55" y1="98.35" id="P325" kind="list_item">4.　提案手法のロバスト性に関する検討</li>
+      </ol>
+      <p page="7" align="left" font_size="9.0" x0="347.80" y0="84.80" x1="507.55" y1="98.35" id="P326" kind="body">提案手法のロバスト性に関する検討</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="98.86" x1="288.33" y1="126.19" id="P327" kind="body" sub_bboxes="46.77,98.86,288.33,111.79|46.77,113.26,288.33,126.19">側において小さくなっていることが確認できる．また同図 より，提案手法によって推定されたクリープ疲労余寿命分</p>
+      <p page="7" align="left" font_size="9.0" x0="315.85" y0="113.26" x1="548.41" y1="126.19" id="P328" kind="body">本節では計測に誤差が含まれている際に推定の可否につ</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="127.66" x1="292.98" y1="140.59" id="P329" kind="body">布は，数値実験と良好に一致していることが確認できる．</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="127.66" x1="548.51" y1="140.59" id="P330" kind="body">いて検討をおこなう．本検討では計測位置の誤差と，計測</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="142.06" x1="288.42" y1="155.26" id="P331" kind="body">また，同図(a) における線分A-B 上の両者の残存寿命の比較</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="142.06" x1="441.85" y1="154.99" id="P332" kind="body">装置の誤差について検討を行う．</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="156.46" x1="288.41" y1="169.66" id="P333" kind="body">をFig.10 に示す．同図から，Fig.9(a) において最も余寿命が</p>
+      <p page="7" align="left" font_size="9.0" x0="315.85" y0="164.00" x1="462.10" y1="177.55" id="P334" kind="body">4.1　計測位置に誤差が含まれる場合</p>
+      <p page="7" align="left" font_size="8.9" x0="46.77" y0="166.79" x1="288.42" y1="198.46" id="P335" kind="body" sub_bboxes="46.77,166.79,288.42,184.06|46.77,181.19,288.41,198.46">短く算出されたのは1.424×106 サイクルで，Fig.9 (b) におい て最も余寿命が短く算出されたのは1.469×106 サイクルで</p>
+      <p page="7" align="left" font_size="9.0" x0="315.85" y0="185.26" x1="548.50" y1="198.46" id="P336" kind="body">想定した誤差についての概念図をFig.11 に示す．(a) は配</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="199.66" x1="288.33" y1="212.59" id="P337" kind="body">あることが確認でき，両者がほぼ一致していることが確認</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="199.66" x1="548.53" y1="212.86" id="P338" kind="body">管の入り口側，(b) は配管の出口側においてそれぞれ誤差が</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="214.06" x1="82.77" y1="226.99" id="P339" kind="body">できた．</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="214.06" x1="548.51" y1="227.26" id="P340" kind="body">発生したものと仮定した．発生した誤差として，1) ひずみ</p>
+      <p page="7" align="left" font_size="9.0" x0="55.77" y0="228.46" x1="288.43" y1="241.39" id="P341" kind="body">以上の結果より，計測に誤差がない理想的な場合におい</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="228.46" x1="548.48" y1="241.66" id="P342" kind="body">計測器の貼り付け位置に誤差がある場合と2) ひずみ計測器</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="242.86" x1="288.43" y1="256.06" id="P343" kind="body">ては，エルボの入口及び出口付近の計測データとEnKF に</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="242.86" x1="553.00" y1="255.79" id="P344" kind="body">のサイズが想定していたよりも大きかった場合を想定した．</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="257.26" x1="288.43" y1="270.19" id="P345" kind="body">よって，計測位置での計測データの時刻歴および，配管に</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="257.26" x1="548.53" y1="270.46" id="P346" kind="body">同図において，1) はPositional error として示されており，計</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="271.66" x1="288.42" y1="284.59" id="P347" kind="body">作用するシステム荷重の時刻歴が良好に推定可能であるこ</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="271.66" x1="548.50" y1="284.59" id="P348" kind="body">測位置がシステムの想定している地点よりも配管の周方向</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="286.06" x1="288.43" y1="298.99" id="P349" kind="body">とが確認できた．またそれらを用いて，継手部分における</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="286.06" x1="550.75" y1="299.26" id="P350" kind="body">に6°傾いたものとなっている．また2) はDimensional error</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="300.46" x1="288.33" y1="313.39" id="P351" kind="body">クリープ疲労の残存寿命分布を，比較的高い精度で得られ</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="300.46" x1="548.41" y1="313.39" id="P352" kind="body">として，図中点線で示されている計測点周囲の要素の平均</p>
+      <p page="7" align="left" font_size="9.0" x0="46.77" y0="314.86" x1="136.77" y1="327.79" id="P353" kind="body">ることが確認できた．</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="314.86" x1="553.09" y1="443.26" id="P354" kind="body" sub_bboxes="306.85,314.86,553.09,327.79|306.85,329.26,548.43,342.46|306.85,343.66,548.49,356.86|306.85,358.06,548.41,370.99|306.85,372.46,548.41,385.39|306.85,386.86,548.50,400.06|306.85,401.26,548.47,414.46|306.85,415.66,548.51,428.59|306.85,430.06,548.54,443.26">値が，システムの想定している地点の値として入力される． Fig.12 に，入力されたひずみの模擬計測データの時刻歴を 示している．同図より，2) のひずみ計測器のサイズが想定 していたよりも大きかった場合においては，エルボ入口付 近において，周方向のひずみに比較的大きい誤差が発生し ていることが確認できる．また，Fig.13 に，Fig.12 のうち 200 秒から800 秒における，入力された模擬計測データの数 値実験との誤差率の推移を，想定したエラー別に示す．同 図より，1) と2) の両者において，概ね配管出口よりも配管</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0007_image_002.png" id="IMG_P7_2" page="7" x0="48.79" y0="367.24" x1="286.41" y1="524.56" kind="image"/>
+      </figure_wrap>
+      <p page="7" align="left" font_size="6.2" x0="50.29" y0="373.23" x1="250.45" y1="516.17" id="P355" kind="body" sub_bboxes="50.29,373.23,89.24,380.12|66.47,388.51,71.56,391.51|67.37,398.70,91.94,404.69|67.37,411.29,91.94,416.98|67.37,423.57,91.94,429.57|68.27,436.16,250.45,447.85|67.97,447.85,130.59,454.14|67.97,461.03,91.94,466.73|67.37,473.32,91.94,479.01|67.37,485.90,91.94,491.60|67.37,498.19,91.94,504.18|67.37,511.08,76.06,516.17">Life (Cycles) ea 2.7X 108 2.4 10° 2.1X 106 L8xo° LO—&gt; (a) Numerical experiment. 1.5X 10° x 1.2106 9.0 108 6.0 105 3.0X 105 0.0</p>
+      <p page="7" align="left" font_size="8.0" x0="166.39" y0="437.79" x1="251.03" y1="448.57" id="P356" kind="body">(a) Numerical experiment.</p>
+      <p page="7" align="left" font_size="9.0" x0="306.85" y0="444.46" x1="548.52" y1="515.26" id="P357" kind="body" sub_bboxes="306.85,444.46,548.51,457.66|306.85,458.86,548.50,471.79|306.85,473.26,450.85,486.19|315.85,487.66,548.43,500.86|306.85,502.06,548.52,515.26">入口における誤差率が大きく，特に1) のひずみ計測器の貼 り付け位置に誤差がある場合において入り口の誤差率が大 きくなっていることが確認できた． Fig.14 にシステムによって推定された内圧および曲げ荷 重の履歴を示す．同図において，3 章において検討した理想</p>
+      <p page="7" align="left" font_size="8.0" x0="183.15" y0="530.37" x1="234.26" y1="541.14" id="P358" kind="body">(b) Assimilated.</p>
+      <p page="7" align="left" font_size="8.0" x0="82.12" y0="546.74" x1="253.10" y1="557.82" id="P359" kind="body">Fig.9    Comparison of creep fatigue life distribution.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0007_image_003.png" id="IMG_P7_3" page="7" x0="316.60" y0="553.86" x1="538.76" y1="746.65" kind="image"/>
+      </figure_wrap>
+      <figure_wrap kind="image">
+        <img src="images/page_0007_image_001.png" id="IMG_P7_1" page="7" x0="47.48" y0="590.17" x1="287.72" y1="750.39" kind="image"/>
+      </figure_wrap>
+      <p page="7" align="left" font_size="49.9" x0="49.87" y0="591.96" x1="93.91" y1="707.56" id="P360" kind="body" sub_bboxes="64.85,591.96,93.91,601.55|49.87,617.42,58.26,707.56">5.0x10° Remaining life (Cycles)</p>
+      <p page="7" align="left" font_size="9.6" x0="64.55" y0="617.42" x1="93.91" y1="652.46" id="P361" kind="body" sub_bboxes="64.55,617.42,93.91,627.00|64.85,642.88,93.91,652.46">4.0x10° 3.0x10°</p>
+      <p page="7" align="left" font_size="14.4" x0="332.19" y0="642.91" x1="441.32" y1="669.29" id="P362" kind="body" sub_bboxes="332.19,642.91,441.32,653.10|333.39,650.70,416.43,669.29">Positional Dimensional error error | (average )</p>
+      <p page="7" align="left" font_size="6.6" x0="197.55" y0="660.84" x1="199.05" y1="667.43" id="P363" kind="body">H</p>
+      <p page="7" align="left" font_size="9.6" x0="64.55" y0="668.63" x1="93.91" y1="678.21" id="P364" kind="body">2.0x10°</p>
+      <p page="7" align="left" font_size="8.5" x0="194.56" y0="668.63" x1="251.17" y1="690.19" id="P365" kind="body" sub_bboxes="207.74,668.63,251.17,675.52|194.56,680.01,199.35,690.19">Remaining life 6</p>
+      <p page="7" align="left" font_size="6.1" x0="232.90" y0="679.11" x1="265.85" y1="694.99" id="P366" kind="body" sub_bboxes="232.90,679.11,263.75,684.50|233.20,688.10,265.85,694.99">Numerical experiment</p>
+      <p page="7" align="left" font_size="9.3" x0="65.75" y0="694.09" x1="93.91" y1="703.37" id="P367" kind="body">1.0x10°</p>
+      <p page="7" align="left" font_size="6.3" x0="212.23" y0="703.67" x1="261.96" y1="709.96" id="P368" kind="body">--O-- Estimated</p>
+      <p page="7" align="left" font_size="6.3" x0="123.86" y0="729.13" x1="255.37" y1="735.42" id="P369" kind="body">-50 -25 0 25 50</p>
+      <p page="7" align="center" font_size="6.3" x0="277.23" y0="729.13" x1="285.32" y1="735.42" id="P370" kind="body">75</p>
+      <p page="7" align="left" font_size="8.4" x0="109.49" y0="740.81" x1="270.94" y1="749.19" id="P371" kind="body">Distance from center of weld metal ( mm )</p>
+      <p page="7" align="left" font_size="8.0" x0="340.09" y0="751.04" x1="402.95" y1="761.82" id="P372" kind="body">(a) Elbow entrance.</p>
+      <p page="7" align="left" font_size="8.0" x0="459.73" y0="751.04" x1="507.95" y1="761.82" id="P373" kind="body">(b) Elbow exit.</p>
+      <p page="7" align="left" font_size="8.0" x0="72.28" y0="754.65" x1="244.80" y1="765.72" id="P374" kind="body">Fig.10     Comparison of creep fatigue life calculated</p>
+      <p page="7" align="left" font_size="8.0" x0="102.39" y0="764.58" x1="262.87" y1="775.35" id="P375" kind="body">from numerical experiment and assimilated result.</p>
+      <p page="7" align="left" font_size="8.0" x0="349.20" y0="764.58" x1="506.15" y1="775.66" id="P376" kind="body">Fig.11    Schematic image of measurement error.</p>
+      <page num="8" height="841.89" width="595.28"/>
+      <page_header page="8" align="left" font_size="8.0" x0="68.03" y0="43.62" x1="80.03" y1="55.11" id="PH19" kind="publication_metadata">158</page_header>
+      <page_header page="8" align="left" font_size="8.0" x0="96.38" y0="43.62" x1="128.38" y1="55.04" id="PH20" kind="publication_metadata">研究論文</page_header>
+      <page_header page="8" align="center" font_size="8.0" x0="144.38" y0="43.62" x1="456.38" y1="55.11" id="PH21" kind="publication_metadata">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <figure_wrap kind="image">
+        <img src="images/page_0008_image_001.png" id="IMG_P8_1" page="8" x0="76.13" y0="70.65" x1="519.15" y1="301.77" kind="image"/>
+      </figure_wrap>
+      <p page="8" align="left" font_size="6.3" x0="207.42" y0="76.05" x1="268.26" y1="82.34" id="P377" kind="body">Input strain with error</p>
+      <p page="8" align="left" font_size="6.3" x0="401.65" y0="76.05" x1="497.56" y1="82.34" id="P378" kind="body">: Input strain with error</p>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="8" align="left" font_size="11.4" x0="116.00" y0="78.14" x1="265.57" y1="89.54" id="H7" kind="section_heading" level="2">7 Numerical — - -</h2>
+      <p page="8" align="left" font_size="12.9" x0="321.92" y0="78.44" x1="494.57" y1="91.33" id="P379" kind="body">I teat Numerical ~ . ;</p>
+      <p page="8" align="left" font_size="14.4" x0="92.92" y0="85.34" x1="281.45" y1="99.73" id="P380" kind="body">Input strain experiment| Positional | Dimensional</p>
+      <p page="8" align="left" font_size="14.4" x0="324.91" y0="85.64" x1="510.75" y1="100.03" id="P381" kind="body">nput strain experiment | Positional | Dimensional</p>
+      <p page="8" align="left" font_size="18.1" x0="314.42" y0="97.63" x1="498.16" y1="132.40" id="P382" kind="body" sub_bboxes="333.91,97.63,469.09,115.62|314.42,114.12,498.16,132.40">Axial | | ee | Circumferential --V-- oe =O</p>
+      <p page="8" align="left" font_size="18.0" x0="105.20" y0="98.83" x1="270.06" y1="116.81" id="P383" kind="body">Axial =| —¥- | -® | -O-</p>
+      <p page="8" align="left" font_size="11.1" x0="85.42" y0="116.51" x1="268.86" y1="142.59" id="P384" kind="body" sub_bboxes="85.42,116.51,268.86,132.10|96.21,136.00,107.00,142.59">Circumferential] --¥-- | =~ a | A 5.0</p>
+      <p page="8" align="center" font_size="6.6" x0="325.51" y0="135.70" x1="336.30" y1="142.29" id="P385" kind="body">5.0</p>
+      <p page="8" align="left" font_size="10.5" x0="78.23" y0="152.79" x1="246.08" y1="172.57" id="P386" kind="body" sub_bboxes="147.17,152.79,246.08,160.88|78.23,159.68,148.07,172.57">nese yOLOL 0-2-6 a: = 40 f</p>
+      <p page="8" align="center" font_size="6.6" x0="325.21" y0="162.68" x1="331.21" y1="169.27" id="P387" kind="body">=</p>
+      <p page="8" align="center" font_size="6.3" x0="332.41" y0="162.68" x1="336.30" y1="168.97" id="P388" kind="body">o</p>
+      <ol>
+        <li page="8" align="center" font_size="80.3" x0="307.53" y0="162.98" x1="318.32" y1="243.32" id="P389" kind="list_item">107) Total strain ( x</li>
+      </ol>
+      <p page="8" align="center" font_size="80.3" x0="307.53" y0="162.98" x1="318.32" y1="243.32" id="P390" kind="body">Total strain ( x</p>
+      <p page="8" align="left" font_size="6.3" x0="80.93" y0="172.27" x1="107.00" y1="198.05" id="P391" kind="body" sub_bboxes="80.93,172.27,87.52,178.27|81.82,185.76,86.62,190.56|81.23,189.96,107.00,198.05">Oo x * 3.0</p>
+      <p page="8" align="center" font_size="6.6" x0="325.21" y0="189.66" x1="331.21" y1="196.25" id="P392" kind="body">»</p>
+      <p page="8" align="center" font_size="6.3" x0="332.41" y0="189.66" x1="336.30" y1="195.95" id="P393" kind="body">o</p>
+      <p page="8" align="left" font_size="5.5" x0="80.93" y0="201.05" x1="107.00" y1="223.23" id="P394" kind="body" sub_bboxes="83.02,201.05,87.52,205.25|80.93,205.85,87.52,211.84|82.12,212.14,87.52,217.54|83.02,216.94,107.00,223.23">&lt; 3 &amp; a” 2.0</p>
+      <p page="8" align="center" font_size="6.6" x0="325.21" y0="216.64" x1="336.30" y1="223.23" id="P395" kind="body">2.0</p>
+      <p page="8" align="left" font_size="6.1" x0="80.93" y0="224.43" x1="107.00" y1="250.21" id="P396" kind="body" sub_bboxes="80.93,224.43,87.52,232.82|83.02,233.42,87.52,237.62|81.23,237.92,87.52,243.32|97.11,243.62,107.00,250.21">3 iS loa 1.0</p>
+      <p page="8" align="left" font_size="9.9" x0="211.91" y0="263.70" x1="266.76" y1="273.59" id="P397" kind="body">St ah el A</p>
+      <p page="8" align="left" font_size="6.6" x0="135.78" y0="277.79" x1="156.16" y1="284.38" id="P398" kind="body">200.0</p>
+      <p page="8" align="left" font_size="6.6" x0="169.35" y0="277.79" x1="190.03" y1="284.38" id="P399" kind="body">400.0</p>
+      <p page="8" align="left" font_size="6.6" x0="203.22" y0="277.79" x1="293.14" y1="284.38" id="P400" kind="body">600.0 800.0 1000.0</p>
+      <p page="8" align="left" font_size="6.6" x0="365.08" y0="277.79" x1="385.76" y1="284.38" id="P401" kind="body">200.0</p>
+      <p page="8" align="left" font_size="6.6" x0="398.65" y0="277.79" x1="419.33" y1="284.38" id="P402" kind="body">400.0</p>
+      <p page="8" align="left" font_size="6.6" x0="432.82" y0="277.79" x1="453.20" y1="284.38" id="P403" kind="body">600.0</p>
+      <p page="8" align="left" font_size="6.6" x0="466.69" y0="277.79" x1="517.95" y1="284.38" id="P404" kind="body">800.0 1000.</p>
+      <p page="8" align="left" font_size="8.4" x0="177.74" y0="290.38" x1="214.31" y1="298.77" id="P405" kind="body">Time[sec]</p>
+      <p page="8" align="left" font_size="8.4" x0="407.04" y0="290.38" x1="443.91" y1="298.77" id="P406" kind="body">Time[sec]</p>
+      <p page="8" align="left" font_size="8.0" x0="156.37" y0="303.33" x1="219.23" y1="314.10" id="P407" kind="body">(a) Elbow entrance.</p>
+      <p page="8" align="left" font_size="8.0" x0="394.71" y0="303.33" x1="442.93" y1="314.10" id="P408" kind="body">(b) Elbow exit.</p>
+      <p page="8" align="center" font_size="8.0" x0="246.14" y0="316.87" x1="349.14" y1="327.94" id="P409" kind="body">Fig.12    History of input strain.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0008_image_002.png" id="IMG_P8_2" page="8" x0="59.13" y0="362.65" x1="536.14" y1="529.10" kind="image"/>
+      </figure_wrap>
+      <p page="8" align="left" font_size="18.3" x0="322.37" y0="368.04" x1="430.01" y1="386.30" id="P410" kind="body">15 {&gt; Axial direction</p>
+      <p page="8" align="left" font_size="5.7" x0="131.99" y0="369.24" x1="188.65" y1="374.93" id="P411" kind="body">—@- Axial direction</p>
+      <p page="8" align="left" font_size="4.5" x0="99.61" y0="374.63" x1="122.40" y1="379.12" id="P412" kind="body">Entrance</p>
+      <p page="8" align="left" font_size="4.5" x0="340.96" y0="375.22" x1="363.45" y1="379.71" id="P413" kind="body">Entrance</p>
+      <p page="8" align="left" font_size="5.1" x0="137.39" y0="380.01" x1="215.04" y1="385.10" id="P414" kind="body">@. Circumferential direction</p>
+      <p page="8" align="left" font_size="4.8" x0="391.33" y0="380.91" x1="456.39" y1="385.70" id="P415" kind="body">Circumferential direction|</p>
+      <p page="8" align="left" font_size="88.0" x0="62.13" y0="387.50" x1="71.43" y1="475.51" id="P416" kind="body">% Strain ratio ( ) error</p>
+      <p page="8" align="left" font_size="4.0" x0="220.14" y0="387.50" x1="221.63" y1="389.59" id="P417" kind="body">H</p>
+      <p page="8" align="center" font_size="88.0" x0="303.18" y0="387.50" x1="312.18" y1="475.51" id="P418" kind="body">% Strain ratio ( ) error</p>
+      <p page="8" align="left" font_size="7.2" x0="322.37" y0="389.89" x1="429.71" y1="397.08" id="P419" kind="body">10 —4— Axial direction</p>
+      <p page="8" align="left" font_size="4.8" x0="131.99" y0="391.39" x1="188.35" y1="396.18" id="P420" kind="body">—4— Axial direction</p>
+      <p page="8" align="left" font_size="7.8" x0="319.07" y0="396.48" x1="462.39" y1="418.63" id="P421" kind="body" sub_bboxes="340.96,396.48,462.39,405.16|373.34,401.87,461.79,409.65|319.07,411.75,330.47,418.63">Exit i «&gt; Circumferential direction i 5.0</p>
+      <p page="8" align="left" font_size="5.4" x0="99.61" y0="396.78" x1="220.73" y1="407.56" id="P422" kind="body" sub_bboxes="99.61,396.78,110.10,401.27|136.49,401.27,220.73,407.56">Exit &gt; Circumferential direction] !</p>
+      <p page="8" align="left" font_size="8.2" x0="103.21" y0="417.44" x1="220.44" y1="438.99" id="P423" kind="body" sub_bboxes="157.77,417.44,220.44,422.82|103.21,427.91,159.57,438.99">ae! ee |</p>
+      <p page="8" align="center" font_size="6.9" x0="319.07" y0="433.60" x1="330.47" y1="440.49" id="P424" kind="body">0.0</p>
+      <p page="8" align="center" font_size="6.9" x0="315.78" y0="455.46" x1="330.47" y1="462.34" id="P425" kind="body">-5.0</p>
+      <p page="8" align="center" font_size="6.3" x0="318.18" y0="477.31" x1="330.47" y1="483.60" id="P426" kind="body">-10</p>
+      <p page="8" align="left" font_size="6.6" x0="77.72" y0="499.17" x1="84.62" y1="505.75" id="P427" kind="body">-2</p>
+      <p page="8" align="left" font_size="13.5" x0="84.92" y0="499.17" x1="293.29" y1="512.64" id="P428" kind="body">300.0 300.0 400.0 500.0 600.0 700.0 800.0</p>
+      <p page="8" align="center" font_size="6.6" x0="318.18" y0="499.17" x1="324.47" y1="505.75" id="P429" kind="body">-1</p>
+      <p page="8" align="left" font_size="13.5" x0="325.67" y0="499.17" x1="534.04" y1="512.64" id="P430" kind="body">300.0 300.0 400.0 500.0 600.0 700.0 800.0</p>
+      <p page="8" align="left" font_size="8.7" x0="169.77" y0="518.03" x1="208.14" y1="526.71" id="P431" kind="body">Time[sec]</p>
+      <p page="8" align="left" font_size="8.7" x0="410.52" y0="518.03" x1="448.89" y1="526.71" id="P432" kind="body">Time[sec]</p>
+      <p page="8" align="left" font_size="8.0" x0="152.55" y0="530.66" x1="214.54" y1="541.43" id="P433" kind="body">(a) Positional error.</p>
+      <p page="8" align="left" font_size="8.0" x0="388.83" y0="530.66" x1="460.14" y1="541.43" id="P434" kind="body">(b) Dimensional error.</p>
+      <p page="8" align="center" font_size="8.0" x0="238.26" y0="544.08" x1="357.02" y1="555.15" id="P435" kind="body">Fig.13    History of strain error ratio.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0008_image_003.png" id="IMG_P8_3" page="8" x0="170.05" y0="588.39" x1="425.22" y1="761.19" kind="image"/>
+      </figure_wrap>
+      <p page="8" align="left" font_size="6.9" x0="385.39" y0="591.99" x1="406.95" y1="598.87" id="P436" kind="body">250.0</p>
+      <p page="8" align="left" font_size="6.9" x0="187.12" y0="592.89" x1="202.70" y1="599.77" id="P437" kind="body">12.0</p>
+      <p page="8" align="left" font_size="109.0" x0="172.45" y0="611.45" x1="183.83" y1="720.46" id="P438" kind="body">) Internal P_( MPa pressure</p>
+      <p page="8" align="center" font_size="12.3" x0="244.63" y0="613.55" x1="346.46" y1="625.83" id="P439" kind="body">OOO-O*O-O- O- vies . *</p>
+      <p page="8" align="left" font_size="6.9" x0="187.12" y0="616.24" x1="202.70" y1="623.13" id="P440" kind="body">10.0</p>
+      <p page="8" align="center" font_size="11.1" x0="244.63" y0="618.34" x1="331.78" y1="629.42" id="P441" kind="body">OOo) Oe SO</p>
+      <p page="8" align="left" font_size="92.5" x0="409.65" y0="619.84" x1="421.63" y1="712.38" id="P442" kind="body">“cf Supulsg (NA) peo]</p>
+      <p page="8" align="left" font_size="6.9" x0="385.39" y0="620.14" x1="406.95" y1="627.03" id="P443" kind="body">200.0</p>
+      <p page="8" align="left" font_size="5.4" x0="180.84" y0="639.90" x1="202.70" y1="646.79" id="P444" kind="body" sub_bboxes="191.32,639.90,202.70,646.79|180.84,644.10,185.33,646.79">8.0 I</p>
+      <p page="8" align="left" font_size="6.0" x0="338.37" y0="646.19" x1="406.95" y1="655.48" id="P445" kind="body" sub_bboxes="338.37,646.19,356.64,651.28|386.59,648.59,406.95,655.48">&lt;&gt;. 4 150.0</p>
+      <p page="8" align="left" font_size="6.6" x0="191.02" y0="663.26" x1="202.70" y1="669.85" id="P446" kind="body">6.0</p>
+      <p page="8" align="left" font_size="6.9" x0="386.59" y0="676.44" x1="406.95" y1="683.33" id="P447" kind="body">100.0</p>
+      <p page="8" align="center" font_size="4.3" x0="255.41" y0="685.42" x1="342.26" y1="705.19" id="P448" kind="body" sub_bboxes="310.52,685.42,331.48,688.42|255.41,697.70,281.76,702.49|295.54,702.20,342.26,705.19">Assimilated experiment error error</p>
+      <p page="8" align="left" font_size="6.9" x0="190.72" y0="686.62" x1="202.70" y1="693.51" id="P449" kind="body">4.0</p>
+      <p page="8" align="center" font_size="12.3" x0="256.31" y0="688.72" x1="351.55" y1="701.00" id="P450" kind="body">Numerical | sitional | Dimensional</p>
+      <p page="8" align="left" font_size="6.9" x0="385.69" y0="704.59" x1="402.16" y1="711.48" id="P451" kind="body">50.0</p>
+      <p page="8" align="left" font_size="6.9" x0="191.02" y0="709.98" x1="202.70" y1="716.87" id="P452" kind="body">2.0</p>
+      <p page="8" align="center" font_size="7.6" x0="191.02" y0="710.58" x1="338.67" y1="740.53" id="P453" kind="body" sub_bboxes="238.64,710.58,338.67,718.97|191.02,733.64,202.70,740.53">P,| @ ° a 0.0</p>
+      <p page="8" align="left" font_size="6.9" x0="385.69" y0="732.74" x1="397.37" y1="739.63" id="P454" kind="body">0.0</p>
+      <p page="8" align="left" font_size="6.9" x0="203.60" y0="740.53" x1="214.98" y1="747.42" id="P455" kind="body">0.0</p>
+      <p page="8" align="center" font_size="7.8" x0="233.55" y0="740.53" x1="397.97" y1="759.10" id="P456" kind="body" sub_bboxes="233.55,740.53,397.97,747.42|276.97,750.41,315.31,759.10">200.0 400.0 600.0 800.0 1000.0 Time[sec]</p>
+      <p page="8" align="center" font_size="8.0" x0="236.60" y0="764.45" x1="358.69" y1="775.52" id="P457" kind="body">Fig.14    Estimated load and pressure.</p>
+      <page num="9" height="841.89" width="595.28"/>
+      <page_header page="9" align="left" font_size="8.0" x0="62.36" y0="43.62" x1="140.30" y1="55.11" id="PH22" kind="publication_metadata">溶接学会論文集</page_header>
+      <page_header page="9" align="left" font_size="8.0" x0="406.73" y0="43.62" x1="496.06" y1="55.11" id="PH23" kind="publication_metadata">第43 巻（2025）第2 号</page_header>
+      <page_header page="9" align="left" font_size="8.0" x0="516.66" y0="43.62" x1="528.66" y1="55.11" id="PH24" kind="publication_metadata">159</page_header>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="68.66" x1="288.42" y1="84.18" id="P458" kind="body">的な計測データによる推定結果を●及び▲で示し，1) のひ</p>
+      <p page="9" align="left" font_size="9.0" x0="315.85" y0="77.60" x1="462.10" y1="91.15" id="P459" kind="body">4.2　計測装置に誤差が含まれる場合</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="84.46" x1="288.44" y1="112.98" id="P460" kind="body" sub_bboxes="46.77,84.46,288.42,97.39|46.77,97.46,288.44,112.98">ずみ計測器の貼り付け位置に誤差がある場合における推定 結果を〇および△で，2) のひずみ計測器のサイズが想定し</p>
+      <p page="9" align="left" font_size="9.0" x0="315.85" y0="98.86" x1="548.41" y1="111.79" id="P461" kind="body">本節では計測装置から出力されるデータに誤差が含まれ</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="113.26" x1="288.42" y1="126.19" id="P462" kind="body">ていたよりも大きかった場合における推定結果を□及び◇</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="113.26" x1="548.51" y1="126.19" id="P463" kind="body">る場合を想定して検討を行う．本検討では，ランダムなノ</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="127.66" x1="288.43" y1="140.59" id="P464" kind="body">で表している．同図より，提案システムは計測ひずみに対</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="127.66" x1="548.41" y1="140.59" id="P465" kind="body">イズが含まれる場合と，それに加えて偏りも含まれる場合</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="142.06" x1="288.33" y1="154.99" id="P466" kind="body">して一部大きな誤差を持っていた場合でも，配管に作用す</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="142.06" x1="548.51" y1="155.26" id="P467" kind="body">を想定した．ランダムなノイズとして，Fig.7 で得られたひ</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="156.46" x1="292.89" y1="169.39" id="P468" kind="body">る荷重および内圧を良好に推定できることが分かった．</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="156.46" x1="548.52" y1="169.66" id="P469" kind="body">ずみの模擬計測データの最大値の10% を上限( ひずみ量換</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="170.86" x1="288.44" y1="184.06" id="P470" kind="body">Fig.15 に，Fig.9 と同じ位置におけるクリープ疲労残存寿命</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="170.86" x1="548.54" y1="184.06" id="P471" kind="body">算で0.0005%) として，各時刻にガウス分布にしたがってラ</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="185.26" x1="288.44" y1="198.46" id="P472" kind="body">分布の比較を示す．Fig.15 から，1) および2) の双方におい</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="185.26" x1="548.51" y1="198.19" id="P473" kind="body">ンダムにノイズを付与した．以降，これをホワイトノイズ</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="199.62" x1="548.49" y1="212.82" id="P474" kind="body">とする．また，ホワイトノイズに加えて，z 軸方向成分に対</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="199.66" x1="288.33" y1="212.59" id="P475" kind="body">ても理想的なデータの場合と同様に，残存寿命が推定でき</p>
+      <p page="9" align="left" font_size="9.1" x0="306.85" y0="214.02" x1="548.51" y1="227.26" id="P476" kind="body">しては+20% の偏りを，x 軸方向成分に対しては -20% の偏</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="214.06" x1="288.45" y1="227.26" id="P477" kind="body">ていることを確認した．ただし，2) の場合においては数値</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="228.46" x1="288.42" y1="241.39" id="P478" kind="body">実験により得られる値よりも長めに残存寿命が推定されて</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="228.46" x1="553.06" y1="241.39" id="P479" kind="body">りを一律に加えた，このノイズをバイアスノイズとする．</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="242.86" x1="73.77" y1="255.79" id="P480" kind="body">いる．</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="242.86" x1="548.50" y1="256.06" id="P481" kind="body">システムに入力した周方向のひずみ履歴データをFig.16 に</p>
+      <p page="9" align="left" font_size="9.0" x0="55.77" y0="257.26" x1="288.43" y1="270.19" id="P482" kind="body">以上の結果から，計測位置に誤差が含まれる場合でも傾</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="257.26" x1="548.47" y1="270.46" id="P483" kind="body">示す．同図(a) はホワイトノイズを加えた場合とその推定結</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="271.66" x1="288.42" y1="284.59" id="P484" kind="body">向を追った配管に作用する内圧および荷重の推定が可能で</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="271.66" x1="548.54" y1="284.86" id="P485" kind="body">果を，(b) はバイアスノイズを加えた場合とその推定結果を</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="286.06" x1="288.43" y1="298.99" id="P486" kind="body">あることを確認した．また，推定される残存寿命分布につ</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="286.06" x1="548.50" y1="299.26" id="P487" kind="body">それぞれ示している．Fig.16 において，数値実験の結果を</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="300.46" x1="288.33" y1="313.39" id="P488" kind="body">いても，理想的な入力データを用いた場合における推定結</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="300.46" x1="548.41" y1="313.39" id="P489" kind="body">実線および破線で，ノイズ付与後の入力データを■および</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="313.46" x1="548.50" y1="328.98" id="P490" kind="body">●で，同化後のデータを◇および△で，配管入口部分と出口</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="314.86" x1="288.33" y1="327.79" id="P491" kind="body">果，また数値実験の結果とおおよそ一致したものが得られ</p>
+      <p page="9" align="left" font_size="9.0" x0="46.77" y0="329.26" x1="127.77" y1="342.19" id="P492" kind="body">ることを確認した．</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="329.26" x1="553.09" y1="428.59" id="P493" kind="body" sub_bboxes="306.85,329.26,548.41,342.19|306.85,343.66,540.85,356.59|315.85,358.06,548.51,371.26|306.85,372.42,548.52,385.62|306.85,386.82,548.51,400.02|306.85,401.26,548.51,414.46|306.85,415.66,553.09,428.59">部分においてそれぞれ示している．どちらの条件において も誤差に追従して推定結果が変動していることがわかる． Fig.17 にFig.6 (a) 内で示す配管の内側における溶接熱影響 部のクリープ疲労寿命分布を示す．横軸はz 座標最小位置か ら配管の軸を中心に，図中矢印で示す方向の角度を，z 座標 の最大位置まで示している．同図より，30°および，180°に おいて推定残存寿命が短くなっていることがわかる．また，</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0009_image_001.png" id="IMG_P9_1" page="9" x0="49.07" y0="363.97" x1="286.69" y1="518.80" kind="image"/>
+      </figure_wrap>
+      <p page="9" align="left" font_size="6.3" x0="51.17" y0="375.65" x1="239.05" y1="516.41" id="P494" kind="body" sub_bboxes="51.17,375.65,90.42,382.84|67.35,386.43,72.44,389.73|68.25,396.92,93.42,402.61|68.25,409.79,93.42,415.48|68.25,422.37,93.42,428.06|68.85,432.55,239.05,446.33|68.85,447.53,93.42,453.22|68.85,460.11,93.42,465.80|68.25,472.68,93.12,478.67|68.25,485.56,93.12,491.25|68.25,498.14,93.12,503.83|68.25,511.32,76.94,516.41">ملآ (وعاء0) ه 2506 2406 206 كم1كاق.1 "ل 0 (0) لقصمتاتوهط مسة »15 06 1206 90105 زلافيداك 3005 0.0</p>
+      <p page="9" align="left" font_size="9.0" x0="306.85" y0="430.06" x1="548.51" y1="529.66" id="P495" kind="body" sub_bboxes="306.85,430.06,548.51,442.99|306.85,444.46,548.41,457.39|306.85,458.86,548.47,472.06|306.85,473.26,548.51,486.19|306.85,487.66,548.41,500.59|306.85,497.99,548.51,515.26|306.85,512.39,548.44,529.66">同図より，ホワイトノイズを加えた場合では，クリープ疲 労寿命に及ぼす影響ほとんど見られないが，バイアスノイ ズを加えた場合では，平均して10％程度，残存寿命が短く 算出されていることがわかる．また，クリープ疲労残存寿 命の最小値を比べると，ホワイトノイズを加えた場合では 1.850×106 サイクルと，双子実験における入力から計算され た結果の1.860×106 サイクルに対してほぼ等しい推定結果</p>
+      <p page="9" align="left" font_size="8.0" x0="177.71" y0="433.92" x1="239.69" y1="444.70" id="P496" kind="body">(a) Positional error.</p>
+      <p page="9" align="left" font_size="8.0" x0="173.04" y0="518.03" x1="244.36" y1="528.81" id="P497" kind="body">(b) Dimensional error.</p>
+      <p page="9" align="left" font_size="8.9" x0="306.85" y0="530.86" x1="548.50" y1="544.06" id="P498" kind="body">となっており，バイアスノイズを加えた場合は，1.56×106</p>
+      <p page="9" align="left" font_size="8.0" x0="88.01" y0="534.41" x1="247.21" y1="545.48" id="P499" kind="body">Fig.15    Estimated creep fatigue life distribution.</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0009_image_002.png" id="IMG_P9_2" page="9" x0="86.90" y0="588.15" x1="508.37" y1="748.78" kind="image"/>
+      </figure_wrap>
+      <p page="9" align="left" font_size="6.3" x0="105.19" y0="590.25" x1="110.88" y1="596.54" id="P500" kind="body">al</p>
+      <p page="9" align="left" font_size="6.3" x0="112.08" y0="590.25" x1="115.98" y1="596.54" id="P501" kind="body">fc)</p>
+      <p page="9" align="center" font_size="6.3" x0="315.92" y0="590.25" x1="321.62" y1="596.54" id="P502" kind="body">al</p>
+      <p page="9" align="center" font_size="6.3" x0="322.52" y0="590.25" x1="326.71" y1="596.54" id="P503" kind="body">So</p>
+      <p page="9" align="left" font_size="6.3" x0="104.89" y0="616.32" x1="110.88" y1="622.61" id="P504" kind="body">a</p>
+      <p page="9" align="left" font_size="6.0" x0="112.08" y0="616.32" x1="115.98" y1="622.31" id="P505" kind="body">o</p>
+      <p page="9" align="center" font_size="6.3" x0="315.62" y0="616.32" x1="321.92" y1="622.61" id="P506" kind="body">&gt;</p>
+      <p page="9" align="center" font_size="6.0" x0="322.52" y0="616.32" x1="326.71" y1="622.31" id="P507" kind="body">°</p>
+      <p page="9" align="left" font_size="74.6" x0="89.30" y0="620.81" x1="99.79" y1="695.43" id="P508" kind="body">10 strain Total ( ) x</p>
+    </section>
+    <section level="2" kind="body">
+      <h2 page="9" align="center" font_size="74.6" x0="300.04" y0="620.81" x1="310.53" y1="695.43" id="H8" kind="section_heading" level="2">107 Total strain ( ) x</h2>
+      <p page="9" align="left" font_size="6.3" x0="105.19" y0="642.39" x1="110.88" y1="648.68" id="P509" kind="body">»</p>
+      <p page="9" align="left" font_size="6.3" x0="112.08" y0="642.39" x1="115.98" y1="648.68" id="P510" kind="body">o</p>
+      <p page="9" align="center" font_size="6.3" x0="315.92" y0="642.39" x1="321.62" y1="648.68" id="P511" kind="body">Y</p>
+      <p page="9" align="center" font_size="6.3" x0="322.52" y0="642.39" x1="326.71" y1="648.68" id="P512" kind="body">So</p>
+      <p page="9" align="left" font_size="9.3" x0="105.19" y0="668.46" x1="220.60" y1="684.34" id="P513" kind="body" sub_bboxes="105.19,668.46,115.98,674.75|167.84,672.06,220.60,684.34">2.0 Numerical Noised</p>
+      <p page="9" align="center" font_size="6.3" x0="315.92" y0="668.46" x1="326.71" y1="674.75" id="P514" kind="body">2.0</p>
+      <p page="9" align="left" font_size="4.2" x0="411.25" y0="674.46" x1="428.93" y1="678.65" id="P515" kind="body">Noised</p>
+      <p page="9" align="left" font_size="5.1" x0="376.18" y0="678.05" x1="424.14" y1="687.34" id="P516" kind="body" sub_bboxes="376.18,678.05,401.96,682.55|411.55,681.65,424.14,687.34">Numerical input</p>
+      <p page="9" align="left" font_size="10.8" x0="168.14" y0="680.45" x1="215.80" y1="691.24" id="P517" kind="body">experiment mput</p>
+      <p page="9" align="left" font_size="4.8" x0="376.18" y0="685.54" x1="421.44" y1="693.63" id="P518" kind="body" sub_bboxes="376.18,685.54,404.05,690.94|411.55,689.44,421.44,693.63">experiment data</p>
+      <p page="9" align="left" font_size="4.8" x0="170.84" y0="687.94" x1="213.40" y1="692.74" id="P519" kind="body">° data</p>
+      <p page="9" align="left" font_size="5.1" x0="210.41" y0="699.63" x1="215.50" y1="704.72" id="P520" kind="body">a</p>
+      <p page="9" align="left" font_size="4.2" x0="349.20" y0="700.83" x1="370.78" y1="705.02" id="P521" kind="body">Entrance</p>
+      <p page="9" align="left" font_size="5.4" x0="210.11" y0="711.62" x1="215.50" y1="717.01" id="P522" kind="body">e</p>
+      <p page="9" align="center" font_size="5.5" x0="315.92" y0="712.81" x1="364.79" y1="726.90" id="P523" kind="body" sub_bboxes="354.89,712.81,364.79,717.31|315.92,720.31,326.71,726.90">Exit 0.0</p>
+      <p page="9" align="left" font_size="6.6" x0="175.93" y0="727.20" x1="228.39" y1="733.79" id="P524" kind="body">400.0 600.0</p>
+      <p page="9" align="center" font_size="6.6" x0="241.58" y0="727.20" x1="260.77" y1="733.79" id="P525" kind="body">800.0</p>
+      <p page="9" align="center" font_size="6.6" x0="272.46" y0="727.20" x1="295.84" y1="733.79" id="P526" kind="body">1000.0</p>
+      <p page="9" align="center" font_size="6.6" x0="326.12" y0="727.20" x1="336.91" y1="733.79" id="P527" kind="body">0.0</p>
+      <p page="9" align="left" font_size="6.6" x0="353.99" y0="727.20" x1="374.08" y1="733.79" id="P528" kind="body">200.0</p>
+      <p page="9" align="left" font_size="6.6" x0="386.67" y0="727.20" x1="406.75" y1="733.79" id="P529" kind="body">400.0</p>
+      <p page="9" align="left" font_size="6.6" x0="419.34" y0="727.20" x1="439.13" y1="733.79" id="P530" kind="body">600.0</p>
+      <p page="9" align="left" font_size="6.6" x0="452.02" y0="727.20" x1="471.80" y1="733.79" id="P531" kind="body">800.0</p>
+      <p page="9" align="left" font_size="6.6" x0="483.19" y0="727.20" x1="506.57" y1="733.79" id="P532" kind="body">1000.0</p>
+      <p page="9" align="left" font_size="8.4" x0="392.06" y0="739.19" x1="434.93" y1="747.58" id="P533" kind="body">Time (sec )</p>
+      <p page="9" align="left" font_size="8.1" x0="181.33" y0="739.49" x1="224.20" y1="747.58" id="P534" kind="body">Time (sec )</p>
+      <p page="9" align="left" font_size="8.0" x0="128.95" y0="751.03" x1="255.16" y1="761.81" id="P535" kind="body">(a) 10% noise with normal distribution.</p>
+      <p page="9" align="left" font_size="8.0" x0="344.79" y0="751.03" x1="461.68" y1="761.81" id="P536" kind="body">(b) 10% noise with bias distribution.</p>
+      <p page="9" align="center" font_size="8.0" x0="160.06" y0="764.45" x1="435.25" y1="775.52" id="P537" kind="body">Fig.16    Input data including noise and assimilated result (Circumferential direction).</p>
+      <page num="10" height="841.89" width="595.28"/>
+      <page_header page="10" align="left" font_size="8.0" x0="68.03" y0="43.62" x1="80.03" y1="55.11" id="PH25" kind="publication_metadata">160</page_header>
+      <page_header page="10" align="left" font_size="8.0" x0="96.38" y0="43.62" x1="128.38" y1="55.04" id="PH26" kind="publication_metadata">研究論文</page_header>
+      <page_header page="10" align="center" font_size="8.0" x0="144.38" y0="43.62" x1="456.38" y1="55.11" id="PH27" kind="publication_metadata">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <figure_wrap kind="image">
+        <img src="images/page_0010_image_001.png" id="IMG_P10_1" page="10" x0="162.64" y0="70.87" x1="432.63" y1="253.08" kind="image"/>
+      </figure_wrap>
+      <p page="10" align="left" font_size="143.9" x0="165.04" y0="72.96" x1="174.63" y1="216.82" id="P538" kind="body">Estimated fatigue life (cycle) creep</p>
+      <p page="10" align="center" font_size="7.5" x0="180.62" y0="77.46" x1="382.59" y1="203.63" id="P539" kind="body" sub_bboxes="181.22,77.46,198.60,84.65|180.92,96.94,198.60,104.43|181.22,117.02,208.79,124.21|180.62,137.10,198.60,144.29|180.92,156.88,198.60,164.07|180.92,176.66,198.60,183.85|222.87,183.55,382.59,192.24|182.12,195.54,347.83,203.63">7.0x 6.0x 5.0x10 4.0x 3.0x 2.0x bbe pe —— Nemrical experiment 1.0x10 --4-- White noise</p>
+      <p page="10" align="center" font_size="6.9" x0="282.80" y0="207.83" x1="341.54" y1="214.72" id="P540" kind="body">~~ Bias noise</p>
+      <p page="10" align="center" font_size="9.2" x0="200.40" y0="216.52" x1="430.24" y1="252.48" id="P541" kind="body" sub_bboxes="200.40,216.52,212.68,223.71|212.68,224.01,429.34,231.20|211.19,239.29,430.24,252.48">0.0 0.0 30.0 60.0 90.0 120.0 150.0 180.0 Circumferential angle from minimum Z position (°_ )</p>
+      <p page="10" align="center" font_size="8.0" x0="229.60" y0="257.34" x1="365.69" y1="268.41" id="P542" kind="body">Fig.17    Comparison of creep fatigue life.</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="300.46" x1="288.44" y1="313.66" id="P543" kind="body">サイクルで数値実験結果よりも15％程度短く寿命を予測す</p>
+      <p page="10" align="left" font_size="9.0" x0="304.60" y0="300.46" x1="548.50" y1="313.66" id="P544" kind="body">・ 計測結果にノイズが含まれる場合，最大ひずみの10% 程</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="314.86" x1="118.77" y1="327.79" id="P545" kind="body">る結果となった．</p>
+      <p page="10" align="left" font_size="9.0" x0="313.60" y0="314.86" x1="548.50" y1="327.79" id="P546" kind="body">度のランダムノイズを加えた模擬計測データを用いて推定</p>
+      <p page="10" align="left" font_size="9.0" x0="55.77" y0="329.26" x1="288.43" y1="342.19" id="P547" kind="body">以上のように，計測結果にノイズが含まれる場合を想定</p>
+      <p page="10" align="left" font_size="9.0" x0="313.60" y0="329.26" x1="548.46" y1="342.19" id="P548" kind="body">を行った場合では，クリープ疲労寿命の推定結果に大きな</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="343.66" x1="288.33" y1="356.59" id="P549" kind="body">して提案手法のロバスト性について検討した結果，最大ひ</p>
+      <p page="10" align="left" font_size="9.0" x0="313.60" y0="343.66" x1="552.98" y1="356.59" id="P550" kind="body">影響はなかったが，偏りを持ったノイズを加えた場合は，</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="358.06" x1="288.48" y1="371.26" id="P551" kind="body">ずみの10% 程度のランダムノイズを加えた模擬計測データ</p>
+      <p page="10" align="left" font_size="9.0" x0="313.60" y0="358.06" x1="457.60" y1="370.99" id="P552" kind="body">影響が比較的大きいことが分かった</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="372.46" x1="288.33" y1="399.79" id="P553" kind="body" sub_bboxes="46.77,372.46,288.33,385.39|46.77,386.86,288.33,399.79">を用いて推定を行った場合では，クリープ疲労寿命の推定 結果に大きな影響はなかったものの，偏りを持ったノイズ</p>
+      <p page="10" align="left" font_size="9.0" x0="396.18" y0="387.20" x1="459.18" y1="399.28" id="P554" kind="body">謝　　　　　辞</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="401.26" x1="271.77" y1="414.19" id="P555" kind="body">を加えた場合は，影響が比較的大きいことが分かった．</p>
+      <p page="10" align="left" font_size="9.0" x0="315.85" y0="415.66" x1="548.57" y1="428.59" id="P556" kind="body">この成果の一部は，国立研究開発法人新エネルギー・産</p>
+      <p page="10" align="left" font_size="9.0" x0="306.85" y0="430.06" x1="548.51" y1="457.39" id="P557" kind="body" sub_bboxes="306.85,430.06,548.51,443.26|306.85,444.46,405.85,457.39">業技術総合開発機構(NEDO) の委託事業（JPNP16002) の結 果得られたものである．</p>
+      <ol>
+        <li page="10" align="left" font_size="9.0" x0="128.22" y0="430.40" x1="206.97" y1="443.95" id="P558" kind="list_item">5.　結　　　　　言</li>
+      </ol>
+      <p page="10" align="left" font_size="9.0" x0="128.22" y0="430.40" x1="206.97" y1="443.95" id="P559" kind="body">結 言</p>
+      <p page="10" align="left" font_size="9.0" x0="55.77" y0="458.86" x1="288.43" y1="471.79" id="P560" kind="body">本研究では，測定ひずみ履歴を用いたクリープ疲労寿命</p>
+      <p page="10" align="left" font_size="9.0" x0="397.53" y0="463.90" x1="406.53" y1="475.98" id="P561" kind="body">参</p>
+      <p page="10" align="left" font_size="9.0" x0="414.63" y0="463.90" x1="423.63" y1="475.98" id="P562" kind="body">考</p>
+      <p page="10" align="left" font_size="9.0" x0="431.73" y0="463.90" x1="440.73" y1="475.98" id="P563" kind="body">文</p>
+      <p page="10" align="left" font_size="9.0" x0="448.83" y0="463.90" x1="457.83" y1="475.98" id="P564" kind="body">献</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="473.26" x1="288.38" y1="486.46" id="P565" kind="body">推定を目的としてFEM とデータ同化手法を組み合わせ，配</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="482.54" x1="501.85" y1="494.28" id="P566" kind="body">The 6th Strategic Energy Plan, METI，(2021)，p. 77.</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="483.50" x1="319.48" y1="494.28" id="P567" kind="body">1)</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="487.66" x1="288.42" y1="500.59" id="P568" kind="body">管の残存寿命を予測するデジタルツインシステムの開発を</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="494.70" x1="319.48" y1="505.48" id="P569" kind="body">2)</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="494.70" x1="550.58" y1="505.48" id="P570" kind="body">Y.Kadoya, T.Goto, K.Kawamoto and K.Sugai: Creep-Fatigue</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="502.06" x1="288.43" y1="514.99" id="P571" kind="body">行った．開発システムを用いて，内圧と曲げ荷重が作用す</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="505.90" x1="550.51" y1="516.68" id="P572" kind="body">Phenomena and Creep-Fatigue Damage in Cr-Mo-V Steel Forgings,</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="516.46" x1="292.87" y1="529.39" id="P573" kind="body">る溶接配管を模した構造物の状態推定の双子実験を行い，</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="517.10" x1="550.51" y1="527.88" id="P574" kind="body">Journal of the Society of Materials Science, 39-440(1990), 516-521.</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="528.30" x1="368.68" y1="550.28" id="P575" kind="body" sub_bboxes="326.69,528.30,368.68,539.08|310.82,539.50,319.48,550.28">(in Japanese) 3)</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="530.86" x1="288.43" y1="543.79" id="P576" kind="body">開発システムの妥当性検証を行った．また，開発システム</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="539.50" x1="550.54" y1="550.28" id="P577" kind="body">T.Ogata, S.Ikeda and S.Komatsuzaki: Creep-fatigue life evaluation</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="545.26" x1="288.33" y1="558.19" id="P578" kind="body">の外乱に対するロバスト性を示すために，計測に誤差が含</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="550.70" x1="550.52" y1="561.48" id="P579" kind="body">of circular notch specimen on a CrMoV forging steel under</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="559.66" x1="293.01" y1="572.59" id="P580" kind="body">まれている場合の状態推定を行った．これらの検討の結果，</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="561.90" x1="548.43" y1="572.68" id="P581" kind="body">multiaxial stress gradient condition, Transactions of the JSME, 84-</p>
+      <p page="10" align="left" font_size="8.0" x0="310.82" y0="573.10" x1="422.67" y1="595.08" id="P582" kind="body" sub_bboxes="326.69,573.10,422.67,583.88|310.82,584.30,319.48,595.08">867(2018),1-15. (in Japanese) 4)</p>
+      <p page="10" align="left" font_size="9.0" x0="46.77" y0="574.06" x1="127.77" y1="586.99" id="P583" kind="body">以下の知見を得た．</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="584.30" x1="550.40" y1="595.08" id="P584" kind="body">Y. Takahashi, S. Nishinoiri and M. Yaguchi: Development of</p>
+      <p page="10" align="left" font_size="9.0" x0="44.52" y0="588.46" x1="288.35" y1="601.66" id="P585" kind="body">・ 解析，計測ともに誤差がない場合，開発システムを用いる</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="595.50" x1="550.51" y1="606.28" id="P586" kind="body">analytical evaluation methods for creep failure in weldments of high</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="602.86" x1="288.39" y1="615.79" id="P587" kind="body">ことで，取得したひずみの模擬計測データの履歴から配管</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="606.70" x1="550.38" y1="617.48" id="P588" kind="body">chromium steels and application to full scale pipe experiments,</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="617.26" x1="288.42" y1="630.19" id="P589" kind="body">継手に作用する荷重の履歴が良好に推定できる事を確認し</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="617.90" x1="550.48" y1="628.68" id="P590" kind="body">Proceedings. ASME 2016 Pressure Vessels and Piping Conference,</p>
+      <p page="10" align="left" font_size="8.0" x0="310.82" y0="629.10" x1="407.36" y1="651.08" id="P591" kind="body" sub_bboxes="326.69,629.10,407.36,639.88|310.82,640.30,319.48,651.08">(2016), PVP2016-63834. 5)</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="631.66" x1="288.39" y1="644.59" id="P592" kind="body">た．またその結果得られた残存寿命分布も数値実験より算</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="640.30" x1="550.60" y1="651.08" id="P593" kind="body">M.Arai: On Estimation of Creep Constitutive Equation for Welded</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="646.06" x1="242.52" y1="658.99" id="P594" kind="body">出したものと良好に一致する結果が得られた．</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="651.50" x1="550.53" y1="662.28" id="P595" kind="body">Joint by High-Temperature Indentation Creep Testing Method,</p>
+      <p page="10" align="left" font_size="9.0" x0="44.52" y0="660.46" x1="288.39" y1="673.66" id="P596" kind="body">・ 計測位置に誤差を仮定した場合，誤差のない模擬計測デー</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="662.70" x1="550.51" y1="673.48" id="P597" kind="body">Journal of the Society of Materials Science, 68-8(2019), 607-613. (in</p>
+      <p page="10" align="center" font_size="8.0" x0="326.69" y0="673.90" x1="357.79" y1="684.68" id="P598" kind="body">Japanese)</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="674.86" x1="288.35" y1="687.79" id="P599" kind="body">タを用いる場合に比べて，推定誤差は大きくなるが，現象</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="685.10" x1="319.48" y1="695.88" id="P600" kind="body">6)</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="685.10" x1="550.59" y1="707.08" id="P601" kind="body" sub_bboxes="326.69,685.10,550.50,695.88|326.69,696.30,550.59,707.08">T.Fujita and Y.Monma: Accuracy of Extrapolation for Creep-rupture Strength and Standardization of Extrapolation Methods, Tetsu to</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="689.26" x1="288.42" y1="702.19" id="P602" kind="body">の傾向に追従した境界条件の推定が可能であることを確認</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="703.66" x1="288.39" y1="716.59" id="P603" kind="body">した．この傾向は荷重推定とクリープ疲労寿命推定で同様</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="707.50" x1="457.76" y1="718.28" id="P604" kind="body">Hagane, 70-3(1984), 29-37.(in Japanese)</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="718.06" x1="288.35" y1="730.99" id="P605" kind="body">の傾向であった．計測範囲に誤差を仮定した場合は，計測</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="718.70" x1="319.48" y1="729.48" id="P606" kind="body">7)</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="718.70" x1="550.51" y1="740.68" id="P607" kind="body" sub_bboxes="326.69,718.70,550.50,729.48|326.69,729.90,550.51,740.68">K.Okuno, M.Arai, K.Ito and H.Nishida: Creep-Fatigue Life Property of P91 Welded Piping Subjected to Bending and Torsional Moments</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="732.46" x1="288.39" y1="759.79" id="P608" kind="body" sub_bboxes="53.52,732.46,288.39,745.39|53.52,746.86,288.39,759.79">位置の誤差を仮定した場合と同様の傾向が得られたが，計 測位置の誤差を仮定した場合に比べて，推定結果の誤差が</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="741.10" x1="550.56" y1="763.08" id="P609" kind="body" sub_bboxes="326.69,741.10,550.56,751.88|326.69,752.30,543.43,763.08">at High Temperature, JOURNAL OF PRESSURE VESSEL TECHNOLOGY-TRANSACTIONS OF THE ASME, 145-5(2023).</p>
+      <p page="10" align="left" font_size="9.0" x0="53.52" y0="761.26" x1="170.52" y1="774.19" id="P610" kind="body">大きくなることを確認した．</p>
+      <p page="10" align="left" font_size="8.0" x0="326.69" y0="762.54" x1="550.49" y1="774.28" id="P611" kind="body">B. Neubauer and V. Wedel, “Restlife Estimation of Creeping</p>
+      <p page="10" align="center" font_size="8.0" x0="310.82" y0="763.50" x1="319.48" y1="774.28" id="P612" kind="body">8)</p>
+      <page num="11" height="841.89" width="595.28"/>
+      <page_header page="11" align="left" font_size="8.0" x0="62.36" y0="43.62" x1="140.30" y1="55.11" id="PH28" kind="publication_metadata">溶接学会論文集</page_header>
+      <page_header page="11" align="left" font_size="8.0" x0="406.73" y0="43.62" x1="496.06" y1="55.11" id="PH29" kind="publication_metadata">第43 巻（2025）第2 号</page_header>
+      <page_header page="11" align="left" font_size="8.0" x0="516.66" y0="43.62" x1="528.66" y1="55.11" id="PH30" kind="publication_metadata">161</page_header>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="68.63" x1="290.38" y1="80.36" id="P613" kind="body">Components by Means of Replicas,” Advances in Life Prediction</p>
+      <p page="11" align="center" font_size="8.0" x0="326.69" y0="69.59" x1="357.79" y1="80.36" id="P614" kind="body">Japanese)</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="80.79" x1="290.46" y1="91.56" id="P615" kind="body">Methods, ed. D.A. Woodford and J.R. Whitehead (New York: ASME,</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="80.79" x1="550.38" y1="91.56" id="P616" kind="list_item">16) M.Sawada, T.Sakai, T.Iwasaki, H.Seko, K.Saito and T.Miyoshi:</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="80.79" x1="550.38" y1="91.56" id="P617" kind="body">M.Sawada, T.Sakai, T.Iwasaki, H.Seko, K.Saito and T.Miyoshi:</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="91.99" x1="131.28" y1="102.76" id="P618" kind="body">1983), pp. 307–314.</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="91.99" x1="550.53" y1="102.76" id="P619" kind="body">Assimilating high-resolution winds from a Doppler lidar using an</p>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="103.19" x1="59.40" y1="113.96" id="P620" kind="body">9)</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="103.19" x1="290.32" y1="113.96" id="P621" kind="body">Tetsuro SADA, Fusayuki NANJO, Fujimitsu MASUYAMA,</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="103.19" x1="550.38" y1="113.96" id="P622" kind="body">ensemble Kalman ﬁlter with lateral boundary adjustment, Tellus A,</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="114.39" x1="290.38" y1="125.16" id="P623" kind="body">Nobuhiko NISHIMURA: Development of non-destructive damage</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="114.39" x1="388.68" y1="125.16" id="P624" kind="body">67-1(2015), 23473.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="125.59" x1="290.28" y1="136.36" id="P625" kind="body">detection and life evaluation technology for long-term used boiler</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="125.59" x1="550.38" y1="136.36" id="P626" kind="list_item">17) T.S.Finn, G.Geppert and F.Ament: Towards assimilation of wind</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="125.59" x1="550.38" y1="136.36" id="P627" kind="body">T.S.Finn, G.Geppert and F.Ament: Towards assimilation of wind</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="135.83" x1="288.43" y1="147.56" id="P628" kind="body">pressure parts.，Mitsubishi Heavy Industries technical review，24-</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="136.79" x1="550.52" y1="147.56" id="P629" kind="body">profile observations in the atmospheric boundary layer with a</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="147.03" x1="157.93" y1="158.76" id="P630" kind="body">3(1987)，255. (in Japanese)</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="147.99" x1="548.51" y1="158.76" id="P631" kind="body">subkilometre-scale ensemble data assimilation system, Tellus A, 72-</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="159.19" x1="290.37" y1="169.96" id="P632" kind="list_item">10) M.Yaguchi: Current Status and Future Issues of Equipment</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="159.19" x1="290.37" y1="169.96" id="P633" kind="body">M.Yaguchi: Current Status and Future Issues of Equipment</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="159.19" x1="386.02" y1="169.96" id="P634" kind="body">1(2020), 1764307.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="170.39" x1="290.43" y1="181.16" id="P635" kind="body">Diagnostic Technology for Major Facilities of Thermal Power Plant,</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="170.39" x1="550.58" y1="181.16" id="P636" kind="list_item">18) R.Yoshimura, A.Yakeno, T.Misaka and S.Obayashi: Application of</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="170.39" x1="550.58" y1="181.16" id="P637" kind="body">R.Yoshimura, A.Yakeno, T.Misaka and S.Obayashi: Application of</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="181.59" x1="280.89" y1="192.36" id="P638" kind="body">The thermal and nuclear power, 70-9(2019), 462-469.(in Japanese)</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="181.59" x1="550.52" y1="192.36" id="P639" kind="body">observability Gramian to targeted observation in WRF data</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="192.79" x1="290.29" y1="203.56" id="P640" kind="list_item">11) I.Nonaka: Prospect of Life Prediction in Long-Term Fatigue, Creep</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="192.79" x1="290.29" y1="203.56" id="P641" kind="body">I.Nonaka: Prospect of Life Prediction in Long-Term Fatigue, Creep</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="192.79" x1="469.98" y1="203.56" id="P642" kind="body">assimilation, Tellus A, 72-1(2020), 1697602.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="203.99" x1="290.52" y1="214.76" id="P643" kind="body">and Creep-Fatigue for Components Operated at Elevated</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="203.99" x1="550.52" y1="214.76" id="P644" kind="list_item">19) F. H. Norton: Creep of steel ay high temperature, McGraw-Hill,</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="203.99" x1="550.52" y1="214.76" id="P645" kind="body">F. H. Norton: Creep of steel ay high temperature, McGraw-Hill,</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="215.19" x1="288.36" y1="225.96" id="P646" kind="body">Temperatures, Journal of the Society of Materials Science, 64-</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="215.19" x1="371.58" y1="225.96" id="P647" kind="body">(1929), P. 67.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="226.39" x1="158.59" y1="237.16" id="P648" kind="body">2(2015),65-73. (in Japanese)</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="226.39" x1="550.52" y1="237.16" id="P649" kind="list_item">20) S. S. Manson: The challenge to unify treatment of high temperature</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="226.39" x1="550.52" y1="237.16" id="P650" kind="body">S. S. Manson: The challenge to unify treatment of high temperature</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="237.59" x1="290.44" y1="248.36" id="P651" kind="list_item">12) T.Ogata, T.Sakai and M.Yaguchi: Uniaxial Creep Rupture Property</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="237.59" x1="290.44" y1="248.36" id="P652" kind="body">T.Ogata, T.Sakai and M.Yaguchi: Uniaxial Creep Rupture Property</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="237.59" x1="550.53" y1="248.36" id="P653" kind="body">fatigue - a partisan proposal based on strainrange partitioning,</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="248.79" x1="290.31" y1="259.56" id="P654" kind="body">of Mod.9Cr-1Mo Steel Weld Joint and Proposal of Creep Damage</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="248.79" x1="550.51" y1="259.56" id="P655" kind="body">Fatigue at Elevated Temperatures, American Society for Testing and</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="259.99" x1="288.44" y1="270.76" id="P656" kind="body">Evaluation Method, Journal of the Society of Materials Science, 58-</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="259.99" x1="466.17" y1="270.76" id="P657" kind="body">Materials, ASTM STP 520(1973), 744-782.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="271.19" x1="164.59" y1="281.96" id="P658" kind="body">2(2009), 94-100. (in Japanese)</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="271.19" x1="550.36" y1="281.96" id="P659" kind="list_item">21) Takashi Ogata: Creep-fatigue damage and life prediction of alloy</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="271.19" x1="550.36" y1="281.96" id="P660" kind="body">Takashi Ogata: Creep-fatigue damage and life prediction of alloy</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="282.39" x1="290.43" y1="293.16" id="P661" kind="list_item">13) N.Kobayashi, E.Saito: Back analysis by  EK-FILTER for coeﬃcient</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="282.39" x1="290.43" y1="293.16" id="P662" kind="body">N.Kobayashi, E.Saito: Back analysis by EK-FILTER for coeﬃcient</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="282.39" x1="550.61" y1="293.16" id="P663" kind="body">steels, Materials at High Temperatures, Volume 27, 2010 - Issue 1</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="293.59" x1="290.44" y1="304.36" id="P664" kind="body">of subgrade reaction and earth pressure in excavation work, Doboku</p>
+      <p page="11" align="center" font_size="8.0" x0="326.69" y0="293.59" x1="355.06" y1="304.36" id="P665" kind="body">pp.11-19</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="304.79" x1="260.51" y1="315.56" id="P666" kind="body">Gakkai Ronbunshu, 1997-561(1997), 119-127. (in Japanese)</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="304.79" x1="550.57" y1="315.56" id="P667" kind="list_item">22) K. Ikushima, M. Shibahara: Nonlinear computational welding</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="304.79" x1="550.57" y1="315.56" id="P668" kind="body">K. Ikushima, M. Shibahara: Nonlinear computational welding</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="315.99" x1="290.43" y1="326.76" id="P669" kind="list_item">14) S.Koyama, R.Matsushita and T.Kuuwabara: Development of RBSM</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="315.99" x1="290.43" y1="326.76" id="P670" kind="body">S.Koyama, R.Matsushita and T.Kuuwabara: Development of RBSM</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="315.99" x1="550.43" y1="326.76" id="P671" kind="body">mechanics for large structures, Journal of Oﬀshore Mechanics and</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="327.19" x1="290.32" y1="337.96" id="P672" kind="body">Inverse Analysis using Extended Kalman Filter Algorithm,</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="327.19" x1="460.45" y1="337.96" id="P673" kind="body">Arctic Engineering, 2019, 141-2, 021603.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="338.39" x1="290.44" y1="349.16" id="P674" kind="body">Transactions of The Japanese Society of Irrigation, Drainage and</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="310.82" y0="338.39" x1="550.59" y1="349.16" id="P675" kind="list_item">23) Y.Kitani, K.Ikushima, M.Arai, H.Nishida, N.Ma and M.Shibahara:</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="310.82" y0="338.39" x1="550.59" y1="349.16" id="P676" kind="body">Y.Kitani, K.Ikushima, M.Arai, H.Nishida, N.Ma and M.Shibahara:</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="349.59" x1="280.48" y1="360.36" id="P677" kind="body">Reclamation Engineering, 1995-180(1995), 703-711. (in Japanese)</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="349.59" x1="550.42" y1="360.36" id="P678" kind="body">Effect of Load Changing on Creep fatigue Life of Pipe Joints,</p>
+      <ol>
+        <li page="11" align="left" font_size="8.0" x0="50.74" y0="360.79" x1="290.45" y1="371.56" id="P679" kind="list_item">15) T.Akita, R.Takaki and E.Shimma: Model Parameter Estimation by</li>
+      </ol>
+      <p page="11" align="left" font_size="8.0" x0="50.74" y0="360.79" x1="290.45" y1="371.56" id="P680" kind="body">T.Akita, R.Takaki and E.Shimma: Model Parameter Estimation by</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="360.79" x1="550.47" y1="371.56" id="P681" kind="body">QUARTERLY JOURNAL OF THE JAPAN WELDING SOCIETY,</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="371.99" x1="290.50" y1="382.76" id="P682" kind="body">Using the Ensemble Kalman Filter, Transactions of the Japan Society</p>
+      <p page="11" align="left" font_size="8.0" x0="326.69" y0="371.99" x1="393.57" y1="382.76" id="P683" kind="body">41-2(2023), 36s-40s.</p>
+      <p page="11" align="left" font_size="8.0" x0="66.61" y0="383.19" x1="290.40" y1="393.96" id="P684" kind="body">for Computational Engineering and Science, (2010), 20100021. (in</p>
+    </section>
+  </body>
+</document>

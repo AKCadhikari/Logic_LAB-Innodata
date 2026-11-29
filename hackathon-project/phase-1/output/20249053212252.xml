@@ -1,0 +1,292 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document lang="english" reading_order_multicolumn_pages="" reading_order_layout_source="ocr">
+  <header>
+    <title>Analytical Solutions for Elliptical Polarization of Probe Beam in Polarization</title>
+    <page num="1" height="841.89" width="595.28"/>
+    <p page="1" align="left" font_size="10.0" x0="46.97" y0="72.23" x1="168.09" y1="82.20" id="P1" kind="publication_metadata">New Physics: Sae Mulli,</p>
+    <p page="1" align="left" font_size="10.0" x0="46.97" y0="83.56" x1="255.94" y1="93.65" id="P2" kind="publication_metadata">Vol. 74, No. 11, November 2024, pp. 1199∼1203</p>
+    <p page="1" align="left" font_size="10.0" x0="46.97" y0="96.01" x1="228.73" y1="105.97" id="P3" kind="publication_metadata">http://dx.doi.org/10.3938/NPSM.74.1199</p>
+    <h1 page="1" align="center" font_size="14.3" x0="48.34" y0="138.78" x1="549.26" y1="153.13" id="H1" kind="title">Analytical Solutions for Elliptical Polarization of Probe Beam in Polarization</h1>
+    <p page="1" align="center" font_size="14.2" x0="141.50" y0="156.53" x1="456.04" y1="173.21" id="P4" kind="byline">Spectroscopy for the Fg = 0 →Fe = 1 Transition</p>
+    <p page="1" align="center" font_size="11.7" x0="246.41" y0="187.92" x1="344.14" y1="202.49" id="P5" kind="affiliation">Heung-Ryoul Noh∗</p>
+    <p page="1" align="center" font_size="9.0" x0="135.51" y0="206.17" x1="458.08" y1="215.13" id="P6" kind="affiliation">Department of Physics, Chonnam National University, Gwangju 61186, Korea</p>
+    <p page="1" align="center" font_size="11.6" x0="260.89" y0="227.50" x1="329.48" y1="242.07" id="P7" kind="affiliation">Jaewan Kim†</p>
+    <p page="1" align="center" font_size="9.0" x0="160.72" y0="245.75" x1="432.60" y1="254.71" id="P8" kind="affiliation">Department of Physics, Myongji University, Yongin 17058, Korea</p>
+    <p page="1" align="center" font_size="9.0" x0="120.58" y0="264.71" x1="477.00" y1="273.68" id="P9" kind="affiliation">(Received 2 September 2024 : revised 24 September 2024 : accepted 24 September 2024)</p>
+    <p page="1" align="center" font_size="8.9" x0="109.56" y0="296.55" x1="497.19" y1="306.62" id="P10" kind="affiliation">We present an analytic study of generalized polarization spectroscopy for the Fg = 0 →Fe = 1</p>
+    <p page="1" align="center" font_size="9.0" x0="100.35" y0="311.19" x1="497.33" y1="320.16" id="P11" kind="affiliation">transition with a circularly (elliptically) polarized pump (probe) beam. Polarization rotation angle,</p>
+    <p page="1" align="center" font_size="9.0" x0="100.35" y0="325.72" x1="497.29" y1="334.69" id="P12" kind="affiliation">ellipticity, and amplitude of the electric field of probe beam are obtained analytically up to first</p>
+    <p page="1" align="center" font_size="9.0" x0="100.35" y0="340.25" x1="497.24" y1="349.21" id="P13" kind="affiliation">(arbitrary) order in probe (pump) beam’s Rabi frequency. Experimental schemes for measuring</p>
+  </header>
+  <body>
+    <section level="2" kind="body">
+      <figure_wrap kind="image">
+        <img src="images/page_0001_image_001.png" id="IMG_P1_1" page="1" x0="470.23" y0="77.46" x1="543.92" y1="92.11" kind="image"/>
+      </figure_wrap>
+      <p page="1" align="left" font_size="9.0" x0="100.35" y0="354.78" x1="360.96" y1="363.74" id="P14" kind="body">polarization rotation angle and ellipticity are also demonstrated.</p>
+      <p page="1" align="center" font_size="9.0" x0="100.35" y0="383.83" x1="426.13" y1="392.80" id="P15" kind="keywords">Keywords: Polarization spectroscopy, Elliptical polarization, Analytical solutions</p>
+      <p page="1" align="center" font_size="14.1" x0="48.25" y0="461.47" x1="549.30" y1="478.83" id="P16" kind="body">Fg = 0 →Fe = 1 전이선의편광분광학에서조사광의타원편광에대한해석적해</p>
+      <p page="1" align="center" font_size="9.8" x0="141.40" y0="494.82" x1="456.14" y1="579.29" id="P17" kind="body" sub_bboxes="276.11,494.82,314.06,507.41|208.98,511.26,383.83,520.75|276.35,534.40,313.82,547.01|208.98,550.94,383.83,560.32|141.40,569.91,456.14,579.29">노흥렬∗ 전남대학교물리학과, 광주61186, 대한민국 김재완† 명지대학교물리학과, 용인17058, 대한민국 (2024년9월2일받음, 2024년9월24일수정본받음, 2024년9월24일게재확정)</p>
+      <p page="1" align="center" font_size="8.9" x0="100.35" y0="601.75" x1="497.20" y1="654.83" id="P18" kind="body" sub_bboxes="109.56,601.75,497.20,612.24|100.35,616.28,497.20,625.77|100.35,630.81,497.20,640.30|100.35,645.45,251.49,654.83">원편광(타원편광)된펌프광(조사광)을사용한Fg = 0 →Fe = 1 전이선에대한일반화된편광 분광학을해석적인방법으로연구하였다. 조사광의편광회전각, 타원율, 전기장의진폭을조사광(펌프광) 의Rabi 진동수의1차까지(임의의차수까지) 해석적으로구하였다. 또한편광회전각과타원율을 측정하기위한실험구도를제시하였다.</p>
+      <p page="1" align="left" font_size="9.0" x0="100.35" y0="674.40" x1="276.69" y1="683.88" id="P19" kind="keywords">Keywords: 편광분광학, 타원편광, 해석적해</p>
+      <p page="1" align="left" font_size="12.0" x0="409.86" y0="708.23" x1="454.14" y1="720.86" id="P20" kind="body">I. 서론</p>
+      <p page="1" align="left" font_size="7.9" x0="43.65" y0="736.20" x1="203.94" y1="755.31" id="P21" kind="body" sub_bboxes="43.65,736.20,203.94,745.51|43.65,746.01,185.69,755.31">∗Correspondence to: hrnoh@chonnam.ac.kr †Correspondence to: jwkim@mju.ac.kr</p>
+      <p page="1" align="left" font_size="10.0" x0="310.11" y0="744.66" x1="553.89" y1="771.50" id="P22" kind="body" sub_bboxes="320.07,744.66,553.89,754.86|310.11,760.96,553.89,771.50">편광분광학은포화흡수분광학과더불어대표적인서 브도플러분광학방법이다. 1976년Wieman과H¨ansch에</p>
+      <page_footer page="1" align="center" font_size="7.0" x0="77.54" y0="782.89" x1="546.96" y1="789.86" id="PF1" kind="publication_metadata">This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License</page_footer>
+      <figure_wrap kind="image">
+        <img src="images/page_0001_image_002.png" id="IMG_P1_2" page="1" x0="45.87" y0="787.14" x1="74.21" y1="797.06" kind="image"/>
+      </figure_wrap>
+      <page_footer page="1" align="center" font_size="7.0" x0="77.54" y0="790.86" x1="546.96" y1="797.83" id="PF2" kind="publication_metadata">(http://creativecommons.org/licenses/by-nc/4.0) which permits unrestricted non-commercial use, distribution, and reproduction in any</page_footer>
+      <page_footer page="1" align="left" font_size="7.0" x0="77.54" y0="798.83" x1="264.02" y1="805.80" id="PF3" kind="publication_metadata">medium, provided the original work is properly cited.</page_footer>
+      <page num="2" height="841.89" width="595.28"/>
+      <p page="2" align="left" font_size="9.0" x0="43.65" y0="76.33" x1="62.09" y1="85.30" id="P23" kind="body">1200</p>
+      <p page="2" align="left" font_size="9.0" x0="326.07" y0="76.33" x1="553.94" y1="85.30" id="P24" kind="body">New Physics: Sae Mulli, Vol. 74, No. 11, November 2024</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0002_image_001.png" id="IMG_P2_1" page="2" x0="311.53" y0="106.01" x1="552.47" y1="302.27" kind="image"/>
+        <figcaption page="2" align="left" font_size="10.0" x0="310.11" y0="310.11" x1="553.92" y1="320.08" id="FIGCAP3" kind="figure_caption">Fig. 1. (Color online) (a) Schematic diagram for polar-</figcaption>
+      </figure_wrap>
+      <p page="2" align="left" font_size="9.9" x0="43.65" y0="107.62" x1="287.44" y1="313.37" id="P25" kind="body" sub_bboxes="43.65,107.62,287.43,118.16|43.65,122.66,287.43,133.20|43.65,137.70,287.43,148.24|43.65,152.74,287.43,163.28|43.65,167.78,287.44,178.32|43.65,182.82,287.43,193.36|43.65,197.86,287.43,208.40|43.65,212.91,287.43,223.45|43.65,227.95,287.43,238.49|43.65,242.99,287.43,255.02|43.65,258.03,185.46,268.57|53.62,273.07,287.43,283.28|43.65,288.11,287.43,298.65|43.65,303.15,287.43,313.37">의해서처음제안된이후[1] 많은실험및이론적연구 가수행되어왔으며[2–9], 특히변조를사용하지않는레 이저주파수안정화에많이사용되고있다. 이론적인면 에서는Nakayama가간단한해석적모델을제안하였으며 [10,11], 이모델을쉽게사용하는방법이보고되었다[12]. Nakayama 모델보다더정확한해석적해가다준위원자에 대한비율방정식을기반으로연구되어, 포화흡수분광학 과편광분광학에대해서보고되었다[13,14]. 펌프광의세 기가큰경우에는해석적해를구하는것이, 다준위원자에 대해서는가능하지않지만, Fg = 0 →Fe = 1전이선의 간단한구도에서는가능하다[15]. 일반적으로편광분광학에서는선편광된레이저광의회 전각을측정하게된다. 회전각에대한스펙트럼은분산적 인모양을갖기때문에추가적인변조없이레이저주파수</p>
+      <p page="2" align="left" font_size="6.1" x0="323.82" y0="168.64" x1="377.46" y1="185.41" id="P26" kind="body" sub_bboxes="366.97,168.64,377.46,174.03|323.82,178.52,343.89,185.41">4 Pump</p>
+      <p page="2" align="left" font_size="6.3" x0="323.82" y0="178.22" x1="376.56" y1="194.70" id="P27" kind="body" sub_bboxes="355.88,178.22,376.56,183.62|323.82,187.51,335.80,194.70">Probe (o°)</p>
+      <p page="2" align="left" font_size="7.8" x0="311.53" y0="180.02" x1="474.86" y1="236.05" id="P28" kind="body" sub_bboxes="355.88,180.02,474.86,195.00|311.83,213.88,335.50,219.27|311.53,223.77,331.91,229.16|311.83,230.66,323.52,236.05">(elliptic) (b) atomic vapor cell</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="318.20" x1="287.43" y1="328.74" id="P29" kind="body">안정화에사용될수있다. 조사광편광의회전과더불어서</p>
+      <p page="2" align="left" font_size="9.9" x0="310.11" y0="320.08" x1="553.93" y1="341.50" id="P30" kind="body" sub_bboxes="310.11,320.08,553.93,330.04|310.11,329.91,553.89,341.50">ization spectroscopy. (b) Elliptic polarization for probe beam. (c) Energy level diagram for the Fg = 0 →Fe = 1</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="333.24" x1="287.43" y1="343.45" id="P31" kind="body">타원율도변화가나타나는데이에대해서는이론및실험</p>
+      <p page="2" align="center" font_size="10.0" x0="310.11" y0="340.00" x1="355.04" y1="349.96" id="P32" kind="body">transition.</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="348.28" x1="287.43" y1="373.58" id="P33" kind="body" sub_bboxes="43.65,348.28,287.43,358.82|43.65,363.32,287.43,373.58">적으로연구가되어있지않다. 그러나펌프광에의해변 화된조사광의편광상태를정확하게계산하고측정하는</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="368.49" x1="553.89" y1="379.03" id="P34" kind="body">사실을나타내고길이가L인원자증기셀을지난다음에</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="378.36" x1="287.43" y1="388.90" id="P35" kind="body">것은분광학에서매우중요한일이다. 본논문에서는편광</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="382.73" x1="553.89" y1="393.27" id="P36" kind="body">는각각E, ϕ, θ, ϵ으로표현된다. Figure 1(b)에조사광의</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="393.40" x1="287.43" y1="403.66" id="P37" kind="body">분광학에대한해석적인해를얻을수있는가장간단한</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="396.97" x1="553.89" y1="407.51" id="P38" kind="body">타원편광을나타내는각도θ와ϵ이표현되어있다. 원자</p>
+      <p page="2" align="left" font_size="9.8" x0="43.65" y0="408.44" x1="287.43" y1="420.48" id="P39" kind="body">구도인Fg = 0 →Fe = 1 전이선에대해서원자를매개로</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="411.21" x1="553.89" y1="421.47" id="P40" kind="body">증기셀은매우묽어서이양들의변화가매우작기때문에</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="423.49" x1="287.43" y1="433.67" id="P41" kind="body">펌프광과상호작용한다음변화된조사광의편광상태에</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="425.57" x1="503.17" y1="435.99" id="P42" kind="body">최종값은초기값의함수로표현이가능하다.</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="438.53" x1="287.43" y1="449.07" id="P43" kind="body">대한해석적연구를보고한다. 원편광된펌프광과일반적</p>
+      <p page="2" align="left" font_size="9.7" x0="320.07" y0="439.69" x1="553.89" y1="451.73" id="P44" kind="body">Fg = 0 →Fe = 1 전이선에대한에너지구도가</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="453.57" x1="287.44" y1="464.11" id="P45" kind="body">인타원편광된조사광을고려하여조사광의편광회전각,</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="453.93" x1="553.89" y1="464.47" id="P46" kind="body">Fig. 1(c)에나타나있다. 들뜸상태와바닥상태는각</p>
+      <p page="2" align="left" font_size="9.6" x0="310.11" y0="468.18" x1="553.89" y1="479.56" id="P47" kind="body">각|Fe, me⟩와|Fg, mg⟩로표현된다. 들뜸상태는|1, −1⟩,</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="468.61" x1="287.43" y1="479.15" id="P48" kind="body">타원율, 흡수계수를약한세기의조사광과임의의세기의</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="482.42" x1="553.89" y1="492.96" id="P49" kind="body">|1, 0⟩, |1, 1⟩와같이3 개의자기부준위가축퇴되어있</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="483.65" x1="287.43" y1="494.19" id="P50" kind="body">펌프광에대해서해석적인형태로구하였다. 또한편광회</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="496.66" x1="553.89" y1="507.20" id="P51" kind="body">고, 바닥상태는|0, 0⟩이다. 펌프광은∆m = 1, 조사광은</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="498.81" x1="287.43" y1="508.91" id="P52" kind="body">전각과타원율을직접적으로측정할수있는실험구도도</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="510.90" x1="553.89" y1="521.44" id="P53" kind="body">∆m = ±1인전이를각각야기한다. 편광회전각등을구하</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="513.74" x1="287.43" y1="524.28" id="P54" kind="body">제안하였다. 이방법은단지편광분광학뿐만아니라다</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="525.14" x1="553.89" y1="549.63" id="P55" kind="body" sub_bboxes="310.11,525.14,553.89,535.35|310.11,539.38,553.89,549.63">기위해서는밀도행렬방정식을풀어서밀도행렬요소와 이것으로구성된감수율을계산하고이를도플러속도분</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="528.78" x1="287.43" y1="539.03" id="P56" kind="body">른분광학에서도편광회전각과타원율을측정할수있는</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="543.99" x1="125.46" y1="554.36" id="P57" kind="body">일반적인방법이다.</p>
+      <p page="2" align="left" font_size="9.9" x0="310.11" y0="552.83" x1="553.39" y1="578.40" id="P58" kind="body" sub_bboxes="310.11,552.83,553.39,564.16|310.11,567.86,499.84,578.40">포에대해서평균을취해야한다. 타원편광된조사광의σ± 성분에대한감수율은다음과같이주어진다.</p>
+      <p page="2" align="left" font_size="9.0" x0="413.22" y0="581.17" x1="454.02" y1="609.32" id="P59" kind="body" sub_bboxes="436.12,581.17,454.02,596.05|413.22,592.05,433.27,609.32">Z ∞ √πu</p>
+      <p page="2" align="left" font_size="9.3" x0="335.06" y0="584.46" x1="385.13" y1="603.94" id="P60" kind="body">χ± = −3λ3</p>
+      <p page="2" align="left" font_size="12.0" x0="140.71" y0="585.00" x1="190.38" y1="597.64" id="P61" kind="body">II. 이론</p>
+      <p page="2" align="left" font_size="8.5" x0="388.57" y0="585.74" x1="409.89" y1="596.55" id="P62" kind="body">ΓNat</p>
+      <p page="2" align="left" font_size="10.0" x0="420.75" y0="585.74" x1="425.73" y1="595.70" id="P63" kind="body">1</p>
+      <p page="2" align="left" font_size="8.0" x0="457.98" y0="589.25" x1="516.98" y1="603.20" id="P64" kind="body">dve−(v/u)2z±.</p>
+      <p page="2" align="left" font_size="10.0" x0="541.16" y0="592.48" x1="553.89" y1="602.44" id="P65" kind="body">(2)</p>
+      <p page="2" align="left" font_size="9.0" x0="370.25" y0="598.77" x1="385.24" y1="609.28" id="P66" kind="body">4π2</p>
+      <p page="2" align="left" font_size="8.5" x0="388.13" y0="599.31" x1="410.33" y1="610.12" id="P67" kind="body">c±Ω1</p>
+      <p page="2" align="left" font_size="7.0" x0="441.65" y0="603.80" x1="455.82" y1="610.78" id="P68" kind="body">−∞</p>
+      <p page="2" align="left" font_size="10.0" x0="53.62" y0="616.42" x1="287.43" y1="626.60" id="P69" kind="body">간단한편광분광학실험구도와원자의에너지준위가</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="616.91" x1="553.89" y1="627.45" id="P70" kind="body">Equation (2)에서λ는레이저의파장, Γ는들뜸상태의감</p>
+      <p page="2" align="left" font_size="9.9" x0="43.65" y0="630.76" x1="287.43" y1="642.01" id="P71" kind="body">Fig. 1에나타나있다. 펌프광의편광은σ+이고펌프광과</p>
+      <p page="2" align="left" font_size="9.7" x0="310.11" y0="631.16" x1="553.39" y1="642.54" id="P72" kind="body">쇠율, Nat는원자증기셀의원자밀도, u는최빈속도, Ω1</p>
+      <p page="2" align="left" font_size="9.8" x0="310.11" y0="645.40" x1="553.89" y1="671.02" id="P73" kind="body" sub_bboxes="310.11,645.40,553.89,656.69|310.11,659.64,553.89,671.02">은조사광의Rabi 진동수이고, c±는Eq. (1)에표현된조사 광편광의성분계수이다. z−와z+는조사광에대한밀도</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="646.62" x1="287.43" y1="657.05" id="P74" kind="body">반대방향으로진행하는조사광의전기장⃗E(t)는다음과</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="661.55" x1="106.53" y1="672.09" id="P75" kind="body">같이주어진다.</p>
+      <p page="2" align="left" font_size="10.0" x0="310.11" y0="673.88" x1="549.11" y1="684.42" id="P76" kind="body">행렬성분⟨1, −1| ρ |0, 0⟩과⟨1, 1| ρ |0, 0⟩이시간에대해서</p>
+      <p page="2" align="left" font_size="8.7" x0="141.98" y0="684.21" x1="253.06" y1="698.78" id="P77" kind="body">eiϕ0 (c+ˆe+ + c−ˆe−) e−iωt</p>
+      <p page="2" align="left" font_size="10.0" x0="137.83" y0="686.42" x1="141.99" y1="696.38" id="P78" kind="body"></p>
+      <p page="2" align="left" font_size="9.7" x0="71.95" y0="687.33" x1="136.16" y1="698.78" id="P79" kind="body">E(t) = E0 Re</p>
+      <p page="2" align="center" font_size="10.0" x0="254.71" y0="687.33" x1="257.48" y1="697.29" id="P80" kind="body">,</p>
+      <p page="2" align="left" font_size="9.2" x0="342.84" y0="693.27" x1="459.95" y1="705.85" id="P81" kind="body">⟨1, −1| ρ |0, 0⟩= z−e−iδdt,</p>
+      <p page="2" align="left" font_size="9.5" x0="162.04" y0="699.52" x1="189.61" y1="717.58" id="P82" kind="body">ϵ0 ± π</p>
+      <p page="2" align="left" font_size="10.0" x0="191.16" y0="702.36" x1="197.11" y1="712.32" id="P83" kind="body"></p>
+      <p page="2" align="left" font_size="10.0" x0="156.09" y0="702.36" x1="162.04" y1="712.32" id="P84" kind="body"></p>
+      <p page="2" align="left" font_size="8.8" x0="80.18" y0="703.14" x1="154.43" y1="717.71" id="P85" kind="body">c± = −e∓iθ0 sin</p>
+      <p page="2" align="left" font_size="10.0" x0="198.77" y0="706.25" x1="201.54" y1="716.22" id="P86" kind="body">.</p>
+      <p page="2" align="center" font_size="10.0" x0="274.70" y0="706.25" x1="287.44" y1="716.22" id="P87" kind="body">(1)</p>
+      <p page="2" align="left" font_size="9.0" x0="350.59" y0="708.26" x1="521.17" y1="723.83" id="P88" kind="body">⟨1, 1| ρ |0, 0⟩= z+e−iδdt + z0 + z1eiδdt,</p>
+      <p page="2" align="left" font_size="10.0" x0="184.45" y0="713.09" x1="189.44" y1="723.05" id="P89" kind="body">4</p>
+      <p page="2" align="left" font_size="9.6" x0="43.65" y0="730.88" x1="287.43" y1="742.26" id="P90" kind="body">여기서ω는레이저의각진동수이고, E0, ϕ0, θ0, ϵ0은각각</p>
+      <p page="2" align="left" font_size="9.3" x0="310.11" y0="731.69" x1="553.89" y1="743.02" id="P91" kind="body">와같이표현될때e−iδdt로변하는항을의미하고, 각각</p>
+      <p page="2" align="left" font_size="9.7" x0="310.11" y0="743.26" x1="553.89" y1="757.26" id="P92" kind="body">조사광의σ−와σ+ 성분의광신호에비례하는양을표현</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="745.92" x1="287.43" y1="756.46" id="P93" kind="body">조사광전기장의진폭, 위상, 편광회전각, 타원율을나타</p>
+      <p page="2" align="left" font_size="10.0" x0="43.65" y0="760.96" x1="287.43" y1="771.50" id="P94" kind="body">낸다. 첨자“0”은원자와상호작용하기직전의값이라는</p>
+      <p page="2" align="left" font_size="9.9" x0="310.11" y0="760.96" x1="553.89" y1="772.34" id="P95" kind="body">하고있다. 여기서ρ는밀도연산자이고, δd(= −2kv)는</p>
+      <page num="3" height="841.89" width="595.28"/>
+      <p page="3" align="left" font_size="8.1" x0="43.78" y0="77.08" x1="306.78" y1="85.18" id="P96" kind="body">Analytical Solutions for Elliptical Polarization of Probe Beam -- -</p>
+      <p page="3" align="left" font_size="8.1" x0="323.28" y0="77.08" x1="454.93" y1="85.18" id="P97" kind="body">Heung-Ryoul Nou - Jaewan KIM</p>
+      <p page="3" align="left" font_size="14.4" x0="310.68" y0="106.47" x1="553.59" y1="120.87" id="P98" kind="body">BAS, A744 ASE GHA BY BAZ 9] Hse</p>
+      <p page="3" align="left" font_size="14.7" x0="147.24" y0="107.37" x1="178.13" y1="122.07" id="P99" kind="body">met &amp;</p>
+      <p page="3" align="left" font_size="9.6" x0="44.38" y0="108.27" x1="142.75" y1="117.87" id="P100" kind="body">SAV RAMS BET</p>
+      <p page="3" align="left" font_size="9.6" x0="178.13" y0="108.27" x1="258.80" y1="117.87" id="P101" kind="body">AERO] Ato ZEAE.</p>
+      <p page="3" align="center" font_size="9.6" x0="269.30" y0="108.27" x1="287.29" y1="117.87" id="P102" kind="body">ole}</p>
+      <p page="3" align="center" font_size="9.3" x0="259.40" y0="108.57" x1="268.10" y1="117.87" id="P103" kind="body">+&gt;</p>
+      <p page="3" align="left" font_size="10.2" x0="44.68" y0="122.37" x1="142.75" y1="132.57" id="P104" kind="body">(k(= 2n/X): B}4EHE]).</p>
+      <p page="3" align="left" font_size="9.6" x0="310.68" y0="122.97" x1="553.59" y1="132.57" id="P105" kind="body">Bf] ASA Zo] Lo] wayes: Y +p Yeh. Est</p>
+      <p page="3" align="left" font_size="9.6" x0="53.98" y0="136.47" x1="257.30" y1="146.06" id="P106" kind="body">ABYe ZAPF Ast HAA Awpe Hae</p>
+      <p page="3" align="center" font_size="9.0" x0="257.00" y0="136.77" x1="270.20" y1="145.76" id="P107" kind="body">ral</p>
+      <p page="3" align="center" font_size="9.9" x0="272.90" y0="136.77" x1="278.60" y1="146.66" id="P108" kind="body">wary</p>
+      <p page="3" align="center" font_size="6.9" x0="280.09" y0="137.67" x1="283.99" y1="144.56" id="P109" kind="body">ol</p>
+      <p page="3" align="left" font_size="9.6" x0="310.68" y0="137.67" x1="553.59" y1="147.26" id="P110" kind="body">EUS2] Uso} A742] ASS Geez Po] Foz</p>
+      <p page="3" align="left" font_size="9.6" x0="56.68" y0="150.86" x1="258.80" y1="160.46" id="P111" kind="body">HALE} Qa, B APS SAPTI] WFO] cy</p>
+      <p page="3" align="center" font_size="9.6" x0="269.00" y0="150.86" x1="277.70" y1="160.46" id="P112" kind="body">o</p>
+      <p page="3" align="left" font_size="8.7" x0="44.38" y0="151.46" x1="50.38" y1="160.16" id="P113" kind="body">2</p>
+      <p page="3" align="center" font_size="8.7" x0="278.00" y0="151.46" x1="286.99" y1="160.16" id="P114" kind="body">lr</p>
+      <p page="3" align="center" font_size="9.9" x0="310.98" y0="152.66" x1="327.48" y1="162.56" id="P115" kind="body">[16].</p>
+      <p page="3" align="left" font_size="16.8" x0="44.08" y0="157.76" x1="286.99" y1="174.56" id="P116" kind="body">Z}0] Ao] Bch. ay ZAP] Rabi 41-5422] 12} 7}2) 3h</p>
+      <p page="3" align="left" font_size="20.7" x0="324.78" y0="171.56" x1="549.39" y1="192.25" id="P117" kind="body">Ae = tan7} |“#— F (24 + a) tan eo (6</p>
+      <p page="3" align="left" font_size="9.6" x0="44.68" y0="179.06" x1="284.59" y1="188.65" id="P118" kind="body">Bohs BPs ZAPF] BY FeY7} BE BA Qro</p>
+      <p page="3" align="left" font_size="10.2" x0="389.85" y0="186.25" x1="536.80" y1="196.45" id="P119" kind="body">a4 +a_+ (az —a_)taneg ;</p>
+      <p page="3" align="left" font_size="9.6" x0="53.98" y0="193.45" x1="287.29" y1="203.05" id="P120" kind="body">A] Ale UE 47] So] ASA AeSoqye VHS</p>
+      <p page="3" align="left" font_size="5.4" x0="44.38" y0="194.65" x1="49.18" y1="200.05" id="P121" kind="body">m</p>
+      <p page="3" align="left" font_size="6.9" x0="358.67" y0="200.35" x1="365.86" y1="207.25" id="P122" kind="body">Ei</p>
+      <p page="3" align="left" font_size="20.7" x0="329.28" y0="202.75" x1="549.69" y1="223.44" id="P123" kind="body">E= B [a3 +a? + (a4. —a?)sin 2€0| ve , (7</p>
+      <p page="3" align="left" font_size="24.3" x0="44.68" y0="204.25" x1="286.39" y1="228.54" id="P124" kind="body">2Z| FLU, S, AUHS [15/2] B a. (15)9I 2,3} Eq. (16)</p>
+      <p page="3" align="left" font_size="15.3" x0="44.38" y0="220.45" x1="286.39" y1="235.74" id="P125" kind="body">SF} 232] elrel cit co 22h c_ Sf cp HB A/SOHH</p>
+      <p page="3" align="left" font_size="24.6" x0="43.78" y0="221.64" x1="286.99" y1="246.24" id="P126" kind="body">BO] Axel 29} 2,3 2 ae _— + AC. Lea</p>
+      <p page="3" align="left" font_size="6.9" x0="390.15" y0="228.24" x1="411.45" y1="235.14" id="P127" kind="body">kL ,;</p>
+      <p page="3" align="left" font_size="27.9" x0="42.58" y0="246.84" x1="286.99" y1="274.73" id="P128" kind="body">‘a (2) z4/cz Fo] HWSJO] Qouw aBeael A+</p>
+      <p page="3" align="left" font_size="36.6" x0="62.38" y0="251.34" x1="89.97" y1="287.93" id="P129" kind="body">fl ERS</p>
+      <p page="3" align="left" font_size="11.1" x0="310.38" y0="261.23" x1="520.30" y1="272.33" id="P130" kind="body">Equation (8) xi.3= x22] PS ]m] ech,</p>
+      <p page="3" align="left" font_size="9.6" x0="75.57" y0="264.23" x1="242.01" y1="273.83" id="P131" kind="body">Apso] Byte Zotz] ety Sch.</p>
+      <p page="3" align="left" font_size="9.6" x0="320.28" y0="276.53" x1="552.09" y1="286.13" id="P132" kind="body">BEBO EL G7} TE} Ho Boos Berg</p>
+      <p page="3" align="left" font_size="10.2" x0="72.87" y0="278.63" x1="287.29" y1="288.83" id="P133" kind="body">2 [15]2] AvS o] Bs}o] ku &gt; To] Se] DA}</p>
+      <p page="3" align="left" font_size="5.4" x0="59.08" y0="278.93" x1="62.98" y1="284.33" id="P134" kind="body">+</p>
+      <p page="3" align="left" font_size="5.4" x0="53.98" y0="279.23" x1="59.38" y1="284.63" id="P135" kind="body">Ni</p>
+      <p page="3" align="left" font_size="9.6" x0="61.78" y0="292.73" x1="65.38" y1="302.32" id="P136" kind="body">}</p>
+      <p page="3" align="left" font_size="10.2" x0="75.57" y0="292.73" x1="286.39" y1="302.92" id="P137" kind="body">S}o] Eq. (2)3 AlAboha ZAPF] oF BS AO]</p>
+      <p page="3" align="left" font_size="23.7" x0="65.68" y0="293.03" x1="75.27" y1="316.72" id="P138" kind="body">ofp m™,</p>
+      <p page="3" align="left" font_size="23.4" x0="43.78" y0="293.33" x1="52.78" y1="316.72" id="P139" kind="body">ou</p>
+      <p page="3" align="left" font_size="7.5" x0="53.38" y0="293.93" x1="80.37" y1="316.42" id="P140" kind="body" sub_bboxes="76.17,293.93,80.37,299.63|53.38,307.12,62.38,316.42">ro} rh</p>
+      <p page="3" align="left" font_size="5.4" x0="56.38" y0="293.93" x1="61.78" y1="299.33" id="P141" kind="body">&gt;</p>
+      <p page="3" align="left" font_size="9.9" x0="310.38" y0="305.62" x1="533.80" y1="315.52" id="P142" kind="body">L? QA] AAS EMS WI Sah Zo] Hal</p>
+      <p page="3" align="left" font_size="9.6" x0="75.57" y0="307.12" x1="200.62" y1="316.72" id="P143" kind="body">2-2 4-23} Zo] Fo}Alch.</p>
+      <p page="3" align="left" font_size="15.3" x0="310.68" y0="319.42" x1="381.46" y1="334.72" id="P144" kind="body">gs Ba ec.</p>
+      <p page="3" align="left" font_size="23.7" x0="80.97" y0="323.92" x1="245.91" y1="347.61" id="P145" kind="body">X- = Coe (hu)? |B (2) + j</p>
+      <p page="3" align="left" font_size="7.0" x0="208.72" y0="324.22" x1="219.22" y1="345.21" id="P146" kind="body" sub_bboxes="211.72,324.22,215.92,331.42|208.72,338.32,219.22,345.21">0) ku</p>
+      <p page="3" align="left" font_size="6.9" x0="382.66" y0="340.12" x1="393.75" y1="347.01" id="P147" kind="body">kL</p>
+      <p page="3" align="left" font_size="14.4" x0="349.37" y0="346.41" x1="484.02" y1="360.81" id="P148" kind="body">Ae ~ yim (x— — x4) cos 2e9</p>
+      <p page="3" align="left" font_size="6.6" x0="147.84" y0="351.51" x1="202.42" y1="358.11" id="P149" kind="body">2 2s 1</p>
+      <p page="3" align="left" font_size="22.2" x0="113.66" y0="352.41" x1="286.39" y1="374.61" id="P150" kind="body">+Coe (hu) “Ox (3)</p>
+      <p page="3" align="left" font_size="9.0" x0="390.15" y0="364.71" x1="490.62" y1="373.71" id="P151" kind="body">kL? .</p>
+      <p page="3" align="left" font_size="16.5" x0="381.76" y0="370.11" x1="552.69" y1="386.60" id="P152" kind="body">EE m(y—xy)I?sindeo. (9)</p>
+      <p page="3" align="left" font_size="23.7" x0="80.97" y0="377.61" x1="246.21" y1="401.30" id="P153" kind="body">Xe = Coe? |B (2) +i</p>
+      <p page="3" align="left" font_size="7.2" x0="140.05" y0="378.21" x1="215.92" y1="385.40" id="P154" kind="body">2 2 6</p>
+      <p page="3" align="left" font_size="19.2" x0="310.38" y0="389.90" x1="552.99" y1="409.10" id="P155" kind="body">Equation (9) oH] Im (y_ — x4) ES} Zo] AIA)</p>
+      <p page="3" align="left" font_size="6.9" x0="147.84" y0="405.50" x1="203.92" y1="412.40" id="P156" kind="body">2 (ew)? Y</p>
+      <p page="3" align="left" font_size="19.8" x0="113.66" y0="407.90" x1="286.39" y1="427.69" id="P157" kind="body">+ Cpe (eu) “OZ A (4)</p>
+      <p page="3" align="left" font_size="9.6" x0="310.68" y0="410.30" x1="395.25" y1="419.90" id="P158" kind="body">Que BAL oh</p>
+      <p page="3" align="left" font_size="23.7" x0="361.96" y0="429.79" x1="531.70" y1="453.49" id="P159" kind="body">X+) = Q im (+ Zeer,</p>
+      <p page="3" align="left" font_size="10.5" x0="393.45" y0="430.69" x1="528.40" y1="441.19" id="P160" kind="body">Cosovt 1 Y _ 52 u)2</p>
+      <p page="3" align="left" font_size="10.2" x0="44.08" y0="434.89" x1="146.34" y1="445.09" id="P161" kind="body">Equations (3)7} (4)o]A]</p>
+      <p page="3" align="center" font_size="9.9" x0="319.38" y0="436.69" x1="348.17" y1="446.59" id="P162" kind="body">Im (x—</p>
+      <p page="3" align="left" font_size="12.1" x0="122.65" y0="451.39" x1="192.23" y1="474.78" id="P163" kind="body" sub_bboxes="130.15,451.39,188.03,465.18|122.65,464.28,192.23,474.78">— 3A3 TD Nat 9 8738/2 ku”</p>
+      <p page="3" align="left" font_size="16.0" x0="310.38" y0="463.38" x1="552.69" y1="494.28" id="P164" kind="body" sub_bboxes="310.38,463.38,552.69,473.58|310.38,472.38,466.02,494.28">Equation (9) « = 0, 3 ABB BHA HAH A L? Bo] AAS BA 4 ch.</p>
+      <p page="3" align="left" font_size="6.7" x0="209.32" y0="478.38" x1="222.82" y1="502.07" id="P165" kind="body" sub_bboxes="218.02,478.38,221.32,482.88|209.32,493.08,222.82,502.07">2 Mt</p>
+      <p page="3" align="left" font_size="13.2" x0="126.25" y0="483.18" x1="220.12" y1="496.38" id="P166" kind="body">=vV1+50, so = —2</p>
+      <p page="3" align="left" font_size="9.9" x0="320.58" y0="492.78" x1="523.30" y1="502.67" id="P167" kind="body">Ay ASSL? az) o-gah Go] BAA.</p>
+      <p page="3" align="left" font_size="10.2" x0="44.38" y0="508.97" x1="286.09" y1="519.17" id="P168" kind="body">O51, bE Bo] AS] GRY (detuning), pE Awe 4</p>
+      <p page="3" align="left" font_size="11.7" x0="336.47" y0="511.37" x1="391.95" y1="523.07" id="P169" kind="body">EB kL</p>
+      <p page="3" align="left" font_size="17.4" x0="335.57" y0="517.37" x1="464.53" y1="534.77" id="P170" kind="body">E ~1- Tr (Xs — Xa sin 2€9)</p>
+      <p page="3" align="left" font_size="10.2" x0="43.78" y0="523.37" x1="286.69" y1="533.57" id="P171" kind="body">#9] WILLA SE] Net ABsPYO] ge BS. 1/2</p>
+      <p page="3" align="left" font_size="10.2" x0="56.68" y0="537.47" x1="287.29" y1="547.66" id="P172" kind="body">2u}. Equations (3)7} (4A) X,Y, ZE 22 Sa}</p>
+      <p page="3" align="left" font_size="12.0" x0="334.67" y0="538.37" x1="552.69" y1="560.56" id="P173" kind="body" sub_bboxes="349.07,538.37,363.46,546.46|334.67,544.66,552.69,560.56">272 + a4 [2x2 + x4 (3 + cos deo) — 4ysXa Sin 2€p](10)</p>
+      <p page="3" align="left" font_size="10.2" x0="44.08" y0="551.56" x1="124.45" y1="561.76" id="P174" kind="body">Zo] Bo} [15].</p>
+      <p page="3" align="left" font_size="9.9" x0="310.38" y0="569.56" x1="388.05" y1="579.46" id="P175" kind="body">Equation (10)°]]A1</p>
+      <p page="3" align="left" font_size="9.9" x0="53.68" y0="572.56" x1="204.82" y1="596.25" id="P176" kind="body" sub_bboxes="53.68,572.56,204.82,582.45|77.37,586.35,182.03,596.25">X = 45 +1[2(11+ Q)% + (Q- 1T] (Q—1)(Q—3)P(E - %)</p>
+      <p page="3" align="left" font_size="14.7" x0="357.17" y0="591.15" x1="494.51" y1="605.85" id="P177" kind="body">Xs=xXLtx4, xa SxE- x4</p>
+      <p page="3" align="left" font_size="10.9" x0="64.78" y0="599.85" x1="266.90" y1="625.94" id="P178" kind="body" sub_bboxes="77.37,599.85,186.23,609.75|64.78,613.95,266.90,625.94">46 +i[(3 — Q)T +4Q%]’ _ : vt (1+ Q)0%</p>
+      <p page="3" align="left" font_size="15.7" x0="53.68" y0="620.55" x1="287.29" y1="702.72" id="P179" kind="body" sub_bboxes="53.68,620.55,272.90,637.34|53.98,641.54,229.11,651.44|68.07,657.44,170.64,669.43|54.28,678.73,287.29,702.72">Y = 26+i(1+3Q)% 5 (3 Q)r 2(6+iQ%)' Z = (26 + i(1 + Q)ye) (25 + t(1 + 3Q)%¢) HD (26 + i(1+ Q)?%). Be Bel ZAPSO| vote ral att S7\8e Sst</p>
+      <p page="3" align="left" font_size="13.3" x0="44.08" y0="691.93" x1="287.29" y1="745.31" id="P180" kind="body" sub_bboxes="44.08,691.93,287.29,707.22|44.08,707.22,124.45,717.42|71.97,730.92,177.23,745.31">SUS] BS BAZ} 9] She ASS Ab Soto tsa} go] Haart [16]. Ag = qe (x- — X+)</p>
+      <p page="3" align="left" font_size="6.9" x0="105.86" y0="724.62" x1="117.26" y1="731.52" id="P181" kind="body">kL</p>
+      <p page="3" align="left" font_size="12.3" x0="91.17" y0="748.91" x1="255.50" y1="761.21" id="P182" kind="body">_ kL Cosorvt 1 Y —6?/(ku)?</p>
+      <p page="3" align="left" font_size="16.2" x0="109.46" y0="756.11" x1="286.39" y1="772.31" id="P183" kind="body">tO Re x z/¢ . (5)</p>
+      <page num="4" height="841.89" width="595.28"/>
+      <p page="4" align="left" font_size="9.0" x0="43.65" y0="76.33" x1="62.09" y1="85.30" id="P184" kind="body">1202</p>
+      <p page="4" align="left" font_size="9.0" x0="326.07" y0="76.33" x1="553.94" y1="85.30" id="P185" kind="body">New Physics: Sae Mulli, Vol. 74, No. 11, November 2024</p>
+      <figure_wrap kind="image">
+        <img src="images/page_0004_image_001.png" id="IMG_P4_1" page="4" x0="43.65" y0="106.01" x1="290.27" y1="294.74" kind="image"/>
+        <figcaption page="4" align="left" font_size="10.0" x0="43.65" y0="302.58" x1="287.49" y1="312.54" id="FIGCAP4" kind="figure_caption">Fig. 2. (Color online) Polarization rotation angle (black</figcaption>
+      </figure_wrap>
+      <p page="4" align="left" font_size="9.8" x0="310.11" y0="107.62" x1="553.89" y1="191.89" id="P186" kind="body" sub_bboxes="310.11,107.62,553.89,119.00|310.11,122.98,553.89,133.52|310.11,138.51,553.89,150.37|310.11,153.81,525.38,165.08|329.84,180.30,406.00,191.89">Equation (11)에서θ2와θ4는각각반파장판과사분의일 파장판의광축이x 축과이루는각이다. 사분의일파장판 의광축의각이θ4 = θ0 + π/4로고정되고, θ2가각각θ0/2 와θ0/2 + π/8일때다음의관계식을구할수있다. ∆I = −It sin 2ϵ,</p>
+      <p page="4" align="left" font_size="7.1" x0="96.69" y0="135.97" x1="149.73" y1="179.41" id="P187" kind="body" sub_bboxes="96.69,135.97,112.87,142.56|96.99,146.46,117.07,153.94|105.08,162.93,149.73,169.52|133.85,171.62,143.74,179.41">QP &amp;)=30° Rotation angle N\</p>
+      <p page="4" align="left" font_size="118.6" x0="65.83" y0="136.27" x1="73.62" y1="254.89" id="P188" kind="body">(10° Rotation angle and Ellipticity rad)</p>
+      <p page="4" align="left" font_size="7.0" x0="185.99" y0="171.62" x1="224.05" y1="190.49" id="P189" kind="body" sub_bboxes="193.78,171.62,224.05,181.20|185.99,186.00,189.89,190.49">, Ellipticity x</p>
+      <p page="4" align="left" font_size="9.5" x0="417.62" y0="180.43" x1="477.17" y1="191.89" id="P190" kind="body">for θ2 = θ0/2,</p>
+      <p page="4" align="left" font_size="10.0" x0="536.18" y0="180.43" x1="553.89" y1="190.39" id="P191" kind="body">(12)</p>
+      <p page="4" align="left" font_size="9.8" x0="349.29" y0="198.78" x1="434.80" y1="210.24" id="P192" kind="body">= It cos 2ϵ sin 2∆θ,</p>
+      <p page="4" align="left" font_size="9.7" x0="446.42" y0="198.78" x1="553.89" y1="210.24" id="P193" kind="body">for θ2 = θ0/2 + π/8. (13)</p>
+      <p page="4" align="left" font_size="9.9" x0="310.11" y0="224.36" x1="553.89" y1="297.83" id="P194" kind="body" sub_bboxes="310.11,224.36,553.89,235.74|310.11,239.72,553.89,251.10|310.11,255.08,553.11,266.46|310.11,270.44,553.89,280.98|310.11,285.80,553.89,297.83">Equation (12)로부터It를측정하여ϵ을구할수있음을알 수있다. 특히, 초기값ϵ0이매우작은경우에는ϵ도매우 작고It의디튜닝(detuning) 의존성이매우약하므로∆I 가ϵ에근사적으로비례하게된다. 또한Eq. (12)로부터 θ2 = θ0/2 + π/8일때는∆θ를구할수있음을알수있다.</p>
+      <p page="4" align="left" font_size="6.6" x0="152.73" y0="278.86" x1="191.39" y1="285.45" id="P195" kind="body">Detuning (I)</p>
+      <p page="4" align="left" font_size="10.0" x0="320.07" y0="301.16" x1="553.89" y1="311.35" id="P196" kind="body">일반적인편광분광학에서측정하듯이회전각은사분의</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="312.54" x1="287.47" y1="332.47" id="P197" kind="body" sub_bboxes="43.65,312.54,287.47,322.51|43.65,322.51,84.63,332.47">curve) and ellipticity (red curve) as a function of laser detuning.</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="316.52" x1="553.90" y1="357.78" id="P198" kind="body" sub_bboxes="310.11,316.52,553.90,327.06|310.11,331.88,553.89,342.07|310.11,347.24,366.84,357.78">일파장판을사용하지않고도측정할수있다. Figure 1(a) 에서사분의일파장판을제거하면다음과같은관계식을 얻을수있고,</p>
+      <p page="4" align="left" font_size="9.7" x0="43.65" y0="355.42" x1="287.43" y1="381.79" id="P199" kind="body" sub_bboxes="43.65,355.42,287.43,366.66|43.65,370.46,287.43,381.79">있다. 계산에서감쇄율등의물리량은87Rb 원자의상수 들을사용하였고, 온도는20 ◦C, 원자증기셀의길이는5</p>
+      <p page="4" align="left" font_size="9.7" x0="344.91" y0="373.84" x1="507.13" y1="385.43" id="P200" kind="body">∆I = It cos 2ϵ cos [2 (∆θ + θ0 −2θ2)] ,</p>
+      <p page="4" align="left" font_size="10.0" x0="536.18" y0="373.97" x1="553.89" y1="383.94" id="P201" kind="body">(14)</p>
+      <p page="4" align="left" font_size="9.9" x0="43.65" y0="386.39" x1="287.43" y1="411.70" id="P202" kind="body" sub_bboxes="43.65,386.39,287.43,398.42|43.65,401.52,287.43,411.70">cm, 펌프광의Rabi 진동수는Ωc = Γ이다. 편광회전각 변화스펙트럼은분산적인모양을나타내고타원율변화</p>
+      <p page="4" align="left" font_size="9.7" x0="310.11" y0="399.70" x1="553.89" y1="410.93" id="P203" kind="body">특히θ2가각각θ0/2와θ0/2+ π/8일때∆I는각각다음과</p>
+      <p page="4" align="center" font_size="10.0" x0="310.11" y0="415.08" x1="372.99" y1="425.45" id="P204" kind="body">같이표현된다.</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="416.65" x1="287.43" y1="427.19" id="P205" kind="body">스펙트럼은로런츠형임을확인할수있다. Figure 2에서</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="431.78" x1="287.43" y1="442.32" id="P206" kind="body">타원율은Eq. (9)에서L의1차항까지만고려한함수를이</p>
+      <p page="4" align="left" font_size="9.8" x0="329.84" y0="441.64" x1="435.91" y1="453.10" id="P207" kind="body">∆I = It cos 2ϵ cos 2∆θ,</p>
+      <p page="4" align="left" font_size="9.5" x0="447.53" y0="441.64" x1="507.09" y1="453.10" id="P208" kind="body">for θ2 = θ0/2,</p>
+      <p page="4" align="left" font_size="10.0" x0="536.18" y0="441.64" x1="553.89" y1="451.61" id="P209" kind="body">(15)</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="446.91" x1="287.43" y1="457.45" id="P210" kind="body">용하였다. 일반적으로L의2차항은1차항에비하여매우</p>
+      <p page="4" align="left" font_size="9.8" x0="349.28" y0="459.99" x1="434.80" y1="471.45" id="P211" kind="body">= It cos 2ϵ sin 2∆θ,</p>
+      <p page="4" align="left" font_size="9.7" x0="446.42" y0="459.99" x1="553.89" y1="471.45" id="P212" kind="body">for θ2 = θ0/2 + π/8. (16)</p>
+      <p page="4" align="left" font_size="9.9" x0="43.65" y0="462.04" x1="287.43" y1="487.71" id="P213" kind="body" sub_bboxes="43.65,462.04,287.43,474.08|43.65,477.29,227.24,487.71">작은데, γt = Γ/2인경우에는δ = 0일때의크기비를 다음과같이해석적인값으로구할수있다.</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="485.69" x1="553.89" y1="496.11" id="P214" kind="body">Equation (16)을사용하면근사적으로∆θ를측정할수있</p>
+      <p page="4" align="left" font_size="9.6" x0="109.93" y0="498.32" x1="205.94" y1="509.78" id="P215" kind="body">C0kLs0 (1 + Q) sin 2ϵ0</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="500.93" x1="553.89" y1="511.47" id="P216" kind="body">는데, 이방법이일반적인편광분광학에서사용하는실험</p>
+      <p page="4" align="left" font_size="10.0" x0="207.63" y0="505.06" x1="210.40" y1="515.02" id="P217" kind="body">.</p>
+      <p page="4" align="left" font_size="9.7" x0="129.81" y0="509.02" x1="186.56" y1="521.86" id="P218" kind="body">8Q2 (3 + 5Q)</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="516.29" x1="553.89" y1="542.19" id="P219" kind="body" sub_bboxes="310.11,516.29,553.89,526.83|310.11,531.77,398.56,542.19">방법이다. 또한Eq. (16)을Eq. (15)로나누면∆θ를정확 하게측정할수있다.</p>
+      <p page="4" align="left" font_size="9.9" x0="43.65" y0="532.01" x1="287.43" y1="588.74" id="P220" kind="body" sub_bboxes="43.65,532.01,287.43,544.84|43.65,547.93,287.43,558.47|43.65,563.07,173.28,573.61|53.62,578.20,287.43,588.74">예를들어ϵ0 = 30◦인경우2차항과1차항의크기비율은 0.014이다. 즉, 일반적인경우에타원율변화의1차항만을 고려해도충분함을알수있다. 전기장진폭, 편광회전각변화, 타원율변화는다음과</p>
+      <p page="4" align="left" font_size="12.0" x0="404.78" y0="574.67" x1="459.22" y1="587.29" id="P221" kind="body">IV. 결론</p>
+      <p page="4" align="left" font_size="9.8" x0="43.65" y0="593.33" x1="287.44" y1="620.50" id="P222" kind="body" sub_bboxes="43.65,593.33,287.43,603.87|43.65,607.76,287.44,620.50">같은방법으로측정할수있다. 전기장진폭(E)은투과된 세기(It)를직접측정하여It = E2/ (2µ0c)의관계식을이</p>
+      <p page="4" align="left" font_size="10.0" x0="320.07" y0="607.36" x1="553.89" y1="617.54" id="P223" kind="body">본논문에서는원편광된펌프광이타원편광된조사광</p>
+      <p page="4" align="left" font_size="9.9" x0="310.11" y0="622.72" x1="553.89" y1="634.75" id="P224" kind="body">과상호작용하는일반화된편광분광학신호를Fg = 0 →</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="623.59" x1="287.43" y1="634.13" id="P225" kind="body">용하여간단히구할수있다. 나머지두양은Fig. 1에나</p>
+      <p page="4" align="left" font_size="9.9" x0="310.11" y0="638.08" x1="553.89" y1="650.11" id="P226" kind="body">Fe = 1 전이선에대하여해석적형태로구하였다. 조사광의</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="638.72" x1="287.43" y1="649.26" id="P227" kind="body">타나있듯이1 개또는2 개의파장판을통과한조사광이</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="653.44" x1="553.89" y1="663.98" id="P228" kind="body">편광상태를표현하는편광회전각, 타원율, 전기장진폭을</p>
+      <p page="4" align="left" font_size="9.8" x0="43.65" y0="653.86" x1="287.43" y1="665.24" id="P229" kind="body">편광빔분할기(PBS)를지난다음반사광(Ix)과투과광(Iy)</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="668.80" x1="553.89" y1="679.34" id="P230" kind="body">임의의세기의펌프광에대해서조사광의Rabi 진동수의1</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="668.99" x1="287.43" y1="679.53" id="P231" kind="body">의차이를측정함으로써구할수있다. Figure 1(a)와같이</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="684.12" x1="287.43" y1="694.33" id="P232" kind="body">사분의일파장판과반파장판을차례로통과한경우다음의</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="684.16" x1="553.89" y1="694.70" id="P233" kind="body">차까지해석적으로구하였다. 일반적인편광분광학에서도</p>
+      <p page="4" align="left" font_size="10.0" x0="43.65" y0="699.37" x1="141.57" y1="709.79" id="P234" kind="body">관계식을구할수있다.</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="699.52" x1="553.89" y1="725.13" id="P235" kind="body" sub_bboxes="310.11,699.52,553.89,710.06|310.11,714.88,553.89,725.13">조사광의타원율에서변화가나타남을확인할수있었다. 편광회전각뿐만아니라타원율을실험적으로측정하는방</p>
+      <p page="4" align="left" font_size="9.4" x0="51.02" y0="725.17" x1="114.18" y1="736.62" id="P236" kind="body">∆I ≡Ix −Iy</p>
+      <p page="4" align="left" font_size="9.8" x0="310.11" y0="730.24" x1="553.89" y1="742.27" id="P237" kind="body">법도제안하였다. Sr과Hg 원자가Fg = 0 →Fe = 1 전이</p>
+      <p page="4" align="left" font_size="9.7" x0="70.46" y0="743.29" x1="278.41" y1="754.87" id="P238" kind="body">= It cos 2ϵ cos (4θ2 −2θ4) cos [2 (∆θ + θ0 −θ4)]</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="745.72" x1="553.89" y1="755.86" id="P239" kind="body">선을가지고있으므로실험으로본논문의결과를확인할</p>
+      <p page="4" align="left" font_size="10.0" x0="310.11" y0="761.08" x1="408.19" y1="771.50" id="P240" kind="body">수있을것이다[17,18].</p>
+      <p page="4" align="left" font_size="9.6" x0="84.19" y0="761.41" x1="194.22" y1="772.99" id="P241" kind="body">+It sin 2ϵ sin (4θ2 −2θ4) .</p>
+      <p page="4" align="center" font_size="10.0" x0="269.72" y0="761.54" x1="287.44" y1="771.50" id="P242" kind="body">(11)</p>
+      <page num="5" height="841.89" width="595.28"/>
+      <p page="5" align="left" font_size="9.0" x0="43.65" y0="74.37" x1="455.53" y1="85.30" id="P243" kind="body">Analytical Solutions for Elliptical Polarization of Probe Beam · · · – Heung-Ryoul Noh · Jaewan Kim</p>
+      <p page="5" align="left" font_size="9.0" x0="535.46" y0="76.33" x1="553.89" y1="85.30" id="P244" kind="body">1203</p>
+      <p page="5" align="left" font_size="12.0" x0="140.88" y0="105.85" x1="190.21" y1="117.97" id="P245" kind="body">감사의글</p>
+      <p page="5" align="left" font_size="9.9" x0="310.11" y0="108.19" x1="553.91" y1="138.44" id="P246" kind="body" sub_bboxes="310.11,108.19,553.91,118.16|329.59,126.98,553.89,138.44">[10] S. Nakayama, Theoretical Analysis of Rb and Cs D2 Lines in Doppler-Free Spectroscopic Techniques</p>
+      <p page="5" align="left" font_size="10.0" x0="53.62" y0="137.11" x1="287.43" y1="147.53" id="P247" kind="body">이성과는정부(과학기술정보통신부)의재원으로한</p>
+      <p page="5" align="left" font_size="10.0" x0="329.59" y0="145.77" x1="553.89" y1="155.73" id="P248" kind="body">with Optical Pumping, Jpn. J. Appl. Phys. 24, 1</p>
+      <p page="5" align="left" font_size="10.0" x0="43.65" y0="151.94" x1="100.44" y1="162.12" id="P249" kind="body">국연구재단의</p>
+      <p page="5" align="left" font_size="10.0" x0="146.78" y0="151.94" x1="165.71" y1="162.07" id="P250" kind="body">받아</p>
+      <p page="5" align="left" font_size="10.0" x0="212.04" y0="151.94" x1="259.37" y1="162.12" id="P251" kind="body">연구입니다</p>
+      <p page="5" align="left" font_size="10.0" x0="109.41" y0="152.05" x1="137.81" y1="162.10" id="P252" kind="body">지원을</p>
+      <p page="5" align="left" font_size="10.0" x0="174.68" y0="152.05" x1="203.07" y1="162.11" id="P253" kind="body">수행된</p>
+      <p page="5" align="center" font_size="10.0" x0="268.34" y0="152.51" x1="287.44" y1="162.48" id="P254" kind="body">(No.</p>
+      <p page="5" align="left" font_size="10.0" x0="310.11" y0="164.55" x1="553.91" y1="212.09" id="P255" kind="body" sub_bboxes="329.59,164.55,360.04,174.52|310.11,183.34,553.91,193.30|329.59,202.13,553.89,212.09">(1985). [11] S. Nakayama, Optical pumping effects in high res- olution laser spectroscopy, Phys. Scr. 1997, 64</p>
+      <p page="5" align="left" font_size="10.0" x0="43.65" y0="167.46" x1="137.05" y1="177.42" id="P256" kind="body">2020R1A2C1005499).</p>
+    </section>
+    <section level="2" kind="references">
+      <h2 page="5" align="left" font_size="12.0" x0="125.54" y0="208.20" x1="205.56" y1="220.15" id="H2" kind="references" level="2">REFERENCES</h2>
+    </section>
+  </body>
+</document>

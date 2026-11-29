@@ -154,8 +154,26 @@ class Workspace:
             if "bulk_path" not in columns:
                 db.execute("ALTER TABLE documents ADD COLUMN bulk_path TEXT")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS documents_upload_key ON documents(owner, upload_key)")
-            db.execute("UPDATE jobs SET status='failed', finished=?, error=? WHERE status IN ('queued','running')",
-                       (now(), "Processing was interrupted. Retry to start a new attempt."))
+            interrupted = db.execute("SELECT id,result FROM jobs WHERE status IN ('queued','running')").fetchall()
+            for row in interrupted:
+                stamp = now()
+                message = "Processing was interrupted. Retry to start a new attempt."
+                try:
+                    result = json.loads(row["result"] or "{}")
+                except (TypeError, ValueError):
+                    result = {}
+                snapshot = result.get("processing") if isinstance(result.get("processing"), dict) else {}
+                phases = snapshot.get("phases") if isinstance(snapshot.get("phases"), dict) else {}
+                for phase in phases.values():
+                    if phase.get("status") == "running":
+                        phase.update(status="failed", at=stamp)
+                history = snapshot.get("history") if isinstance(snapshot.get("history"), list) else []
+                snapshot.update(stage="failed", state="failed", error=message, finished=stamp,
+                                history=[*history[-29:], {"stage": "failed", "state": "failed",
+                                                         "error": message, "at": stamp}])
+                result.update(processing=snapshot, error=message)
+                db.execute("UPDATE jobs SET status='failed', finished=?, error=?, result=? WHERE id=?",
+                           (stamp, message, json.dumps(result), row["id"]))
             db.execute("UPDATE presentation_jobs SET status='failed', finished=?, "
                        "error='Proofreading was interrupted. Upload the presentation again to retry.' "
                        "WHERE status IN ('queued','running')", (now(),))
@@ -522,9 +540,28 @@ class Workspace:
             self._worker_failed(job)
 
     def _worker_failed(self, job: int) -> None:
+        stamp = now()
+        message = "The processing worker stopped. Restart the workspace and retry."
         with self.db() as db:
-            db.execute("UPDATE jobs SET status='failed', finished=?, error=? WHERE id=?",
-                       (now(), "The processing worker stopped. Restart the workspace and retry.", job))
+            row = db.execute("SELECT result FROM jobs WHERE id=?", (job,)).fetchone()
+            if not row:
+                return
+            try:
+                result = json.loads(row["result"] or "{}")
+            except (TypeError, ValueError):
+                result = {}
+            snapshot = result.get("processing") if isinstance(result.get("processing"), dict) else {}
+            phases = snapshot.get("phases") if isinstance(snapshot.get("phases"), dict) else {}
+            for phase in phases.values():
+                if phase.get("status") == "running":
+                    phase.update(status="failed", at=stamp)
+            history = snapshot.get("history") if isinstance(snapshot.get("history"), list) else []
+            snapshot.update(stage="failed", state="failed", error=message, finished=stamp,
+                            history=[*history[-29:], {"stage": "failed", "state": "failed",
+                                                     "error": message, "at": stamp}])
+            result.update(processing=snapshot, error=message)
+            db.execute("UPDATE jobs SET status='failed', finished=?, error=?, result=? WHERE id=?",
+                       (stamp, message, json.dumps(result), job))
 
     @staticmethod
     def _process(root: Path, output: Path, document_id: str, job: int, layout_from: int | None = None,
@@ -665,15 +702,13 @@ class Workspace:
                     result["final_export"] = {
                         "id": export["id"], "status": export["status"], "error": export.get("error"),
                         "source_review": export.get("source_review"), "archive_ready": bool(export.get("archive")),
+                        "source_validation": export.get("source_validation"),
                         "deck_ready": bool(export["outputs"]["pptx"]), "xml_ready": bool(export["outputs"]["xml"]),
                         "applied": export["applied"], "review": export["review"], "slides": export.get("slides"),
                         "source_warnings": export.get("source_warnings", []),
-                        "warnings": len(export["review"]) + len(export.get("source_warnings", [])) +
-                                    sum(item.get("render_verification") in {"unconfirmed", "visual_check_pending",
-                                        "no_visual_change_in_renderer", "requires_visual_equation_check"}
-                                        for item in export["applied"]),
+                        "warnings": (export.get("source_validation") or {}).get("summary", {}).get("warnings", 0),
                     }
-                    if export["status"] != "completed" and not needs_review:
+                    if export["status"] not in {"completed", "completed_with_warnings"} and not needs_review:
                         error = export.get("error") or "The final package could not be validated."
                 if not export["outputs"].get("xml"):
                     error = "PDF extraction completed, but the XML could not be saved to the phase output folder."

@@ -929,7 +929,7 @@ def sync_deck(document_id: str):
     finally:
         with ws.export_lock:
             ws.export_progress.pop(document_id, None)
-    return jsonify(summary), 201 if summary["status"] == "completed" else 422
+    return jsonify(summary), 201 if summary["status"] in {"completed", "completed_with_warnings"} else 422
 
 
 @api.get("/documents/<document_id>/export-progress")
@@ -1000,7 +1000,7 @@ def unified_archive(document_id: str, info):
     if found := latest_unified_export(document_id, info):
         folder, report = found
         archive = report.get("archive")
-        if (archive and archive["valid"] and report["status"] == "completed" and
+        if (archive and archive["valid"] and report["status"] in {"completed", "completed_with_warnings"} and
                 report["validation"]["zip"]["valid"]):
             return export_file(folder, archive["filename"])
     return None
@@ -1042,7 +1042,7 @@ def download_export(document_id: str, export_id: UUID):
 @api.get("/documents/<document_id>/presentations/<uuid:export_id>/zip")
 def download_bundle(document_id: str, export_id: UUID):
     found = bundle(document_id, export_id)
-    if not found or found[1]["status"] != "completed":
+    if not found or found[1]["status"] not in {"completed", "completed_with_warnings"}:
         return fail("A complete export is required to download the ZIP.", 404)
     folder, report = found
     if info := report.get("archive"):

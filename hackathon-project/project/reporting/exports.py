@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path, PureWindowsPath
@@ -21,6 +22,8 @@ from lxml import etree
 from xml_engine.serializer import to_xml
 from xml_engine.validate import validate_xml, verify_unicode
 from xml_engine.completeness import compare_content
+from quality.source_validation import (CRITICAL, NOT_EXECUTED, RECOVERABLE, reconcile_native_reading_order,
+                                       source_review_checks, validation_report)
 from reporting.execution import reports as execution_reports
 
 
@@ -175,12 +178,39 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
 
     assets = {}
     completeness = {"status": "unavailable"}
+    data = None
+    presentation = None
     corrections = []
     audited_edits = []
     verification_executions = []
     quality = extraction.get("multilingual_validation", {})
     if extraction.get("source_review_approved"):
         quality = {**quality, "source_review_approved": True}
+    source_order_recovery = reconcile_native_reading_order(ir)
+    if (extraction.get("source_review_approved") and
+            source_order_recovery.get("status") in {NOT_EXECUTED, RECOVERABLE}):
+        prior_status = source_order_recovery["status"]
+        source_order_recovery = {**source_order_recovery, "status": "non_critical_warning",
+                                 "prior_status": prior_status, "reviewed_by_user": True,
+                                 "unresolved_pages": [],
+                                 "pages": [{**page, "status": "non_critical_warning",
+                                            "reviewed_by_user": True}
+                                           if page.get("status") in {NOT_EXECUTED, RECOVERABLE} else page
+                                           for page in source_order_recovery.get("pages", [])]}
+    unresolved_source_pages = set(source_order_recovery.get("unresolved_pages", []))
+    if source_order_recovery.get("status") in {NOT_EXECUTED, CRITICAL}:
+        unresolved_source_pages.update(page.n for page in ir.pages)
+    recovery_by_page = {item.get("page"): item for item in source_order_recovery.get("pages", [])
+                        if item.get("page") is not None}
+    for page in ir.pages:
+        if page.n in unresolved_source_pages:
+            detail = recovery_by_page.get(page.n, {})
+            message = detail.get("reason") or "The original PDF source text could not be verified."
+            page.diag.setdefault("review_reasons", []).append(message)
+            page.diag["source_order_check"] = detail
+    quality = {**quality, "source_order_recovery": source_order_recovery,
+               "blocking_pages": sorted(set(quality.get("blocking_pages", [])) | unresolved_source_pages)}
+    result["source_order_recovery"] = source_order_recovery
     staged = xml_path.with_suffix(".tmp")
     xml_started = monotonic()
     stage("xml_generation" if final_package else "validation", "running", xml_started)
@@ -248,14 +278,53 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
     source_gate = completeness
     if final_package and outputs["xml"]:
         source_gate, result["source_warnings"] = classify_source_review(ir, completeness)
-    if outputs["xml"] and requires_manual_review(extraction, source_gate):
+    else:
+        result["source_warnings"] = []
+    blocking_pages = quality.get("blocking_pages", [])
+    review_report = {"issues": completeness.get("issues", []),
+                     "items": source_gate.get("source_review", []),
+                     "blocking_pages": blocking_pages}
+    review_report["checks"] = source_review_checks(ir, completeness, review_report, blocking_pages)
+    review_counts = Counter(item["status"] for item in review_report["checks"])
+    review_report["summary"] = {
+        "total": len(review_report["checks"]), "passed": review_counts["passed"],
+        "warnings": review_counts["non_critical_warning"],
+        "recoverable_errors": review_counts["recoverable_error"],
+        "critical_errors": review_counts["critical_error"],
+        "not_executed": review_counts["validation_not_executed"],
+        "not_applicable": review_counts["not_applicable"],
+    }
+    if extraction.get("source_review_approved"):
+        for check in review_report["checks"]:
+            if check["status"] == RECOVERABLE:
+                check["status"] = "passed"
+                check["reviewed_by_user"] = True
+                check["evidence"] = {"reviewed_by_user": True, "prior_evidence": check.get("evidence")}
+        review_counts = Counter(item["status"] for item in review_report["checks"])
+        review_report["summary"] = {
+            "total": len(review_report["checks"]), "passed": review_counts["passed"],
+            "warnings": review_counts["non_critical_warning"],
+            "recoverable_errors": review_counts["recoverable_error"],
+            "critical_errors": review_counts["critical_error"],
+            "not_executed": review_counts["validation_not_executed"],
+            "not_applicable": review_counts["not_applicable"],
+        }
+    manual_review_required = bool(outputs["xml"] and (requires_manual_review(extraction, source_gate)
+                                                        or unresolved_source_pages))
+    if manual_review_required and not review_report["checks"]:
+        review_report["checks"].append({"category": "source_validation_not_executed",
+                                        "status": "validation_not_executed", "page": None, "node": None,
+                                        "reason": "The export gate blocked this document but no source check evidence was saved.",
+                                        "evidence": {"blocking_pages": blocking_pages}})
+        review_report["summary"] = {"total": 1, "passed": 0, "warnings": 0,
+                                    "recoverable_errors": 0, "critical_errors": 0,
+                                    "not_executed": 1, "not_applicable": 0}
+    result["source_review"] = review_report
+    if manual_review_required:
         outputs["xml"]["draft"] = True
         result.update(status="manual_review_required",
                       error=("The XML passed structural validation but remains a draft because source evidence needs review. "
                              "Resolve the listed source review items before exporting the PowerPoint."))
-        if final_package:
-            result["source_review"] = {"issues": completeness["issues"],
-                "items": source_gate["source_review"], "blocking_pages": quality.get("blocking_pages", [])}
         validation["pptx"]["status"] = "blocked_by_source_review"
     elif outputs["xml"] and xml_only:
         result["status"] = "xml_only"
@@ -298,6 +367,44 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         finally:
             stage("pptx", "completed" if outputs["pptx"] else "failed", pptx_started)
 
+    result["source_validation"] = validation_report(
+        ir, data, validation.get("xml", {}), validation.get("xml", {}).get("assets"),
+        completeness, quality, review_report, result.get("source_warnings", []), presentation,
+        pptx_applicable=bool(transform) and not xml_only,
+        source_order_recovery=source_order_recovery,
+    )
+    unresolved_checks = [check for check in result["source_validation"]["checks"]
+                         if check["status"] in {"recoverable_error", "critical_error", "validation_not_executed"}]
+    if final_package and result["status"] == "completed" and unresolved_checks:
+        for check in unresolved_checks:
+            issue = {"kind": check["category"], "status": check["status"],
+                     "page": check.get("page"), "node": check.get("node"),
+                     "reason": "Validation did not pass: " + check["category"].replace("_", " ") + ".",
+                     "evidence": check.get("evidence", [])}
+            review_report["issues"].append(issue)
+            if not any(item.get("category") == check["category"] for item in review_report["checks"]):
+                review_report["checks"].append({"category": check["category"], "status": check["status"],
+                                                "page": check.get("page"), "node": check.get("node"),
+                                                "reason": issue["reason"], "evidence": issue["evidence"]})
+        review_counts = Counter(item["status"] for item in review_report["checks"])
+        review_report["summary"] = {
+            "total": len(review_report["checks"]), "passed": review_counts["passed"],
+            "warnings": review_counts["non_critical_warning"],
+            "recoverable_errors": review_counts["recoverable_error"],
+            "critical_errors": review_counts["critical_error"],
+            "not_executed": review_counts["validation_not_executed"],
+            "not_applicable": review_counts["not_applicable"],
+        }
+        result.update(status="manual_review_required",
+                      error="A required source validation check did not pass. Review its page and source evidence.")
+        outputs["xml"]["draft"] = True
+        outputs["pptx"] = None
+        validation["pptx"]["status"] = "blocked_by_source_validation"
+        deck_path.unlink(missing_ok=True)
+        presentation = None
+        result["source_review"] = review_report
+    if result["status"] == "completed" and result["source_validation"]["status"] == "completed_with_warnings":
+        result["status"] = "completed_with_warnings"
     result["validation"] = validation
     result["content_validation"] = quality
     result["xml_assets"] = validation["xml"]["assets"]["files"] if outputs["xml"] else []
@@ -313,6 +420,7 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         "reports/content_completeness_report.json": {key: value for key, value in completeness.items() if key != "formatting"},
         "reports/formatting_report.json": completeness.get("formatting", {}),
         "reports/image_asset_report.json": validation["xml"].get("assets", {"valid": False}),
+        "reports/source_validation_report.json": result["source_validation"],
         "manifest.json": {"document_id": report["document_id"], "xml_profile": settings.schema_profile,
                           "status": result["status"], "outputs": {key: item["filename"] if item else None
                                                                  for key, item in outputs.items()},
@@ -328,7 +436,7 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
                                      locations if outputs["xml"] else None,
                                      edits=audited_edits, analysis=result.get("analysis"),
                                      pptx=deck_path if outputs["pptx"] else None))
-    complete = result["status"] == "completed"
+    complete = result["status"] in {"completed", "completed_with_warnings"}
     if complete or (not final_package and outputs["xml"] and result["xml_assets"] and not outputs["pptx"]):
         archive = folder / (f"{stem}_Final_Output.zip" if final_package else f"{stem}.zip")
         temp_zip = archive.with_suffix(".tmp")

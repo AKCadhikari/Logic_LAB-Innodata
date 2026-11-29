@@ -263,9 +263,11 @@ window.updatePairedWorkspace = function (data) {
     }
     const job = data.jobs[0], final = job.final_export;
     homeState.pair = data;
-    home$("#final-download").disabled = job.status !== "completed" || !final?.archive_ready;
-    const status = job.status === "review" ? "Source review required" : final?.error || job.error || (job.status === "completed" ?
-        (final?.warnings ? "Ready · " + final.warnings + " items remain for review" : "Final output ready") : statusLabel(job.status));
+    home$("#final-download").disabled = !["completed", "completed_with_warnings"].includes(job.status) || !final?.archive_ready;
+    const status = job.status === "review" ? "Source review required" : final?.error || job.error ||
+        (final?.status === "completed_with_warnings" ? "Completed with warnings · final ZIP ready" :
+            job.status === "completed" ? (final?.warnings ? "Ready · " + final.warnings + " items remain for review" : "Final output ready") :
+                statusLabel(job.status));
     if (home$("#paired-status").textContent !== status) home$("#paired-status").textContent = status;
     if (home$("#pptx-workspace").hidden || homeState.activePptx) return;
     home$("#pptx-workspace-name").textContent = data.source_pptx;
@@ -386,7 +388,8 @@ async function openPptxWorkspace(job, show = true) {
 }
 
 function statusLabel(status) {
-    return ({uploaded: "Ready to process", review: "Source review required", queued: "Queued", running: "Processing", completed: "Completed", failed: "Failed"})[status] || status;
+    return ({uploaded: "Ready to process", review: "Source review required", queued: "Queued", running: "Processing",
+        completed: "Completed", completed_with_warnings: "Completed with warnings", failed: "Failed"})[status] || status;
 }
 
 function renderHistory(data) {
@@ -427,7 +430,7 @@ function renderHistory(data) {
         try {
             const base = "/api/documents/" + encodeURIComponent(button.dataset.historyXml);
             const reports = await workspaceFetch(base + "/presentations");
-            const ready = item => ["completed", "xml_only"].includes(item.status) && item.outputs?.xml;
+            const ready = item => ["completed", "completed_with_warnings", "xml_only"].includes(item.status) && item.outputs?.xml;
             const report = reports.find(item => item.mode === "pdf_processing" && ready(item)) || reports.find(ready);
             if (!report) throw new Error("The validated XML output is no longer available.");
             location.href = base + "/presentations/" + encodeURIComponent(report.id) + "/xml?format=auto";

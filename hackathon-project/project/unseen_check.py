@@ -207,6 +207,9 @@ def main() -> int:
     published = publish_document(args.out / "paired-export", source.stem, ir, export_settings, extractions[source.name],
                                  {"document_id": source.stem},
                                  lambda output: repair_presentation(ir, pptx, output, export_settings))
+    documents[source.name]["pages"] = [page_result(ir.pages[index] if index < len(ir.pages) else None, expected)
+                                       for index, expected in enumerate(next(truth for path, truth in fixtures
+                                                                             if path == source))]
     archive = published.get("archive")
     copied = args.out / "paired-export" / f"{source.stem}_updated.pptx"
     fidelity = None
@@ -220,6 +223,8 @@ def main() -> int:
               "matching": {"expected_source": source.name, "deck": pptx.name,
                            "actual": [[pdf.name, deck.name] for pdf, deck in pairs]},
               "paired_export": {"status": published["status"], "validation": published["validation"],
+                                "source_validation": published.get("source_validation"),
+                                "source_order_recovery": published.get("source_order_recovery"),
                                 "archive_path": archive["path"] if archive else None, "fidelity": fidelity}}
     blocked = [entry for entry in validation if validation[entry].get("blocking_pages")]
     report["review_exports"] = []

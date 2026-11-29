@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import json
 import logging
 from os import link, replace
 from pathlib import Path
@@ -95,6 +96,11 @@ class BulkQueue:
                 );
                 CREATE INDEX IF NOT EXISTS bulk_files_job ON bulk_files(job_id);
             """)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(bulk_jobs)")}
+            if "auto_retries" not in columns:
+                db.execute("ALTER TABLE bulk_jobs ADD COLUMN auto_retries INTEGER NOT NULL DEFAULT 0")
+            if "retry_pages" not in columns:
+                db.execute("ALTER TABLE bulk_jobs ADD COLUMN retry_pages TEXT NOT NULL DEFAULT '[]'")
             db.execute("UPDATE bulk_jobs SET active=0 WHERE active=1")
 
     def contains(self, document_id):
@@ -233,11 +239,11 @@ class BulkQueue:
             """, (now(), batch_id, job_id, job_id)).rowcount
             return len(held) + pending
 
-    def retry(self, document_id, *, engine=None, language=None, missing_outputs=False):
+    def retry(self, document_id, *, engine=None, language=None, retry_pages=None, missing_outputs=False):
         with self.ws.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("""
-                SELECT b.started AS batch_started,k.pending,k.active,k.canceled,k.error,j.status
+                SELECT b.started AS batch_started,k.pending,k.active,k.canceled,k.error,j.status,j.result
                 FROM bulk_jobs k JOIN bulk_batches b ON b.id=k.batch_id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
                 WHERE k.id=?
@@ -247,10 +253,23 @@ class BulkQueue:
                     or not (row["canceled"] or row["error"] or row["status"] in {"failed", "review"}
                             or missing_outputs and row["status"] == "completed")):
                 return False
+            if retry_pages is None and row["status"] == "review":
+                try:
+                    final = (json.loads(row["result"] or "{}").get("final_export") or {})
+                    review = final.get("source_review") or {}
+                    pages = {*review.get("blocking_pages", [])}
+                    for key in ("items", "issues", "checks"):
+                        pages.update(item["page"] for item in review.get(key, [])
+                                     if isinstance(item, dict) and item.get("page"))
+                    retry_pages = sorted(int(page) for page in pages if str(page).isdigit())
+                except (TypeError, ValueError):
+                    retry_pages = []
+            pages_json = json.dumps(sorted({int(page) for page in (retry_pages or [])
+                                            if str(page).isdigit()}))
             db.execute("""
                 UPDATE bulk_jobs SET pending='retry',queued_at=?,canceled=0,error=NULL,finished=NULL,
-                    ocr_engine=COALESCE(?,ocr_engine),ocr_language=COALESCE(?,ocr_language) WHERE id=?
-            """, (now(), engine, language, document_id))
+                    ocr_engine=COALESCE(?,ocr_engine),ocr_language=COALESCE(?,ocr_language),retry_pages=? WHERE id=?
+            """, (now(), engine, language, pages_json, document_id))
         self.kick()
         return True
 
@@ -293,12 +312,12 @@ class BulkQueue:
             except (OSError, ValueError):
                 LOGGER.exception("Could not prepare bulk job %s", document_id)
                 db.execute("ROLLBACK TO prepare_bulk_job")
-                db.execute("UPDATE bulk_jobs SET pending=NULL,error=?,finished=? WHERE id=?",
+                db.execute("UPDATE bulk_jobs SET pending=NULL,error=?,finished=?,retry_pages='[]' WHERE id=?",
                            ("The saved inputs could not be prepared. Retry this folder.", now(), document_id))
                 return ()
             finally:
                 db.execute("RELEASE prepare_bulk_job")
-            db.execute("UPDATE bulk_jobs SET active=1,pending=NULL WHERE id=?", (document_id,))
+            db.execute("UPDATE bulk_jobs SET active=1,pending=NULL,retry_pages='[]' WHERE id=?", (document_id,))
         return document_id, job, entry["phase"], entry["pending"] == "resume", layout_from
 
     def _prepare_job(self, db, entry):
@@ -328,6 +347,17 @@ class BulkQueue:
         job = self.ws._create_job(db, document_id, entry["engine"], entry["language"])
         if job is None:
             raise ValueError("A processing attempt is already active.")
+        if entry["pending"] == "retry" and entry["retry_pages"]:
+            try:
+                retry_pages = sorted({int(page) for page in json.loads(entry["retry_pages"])
+                                      if str(page).isdigit() and int(page) > 0})
+            except (TypeError, ValueError):
+                retry_pages = []
+            if retry_pages:
+                settings_row = db.execute("SELECT settings FROM jobs WHERE id=?", (job,)).fetchone()
+                settings = json.loads(settings_row["settings"])
+                settings["ocr_retry_pages"] = retry_pages
+                db.execute("UPDATE jobs SET settings=? WHERE id=?", (json.dumps(settings), job))
         if entry["pending"] == "layout":
             previous = db.execute("SELECT id,settings FROM jobs WHERE document_id=? AND status='completed' "
                                   "ORDER BY id DESC LIMIT 1", (document_id,)).fetchone()
@@ -342,7 +372,39 @@ class BulkQueue:
             db.execute("UPDATE bulk_jobs SET active=0 WHERE id=?", (document_id,))
 
     def _finished(self, document_id):
-        self._release(document_id)
+        with self.ws.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""
+                SELECT k.active,k.pending,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
+                    j.status,j.result
+                FROM bulk_jobs k JOIN bulk_batches b ON b.id=k.batch_id
+                LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
+                WHERE k.id=?
+            """, (document_id,)).fetchone()
+            queued_recovery = False
+            if row and row["active"] and not row["pending"] and row["status"] == "review" and row["auto_retries"] < 1:
+                try:
+                    final = (json.loads(row["result"] or "{}").get("final_export") or {})
+                    report = final.get("source_validation") or {}
+                    review = final.get("source_review") or {}
+                    recoverable = (report.get("summary") or {}).get("recoverable_errors", 0)
+                    pages = {*review.get("blocking_pages", [])}
+                    for key in ("items", "issues", "checks"):
+                        pages.update(item["page"] for item in review.get(key, [])
+                                     if isinstance(item, dict) and item.get("page") and
+                                     item.get("status", "recoverable_error") in {"recoverable_error", "critical_error"})
+                    pages = sorted({int(page) for page in pages if str(page).isdigit()})
+                except (TypeError, ValueError):
+                    recoverable, pages = 0, []
+                if (recoverable and pages and self.ws.settings.ocr_enabled and
+                        (row["engine"] or "automatic") != "automatic"):
+                    queued_recovery = db.execute("""
+                        UPDATE bulk_jobs SET active=0,pending='retry',queued_at=?,auto_retries=auto_retries+1,
+                            retry_pages=?,ocr_engine='automatic',canceled=0,error=NULL,finished=NULL
+                        WHERE id=? AND active=1 AND pending IS NULL AND auto_retries=0
+                    """, (now(), json.dumps(pages), document_id)).rowcount == 1
+            if not queued_recovery:
+                db.execute("UPDATE bulk_jobs SET active=0 WHERE id=?", (document_id,))
         self.kick()
 
     def kick(self):
@@ -372,9 +434,11 @@ class BulkQueue:
                         json_extract(j.result,'$.total_slides')) AS slides,
                     json_extract(j.result,'$.final_export.warnings') AS warnings,
                     json_extract(j.result,'$.final_export.source_review') AS source_review,
+                    json_extract(j.result,'$.final_export.source_validation') AS source_validation,
                     json_extract(j.result,'$.final_export.review') AS correction_reviews,
                     json_extract(j.result,'$.final_export.source_warnings') AS source_warnings,
                     json_extract(j.result,'$.final_export.applied') AS applied_corrections,
+                    json_extract(j.result,'$.submission_export.status') AS submission_status,
                     json_extract(j.result,'$.final_export.error') AS export_error
                 FROM bulk_jobs k LEFT JOIN documents d ON d.id=k.id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
@@ -389,7 +453,7 @@ class BulkQueue:
                     json_extract(j.result,'$.submission_export.error') AS export_error
                 FROM jobs j JOIN bulk_jobs k ON k.id=j.document_id
                 WHERE k.batch_id=? AND j.status IN ('completed','failed')
-                  AND json_extract(j.result,'$.submission_export.status') IN ('completed','partial')
+                  AND json_extract(j.result,'$.submission_export.status') IN ('completed','completed_with_warnings','partial')
                 ORDER BY j.id DESC
             """, (batch_id,)):
                 if row["status"] == "completed" or row["error"] == row["export_error"]:

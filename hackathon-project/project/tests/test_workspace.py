@@ -241,7 +241,7 @@ def test_ocr_source_review_blocks_ppt_until_approved(workspace, monkeypatch):
     assert xml.status_code == 200 and "_draft" not in xml.headers["Content-Disposition"]
 
     completed = export_deck()
-    assert completed.status_code == 201 and completed.json["status"] == "completed"
+    assert completed.status_code == 201 and completed.json["status"] == "completed_with_warnings"
     assert completed.json["source_review_approved"]
 
 
@@ -350,7 +350,8 @@ def test_upload_review_export_compare_and_sync(workspace):
     })
     assert response.status_code == 201, response.data
     report = response.json
-    assert report["status"] == "completed" and len(report["applied"]) == 1
+    assert report["status"] == "completed_with_warnings" and len(report["applied"]) == 1
+    assert report["source_validation"]["summary"]["warnings"] > 0
     files = report["outputs"]
     folder = Path(report["output_folder"])
     assert folder.parent.name == "report"
@@ -392,7 +393,7 @@ def test_upload_review_export_compare_and_sync(workspace):
     response = client.post(new + "/presentations", data={"mode": "source", "pptx": (repair, "summary.pptx")})
     assert response.status_code == 201, response.data
     result = response.json
-    assert result["mode"] == "source" and result["status"] == "completed" and result["presentation_status"] == "updated"
+    assert result["mode"] == "source" and result["status"] == "completed_with_warnings" and result["presentation_status"] == "updated"
     assert (root / "phase-1" / "input" / "summary.pptx").is_file()
     assert result["output_folder"] != report["output_folder"]
     assert len(result["applied"]) == 1 and result["applied"][0]["source"]["page"] == 1

@@ -9,7 +9,8 @@ const uploadProgress = bulk("#bulk-upload-progress");
 const statusName = {
     checking: "Checking files", ready: "Ready", needs_review: "Needs file review",
     queued: "Queued", processing: "Processing", completed: "Completed", failed: "Failed",
-    partial: "Partially completed", source_review: "Needs source review", canceled: "Canceled"
+    completed_with_warnings: "Completed with warnings", partial: "Partially completed",
+    source_review: "Needs source review", canceled: "Canceled"
 };
 const stageName = {
     pdf_extraction: "Extracting PDF", diagnostics: "Inspecting PDF pages", rendering: "Rendering PDF pages",
@@ -25,7 +26,8 @@ const summaryLabels = {
 };
 const countLabels = {
     total: "Total jobs", queued: "Queued", processing: "Processing", completed: "Completed",
-    failed: "Failed", partial: "Partial", source_review: "Source review", canceled: "Canceled"
+    completed_with_warnings: "Completed with warnings", failed: "Failed", partial: "Partial",
+    source_review: "Source review", canceled: "Canceled"
 };
 const stamp = new Intl.DateTimeFormat(undefined, {dateStyle: "medium", timeStyle: "short"});
 const percent = new Intl.NumberFormat(undefined, {style: "percent", maximumFractionDigits: 1});
@@ -152,14 +154,23 @@ function fileList(files, kind) {
 }
 
 function liveProgress(job) {
-    if (job.status !== "processing") return "—";
+    if (job.status === "queued") return job.pending === "retry" ?
+        "Retry queued · reprocessing affected pages from the saved pair" : "Queued · waiting for a worker";
+    if (job.status === "source_review") return "Source review required · processing paused";
+    if (job.status === "completed") return "Completed · final ZIP is ready";
+    if (job.status === "completed_with_warnings") return "Completed with warnings · final ZIP is ready";
+    if (job.status === "failed") return "Failed · retry uses the saved PDF and PowerPoint";
+    if (job.status === "partial") return "Partial output · retry uses the saved PDF and PowerPoint";
+    if (job.status === "canceled") return "Canceled";
+    if (job.status !== "processing") return job.status === "ready" ? "Ready to start" : "Waiting for file review";
     const label = stageName[job.stage] || "Starting the saved pair";
     const slides = job.slide_count > 0 && job.slide >= 0;
-    const pages = ["ocr", "ocr_attempt", "extracted"].includes(job.stage) && job.page_count > 0;
+    const pages = job.page_count > 0;
     const total = slides ? job.slide_count : job.page_count;
     const done = slides ? job.slide : job.pages;
     const unit = slides ? "slides" : "PDF pages";
-    return `${label}${slides || pages ? `<small>${done} / ${total} ${unit}</small>
+    const progressText = slides || pages ? `${done} / ${total} ${unit} · ${Math.round(done / total * 100)}%` : "";
+    return `${label}${slides || pages ? `<small>${progressText}</small>
         <progress aria-label="${label}" value="${done}" max="${total}"></progress>` :
         `<progress aria-label="${label}"></progress>`}`;
 }
@@ -168,8 +179,17 @@ function jobRow(job) {
     const issues = [...job.issues, ...job.files.filter(file => file.kind === "unexpected")
         .map(file => file.name + " — " + file.error)];
     const sourceReview = job.source_review;
-    const sourceReviewItems = [...(sourceReview?.items || []), ...(sourceReview?.issues || [])];
+    const sourceReviewItems = sourceReview?.checks?.length ? sourceReview.checks :
+        [...(sourceReview?.items || []), ...(sourceReview?.issues || [])];
+    const validation = job.source_validation;
+    const validationChecks = validation?.checks || [];
     const sourceWarnings = job.source_warnings || [];
+    const tokenEvidence = evidence => {
+        const missing = (evidence?.missing_source_tokens || []).slice(0, 10);
+        const added = (evidence?.added_extracted_tokens || []).slice(0, 10);
+        return [missing.length ? `PDF text not represented: ${missing.join(", ")}` : "",
+            added.length ? `Extra extracted text: ${added.join(", ")}` : ""].filter(Boolean).join(". ");
+    };
     const reviewLabel = item => ({
         source_extraction_requires_review: "Source extraction needs review",
         unmatched_native_pdf_number: "A number in the PDF text layer was not matched",
@@ -178,23 +198,56 @@ function jobRow(job) {
         content_changed: "XML text differs from extracted source text",
         numerical_discrepancy: "Numbers differ between XML and extracted text",
         reordered_content: "XML content order differs from extracted source order"
-    })[item.kind] || String(item.kind || "Source evidence needs review").replaceAll("_", " ");
+    })[item.kind || item.category] || String(item.category || item.kind || "Source evidence needs review").replaceAll("_", " ");
     const reviewDetails = sourceReviewItems.map(item => {
         const page = item.page ? `Page ${item.page}: ` : "";
         const reason = (item.reasons || []).join(" ") || item.reason || "";
         const node = item.node ? ` (${item.node})` : "";
+        const status = item.status ? ` [${String(item.status).replaceAll("_", " ")}]` : "";
         const values = valueMap => Object.entries(valueMap || {}).map(([value, count]) =>
             `${value}${count > 1 ? ` × ${count}` : ""}`).join(", ");
         const evidence = item.values ? ` PDF values not matched: ${values(item.values)}.` :
             item.missing || item.added ? ` Missing: ${values(item.missing)}. Added: ${values(item.added)}.` : "";
-        return `<li>${escapeText(page + reviewLabel(item) + node + (reason ? ` — ${reason}` : "") + evidence)}</li>`;
+        const nativeText = tokenEvidence(item.evidence?.native_text_check || item.evidence);
+        const support = [item.evidence?.review_reasons?.join(" ") ||
+            (item.evidence?.health ? `Page health: ${item.evidence.health}.` : ""), nativeText]
+            .filter(Boolean).join(" ");
+        return `<li>${escapeText(page + reviewLabel(item) + status + node +
+            (reason ? ` — ${reason}` : "") + evidence + (support ? ` ${support}` : ""))}</li>`;
     }).join("");
     const blockedPages = sourceReview?.blocking_pages || [];
+    const sourceSummary = sourceReview?.summary || {};
     const sourceReviewMarkup = job.status === "source_review" ?
-        `<details class="bulk-review-details"><summary>Why export is blocked (${sourceReviewItems.length} source checks)</summary>
+        `<details class="bulk-review-details"><summary>Why export is blocked (${sourceReviewItems.length} source checks · ${sourceSummary.recoverable_errors || 0} recoverable · ${sourceSummary.critical_errors || 0} critical)</summary>
             ${blockedPages.length ? `<p>Reprocess pages ${escapeText(blockedPages.join(", "))} to recover missing or inconsistent content.</p>` : ""}
             ${reviewDetails ? `<ul>${reviewDetails}</ul>` : "<p>Open View results for the source review report.</p>"}
         </details>` : "";
+    const validationMarkup = validation ? (() => {
+        const summary = validation.summary || {};
+        const recovery = validation.automatic_recovery || {};
+        const recoveryCount = (recovery.targeted_retry_pages || []).length +
+            (recovery.ocr_fallback_pages || []).length +
+            (recovery.verified_equations || 0) + (recovery.powerpoint_corrections_applied || 0);
+        const checks = validationChecks.map(check => {
+            const evidence = Array.isArray(check.evidence) ? check.evidence : [];
+            const evidenceText = evidence.slice(0, 3).map(item => {
+                if (typeof item === "string") return item;
+                const mismatch = tokenEvidence(item);
+                if (mismatch) return `${item?.page ? `Page ${item.page}: ` : ""}${mismatch}`;
+                if (item?.kind || item?.category) return item.reason || item.kind || item.category;
+                if (item?.page) return `Page ${item.page}${item.review_reasons?.length ? `: ${item.review_reasons.join(" ")}` : ""}`;
+                if (item?.valid_bounding_boxes !== undefined) return `${item.valid_bounding_boxes} boxes checked`;
+                return item?.scope || item?.basis || "";
+            }).filter(Boolean).join("; ");
+            const checked = check.checked ?? 0, expected = check.expected ?? 0;
+            return `<li>${escapeText(String(check.category || "Validation check").replaceAll("_", " "))}: ${escapeText(String(check.status || "unknown").replaceAll("_", " "))} (${checked}/${expected})${evidenceText ? ` · ${escapeText(evidenceText)}` : ""}</li>`;
+        }).join("");
+        const failed = (summary.recoverable_errors || 0) + (summary.critical_errors || 0);
+        return `<small>${summary.total || validationChecks.length} validation checks: ${summary.passed || 0} passed, ${summary.warnings || 0} warnings, ${failed} failed, ${summary.not_executed || 0} not run.</small>
+            <details class="bulk-review-details"><summary>Validation evidence${recoveryCount ? ` · ${recoveryCount} automatic recoveries or corrections` : ""}</summary>
+            <p>${escapeText(validation.accuracy_claim || "Accuracy has not been measured against an independent labelled reference.")}</p>
+            ${checks ? `<ul>${checks}</ul>` : "<p>No validation results were saved.</p>"}</details>`;
+    })() : "";
     const sourceWarningDetails = sourceWarnings.map(item => {
         const page = item.page ? `Page ${item.page}: ` : "";
         const reason = (item.reasons || []).join(" ") || item.reason || "";
@@ -213,6 +266,7 @@ function jobRow(job) {
         <td><span class="history-status ${job.status}">${statusName[job.status]}</span>
             ${statusError ? `<small class="bulk-error">${escapeText(statusError)}</small>` : ""}
             ${sourceReviewMarkup}
+            ${validationMarkup}
             ${sourceWarningsMarkup}
             ${job.correction_review_count ? `<small>${job.correction_review_count} PowerPoint correction${job.correction_review_count === 1 ? "" : "s"} need review</small>` : ""}
             ${job.visual_check_count ? `<small>${job.visual_check_count} saved change${job.visual_check_count === 1 ? "" : "s"} need a visual check</small>` : ""}</td>
@@ -221,7 +275,8 @@ function jobRow(job) {
         ${job.view ? `<a id="view-${job.id}" href="${job.view}" target="_blank" rel="noopener">View results</a>` : ""}
         ${Object.entries(job.downloads).map(([kind, url]) =>
             `<a id="${kind}-${job.id}" href="${url}" aria-label="Download ${kind.toUpperCase()} for ${escapeText(job.folder)}">${kind.toUpperCase()}</a>`).join("")}
-        ${job.can_retry ? `<button id="retry-${job.id}" class="bulk-text-button" data-action="retry" data-job="${job.id}">${job.status === "canceled" ? "Requeue" : "Retry"}</button>` : ""}
+        ${job.can_retry ? `<label class="bulk-retry">Retry OCR with <select aria-label="OCR engine for retry" data-retry-engine="${job.id}"><option value="automatic">Automatic fallback</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr-vl">PaddleOCR-VL</option><option value="paddleocr">PaddleOCR</option></select></label>
+            <button id="retry-${job.id}" class="bulk-text-button" data-action="retry" data-job="${job.id}">${job.status === "canceled" ? "Requeue" : "Retry"}</button>` : ""}
         ${job.status === "queued" ? `<button id="cancel-${job.id}" class="bulk-text-button" data-action="cancel" data-job="${job.id}">Cancel</button>` : ""}
         </div></td></tr>`;
 }
@@ -247,7 +302,7 @@ function render(batch) {
     bulk("#bulk-quality").hidden = !started;
     if (started) {
         countDisplay.innerHTML = statCards(countLabels, counts);
-        const finished = counts.completed + counts.failed + counts.partial;
+        const finished = counts.completed + counts.completed_with_warnings + counts.failed + counts.partial;
         bulk("#bulk-failure-rate").textContent = finished ? percent.format(counts.failed / finished) : "—";
         bulk("#bulk-failure-detail").textContent = finished
             ? `${counts.failed} of ${finished} finished ${finished === 1 ? "job" : "jobs"} failed`
@@ -339,7 +394,11 @@ async function action(path, button) {
     if (button.disabled) return;
     button.disabled = true;
     try {
-        const result = await api(`${endpoint}/${current}/${path}`, {method: "POST"});
+        const retryJob = button.dataset.action === "retry" ? button.dataset.job : null;
+        const engine = retryJob ? bulk(`[data-retry-engine="${retryJob}"]`)?.value : null;
+        const options = retryJob ? {method: "POST", headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ocr_engine: engine})} : {method: "POST"};
+        const result = await api(`${endpoint}/${current}/${path}`, options);
         message(path.endsWith("cancel") ? `${result.canceled} pending job${result.canceled === 1 ? "" : "s"} canceled.` : "");
     } catch (error) {
         message(error.message, true);

@@ -16,6 +16,7 @@ class Settings:
     ocr_enabled: bool = True
     ocr_backend: str = "automatic"         # automatic | glm-ocr | paddleocr-vl | paddleocr | tesseract
     ocr_language: str = ""                 # document OCR preference: auto, en, ar, or ar-en
+    ocr_retry_pages: tuple[int, ...] = ()    # internal: target a bounded retry at source-review pages
     ocr_automatic_primary: str = "glm-ocr"
     ocr_automatic_secondary: str = "paddleocr-vl"
     ocr_automatic_tertiary: str = "paddleocr"  # empty disables the third attempt

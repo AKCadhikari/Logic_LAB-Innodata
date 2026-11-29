@@ -281,7 +281,7 @@ function setActive(button, active) {
 
 function hasSavedPdfXml(exportInfo) {
     const xml = exportInfo?.outputs?.xml;
-    return ["xml_only", "completed"].includes(exportInfo?.status) && xml?.valid && !xml.draft;
+    return ["xml_only", "completed", "completed_with_warnings"].includes(exportInfo?.status) && xml?.valid && !xml.draft;
 }
 
 async function savedPdfXmlReport(data, base) {
@@ -852,7 +852,8 @@ async function reviewPanel() {
         data.warnings.map(warning => '<div class="notice">' + esc(warning) + '</div>').join("") + history;
     const review = job.status === "review" ? job.final_export?.source_review : null;
     const blocking = review?.blocking_pages?.length || review?.issues?.length;
-    const affected = review ? [...new Set([...review.blocking_pages, ...[...review.items, ...review.issues].map(row => row.page)].filter(Boolean))] : [];
+    const reviewItems = review?.checks?.length ? review.checks : [...(review?.items || []), ...(review?.issues || [])];
+    const affected = review ? [...new Set([...(review.blocking_pages || []), ...reviewItems.map(row => row.page)].filter(Boolean))] : [];
     const reviewNotice = !review ? "" : '<div class="card"><strong>Source review required</strong><p>' +
         (blocking ? "Recover missing or inconsistent content by reprocessing the saved files." :
             "Check the affected pages against the original PDF. Submit review to resume the same job.") + '</p>' +
@@ -860,8 +861,11 @@ async function reviewPanel() {
             '<select id="retry-engine"><option value="automatic">Automatic</option><option value="glm-ocr">GLM-OCR</option>' +
             '<option value="paddleocr">PaddleOCR</option></select>' : '') +
         affected.map(number => '<button type="button" class="btn" data-review-page="' + number + '">Page ' + number + '</button>').join(" ") +
-        [...review.items, ...review.issues].slice(0, 12).map(row => '<div>' +
-            esc(row.reasons?.join(" ") || row.reason || row.kind?.replaceAll("_", " ") || "Check source content") +
+        reviewItems.slice(0, 20).map(row => '<div>' +
+            (row.page ? 'Page ' + esc(row.page) + ' · ' : '') +
+            (row.status ? '[' + esc(row.status.replaceAll("_", " ")) + '] ' : '') +
+            esc(row.reasons?.join(" ") || row.reason || row.kind?.replaceAll("_", " ") ||
+                row.category?.replaceAll("_", " ") || "Check source content") +
             '</div>').join("") + '</div>';
     const warnings = job.final_export?.source_warnings || [];
     const warningList = warnings.length ? '<details class="advanced-details"><summary>Source warnings (' + warnings.length +
@@ -916,6 +920,7 @@ function exportCard(report, links) {
         completed: report.content_validation?.status === "validation_partial" ||
             report.content_validation?.presentation?.status === "manual_review_required" ?
             "XML and PowerPoint generated · content review required" : "XML and PowerPoint generated",
+        completed_with_warnings: "XML and PowerPoint generated · warnings need attention",
         manual_review_required: "Draft XML · manual review required",
         partial: report.outputs.pptx ? "XML and PowerPoint available · ZIP failed" : "XML available · PowerPoint failed",
         failed: "Export failed",
@@ -930,7 +935,7 @@ function exportCard(report, links) {
                 ' · ' + file.size_bytes.toLocaleString() + ' bytes</div>' +
                 '<a class="workspace-link" href="' + links[kind] + '">Download ' + label + '</a>';
         }).join("") +
-        (report.status === "completed" && links.zip ? '<div><a class="workspace-link" href="' +
+        (["completed", "completed_with_warnings"].includes(report.status) && links.zip ? '<div><a class="workspace-link" href="' +
             links.zip + '">Download both as ZIP</a></div>' : '') +
         (report.error ? '<div class="notice">' + esc(report.error) + '</div>' : '') + '</article>';
 }
@@ -983,7 +988,7 @@ function changesPanel(data) {
         }
         history.innerHTML = (reports.length ? '<div class="sec">Export history</div>' : '') + reports.map(report => report.mode === "unified" ?
             '<div class="card">' + esc(new Date(report.created).toLocaleString()) + ' · ' + esc(report.status) +
-                (report.status === "completed" && report.archive?.valid ? '<div><a class="workspace-link" href="' +
+                (["completed", "completed_with_warnings"].includes(report.status) && report.archive?.valid ? '<div><a class="workspace-link" href="' +
                     presentationLinks(url, report.id).zip + '">Download archived final ZIP</a></div>' : '') + '</div>' : report.outputs ?
             exportCard(report, presentationLinks(url, report.id)) :
             '<div class="card"><a class="workspace-link" href="' + presentationLinks(url, report.id).pptx + '">' +
@@ -1033,12 +1038,12 @@ function changesPanel(data) {
             if (S.data !== data || S.stab !== "deck") return;
             $("#comparison-results").innerHTML = analysisStatus(report.analysis) +
                 exportCard(report, presentationLinks(url, report.id)) +
-                (report.status === "completed" ? '<p>' + report.applied.length + ' edits · ' +
+                (["completed", "completed_with_warnings"].includes(report.status) ? '<p>' + report.applied.length + ' edits · ' +
                     report.review.length + ' changes for review</p>' : '') +
                 report.applied.map(edit => '<div class="card"><b>Slide ' + edit.slide + '</b> · ' + esc(edit.shape) +
                     (edit.source ? '<div>PDF page ' + edit.source.page + ' · ' + esc(edit.source.xml_node) + '</div>' : '') +
                     '<div>' + esc(edit.old) + '</div><div>' + esc(edit.new) + '</div></div>').join("") +
-                (report.status === "completed" ? changeList(report.review) : '');
+                (["completed", "completed_with_warnings"].includes(report.status) ? changeList(report.review) : '');
             await renderExports(report.id);
         } catch (error) { showError(error); }
         finally {

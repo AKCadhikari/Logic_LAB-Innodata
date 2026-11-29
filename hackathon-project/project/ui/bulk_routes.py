@@ -113,11 +113,20 @@ def retry(batch_id, job_id):
     worker = workspace().bulk
     if not worker.owns_job(batch_id, job_id, browser_owner()):
         return fail("Folder not found.", 404)
-    if worker.retry(job_id):
+    body = request.get_json(silent=True) if request.is_json else {}
+    if body is None:
+        body = {}
+    if not isinstance(body, dict):
+        return fail("Send retry OCR options as an object.", 400)
+    try:
+        engine, language = requested_ocr(body.get("ocr_engine"), body.get("ocr_language"))
+    except ValueError as error:
+        return fail(str(error), 400)
+    if worker.retry(job_id, engine=engine, language=language):
         return jsonify(queued=True), 202
     public, _ = batch_view(batch_id, browser_owner())
     repair_missing = any(job["id"] == job_id and job["can_retry"] for job in public["jobs"])
-    if not repair_missing or not worker.retry(job_id, missing_outputs=True):
+    if not repair_missing or not worker.retry(job_id, engine=engine, language=language, missing_outputs=True):
         return fail("This job cannot be retried in its current state.", 409)
     return jsonify(queued=True), 202
 
@@ -163,7 +172,7 @@ def job_status(batch, row, issues, pending, outputs):
     if row["attempt_status"] == "review" and not row["error"]:
         return "source_review"
     if not row["error"] and row["attempt_status"] == "completed" and len(outputs) == 2:
-        return "completed"
+        return "completed_with_warnings" if row["warnings"] or row["submission_status"] == "completed_with_warnings" else "completed"
     return "partial" if outputs else "failed"
 
 
@@ -209,6 +218,7 @@ def batch_view(batch_id, owner):
         base = f"/api/bulk/batches/{batch_id}/jobs/{key}"
         error = row["error"] or row["export_error"]
         source_review = json.loads(row["source_review"]) if row["source_review"] else None
+        source_validation = json.loads(row["source_validation"]) if row["source_validation"] else None
         correction_reviews = json_array(row["correction_reviews"])
         source_warnings = json_array(row["source_warnings"])
         applied_corrections = json_array(row["applied_corrections"])
@@ -232,11 +242,13 @@ def batch_view(batch_id, owner):
                      "pdf": [file["name"] for file in groups["pdf"]],
                      "pptx": [file["name"] for file in groups["pptx"]],
                      "stage": row["stage"] if row["attempt_status"] != "queued" else None,
+                     "pending": row["pending"],
                      "pages": row["done"], "page_count": row["total"],
                      "slide": row["slide"], "slide_count": row["slides"],
                      "started": row["started"], "finished": row["finished"] or row["attempt_finished"],
                      "error": error, "warnings": row["warnings"] or 0,
                      "source_review": source_review,
+                     "source_validation": source_validation,
                      "source_warnings": source_warnings,
                      "correction_review_count": len(correction_reviews), "visual_check_count": visual_checks,
                      "view": f"/?job={key}" if row["bulk_path"] else None,
@@ -244,7 +256,7 @@ def batch_view(batch_id, owner):
                      "can_retry": status in {"failed", "source_review", "canceled", "partial"}})
         if outputs:
             artifacts[key] = outputs
-    count_keys = ("queued", "processing", "completed", "failed", "partial", "canceled", "source_review")
+    count_keys = ("queued", "processing", "completed", "completed_with_warnings", "failed", "partial", "canceled", "source_review")
     summary_keys = ("folders", "pdf", "pptx", "complete_pairs", "missing_pdf", "missing_pptx", "invalid", "review", "pending")
     public = {**batch, "summary": {key: summary[key] for key in summary_keys},
               "counts": {"total": len(rows), **{key: counts[key] for key in count_keys}},

@@ -121,8 +121,10 @@ def test_folder_upload_pairing_and_ownership(workspace):
     assert app.test_client().get(BASE).json["batches"] == []
     assert client.post(url + "/start").status_code == 202
     result = wait_batch(client, url)
-    assert result["counts"]["completed"] == 2
+    assert result["counts"]["completed_with_warnings"] == 2
     assert result["counts"]["total"] == 11
+    assert all(job["source_validation"]["summary"]["total"] > 0 for job in result["jobs"][:2])
+    assert all(job["source_validation"]["summary"]["warnings"] > 0 for job in result["jobs"][:2])
     assert client.get("/api/history").json["pdfs"] == []
 
 
@@ -179,7 +181,8 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
         proceed.set()
     result = wait_batch(client, url)
     first, failed, partial, following, canceled = result["jobs"]
-    assert [job["status"] for job in result["jobs"]] == ["completed", "failed", "partial", "completed", "canceled"]
+    assert [job["status"] for job in result["jobs"]] == ["completed_with_warnings", "failed", "partial",
+                                                          "completed_with_warnings", "canceled"]
     assert [job["id"] for job in result["jobs"][:-1]] == calls
     assert "encrypted" in failed["error"] and "PowerPoint" in partial["error"]
     assert set(partial["downloads"]) == {"xml"}
@@ -210,7 +213,7 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     assert client.post(f"{url}/jobs/{partial['id']}/retry").status_code == 202
     recovered = wait_batch(client, url)
     assert recovered["jobs"][1]["status"] == "failed"
-    assert recovered["jobs"][2]["status"] == "completed" and len(recovered["jobs"][2]["downloads"]) == 2
+    assert recovered["jobs"][2]["status"] == "completed_with_warnings" and len(recovered["jobs"][2]["downloads"]) == 2
     assert len(list((ws.phase_output_dir("2") / "bulk" / result["id"] / partial["folder"]).iterdir())) == 2
     assert client.post(f"{url}/jobs/{first['id']}/retry").status_code == 409
     ws.worker.shutdown()
@@ -256,7 +259,7 @@ def test_pending_upload_and_cancel_claimed_but_not_running(workspace):
     ws.worker.submit(lambda: None).result(timeout=10)
     assert client.post(f"{url}/jobs/{canceled['id']}/retry").status_code == 202
     result = wait_batch(client, url)
-    assert result["counts"]["completed"] == 1
+    assert result["counts"]["completed_with_warnings"] == 1
     assert (ws.phase_output_dir("1") / "bulk" / result["id"] / canceled["folder"]).is_dir()
 
 
@@ -288,6 +291,9 @@ def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(wo
         job, = waiting["jobs"]
         assert job["status"] == "source_review" and not job["downloads"]
         assert job["source_review"]["items"] == [{"page": 1, "kind": "source_numeric_disagreement"}]
+        assert job["source_review"]["checks"]
+        assert job["source_review"]["summary"]["total"] == len(job["source_review"]["checks"])
+        assert job["source_validation"]["status"] == "needs_source_review"
         assert client.get(url + "/download").status_code == 409
 
     response = client.patch(f"/api/documents/{job['id']}/metadata",
@@ -295,7 +301,7 @@ def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(wo
     assert response.status_code == 200, response.data
     finished = wait_batch(client, url)
     job, = finished["jobs"]
-    assert job["status"] == "completed"
+    assert job["status"] == "completed_with_warnings"
     xml = client.get(job["downloads"]["xml"])
     assert xml.mimetype == "application/zip"
     assert validate_archive(BytesIO(xml.data), "illustrated.xml")["valid"]
@@ -306,8 +312,76 @@ def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(wo
         for asset in assets:
             assert archive.read(f"PL202611161/{asset}").startswith(b"\x89PNG\r\n\x1a\n")
     assert client.post(f"/api/documents/{job['id']}/layout").status_code == 202
-    assert wait_batch(client, url)["jobs"][0]["status"] == "completed"
+    assert wait_batch(client, url)["jobs"][0]["status"] == "completed_with_warnings"
     assert len(client.get(f"/api/documents/{job['id']}").json["jobs"]) == 2
+
+
+def test_retry_reuses_saved_pair_and_targets_source_review_pages(workspace, monkeypatch):
+    from reporting import exports
+
+    client, _ = workspace
+    pdf, deck = documents()
+    compare = exports.compare_content
+
+    def flag(data, ir, locations, **options):
+        result = compare(data, ir, locations, **options)
+        result["source_review"].append({"page": 1, "kind": "source_numeric_disagreement"})
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(exports, "compare_content", flag)
+        url, _ = stage(client, [("Saved pair", [("saved.pdf", pdf), ("saved.pptx", deck)])])
+        assert client.post(url + "/start").status_code == 202
+        waiting = wait_batch(client, url)
+        job, = waiting["jobs"]
+        assert job["status"] == "source_review"
+
+    ws = app.extensions["workspace"]
+    submitted = []
+    monkeypatch.setattr(ws, "_submit", lambda document_id, job_id, *args, **kwargs:
+                        submitted.append((document_id, job_id)) or True)
+    response = client.post(f"{url}/jobs/{job['id']}/retry", json={"ocr_engine": "automatic"})
+    assert response.status_code == 202, response.data
+    assert submitted and submitted[0][0] == job["id"]
+    assert ws.source(job["id"]).is_file() and ws.paired_source(job["id"]).is_file()
+    with ws.db() as db:
+        settings = json.loads(db.execute("SELECT settings FROM jobs WHERE document_id=? ORDER BY id DESC LIMIT 1",
+                                         (job["id"],)).fetchone()["settings"])
+    assert settings["ocr_backend"] == "automatic"
+    assert settings["ocr_retry_pages"] == [1]
+
+
+def test_automatic_recovery_uses_one_bounded_targeted_retry(workspace, monkeypatch):
+    client, _ = workspace
+    pdf, deck = documents()
+    url, batch = stage(client, [("Bounded recovery", [("source.pdf", pdf), ("source.pptx", deck)])])
+    ws = app.extensions["workspace"]
+    job_id = batch["jobs"][0]["id"]
+    with ws.db() as db:
+        batch_row = db.execute("SELECT owner,phase FROM bulk_batches WHERE id=?", (batch["id"],)).fetchone()
+        db.execute("UPDATE bulk_batches SET started=? WHERE id=?", ("2026-11-29T00:00:00+00:00", batch["id"]))
+        db.execute("INSERT INTO documents(id,filename,created,owner,phase,source_pptx,bulk_path) VALUES (?,?,?,?,?,?,?)",
+                   (job_id, "source.pdf", "2026-11-29T00:00:00+00:00", batch_row["owner"], batch_row["phase"],
+                    "source.pptx", f"bulk/{batch['id']}/Bounded recovery"))
+        settings = ws.settings.to_dict()
+        settings["ocr_backend"] = "paddleocr"
+        result = {"final_export": {"source_review": {"blocking_pages": [3], "items": [
+                       {"page": 3, "kind": "source_extraction_requires_review"}]},
+                   "source_validation": {"summary": {"recoverable_errors": 1}}}}
+        db.execute("INSERT INTO jobs(document_id,status,created,settings,result) VALUES (?,?,?,?,?)",
+                   (job_id, "review", "2026-11-29T00:00:00+00:00", json.dumps(settings), json.dumps(result)))
+        db.execute("UPDATE bulk_jobs SET active=1 WHERE id=?", (job_id,))
+
+    monkeypatch.setattr(ws.settings, "ocr_enabled", True)
+    monkeypatch.setattr(ws.bulk, "kick", lambda: None)
+    ws.bulk._finished(job_id)
+    ws.bulk._finished(job_id)
+    with ws.db() as db:
+        row = db.execute("SELECT pending,active,auto_retries,retry_pages,ocr_engine FROM bulk_jobs WHERE id=?",
+                         (job_id,)).fetchone()
+    assert row["pending"] == "retry" and row["active"] == 0
+    assert row["auto_retries"] == 1 and json.loads(row["retry_pages"]) == [3]
+    assert row["ocr_engine"] == "automatic"
 
 
 def test_restart_recovers_pending_jobs_and_reports_interrupted_attempt(workspace, monkeypatch):
@@ -326,7 +400,7 @@ def test_restart_recovers_pending_jobs_and_reports_interrupted_attempt(workspace
     restart(process_pool=True)
     result = wait_batch(client, url)
     assert [job["id"] for job in result["jobs"]] == [interrupted, waiting]
-    assert [job["status"] for job in result["jobs"]] == ["failed", "completed"]
+    assert [job["status"] for job in result["jobs"]] == ["failed", "completed_with_warnings"]
     assert "interrupted" in result["jobs"][0]["error"]
     assert client.post(f"{url}/jobs/{interrupted}/retry").status_code == 202
-    assert wait_batch(client, url)["counts"]["completed"] == 2
+    assert wait_batch(client, url)["counts"]["completed_with_warnings"] == 2

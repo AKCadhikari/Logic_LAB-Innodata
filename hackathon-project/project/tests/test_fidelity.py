@@ -50,7 +50,7 @@ def test_export_validates_assets_and_preformatted_pseudocode_after_extracting_zi
     report = publish_document(folder, "paper", doc, settings,
                               {"ok": True, "source_review_approved": True}, {"document_id": "paper"},
                               lambda out: synchronize(pptx, out, []))
-    assert report["status"] == "completed"
+    assert report["status"] == "completed_with_warnings"
     archive = folder / "paper.zip"
     verified = validate_archive(archive, "paper.xml", "paper_updated.pptx")
     assert verified["assets"]["resolved_references"] == verified["assets"]["total_references"] == 1
@@ -91,7 +91,7 @@ def test_ocr_source_review_keeps_xml_draft_until_approved(tmp_path):
         {"ok": True, "source_review_approved": True}, {"document_id": doc.doc_id},
         lambda output: synchronize(source_deck, output, []),
     )
-    assert approved["status"] == "completed" and approved["outputs"]["pptx"]["valid"]
+    assert approved["status"] == "completed_with_warnings" and approved["outputs"]["pptx"]["valid"]
     assert not approved["outputs"]["xml"].get("draft")
     assert approved["content_validation"]["source_review_approved"]
 

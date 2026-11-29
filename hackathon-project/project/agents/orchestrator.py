@@ -149,6 +149,14 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
         except Exception as e:
             diags.append({"page": i + 1, "health": "error", "decision": "native", "reasons": [str(e)], "native_chars": 0, "width": 595, "height": 842})
             audit.event("analysis", "page_error", doc=doc_id, page=i + 1, error=str(e))
+    retry_pages = {int(number) for number in settings.ocr_retry_pages if str(number).isdigit()}
+    for diagnostic in diags:
+        if diagnostic["page"] not in retry_pages:
+            continue
+        diagnostic["source_recovery"] = {"targeted": True, "attempt": "automatic_ocr_fallback",
+                                         "reason": "A prior source validation check identified this page."}
+        diagnostic["decision"] = "compare" if diagnostic.get("native_chars", 0) >= settings.ocr_min_chars else "ocr"
+        diagnostic.setdefault("reasons", []).append("Targeted OCR recovery was requested by source validation.")
     counts["required"] = sum(bool(d.get("ocr_required")) for d in diags)
     usable = " ".join(doc[i].get_text()[:3000] for i in range(n) if diags[i]["health"] in ("healthy", "suspicious"))[:24000]
     lang = detect_lang(usable)

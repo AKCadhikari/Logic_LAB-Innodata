@@ -1,0 +1,4211 @@
+{
+  "page_count": 7,
+  "page_types": {
+    "digital": 7
+  },
+  "language": {
+    "language": "mul",
+    "script": "arab",
+    "scripts": {
+      "latin": 3551,
+      "arab": 10726
+    },
+    "direction": "mixed",
+    "base_direction": "ltr",
+    "confidence": 0.78,
+    "method": "page-and-block-evidence",
+    "review_required": false,
+    "languages": [
+      "ar",
+      "en"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 1273
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      },
+      "diagnostics": {
+        "page": 1,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 3326,
+        "text_density": 66.39,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.3545,
+        "mojibake": 0,
+        "wordlike": 0.992,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 1300
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 35% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree on numeric values. Review the source before relying on either.",
+          "OCR requires manual review. The source page and any native text were retained."
+        ],
+        "native_language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 1300
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "native_unmapped_characters": 1179,
+        "native_decoding_risk": false,
+        "lang_hint": "en",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "en",
+        "ocr": {
+          "engine": "glm-ocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 71.12,
+              "input_language": "en",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "3e467e9d1e7f488c9305399252d413db"
+              ],
+              "inference_ms": 68984.0,
+              "document_inference_attempted": true
+            }
+          ],
+          "confidence": null,
+          "requires_review": true,
+          "model": "glm-ocr:q8_0",
+          "language": {
+            "language": "en",
+            "script": "latin",
+            "scripts": {
+              "latin": 1206
+            },
+            "direction": "ltr",
+            "base_direction": "ltr",
+            "confidence": 0.92,
+            "method": "local-stopwords",
+            "review_required": false
+          },
+          "selected_engine": "automatic",
+          "fallback_reason": null
+        },
+        "compare_similarity": 0.996,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 12,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "ltr",
+        "review_reasons": [
+          "OCR needs a visual check against the PDF.",
+          "At least one source block contains replacement or XML-incompatible characters."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 15,
+          "detections": [
+            {
+              "id": "p1-r1",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9578806161880493,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.917640222370295,
+                298.5115303993225,
+                541.6362665503065,
+                451.22157406806946
+              ],
+              "bbox": [
+                42.917640686035156,
+                298.51153564453125,
+                541.6362915039062,
+                451.2215881347656
+              ]
+            },
+            {
+              "id": "p1-r2",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9370748400688171,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.010795635413075,
+                583.51389503479,
+                542.5448667410329,
+                695.3944153785706
+              ],
+              "bbox": [
+                42.01079559326172,
+                583.513916015625,
+                542.5448608398438,
+                695.3944091796875
+              ]
+            },
+            {
+              "id": "p1-r3",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8942209482192993,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                101.3382147688892,
+                115.37952807545662,
+                477.68689445369154,
+                159.64789733290672
+              ],
+              "bbox": [
+                101.33821105957031,
+                115.37953186035156,
+                477.6868896484375,
+                159.6479034423828
+              ]
+            },
+            {
+              "id": "p1-r4",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8768275380134583,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                46.85866972359505,
+                465.185133934021,
+                536.5759142459427,
+                498.18617057800293
+              ],
+              "bbox": [
+                46.85866928100586,
+                465.18511962890625,
+                536.575927734375,
+                498.1861572265625
+              ]
+            },
+            {
+              "id": "p1-r5",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8256445527076721,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                69.17083866688428,
+                531.0228946208954,
+                516.3456405723952,
+                554.3269784450531
+              ],
+              "bbox": [
+                69.17083740234375,
+                531.0228881835938,
+                516.3456420898438,
+                554.3269653320312
+              ]
+            },
+            {
+              "id": "p1-r6",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8049703240394592,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                120.8223693805505,
+                201.06148570775986,
+                465.8326063630331,
+                216.22424149513245
+              ],
+              "bbox": [
+                120.82237243652344,
+                201.06149291992188,
+                465.8326110839844,
+                216.2242431640625
+              ]
+            },
+            {
+              "id": "p1-r7",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.777108371257782,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                247.2133132765965,
+                172.58386355638504,
+                339.3050137936081,
+                187.49485570192337
+              ],
+              "bbox": [
+                247.21331787109375,
+                172.5838623046875,
+                339.3050231933594,
+                187.49485778808594
+              ]
+            },
+            {
+              "id": "p1-r8",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7649873495101929,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                193.49863463343837,
+                229.16476219892502,
+                391.05080788965387,
+                244.31469517946243
+              ],
+              "bbox": [
+                193.49864196777344,
+                229.16476440429688,
+                391.0508117675781,
+                244.314697265625
+              ]
+            },
+            {
+              "id": "p1-r9",
+              "page": 1,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.6043174862861633,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.31653573895028,
+                69.67401325702667,
+                427.6166235149236,
+                84.52559641003609
+              ],
+              "bbox": [
+                158.3165283203125,
+                69.67401123046875,
+                427.61663818359375,
+                84.52559661865234
+              ]
+            },
+            {
+              "id": "p1-r10",
+              "page": 1,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5825880765914917,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.614178188598,
+                744.8381547927856,
+                298.88665109708165,
+                754.9044847488403
+              ],
+              "bbox": [
+                286.6141662597656,
+                744.838134765625,
+                298.88665771484375,
+                754.9044799804688
+              ]
+            },
+            {
+              "id": "p1-r11",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.5643223524093628,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.10332040101784,
+                564.00736951828,
+                81.80001264119016,
+                573.9891843795776
+              ],
+              "bbox": [
+                43.10332107543945,
+                564.0073852539062,
+                81.80001068115234,
+                573.9891967773438
+              ]
+            },
+            {
+              "id": "p1-r12",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5509051084518433,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                506.1191984566536,
+                271.44180727005005,
+                542.4638080070032,
+                283.7114517688751
+              ],
+              "bbox": [
+                506.11920166015625,
+                271.4418029785156,
+                542.4638061523438,
+                283.7114562988281
+              ]
+            },
+            {
+              "id": "p1-r13",
+              "page": 1,
+              "class_name": "footer",
+              "class_id": 3,
+              "confidence": 0.4630814790725708,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.60579483285135,
+                708.7519156932831,
+                253.08099251425728,
+                718.708235502243
+              ],
+              "bbox": [
+                42.60579299926758,
+                708.7518920898438,
+                253.08099365234375,
+                718.708251953125
+              ]
+            },
+            {
+              "id": "p1-r14",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.44312459230422974,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                244.08216887416103,
+                508.06520223617554,
+                339.24356766168586,
+                521.2862939834595
+              ],
+              "bbox": [
+                244.08216857910156,
+                508.0652160644531,
+                339.2435607910156,
+                521.2863159179688
+              ]
+            },
+            {
+              "id": "p1-r15",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4126558303833008,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                244.11414594281445,
+                507.9839994907379,
+                339.035327974604,
+                521.3216257095337
+              ],
+              "bbox": [
+                244.11415100097656,
+                507.9840087890625,
+                339.03533935546875,
+                521.3216552734375
+              ]
+            }
+          ],
+          "execution_ids": [
+            "8f199647ac6c4620887078fdd44e3ed2"
+          ]
+        },
+        "confidence": 0.15,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "title": 1,
+        "section_heading": 3,
+        "body": 11,
+        "abstract": 4
+      },
+      "requires_review": true
+    },
+    {
+      "page": 2,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 2976,
+          "latin": 47
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 2,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 4670,
+        "text_density": 93.22,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.66,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 230
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 66% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree. Review before relying on the result.",
+          "Mixed-direction OCR contains unmatched parentheses. Verify punctuation against the source.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 230
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "native_unmapped_characters": 3082,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 171.52,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "d4ff207bd8224487b66771d535382b40"
+              ],
+              "inference_ms": 171453.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 4.16,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 24.14,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "d022bf45ad2d444782311c80fd492faa"
+              ],
+              "inference_ms": 21516.0
+            }
+          ],
+          "confidence": 92.94395564600478,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 3014,
+              "latin": 47
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "d022bf45ad2d444782311c80fd492faa"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.174,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 5,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values.",
+          "At least one block has an uncertain language or unsupported script."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 15,
+          "detections": [
+            {
+              "id": "p2-r1",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9505807757377625,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.381596138464154,
+                159.34425276517868,
+                281.87828654083756,
+                322.844324529171
+              ],
+              "bbox": [
+                43.381595611572266,
+                159.34425354003906,
+                281.8782958984375,
+                322.8443298339844
+              ],
+              "ocr_lines": [
+                "استخدم في هذه الدراسة ٧٦ فرخة دجاج بعمر ٤ أيام من",
+                "نوع روز  من الأسواق المحلية لمدينة الموصل، حيث",
+                "ربية هذه الأفراخ في فرع الأمراض وأمراض الدواجن كلية",
+                "الطب البيطري في أقفاص مصنوعة من الخشب والحديد وكانت",
+                "درجة الحرارة ٤٣ م  ٢ م وأعطيت العلف البادي والماء",
+                "بشكل حر طوال فترة التربية، كذلك تم استخدام ١٥ فارأ بعمر",
+                "شهر واحد من نوع Bal بيضاء اللون، تم الحصول عليها",
+                "من بيت الحيوانات المختبرية التابع لكلية الطب البيطري حيث",
+                "أعطيت العلف المجهز من قبل هذه الوحدة طوال فترة التربية،",
+                "تم فحص براز وفضلات جميع الحيوانات للتحري عن أكياس",
+                "بيضطفيلياتنمptopرCrكماوردفيقبل",
+                "استخدامها في تجارب الدراسة"
+              ]
+            },
+            {
+              "id": "p2-r2",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.949889600276947,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.12011149706762,
+                323.63278913497925,
+                281.9388297908214,
+                586.5026378631592
+              ],
+              "bbox": [
+                43.120113372802734,
+                323.6327819824219,
+                281.9388427734375,
+                586.5026245117188
+              ],
+              "ocr_lines": [
+                "تم عزل أكياس بيض طفيلي نانط  والتأكد من",
+                "تشخيصه في الحمام حيث تم إجراء خطوات عزل أكياس بيض",
+                "طفيليات البوغ الخبيئ من فضلات الحمام المشخصة سابقاً",
+                "مصابة بهذهالطفيلياتنمptيrوحسبطريقة",
+                "٤ كما تم استخدام الصبغات التشخيصية لتأكيد وجود أكياس",
+                "بيض طفيليات هذا الجنس في الناتج النهائي من خطوات العزل",
+                "وباستخدام صبغه زيل نلسنالمحورة الحارةواستخدام",
+                "العدسة العينية المترية  لقياسأبعاد طول",
+                "وعرضأكياس بيض طفيليات البوغ الخبيئ ثم مقارنتها",
+                "مع القياسات العالمية لأعاد هذه اأكاسبعد انتهاء",
+                "الخطوات السابقة، أخذت جرعات مخمجة من أكياس البيض من",
+                "إحدى العينات لاستخدمها لاحقاً في المجاميع التجريبية من اجل",
+                "تأكيد الجنس، بعدها أعطيت عن طريق الفم باستخدام الأنبوب",
+                "المعدي إلى ١٥ فرخ دجاج بعمر ٧ أيام و ١٥ فاراً بعمر شهر",
+                "واحد ثم فحصت عينات براز الفئران وفضلات الدجاج عند",
+                "الأيام ٧ و ١٠ و ١٥ يوم من إعطاء أكياس البيض بصبغة زيل",
+                " نلسن المحور الحارة  وعند اليوم ١٥ تم قتل جميع الأفراخ",
+                "والفئران وأخذت عينات من الأمعاء ووضعت في الفورمالين",
+                "١ لغرض إجراء التقطيع النسجي"
+              ]
+            },
+            {
+              "id": "p2-r3",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9401398301124573,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.14284544886806,
+                488.47988295555115,
+                543.6881660756485,
+                586.6806013584137
+              ],
+              "bbox": [
+                305.1428527832031,
+                488.4798889160156,
+                543.6881713867188,
+                586.6806030273438
+              ],
+              "ocr_lines": [
+                "ولكون أفراد هذا الجنس من ضمنها النوع ان مؤكد",
+                "تواجده في مدينة الموصل ٨ و٩و١٠و١وعدم وجود",
+                "دراسة مرضية للتعرف على التغيرات المرضية النسجية التي",
+                "يسببها غزو الطفيلي للجهاز الهضمي لأفراخ دجاج اللحم، لذا",
+                "جاءت هذه الدراسة التي اعتمدت على الحمام ا ",
+                "كمصدر لعزل طفيلي   ودراسة الأفات المرضية",
+                "للخمج التجريبي في أفراخ دجاج اللحم"
+              ]
+            },
+            {
+              "id": "p2-r4",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.937248170375824,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.87546699481777,
+                392.3782655596733,
+                542.5884057145092,
+                488.4932327270508
+              ],
+              "bbox": [
+                304.8754577636719,
+                392.3782653808594,
+                542.58837890625,
+                488.49322509765625
+              ],
+              "ocr_lines": [
+                "في حالات الإصابة بالشكل المعوي يتواجد الطفيلي في",
+                "المجمع وجراب فابريشيا في حالات الإصابة الشديدة بالإضافة",
+                "إلىالموقع الأساسيوهوالأمعاء، ونشملالعلامات",
+                "السريرية حالات من الإسهال الذي يمكن أن يمتزج بالدم في",
+                "الإصابة الشديدة مما يسبب إختلاطات في التشخيص كما يلاحظ",
+                "أيضاأ خمول وقلة في استهلاك العلف وارتفاع في استهلاك",
+                "المياه"
+              ]
+            },
+            {
+              "id": "p2-r5",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9365719556808472,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.24381774565137,
+                323.5679473876953,
+                542.3712124482045,
+                391.524507522583
+              ],
+              "bbox": [
+                305.2438049316406,
+                323.56793212890625,
+                542.3712158203125,
+                391.5245056152344
+              ],
+              "ocr_lines": [
+                "يسبب الطفيلي نسب إصابة عالية تصل إلى١٠٠ ونسب",
+                "وفيات تصل إلى ٢٥ في قطعان أفراخ دجاج اللحم وخاصة",
+                "في الولايات المتحدة الأمريكية وكوريا الجنوبية، ويتواجد",
+                "الطفيلي في الدجاج والدجاج الرومي و الحمام وطيور التدرج",
+                "وغيرها من الطيور البرية"
+              ]
+            },
+            {
+              "id": "p2-r6",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9364501237869263,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.8154504259647,
+                157.25363337993622,
+                542.8123204352447,
+                240.97828114032745
+              ],
+              "bbox": [
+                304.8154602050781,
+                157.25363159179688,
+                542.8123168945312,
+                240.97828674316406
+              ],
+              "ocr_lines": [
+                "يعد داء الابواغ الخبيئة من الأمراض المشتركة بين الإنسان",
+                "والحيوان ويحدث الخمج عند تتاول أكياس بيض احد أفراد هذا",
+                "الجنسالتابعلشعبة صنف  رتبة",
+                "Cryptosporidiidaeجنس",
+                "عائلة",
+                "Eucoccidiorida",
+                "تم التعرف علىأفراد هذا الجنس في",
+                "العامومن قبلالعالم تاي"
+              ]
+            },
+            {
+              "id": "p2-r7",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9333414435386658,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.28936312343535,
+                241.17426180839539,
+                542.7453065313687,
+                323.27952206134796
+              ],
+              "bbox": [
+                305.28936767578125,
+                241.17425537109375,
+                542.7453002929688,
+                323.2795104980469
+              ],
+              "ocr_lines": [
+                "يعد طفيلي  من الاوالي الطفيلية التي تتواجد في",
+                "الطيور إذ تم تشخيص هذا النوع في العام ١٩٥٢يتواجد",
+                "هذا الطفيلي بشكل أساسي في الجهاز الهضمي ويمكن ملاحظته",
+                "في الجهاز التنفسي٣ دورة حياة الطفيلي مباشرة وتحصل",
+                "إصابة مضائف جديدة عند تتاول أكياس البيض مع المواد",
+                "العلفية أو مع مياه الشرب"
+              ]
+            },
+            {
+              "id": "p2-r8",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9266077876091003,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.39423648560245,
+                596.8646702766418,
+                281.71825071724743,
+                695.3341908454895
+              ],
+              "bbox": [
+                43.39423751831055,
+                596.8646850585938,
+                281.71826171875,
+                695.3341674804688
+              ],
+              "ocr_lines": [
+                "واعتمدت مجموعة من المعايير لتأكيد عزل طفيلي",
+                "؛ تأكيد وجود طفيليات البوغ الخبيئ في فضلات الحمام",
+                "البري وباستخدام صبغة زيل  نلسن المحورة الحارة، مطابقة",
+                "قياسات أكياس البيض المعزول من الحمام وكذلك من الأفراخ",
+                "مع القياساتالعالمية لفيليطابقة تاد مراحل",
+                "تطور الطفيلي المختلفة في الأماكن المفضلة لتواجده في",
+                "الأنسجة ونوع الحيوانأفراخ الدجاج، والفئران"
+              ]
+            },
+            {
+              "id": "p2-r9",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9259001612663269,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.7181398170429,
+                623.3351593017578,
+                543.1141839633331,
+                721.7378306388855
+              ],
+              "bbox": [
+                304.7181396484375,
+                623.3351440429688,
+                543.1141967773438,
+                721.7378540039062
+              ],
+              "ocr_lines": [
+                "تم اصطياد ٥ طائر حمام بري) من أسطح بنايات كلية",
+                "الطب البيطريجامعة الموصلوللفترة من٠٠٨١",
+                "ولغاية ٢٠٠٣، وبعدمراجعة التركيبالتشريحي",
+                "والشكلي للحمام الذي تم اصطياده ومقارنتها مع الأبحاث",
+                "والتقارير العلمية الحديثة تبين أن الحمام يعود لنوع الحمام",
+                "الصخري  والاسم العلمي له هو ",
+                "٣، تم وضع كل طائر في قفص وفحصت فضلات هذه"
+              ]
+            },
+            {
+              "id": "p2-r10",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8951302766799927,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.620910012260985,
+                130.67111417651176,
+                282.1177258149037,
+                158.68239769339561
+              ],
+              "bbox": [
+                43.62091064453125,
+                130.67111206054688,
+                282.11773681640625,
+                158.68240356445312
+              ],
+              "ocr_lines": [
+                "Crytالطيور لتواجد أكياسبيض طفيلياتنرمم",
+                "وباستخدام صبغة زيل  نلسن المحورة الحارة"
+              ]
+            },
+            {
+              "id": "p2-r11",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8362290859222412,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.68258186466786,
+                695.5523040294647,
+                281.7239940495781,
+                722.026205778122
+              ],
+              "bbox": [
+                43.68258285522461,
+                695.5523071289062,
+                281.7239990234375,
+                722.0261840820312
+              ],
+              "ocr_lines": [
+                "أجريت دراسة من أجل تحديد جرعة أكياس بيض طفيلي",
+                " التي ستستخدم في المجموعة التجريبية  حيث استخدم"
+              ]
+            },
+            {
+              "id": "p2-r12",
+              "page": 2,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.8225604295730591,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.5674491376508,
+                69.77471369504929,
+                430.2787207503345,
+                84.67209258675575
+              ],
+              "bbox": [
+                158.56744384765625,
+                69.77471160888672,
+                430.2787170410156,
+                84.6720962524414
+              ],
+              "ocr_lines": [
+                "المجلة العراقية للعلوم البيطرية، المجلد٢الدد٤٣٢"
+              ]
+            },
+            {
+              "id": "p2-r13",
+              "page": 2,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7729598879814148,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                460.0902772344937,
+                596.8275820016861,
+                542.5195860467563,
+                612.7425171136856
+              ],
+              "bbox": [
+                460.09027099609375,
+                596.8275756835938,
+                542.5195922851562,
+                612.7424926757812
+              ],
+              "ocr_lines": [
+                "المواد وطرائق العمل"
+              ]
+            },
+            {
+              "id": "p2-r14",
+              "page": 2,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6988059878349304,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                512.628676272229,
+                129.86572396755219,
+                542.522896613864,
+                142.13034975528717
+              ],
+              "bbox": [
+                512.628662109375,
+                129.86572265625,
+                542.5228881835938,
+                142.13035583496094
+              ]
+            },
+            {
+              "id": "p2-r15",
+              "page": 2,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5914787650108337,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.7133698015582,
+                744.8285690546036,
+                298.6483655054925,
+                754.8969064950943
+              ],
+              "bbox": [
+                286.71337890625,
+                744.8285522460938,
+                298.64837646484375,
+                754.8969116210938
+              ]
+            }
+          ],
+          "execution_ids": [
+            "55eb5751cd924bd8b11a14e181f6a53c"
+          ]
+        },
+        "confidence": 0.902,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "abstract": 4,
+        "section_heading": 4,
+        "body": 13
+      },
+      "requires_review": true
+    },
+    {
+      "page": 3,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 3369,
+          "latin": 12
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 3,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 4923,
+        "text_density": 98.27,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.7065,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 79
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 71% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree. Review before relying on the result.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 79
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "native_unmapped_characters": 3478,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 166.89,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "f3010a6f004947648f78dc43bd133b11"
+              ],
+              "inference_ms": 166875.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 23.64,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "295f555d8ec644e5a9c575740af8a865"
+              ],
+              "inference_ms": 23625.0
+            }
+          ],
+          "confidence": 93.43445138497786,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 3408,
+              "latin": 12
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "295f555d8ec644e5a9c575740af8a865"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.182,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 4,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 13,
+          "detections": [
+            {
+              "id": "p3-r1",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9512093663215637,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.02666321643809,
+                378.9172543287277,
+                281.54870955324964,
+                626.5204850435257
+              ],
+              "bbox": [
+                43.02666473388672,
+                378.9172668457031,
+                281.5487060546875,
+                626.5205078125
+              ],
+              "ocr_lines": [
+                "تم في المجموعة التجريبية استخدام جرعة ١٠٠٠ كيس",
+                "بيضة ولكل فرخ دجاج لحم اعتمادً على نتائج الدراسة الأولية،",
+                "إذ كانت نتائج فحص الفضلات المجموعة التجريبية موجبة",
+                "لتواجد طفيلي   وعند اليوم السابع، وازداد طرح هذه",
+                "الأكياس مع تقدم الفترة بعد إعطاء الجرعة الخمجة وكانت على",
+                "أشدها عند اليوم الخامس عشر الشكل ٣، في حين لم تلاحظ",
+                "على أفراخ مجموعة السيطرة أية علامات لتواجد الطفيلي في",
+                "برازها كما لوحظ على الأفراخ سريريأ ومنذ اليوم الرابع",
+                "علامات الخمول وفقدان الشهية التي أدت إلى قلة أستهلاك",
+                "الأعلاف وتطورت الحالة ليلاحظ الإسهال عند اليوم العاشر",
+                "والذي ازدادت شدته حتى اليوم الخامس عشر بعد إعطاء",
+                "الجرعة الخمجة، كما لوحظ زيادة استهلاك الماء وكذلك نفوش",
+                "الريش وتجمع الأفراخ ضمن مجاميع، وعند إجراء الصفة",
+                "التشريحية وعند الأيام ٧ و ١٠ و١٥ يوم بعد إعطاء الجرعة",
+                "الخمجية لوحظ احتقان الأمعاء الشديد وتغير لونها إلى اللون",
+                "الأصفر أو القهوائي المحمر وكانت الأمعاء شبه فارغة عند",
+                "اليوم الخامس عشر، ولم تلاحظ أية علامات مرضية سريرية",
+                "على أفراخ مجموعة السيطرة"
+              ]
+            },
+            {
+              "id": "p3-r2",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9500231146812439,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.177921021182236,
+                200.10623678565025,
+                281.8373558929612,
+                377.6643331050873
+              ],
+              "bbox": [
+                43.177921295166016,
+                200.10623168945312,
+                281.83734130859375,
+                377.6643371582031
+              ],
+              "ocr_lines": [
+                "أما بالنسبة إلى الجرعة ١٠٠٠ كيس بيضة لكل فرخ دجاج",
+                "لحم فقد تم الكشف عن تواجد طفيلي نط  في الفضلات",
+                "وعند اليوم السابع وازداد طرح أكياس البيض وبشكل كبير مع",
+                "تقدم زمن التجربة، سريريا لوحظ على الأفراخ الخمول وفقدان",
+                "الشهية وقلة استهلاك العلف وازدياد استهلاك المياه والإسهال",
+                "والتجمع، وعند إجراء الصفة التشريحية عند اليوم الخامس",
+                "عشر بعد إعطاء الجرعة الخمجة كانت أمعاء هذه الأفراخ",
+                "شديدة الاحتقان وشاحبة في مناطق أخرى، أما نسيجياً فقد لوحظ",
+                "تواجد المراحل التطورية للطفيلي في قمم الزغابات مع نخر",
+                "وتوسف الزغابات المعوية، أما بالنسبة إلى جرعة ٢٠ كيس",
+                "بيضة لكل فرخ دجاج لحم فقد كانت العلامات المرضية شديدة",
+                "ولوحظ الإسهال منذ اليوم الرابع بعد إعطاء الجرعة وقد نفقت",
+                "الأفراخ عند اليوم الثالث عشر بعد إعطاء الجرعة الخمجة"
+              ]
+            },
+            {
+              "id": "p3-r3",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9497644305229187,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.8273383714876,
+                227.85645949840546,
+                542.6624921935698,
+                379.12402522563934
+              ],
+              "bbox": [
+                304.82733154296875,
+                227.85646057128906,
+                542.6624755859375,
+                379.1240234375
+              ],
+              "ocr_lines": [
+                "استخدم في هذه المجموعة الجريبية ٣٠ فرخا بعمر ٤ أيام",
+                "كمجموعة تجريبية و أفراخ بعمر ٤ أيام كمجموعة سيطرة",
+                "أعطيت المجموعة التجريبية الجرعة الخمجية من أكياس البيض",
+                "لطفيليالتي حددت في الدراسة الأولية وعن طريق",
+                "الفم وباستخدام الأنبوب المعدي أما مجموعة السيطرة فأعطيت",
+                "الماء المقطر وعن طريق الفم وباستخدام الأنبوب المعدي وعند",
+                "الأيام  و ١٠و ١٥ يوم فحصت عينات الفضلات لكلا",
+                "المجموعتين بصبغة زيل  نلسن المحورة الحارة وتم قتل ١",
+                "أفراخ من المجموعة التجريية و٢ فرخ من مجموعة السيطرة",
+                "عند الأيام ٧ و ١٠ و ١٥ يوم وأخذت الأمعاء ووضعت في",
+                "الفورمالين ١ لغرض إجراء التقطيع النسجي"
+              ]
+            },
+            {
+              "id": "p3-r4",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.946928858757019,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.70163714161237,
+                115.95129728317261,
+                542.8094613091064,
+                227.58677905797958
+              ],
+              "bbox": [
+                304.7016296386719,
+                115.9512939453125,
+                542.8094482421875,
+                227.58677673339844
+              ],
+              "ocr_lines": [
+                "٢٥ طائراً بعمر ٤ أيام قسمت إلى خمسة مجاميع خمسة أفراخ",
+                "لكل مجموعة وبصورة عشوائية أعطيت مجموعة من",
+                "الجرعات التصاعدية من أكياس البيض ٥٠ و١٠٠ و ٥٠٠",
+                "١٠٠٠ و ٢٠٠٠ كيس بيضة من الطفيلي فرخ دجاج ثم",
+                "فحصت الفضلات عند الأيام و١و١٥ يوم باستخدام",
+                "صبغة زيل نلسن المحورة الحارة ، وعند اليوم ١٥ قتلت",
+                "جميع الأفراخ وأخذت عينات نسجية من الأمعاء ووضعت في",
+                "الفورمالين ١٠ لغرض أجراء التقطيع النسجي"
+              ]
+            },
+            {
+              "id": "p3-r5",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9403898119926453,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.644510342929905,
+                116.3859553039074,
+                281.31112620316816,
+                199.40216180682182
+              ],
+              "bbox": [
+                43.64451217651367,
+                116.38595581054688,
+                281.3111267089844,
+                199.40216064453125
+              ],
+              "ocr_lines": [
+                "الطفيلي في اليوم العاشر وبشكل قليل جدأ وازداد طرحها في",
+                "الفضلات إلا أنها كانت بشكل قليل مقارنة مع الجرع الأخرى،",
+                "أما عند إجراء الصفة التشريحية على أفراخ هذه المجاميع وعند",
+                "اليوم الخامس عشر بعد إعطاء الجرعة الخمجة لوحظ احتقان",
+                "طفيف إلى متوسط الشدة فى أمعاء بعض الأفراخ، أما نسجياً",
+                "لوحظت أفات طفيفة من النخر على قمم بعض الزغابات"
+              ]
+            },
+            {
+              "id": "p3-r6",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9387229084968567,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.03028616720803,
+                557.5363438129425,
+                542.6624921935698,
+                666.2239601612091
+              ],
+              "bbox": [
+                305.0302734375,
+                557.5363159179688,
+                542.6624755859375,
+                666.2239379882812
+              ],
+              "ocr_lines": [
+                "وعند فحص الشائح الة لأظة أاكن تواجد طفيلي",
+                "  في الأنسجة في أفراخ الدجاج وعند اليوم الخامس",
+                "عشر بعد إعطاء هذه الجرعة لوحظ تواجد طفيليات نلن",
+                "في الأمعاء، كما لوحظ وجود أكياس بيض الطفيلي في براز",
+                "أفراخ الدجاج والتي أيضأ تطابقت من قياسات أكياس البيض",
+                "الطفيلي والتي كانت٤مايكروميتر،أما بالنسبة",
+                "إلى الفئران فلم تلاحظ تواجد هذه المراحل التطورية لطفيلي",
+                ".baileyi"
+              ]
+            },
+            {
+              "id": "p3-r7",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9266605973243713,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.35709292585679,
+                626.8023860454559,
+                281.8266216299152,
+                722.1717483997345
+              ],
+              "bbox": [
+                43.357093811035156,
+                626.8023681640625,
+                281.8266296386719,
+                722.1717529296875
+              ],
+              "ocr_lines": [
+                "أما بالنسبة إلى الفحص النسجي فقد لوحظ وعند اليوم السابع",
+                "بعد إعطاء الجرعة الخمجمة لوحظ تتخر قمم بعض الزغابات",
+                "المعوية شكل ٤ولوحظ حالات اقل انتشارأ من التتكس",
+                "المخاطيني للخلايا المعوية شكل كما شوهدت الأطوار",
+                "التكائرية للطفيلي في قمم الزغابات المعوية شكل ، أما عند",
+                "اليوم العاشر لوحظ توسع شدة التتخر وحدوث توسف لقمم هذه",
+                "الزغابات في تجويف الأمعاء وبشكل أنقاض خلوية مع ازدياد"
+              ]
+            },
+            {
+              "id": "p3-r8",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9263516664505005,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.8898880257791,
+                475.36960434913635,
+                543.0889032690565,
+                557.0567557811737
+              ],
+              "bbox": [
+                304.889892578125,
+                475.3695983886719,
+                543.0889282226562,
+                557.0567626953125
+              ],
+              "ocr_lines": [
+                "أظهرت النتائج وجود تفاعل موجب لصبغة زيل نلسن",
+                "المحورة الحارة وظهرت بوجود نقاط حمراء براقة محاطة",
+                "بهالة فاتحة اللون دلالة على تواجد طفيليات النوع",
+                "نمpمCryt وبشكل عام، وبعد إجراء خطوات العزل",
+                "لوحظ أن النوع هو نرن  وكان معدل قياسات أكياس",
+                "البيض هذه ٤مايكروميترالشكلان"
+              ]
+            },
+            {
+              "id": "p3-r9",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9167311787605286,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.86370444956407,
+                418.4305704832077,
+                542.808207306414,
+                475.4299794435501
+              ],
+              "bbox": [
+                304.86370849609375,
+                418.4305725097656,
+                542.8082275390625,
+                475.42999267578125
+              ],
+              "ocr_lines": [
+                "أظهرت نتائج الدراسة الحالية أن نسبة الإصابة الكلية",
+                "بطفيليات البوغ الخبيئ دون تحديد الجنس في الحمام٣",
+                "أي١ طائر حمام بري، وكانت نسبة الإصابة بهذا النوع",
+                "أيطيور حمام"
+              ]
+            },
+            {
+              "id": "p3-r10",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.908237099647522,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.17379423531384,
+                666.1972606182098,
+                542.371613729066,
+                721.9344637393951
+              ],
+              "bbox": [
+                305.1737976074219,
+                666.197265625,
+                542.3716430664062,
+                721.9344482421875
+              ],
+              "ocr_lines": [
+                "أظهرت هذه الدراسة أن الجرع ٥٠ و ١٠٠ و ٥٠٠ كيس",
+                "بيضة لكل فرخ دجاج لحم لم تظهر العلامات المرضية للإصابة",
+                "إلا بعد اليوم الخامس عشر بعد الإصابة والتي شملت الخمول",
+                "وفقدان الشهية فقط، كما تم الكشف عن تواجد أكياس بيض"
+              ]
+            },
+            {
+              "id": "p3-r11",
+              "page": 3,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.8356560468673706,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.5462188720703,
+                69.79926146566868,
+                429.8440834171864,
+                84.75998903810978
+              ],
+              "bbox": [
+                158.5462188720703,
+                69.79926300048828,
+                429.8440856933594,
+                84.7599868774414
+              ],
+              "ocr_lines": [
+                "المجلة العراقية للعلوم البيطرية، المجلد٢العدد٤٣٢"
+              ]
+            },
+            {
+              "id": "p3-r12",
+              "page": 3,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6524006128311157,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                516.0766319148448,
+                392.10938811302185,
+                542.548929709756,
+                405.4844539165497
+              ],
+              "bbox": [
+                516.07666015625,
+                392.109375,
+                542.5489501953125,
+                405.4844665527344
+              ]
+            },
+            {
+              "id": "p3-r13",
+              "page": 3,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5847005844116211,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.71053575547364,
+                744.7980051040649,
+                298.8617215235589,
+                754.9123139381409
+              ],
+              "bbox": [
+                286.7105407714844,
+                744.7980346679688,
+                298.8617248535156,
+                754.9122924804688
+              ]
+            }
+          ],
+          "execution_ids": [
+            "675fbdea8fb7429982bf674e01048de2"
+          ]
+        },
+        "confidence": 0.906,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "body": 12,
+        "section_heading": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 4,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 974
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 4,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 1890,
+        "text_density": 37.73,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.655,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 4,
+        "image_coverage": 0.249,
+        "scripts": {
+          "latin": 51
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 66% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree. Review before relying on the result.",
+          "OCR did not retain Latin text present in the embedded layer.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 51
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "native_unmapped_characters": 1238,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 169.92,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "b2a70b9f709c4697bae0fbd00c765497"
+              ],
+              "inference_ms": 169860.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 10.28,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "f14791dc45984b26915c74c144f9b96f"
+              ],
+              "inference_ms": 10219.0
+            }
+          ],
+          "confidence": 91.44233550344195,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 1196
+            },
+            "direction": "rtl",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "f14791dc45984b26915c74c144f9b96f"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.167,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 7,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 15,
+          "detections": [
+            {
+              "id": "p4-r1",
+              "page": 4,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9504127502441406,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                53.19454340644963,
+                116.42313140630722,
+                271.0750784268037,
+                262.16088050603867
+              ],
+              "bbox": [
+                53.194541931152344,
+                116.42313385009766,
+                271.0750732421875,
+                262.160888671875
+              ]
+            },
+            {
+              "id": "p4-r2",
+              "page": 4,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9469084739685059,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                314.1003371602264,
+                239.14976394176483,
+                532.467650945674,
+                385.23546028137207
+              ],
+              "bbox": [
+                314.100341796875,
+                239.14976501464844,
+                532.4676513671875,
+                385.2354736328125
+              ]
+            },
+            {
+              "id": "p4-r3",
+              "page": 4,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9469069838523865,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                53.09226694686637,
+                323.53080892562866,
+                271.47954445517524,
+                469.21395444869995
+              ],
+              "bbox": [
+                53.09226608276367,
+                323.53082275390625,
+                271.47955322265625,
+                469.2139587402344
+              ]
+            },
+            {
+              "id": "p4-r4",
+              "page": 4,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9464210867881775,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                314.50427650746724,
+                465.2124357223511,
+                532.2847170329226,
+                610.0014476776123
+              ],
+              "bbox": [
+                314.5042724609375,
+                465.2124328613281,
+                532.2847290039062,
+                610.00146484375
+              ]
+            },
+            {
+              "id": "p4-r5",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9433849453926086,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.3770260046859,
+                115.9363666176796,
+                542.7358764311227,
+                228.32410299777985
+              ],
+              "bbox": [
+                304.37701416015625,
+                115.93636322021484,
+                542.7359008789062,
+                228.3240966796875
+              ],
+              "ocr_lines": [
+                "شدة التتكس المخاطيني واحتقان في الأوعية الدموية لتلك",
+                "المناطقشكل وفرط تتنسج لطخات باير وارتشاح للخلايا",
+                "الالتهابية فى الصفحة اللبادية شكل  أما عند اليوم الخامس",
+                "عشر كانت قمم الزغابات شديدة التتخر شكل وملتحمة مع",
+                "بعضها البعض مع ارتشاح كثيف للخلايا الالتهابية في الطبقات",
+                "المختلفة للأمعاء شكلمع تواجد الأطوار التكائرية",
+                "المختلفة للطفيلي في الأنقاض الخلوية وعلى حافات الزغابات",
+                "المعويةشكل"
+              ]
+            },
+            {
+              "id": "p4-r6",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9429605603218079,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.95119733441601,
+                574.0981405973434,
+                282.5678877013823,
+                712.55444252491
+              ],
+              "bbox": [
+                42.95119857788086,
+                574.09814453125,
+                282.5679016113281,
+                712.554443359375
+              ],
+              "ocr_lines": [
+                "وجدت هذه الدراسة أن نسبة الإصابة الكلية بطفيليات البوغ",
+                "الخبيئ كانت ٣ في الحمام البري بينما كانت نسبة الإصابة",
+                "بطفيليهيإذ أن نسبة الانتشار لهذا الطفيلي",
+                "في العالم كانت ١ ٣ حسب تقارير منظمة الأغذية",
+                "والزراعة التابعة للأمالمتحدة وقدأشارالباحثان",
+                "لىأنانتشار طفيليفيالحمام",
+                "تراوحت مابين ٣ ٣٣ وهي أعلى مما جاءت به هذه",
+                "الدراسة، ويعزى ذلك إلى كون الحمام يربى وبشكل واسع في",
+                "مصر ويعتبر الحمام من احد الأطباق المحلية التي اشتهرت بها",
+                "مصر وخاصة مديني القاهرة والإسكندرية ٢ وهذا يساعد"
+              ]
+            },
+            {
+              "id": "p4-r7",
+              "page": 4,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.8000046014785767,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.36945465256497,
+                69.74176585674286,
+                430.66390021729865,
+                84.78182670474052
+              ],
+              "bbox": [
+                158.3694610595703,
+                69.74176788330078,
+                430.6639099121094,
+                84.78182983398438
+              ],
+              "ocr_lines": [
+                "المجلة العراقية للعلوم البيطرية، المجلد٢العدد٤٣٢"
+              ]
+            },
+            {
+              "id": "p4-r8",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6396100521087646,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                245.96874068455145,
+                544.243635058403,
+                280.6062011297237,
+                557.5649002790451
+              ],
+              "bbox": [
+                245.96873474121094,
+                544.24365234375,
+                280.606201171875,
+                557.5648803710938
+              ],
+              "ocr_lines": [
+                "المناقشة"
+              ]
+            },
+            {
+              "id": "p4-r9",
+              "page": 4,
+              "class_name": "image_caption",
+              "class_id": 6,
+              "confidence": 0.5917283296585083,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.085024501737315,
+                478.40055453777313,
+                282.2032487985179,
+                536.9757384061813
+              ],
+              "bbox": [
+                43.085025787353516,
+                478.4005432128906,
+                282.2032470703125,
+                536.9757080078125
+              ],
+              "ocr_lines": [
+                "الشكل ٤ مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجربيا بطفيلي   عند اليوم السابع بعد",
+                "الخمج، يلاحظ وجود تتخر قمم بعض الزغابات المعوية",
+                "السهمصبغة الهيماتوكسيلين والأيوسين"
+              ]
+            },
+            {
+              "id": "p4-r10",
+              "page": 4,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5880678296089172,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.72405390449654,
+                744.838455915451,
+                299.24527078702306,
+                754.8931424617767
+              ],
+              "bbox": [
+                286.72406005859375,
+                744.8384399414062,
+                299.2452697753906,
+                754.8931274414062
+              ],
+              "ocr_lines": [
+                "٤٦"
+              ]
+            },
+            {
+              "id": "p4-r11",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5614373087882996,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                303.74781761380194,
+                397.739353120327,
+                542.916051537951,
+                452.2692801952362
+              ],
+              "bbox": [
+                303.747802734375,
+                397.7393493652344,
+                542.9160766601562,
+                452.269287109375
+              ]
+            },
+            {
+              "id": "p4-r12",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5407456755638123,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.45377653343243,
+                271.79790991544724,
+                282.3980204966846,
+                313.6453784108162
+              ],
+              "bbox": [
+                43.45377731323242,
+                271.79791259765625,
+                282.39801025390625,
+                313.6453857421875
+              ],
+              "ocr_lines": [
+                "الشكل ٣ عينة فضلات من أفراخ فروج اللحم، يلاحظ وجود",
+                "كيس بيض طفيلي نن السهم الصبغة زيل نلسن",
+                "المحورة الحارة قوة التكبيرة٤٠٠"
+              ]
+            },
+            {
+              "id": "p4-r13",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4745475947856903,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.2835777240564,
+                622.9859071969986,
+                543.2796119985001,
+                662.7996433973312
+              ],
+              "bbox": [
+                304.2835693359375,
+                622.9859008789062,
+                543.2796020507812,
+                662.7996215820312
+              ]
+            },
+            {
+              "id": "p4-r14",
+              "page": 4,
+              "class_name": "image_caption",
+              "class_id": 6,
+              "confidence": 0.43887314200401306,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                303.8707349577003,
+                397.1891267299652,
+                542.6219126664473,
+                452.25552892684937
+              ],
+              "bbox": [
+                303.8707275390625,
+                397.1891174316406,
+                542.6218872070312,
+                452.2555236816406
+              ]
+            },
+            {
+              "id": "p4-r15",
+              "page": 4,
+              "class_name": "image_caption",
+              "class_id": 6,
+              "confidence": 0.4265596568584442,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.56505116836803,
+                622.9463095664978,
+                542.9018060673667,
+                662.8484754562378
+              ],
+              "bbox": [
+                304.5650634765625,
+                622.9462890625,
+                542.9017944335938,
+                662.8484497070312
+              ]
+            }
+          ],
+          "execution_ids": [
+            "b8268f10d1c34341b1027aaa5ce23c3d"
+          ]
+        },
+        "confidence": 0.887,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "body": 13,
+        "figure": 4
+      },
+      "requires_review": true
+    },
+    {
+      "page": 5,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 1389,
+          "latin": 8
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 5,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 2322,
+        "text_density": 46.35,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.6581,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 4,
+        "image_coverage": 0.245,
+        "scripts": {
+          "latin": 88
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 66% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree. Review before relying on the result.",
+          "OCR and embedded PDF text disagree on numeric values.",
+          "1 Arabic OCR regions have low recognition confidence."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 88
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "native_unmapped_characters": 1528,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 167.95,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "0db18074448143d9832d7b6411a38600"
+              ],
+              "inference_ms": 167891.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 12.01,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "eabe35c8e0ab4f5294164752b5f86028"
+              ],
+              "inference_ms": 11968.0
+            }
+          ],
+          "confidence": 90.50922974944115,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 1428,
+              "latin": 8
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "eabe35c8e0ab4f5294164752b5f86028"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values.",
+          "low_confidence_regions": 1
+        },
+        "compare_similarity": 0.168,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 6,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 13,
+          "detections": [
+            {
+              "id": "p5-r1",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9526861310005188,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.94595560316223,
+                116.12978774309158,
+                282.7151076174573,
+                270.8745423555374
+              ],
+              "bbox": [
+                42.94595718383789,
+                116.12979125976562,
+                282.7151184082031,
+                270.8745422363281
+              ],
+              "ocr_lines": [
+                "هذه الدراسة ٤ ٤ أما بالنسبة إلى قياسات بيض",
+                "طفيلي ن حسب إرشادات منظمة الصحة العالمية كانت",
+                "،كذواجدافيليي",
+                "المقاطع النسجية لأفراخ الدجاج جاءت مطابقة لما أكده",
+                "٥،٢اللذان أشارا إلى أن تواجد هذه الطفيليات في الخلية",
+                "خارج السايتوبلازم لخلايا قمم الزغابات المعوية وبطانة",
+                "القصيبات الهوائية، كذلك عدم حدوث أي خمج بهذا النوع في",
+                "نهائيا، وهذا ما أكده من عدم إصابة الفئران",
+                "بهذا النوع ن وإستتاداً إلى ما سبق من الحقائق العلمية",
+                "يمكن الجزم وبشكل قاطع بان النوع هو"
+              ]
+            },
+            {
+              "id": "p5-r2",
+              "page": 5,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9496412873268127,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                55.25138370239932,
+                278.6976590156555,
+                269.73841187703675,
+                423.08652913570404
+              ],
+              "bbox": [
+                55.25138473510742,
+                278.6976623535156,
+                269.7384033203125,
+                423.0865173339844
+              ]
+            },
+            {
+              "id": "p5-r3",
+              "page": 5,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9487287998199463,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                315.2129134288809,
+                168.6951905488968,
+                532.1537991518474,
+                313.5289694070816
+              ],
+              "bbox": [
+                315.2129211425781,
+                168.6951904296875,
+                532.15380859375,
+                313.5289611816406
+              ]
+            },
+            {
+              "id": "p5-r4",
+              "page": 5,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.947482168674469,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                53.39144690919318,
+                511.25188302993774,
+                271.868034489247,
+                656.8115682601929
+              ],
+              "bbox": [
+                53.39144515991211,
+                511.25189208984375,
+                271.8680419921875,
+                656.8115844726562
+              ]
+            },
+            {
+              "id": "p5-r5",
+              "page": 5,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9453102946281433,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                315.34363066952534,
+                389.1529908776283,
+                532.0461555607411,
+                534.1945192813873
+              ],
+              "bbox": [
+                315.3436279296875,
+                389.1529846191406,
+                532.046142578125,
+                534.1945190429688
+              ]
+            },
+            {
+              "id": "p5-r6",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9356168508529663,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.24357503817225,
+                610.0161023139954,
+                544.254674331918,
+                721.460597038269
+              ],
+              "bbox": [
+                304.2435607910156,
+                610.01611328125,
+                544.2546997070312,
+                721.4605712890625
+              ],
+              "ocr_lines": [
+                "وقد تم التأكد من أن الطفيلى هو نانba  وذلك بسبب",
+                "تفاعل أكياس البيض مع صبغة زيل نلسن المحورة الحارة",
+                "والذي أعطى العلامات المفتاحية الخاصة بطفيليات هذا النوع،",
+                "وهذا ما أكده العديد من الباحثون والمنظمات العالمية",
+                "٤٣٩، والتي جاءت من كون استجابة طفيليات",
+                "الجنس نمptopرCr للصبغة يكون بشكل نقاط حمراء",
+                "محاطة بهالة فاتحة اللون، كما أن قياسات أكياس البيض",
+                "المعزولة جاءت ضمن الحدود القياسية العالمية، إذ كانت في"
+              ]
+            },
+            {
+              "id": "p5-r7",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9136132001876831,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.0477920447924,
+                116.39901649951935,
+                543.033526510165,
+                160.05565506219864
+              ],
+              "bbox": [
+                305.04779052734375,
+                116.39901733398438,
+                543.0335083007812,
+                160.05564880371094
+              ],
+              "ocr_lines": [
+                "على زيادة الإصابة بسبب كثافة التربية فيها على عكس العراق",
+                "الذي يربى فيه الحمام فقط لغرض الزينة وهي قليلة الانتشار إلا",
+                "فيالأحياء الشعبية وخاصة في مدينة الموصل"
+              ]
+            },
+            {
+              "id": "p5-r8",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8258930444717407,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.52161807908538,
+                666.1092324256897,
+                281.70443160757833,
+                722.0122537612915
+              ],
+              "bbox": [
+                43.5216178894043,
+                666.1092529296875,
+                281.7044372558594,
+                722.0122680664062
+              ],
+              "ocr_lines": [
+                "الشكل  مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبيا بطفيلي   عند اليوم العاشر بعد",
+                "الخمج، يلاحظ فرط تتسج لطخات باير السهم صبغة",
+                "الهيماتوكسيلين والايوسين"
+              ]
+            },
+            {
+              "id": "p5-r9",
+              "page": 5,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.8216537833213806,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.37903523313406,
+                69.76441279053688,
+                430.5629279205154,
+                84.79432329535484
+              ],
+              "bbox": [
+                158.3790283203125,
+                69.76441192626953,
+                430.56292724609375,
+                84.79432678222656
+              ],
+              "ocr_lines": [
+                "المجلة العراقية للعلوم البيطرية، المجلد٢٥العدد٩٤٣٢"
+              ]
+            },
+            {
+              "id": "p5-r10",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7682934999465942,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.30317081008827,
+                432.27528727054596,
+                281.85280520613026,
+                501.88772094249725
+              ],
+              "bbox": [
+                43.30316925048828,
+                432.2752990722656,
+                281.8528137207031,
+                501.8877258300781
+              ],
+              "ocr_lines": [
+                "الشكل  مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبيا بطفيلي ن  عند اليوم العاشر بعد",
+                "الخمج، يلاحظ وجود التنخر لقم الزغابات المعوية وتوسفها",
+                "السهموالتتكسالمخاطينيصبغةالهيماتوكسيلين",
+                "والايوسين"
+              ]
+            },
+            {
+              "id": "p5-r11",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6982002854347229,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.93658708604005,
+                541.0786852836609,
+                542.7809703679375,
+                597.250910282135
+              ],
+              "bbox": [
+                304.93658447265625,
+                541.0786743164062,
+                542.7809448242188,
+                597.2509155273438
+              ],
+              "ocr_lines": [
+                "الشكل مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبياً بطفيلي نط  عند اليوم السابع بعد",
+                "الخمج، وجود الطفيلي متشابك مع الأنقاض الخلوية السهم",
+                "صبغة الهيماتوكسيلين والايوسين٤"
+              ]
+            },
+            {
+              "id": "p5-r12",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6961753368377686,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.77336609561144,
+                323.1214326620102,
+                542.6893780112925,
+                379.20447516441345
+              ],
+              "bbox": [
+                304.77337646484375,
+                323.1214294433594,
+                542.6893920898438,
+                379.2044677734375
+              ],
+              "ocr_lines": [
+                "الشكل  مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبيا بطفيلي  عند اليوم السابع بعد",
+                "الخمج، يلاحظ وجود وجود التتكس المخاطينيالسهم صبغة",
+                "الهيماتوكسيلين والايوسين٢"
+              ]
+            },
+            {
+              "id": "p5-r13",
+              "page": 5,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5963361263275146,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.6939076797738,
+                744.8397607803345,
+                299.7823852201852,
+                754.8959529399872
+              ],
+              "bbox": [
+                286.69390869140625,
+                744.8397827148438,
+                299.7823791503906,
+                754.8959350585938
+              ],
+              "ocr_lines": [
+                "٤٧"
+              ]
+            }
+          ],
+          "execution_ids": [
+            "e7a8df65174f476fa1999766b8587a44"
+          ]
+        },
+        "confidence": 0.878,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "body": 14,
+        "figure": 4,
+        "section_heading": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 6,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 2018
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 6,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 2906,
+        "text_density": 58.01,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.7158,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 3,
+        "image_coverage": 0.189,
+        "scripts": {
+          "latin": 48
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 72% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree. Review before relying on the result.",
+          "OCR did not retain Latin text present in the embedded layer.",
+          "OCR and embedded PDF text disagree on numeric values.",
+          "1 Arabic OCR regions have low recognition confidence."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 48
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "native_unmapped_characters": 2080,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 171.33,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "f594bdbc823c4c5eab4c3ddd0df2cf68"
+              ],
+              "inference_ms": 171266.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 14.91,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "361feb1602534bc88adbf250d5b589e9"
+              ],
+              "inference_ms": 14859.0
+            }
+          ],
+          "confidence": 93.10485603762608,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 2057
+            },
+            "direction": "rtl",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "361feb1602534bc88adbf250d5b589e9"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values.",
+          "low_confidence_regions": 1
+        },
+        "compare_similarity": 0.17,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 7,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 12,
+          "detections": [
+            {
+              "id": "p6-r1",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9528534412384033,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.83638084790984,
+                416.6428554058075,
+                282.3710594388003,
+                718.4385299682617
+              ],
+              "bbox": [
+                42.83638000488281,
+                416.6428527832031,
+                282.3710632324219,
+                718.4385375976562
+              ],
+              "ocr_lines": [
+                "أما بالنسبة إلى الفحص النسجي فقد لوحظ وعند اليوم السابع",
+                "بعد إعطاء الجرعة الخمجمة لوحظ تتخر قمم بعض الزغابات",
+                "المعوية ولوحظ حالات اقل انتشارأ من التنكس المخاطيني",
+                "للخلايا المعوية كما شوهدت الأطوار التكائرية للطفيلي في قمم",
+                "الزغابات المعوية، أما عند اليوم العاشر لوحظ توسع شدة",
+                "التتخر وحدوث توسف لقمم هذه الزغابات في تجويف الأمعاء",
+                "وبشكل أنقاض خلوية مع ازدياد شدة التتكس المخاطيني",
+                "واحتقان في الأوعية الدموية لتلك المناطق وفرط تتسج لطخات",
+                "باير وارتشاح للخلايا الالتهابية فى الصفحة اللبادية، أما عند",
+                "اليوم الخامس عشر كانت قمم الزغابات شديدة التتخر وملتحمة",
+                "مع بعضها البعض مع ارتشاح كثيف للخلايا الالتهابية في",
+                "الطبقات المختلفة للأمعاء مع تواجد الأطوار التكائرية المختلفة",
+                "لطفيلى   فى الأنقاض الخلوية وعلى حافات الزغابات",
+                "المعوية  وهي تتفق مع ما جاء به كل من",
+                "٣٠٢٦٢٥٣ الذين أكدوا على حدوث آفات مرضية",
+                "مشابهة عائدة لطفيلي ن  كما أشاروا إلى أن استمرار",
+                "الفترة الزمنية يسبب زيادة في ظهور الآفات المرضية النسجية",
+                "في قمم الزغابات وهي العلامة المرضية النسجية المميزة",
+                "لطفيليات البوغ الخبيئ، كما أن ارتشاح الخلايا الالتهابية في",
+                "طبقات الأمعاء ما هي إلا استجابة التهابية ناتجة عن الأذى",
+                "والتدمير الواسع الحاصل في الخلايا التي تتواجد في أسطح",
+                "الزغابات المعوية وهذا الأذى حاصل بسبب الفعاليات"
+              ]
+            },
+            {
+              "id": "p6-r2",
+              "page": 6,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9527868628501892,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                53.082586046081886,
+                171.2021872997284,
+                271.63845167634236,
+                321.5270885229111
+              ],
+              "bbox": [
+                53.082584381103516,
+                171.2021942138672,
+                271.6384582519531,
+                321.527099609375
+              ]
+            },
+            {
+              "id": "p6-r3",
+              "page": 6,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9512558579444885,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                314.85504614055486,
+                116.58094477653503,
+                532.3366327443835,
+                262.3297852277756
+              ],
+              "bbox": [
+                314.85504150390625,
+                116.58094787597656,
+                532.3366088867188,
+                262.32977294921875
+              ]
+            },
+            {
+              "id": "p6-r4",
+              "page": 6,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9480540752410889,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                314.55152732891275,
+                342.1439034938812,
+                532.3859401302443,
+                488.8940269947052
+              ],
+              "bbox": [
+                314.551513671875,
+                342.1438903808594,
+                532.3859252929688,
+                488.8940124511719
+              ]
+            },
+            {
+              "id": "p6-r5",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9306789040565491,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.19538816167506,
+                582.6338138580322,
+                542.2201302038372,
+                666.0325465202332
+              ],
+              "bbox": [
+                305.19537353515625,
+                582.6337890625,
+                542.2201538085938,
+                666.0325317382812
+              ],
+              "ocr_lines": [
+                "وأظهرت أيضا نتائج هذه الدراسة حدوث الخمج بكامل",
+                "أفراد المجموعة التجريبية وعند اليوم السابع بعد إعطاء الجرعة",
+                "الخمجمة وعن طريق فحص البراز بصبغة زيل نلسن المحورة",
+                "الحارة وهذا يتطابق مع المراجع العلمية التي أكدت أن أفراد",
+                "جنس البوغ الخبيئ وبخاصة ن  تتم دورة الحياة خلال",
+                "٢٩٣"
+              ]
+            },
+            {
+              "id": "p6-r6",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9237051606178284,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.29594775458067,
+                333.0676648616791,
+                281.3463887588754,
+                403.6576932668686
+              ],
+              "bbox": [
+                43.29594802856445,
+                333.0676574707031,
+                281.34637451171875,
+                403.6576843261719
+              ],
+              "ocr_lines": [
+                "الشكل مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبيا بطفيلي نط  عند اليوم الخامس عشر",
+                "بعد الخمج، يلاحظ وجود الاطوار التكاثرية للطفيلي في قمم",
+                "الزغابات المعوية وبين الانقاض الخلوية وبشكل نقاط صغيرة",
+                "السهمانصبغة الهيماتوكسيلين والايوسين"
+              ]
+            },
+            {
+              "id": "p6-r7",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9161397814750671,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.714157652459754,
+                115.89809894561768,
+                282.1336516490957,
+                159.720028758049
+              ],
+              "bbox": [
+                43.71415710449219,
+                115.89810180664062,
+                282.1336364746094,
+                159.72003173828125
+              ],
+              "ocr_lines": [
+                "الخمج ولفترة تتجاوز أسبوع واحد فانه يلاحظ ظهور الأمعاء",
+                "بلون مائل للاحمرار في أفراخ اللحم بسبب حدوث النخر",
+                "والتوسف والنزف في بطانة الأمعاء"
+              ]
+            },
+            {
+              "id": "p6-r8",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9080415964126587,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.1945605198982,
+                666.1201732158661,
+                542.2875453885748,
+                721.7186591625214
+              ],
+              "bbox": [
+                305.1945495605469,
+                666.1201782226562,
+                542.2875366210938,
+                721.7186889648438
+              ],
+              "ocr_lines": [
+                "أما بالنسبة إلى الآفات المرضية العيانية والتي كانت في",
+                "الأمعاء لوحظ شحوب الأمعاء واحتقانها وميلانهاً إلى اللون",
+                "الأصفر أو القهوائى المحمر في بعض المناطق فهيا تتفق مع ما",
+                "لاحظه كل من ٣٢٩٣ الذين أكدوا انه عند استمرار"
+              ]
+            },
+            {
+              "id": "p6-r9",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.877633810043335,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.96322210322427,
+                500.6737449169159,
+                542.5411548930638,
+                570.6070749759674
+              ],
+              "bbox": [
+                304.9632263183594,
+                500.6737365722656,
+                542.5411376953125,
+                570.6070556640625
+              ],
+              "ocr_lines": [
+                "الشكل  مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبياً بطفيلي اط عند اليوم الخامس عشر",
+                "بعد الخمج، يلاحظ التحام قمم الزغابة المعوية مع الزغابة",
+                "المجاورة السهم وارتشاح الخلايا الالتهابية في الطبقة الحقيقة",
+                "صبغة الهيماتوكسيلين والايوسين٤"
+              ]
+            },
+            {
+              "id": "p6-r10",
+              "page": 6,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.8120952844619751,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                158.4050557889991,
+                69.75100028514862,
+                430.50790228237764,
+                84.73699706792831
+              ],
+              "bbox": [
+                158.40505981445312,
+                69.7509994506836,
+                430.5079040527344,
+                84.73699951171875
+              ],
+              "ocr_lines": [
+                "المجلة العراقية للعلوم البيطرية، المجلد٢٥العدد٩٤٣٢"
+              ]
+            },
+            {
+              "id": "p6-r11",
+              "page": 6,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6474273204803467,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.7687012055961,
+                273.7984434366226,
+                542.5761666482325,
+                331.3060470819473
+              ],
+              "bbox": [
+                304.7687072753906,
+                273.7984313964844,
+                542.576171875,
+                331.3060607910156
+              ],
+              "ocr_lines": [
+                "الشكل  مقطع عرضي في جدار الأمعاء لأفراخ فروج",
+                "اللحم مخمج تجريبياً بطفيلي ط  عند اليوم الخامس عشر",
+                "بعد الخمج، يلاحظ التتخر الواسع والشديد لقم الزغابات",
+                "المعويةالسهمصبغة الهيماتوكسيلين والايوسين"
+              ]
+            },
+            {
+              "id": "p6-r12",
+              "page": 6,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.6006708741188049,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.7017326565737,
+                744.837452173233,
+                299.8271280362461,
+                754.8947484493256
+              ],
+              "bbox": [
+                286.70172119140625,
+                744.8374633789062,
+                299.8271179199219,
+                754.894775390625
+              ]
+            }
+          ],
+          "execution_ids": [
+            "bc19bf8cdfc44bbebde0bfdb4927df95"
+          ]
+        },
+        "confidence": 0.903,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "figure": 3,
+        "body": 13
+      },
+      "requires_review": true
+    },
+    {
+      "page": 7,
+      "width": 595.0,
+      "height": 842.0,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 2211
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.867,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      },
+      "diagnostics": {
+        "page": 7,
+        "width": 595.0,
+        "height": 842.0,
+        "rotation": 0,
+        "native_chars": 5142,
+        "text_density": 102.64,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.2163,
+        "mojibake": 0,
+        "wordlike": 0.977,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 2354
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 22% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree on numeric values. Review the source before relying on either.",
+          "OCR requires manual review. The source page and any native text were retained."
+        ],
+        "native_language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 2354
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.843,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "native_unmapped_characters": 1112,
+        "native_decoding_risk": false,
+        "lang_hint": "en",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "en",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 168.52,
+              "input_language": "en",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "d5b290ce9ee04fee9e7d7cc13652cbad"
+              ],
+              "inference_ms": 168469.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "en",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "latin_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 59.78,
+              "input_language": "en",
+              "dpi": 153,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "501d14513f954797884e8619cac6b646"
+              ],
+              "inference_ms": 57062.0
+            }
+          ],
+          "confidence": 94.6687687560916,
+          "requires_review": true,
+          "model": "latin_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "en",
+            "script": "latin",
+            "scripts": {
+              "latin": 2337,
+              "other": 2
+            },
+            "direction": "ltr",
+            "base_direction": "ltr",
+            "confidence": 0.843,
+            "method": "local-stopwords",
+            "review_required": true
+          },
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+        },
+        "compare_similarity": 0.99,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 8,
+        "source_width": 595.0,
+        "source_height": 842.0,
+        "reading_direction": "ltr",
+        "review_reasons": [
+          "OCR needs a visual check against the PDF.",
+          "At least one source block contains replacement or XML-incompatible characters."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 46,
+          "detections": [
+            {
+              "id": "p7-r1",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.904331624507904,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.80271532258935,
+                199.99468338489532,
+                279.2624620047722,
+                235.86672389507294
+              ],
+              "bbox": [
+                43.80271530151367,
+                199.99468994140625,
+                279.262451171875,
+                235.86672973632812
+              ]
+            },
+            {
+              "id": "p7-r2",
+              "page": 7,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.8975712060928345,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                302.75484812193815,
+                293.26702749729156,
+                544.3676850545472,
+                504.77593898773193
+              ],
+              "bbox": [
+                302.7548522949219,
+                293.26702880859375,
+                544.36767578125,
+                504.77593994140625
+              ]
+            },
+            {
+              "id": "p7-r3",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8907138705253601,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.75731486115006,
+                352.95516073703766,
+                541.5384041802001,
+                380.6974915266037
+              ],
+              "bbox": [
+                304.75732421875,
+                352.9551696777344,
+                541.5383911132812,
+                380.6974792480469
+              ]
+            },
+            {
+              "id": "p7-r4",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8884434103965759,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.8679178986102,
+                382.09668308496475,
+                542.4444462054342,
+                408.5952768921852
+              ],
+              "bbox": [
+                304.867919921875,
+                382.0966796875,
+                542.4444580078125,
+                408.59527587890625
+              ]
+            },
+            {
+              "id": "p7-r5",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8880399465560913,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.4812587084691,
+                325.2626657485962,
+                542.1789989155301,
+                352.7682137489319
+              ],
+              "bbox": [
+                304.48126220703125,
+                325.2626647949219,
+                542.1790161132812,
+                352.7682189941406
+              ]
+            },
+            {
+              "id": "p7-r6",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8833390474319458,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.62622141969797,
+                295.06099086999893,
+                542.1766915505763,
+                324.3981676697731
+              ],
+              "bbox": [
+                304.626220703125,
+                295.0610046386719,
+                542.1766967773438,
+                324.3981628417969
+              ]
+            },
+            {
+              "id": "p7-r7",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8790822625160217,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.86160328901934,
+                236.07208955287933,
+                279.6527828827748,
+                263.39575946331024
+              ],
+              "bbox": [
+                43.861602783203125,
+                236.07208251953125,
+                279.65277099609375,
+                263.395751953125
+              ]
+            },
+            {
+              "id": "p7-r8",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8554219603538513,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                303.1965831103246,
+                116.51376932859421,
+                543.1932362930551,
+                187.09451311826706
+              ],
+              "bbox": [
+                303.19659423828125,
+                116.5137710571289,
+                543.1932373046875,
+                187.09451293945312
+              ]
+            },
+            {
+              "id": "p7-r9",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8477396965026855,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.582361969499956,
+                164.82593995332718,
+                279.78901773526525,
+                181.9807476401329
+              ],
+              "bbox": [
+                43.58236312866211,
+                164.82594299316406,
+                279.7890319824219,
+                181.98074340820312
+              ]
+            },
+            {
+              "id": "p7-r10",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8465085029602051,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.607893464315005,
+                182.38553178310394,
+                279.54004804073776,
+                199.69210529327393
+              ],
+              "bbox": [
+                43.60789489746094,
+                182.38552856445312,
+                279.5400390625,
+                199.69210815429688
+              ]
+            },
+            {
+              "id": "p7-r11",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8426332473754883,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.54722481406196,
+                458.7512466907501,
+                279.79152574064983,
+                485.08191442489624
+              ],
+              "bbox": [
+                43.54722595214844,
+                458.7512512207031,
+                279.7915344238281,
+                485.0819091796875
+              ]
+            },
+            {
+              "id": "p7-r12",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8419208526611328,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.9845150689394,
+                425.8660418987274,
+                542.1376669867922,
+                452.23856568336487
+              ],
+              "bbox": [
+                304.9845275878906,
+                425.86602783203125,
+                542.1376953125,
+                452.2385559082031
+              ]
+            },
+            {
+              "id": "p7-r13",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8385599255561829,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.53149962030063,
+                485.0808103084564,
+                279.20936753078064,
+                511.4138870239258
+              ],
+              "bbox": [
+                43.531497955322266,
+                485.080810546875,
+                279.2093811035156,
+                511.41387939453125
+              ]
+            },
+            {
+              "id": "p7-r14",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8375510573387146,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.86643817543325,
+                408.8098518848419,
+                542.1393724304537,
+                425.9506573677063
+              ],
+              "bbox": [
+                304.8664245605469,
+                408.8098449707031,
+                542.1393432617188,
+                425.9506530761719
+              ]
+            },
+            {
+              "id": "p7-r15",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8306278586387634,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.1757139764438,
+                574.0203003883362,
+                279.7295780076507,
+                600.5219054222107
+              ],
+              "bbox": [
+                43.17571258544922,
+                574.0203247070312,
+                279.7295837402344,
+                600.5219116210938
+              ]
+            },
+            {
+              "id": "p7-r16",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8300999999046326,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.330382668510985,
+                547.6235362291336,
+                279.06192189422103,
+                574.0233618021011
+              ],
+              "bbox": [
+                43.33038330078125,
+                547.62353515625,
+                279.0619201660156,
+                574.0233764648438
+              ]
+            },
+            {
+              "id": "p7-r17",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8300451636314392,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                44.14535901823097,
+                263.9353210926056,
+                278.99969828062956,
+                280.1882162094116
+              ],
+              "bbox": [
+                44.14535903930664,
+                263.9353332519531,
+                278.99969482421875,
+                280.1882019042969
+              ]
+            },
+            {
+              "id": "p7-r18",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.8090941309928894,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.44472263399409,
+                333.37182384729385,
+                279.4750656212233,
+                351.3213946223259
+              ],
+              "bbox": [
+                43.44472122192383,
+                333.371826171875,
+                279.4750671386719,
+                351.3213806152344
+              ]
+            },
+            {
+              "id": "p7-r19",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.7988256812095642,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.80198800102782,
+                405.4399881362915,
+                279.5892551063833,
+                422.7654320001602
+              ],
+              "bbox": [
+                43.80198669433594,
+                405.44000244140625,
+                279.5892639160156,
+                422.76544189453125
+              ]
+            },
+            {
+              "id": "p7-r20",
+              "page": 7,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.7969471216201782,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                40.51630030679439,
+                147.61710584163666,
+                282.4197147432612,
+                603.9225338697433
+              ],
+              "bbox": [
+                40.516300201416016,
+                147.6171112060547,
+                282.4197082519531,
+                603.9225463867188
+              ]
+            },
+            {
+              "id": "p7-r21",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.7936887741088867,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.46410951561691,
+                511.38397550582886,
+                279.2253435250804,
+                531.1564927101135
+              ],
+              "bbox": [
+                43.464111328125,
+                511.38397216796875,
+                279.225341796875,
+                531.156494140625
+              ]
+            },
+            {
+              "id": "p7-r22",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.7926599979400635,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                44.0229934355172,
+                531.0551147460938,
+                279.18915300738087,
+                547.8061671257019
+              ],
+              "bbox": [
+                44.02299499511719,
+                531.0551147460938,
+                279.18914794921875,
+                547.80615234375
+              ]
+            },
+            {
+              "id": "p7-r23",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.7889186143875122,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.27141946191946,
+                442.33609664440155,
+                279.26276296541835,
+                458.81051766872406
+              ],
+              "bbox": [
+                43.271419525146484,
+                442.3360900878906,
+                279.26275634765625,
+                458.8105163574219
+              ]
+            },
+            {
+              "id": "p7-r24",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.780282199382782,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.302468568580586,
+                422.52242600917816,
+                279.12570047115094,
+                439.13747131824493
+              ],
+              "bbox": [
+                43.302467346191406,
+                422.5224304199219,
+                279.1257019042969,
+                439.1374816894531
+              ]
+            },
+            {
+              "id": "p7-r25",
+              "page": 7,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.7509550452232361,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                157.95598488486274,
+                69.85467430949211,
+                428.0711242507176,
+                84.7973847091198
+              ],
+              "bbox": [
+                157.9559783935547,
+                69.85467529296875,
+                428.0711364746094,
+                84.7973861694336
+              ]
+            },
+            {
+              "id": "p7-r26",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.7110547423362732,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                44.00721808164818,
+                352.6992817521095,
+                279.0520654330596,
+                369.4355791211128
+              ],
+              "bbox": [
+                44.00721740722656,
+                352.69927978515625,
+                279.05206298828125,
+                369.4355773925781
+              ]
+            },
+            {
+              "id": "p7-r27",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7012149691581726,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                303.4027662329911,
+                507.1952086687088,
+                541.0739717430831,
+                541.1126619577408
+              ],
+              "bbox": [
+                303.40277099609375,
+                507.1952209472656,
+                541.073974609375,
+                541.1126708984375
+              ]
+            },
+            {
+              "id": "p7-r28",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.6581647992134094,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.07359609024301,
+                117.36050117015839,
+                277.7515141608307,
+                163.74287700653076
+              ],
+              "bbox": [
+                42.0735969543457,
+                117.36050415039062,
+                277.75152587890625,
+                163.7428741455078
+              ]
+            },
+            {
+              "id": "p7-r29",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6378879547119141,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                495.789627159498,
+                200.26165372133255,
+                542.4672188943263,
+                213.4152939915657
+              ],
+              "bbox": [
+                495.7896423339844,
+                200.26165771484375,
+                542.4672241210938,
+                213.41529846191406
+              ]
+            },
+            {
+              "id": "p7-r30",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.6098125576972961,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.36331277921055,
+                280.4321255683899,
+                278.9302766915843,
+                298.4927604198456
+              ],
+              "bbox": [
+                43.363311767578125,
+                280.43212890625,
+                278.9302673339844,
+                298.4927673339844
+              ]
+            },
+            {
+              "id": "p7-r31",
+              "page": 7,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5878440737724304,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                286.5923585417521,
+                744.8430731296539,
+                298.5210340721173,
+                754.9019753932953
+              ],
+              "bbox": [
+                286.59234619140625,
+                744.8430786132812,
+                298.5210266113281,
+                754.9019775390625
+              ]
+            },
+            {
+              "id": "p7-r32",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.543890118598938,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.399623133201,
+                452.2449896335602,
+                541.8082153994734,
+                471.9165303707123
+              ],
+              "bbox": [
+                304.3996276855469,
+                452.2449951171875,
+                541.8082275390625,
+                471.9165344238281
+              ]
+            },
+            {
+              "id": "p7-r33",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5280427932739258,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                303.42819740759074,
+                541.4056041240692,
+                539.7678025387928,
+                588.3616688251495
+              ],
+              "bbox": [
+                303.4281921386719,
+                541.4055786132812,
+                539.767822265625,
+                588.3616943359375
+              ]
+            },
+            {
+              "id": "p7-r34",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.45190516114234924,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                302.7887563547377,
+                227.569866001606,
+                541.301899272434,
+                256.0427705645561
+              ],
+              "bbox": [
+                302.78875732421875,
+                227.5698699951172,
+                541.3018798828125,
+                256.04278564453125
+              ]
+            },
+            {
+              "id": "p7-r35",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.44651326537132263,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.5234935191455,
+                452.1556565761566,
+                542.8353940847829,
+                504.312109708786
+              ],
+              "bbox": [
+                304.52349853515625,
+                452.1556701660156,
+                542.8353881835938,
+                504.3121032714844
+              ]
+            },
+            {
+              "id": "p7-r36",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.4046544134616852,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                304.72275454695057,
+                471.8771334886551,
+                542.1152955787617,
+                504.70291674137115
+              ],
+              "bbox": [
+                304.7227478027344,
+                471.87713623046875,
+                542.1152954101562,
+                504.7029113769531
+              ]
+            },
+            {
+              "id": "p7-r37",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.3965505063533783,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.480511870832075,
+                370.6077743768692,
+                278.2403494903396,
+                404.1212214231491
+              ],
+              "bbox": [
+                43.48051071166992,
+                370.6077880859375,
+                278.2403564453125,
+                404.1212158203125
+              ]
+            },
+            {
+              "id": "p7-r38",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.37070003151893616,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.36735066787973,
+                300.1307924389839,
+                275.532330676337,
+                331.82480615377426
+              ],
+              "bbox": [
+                43.36735153198242,
+                300.13079833984375,
+                275.5323181152344,
+                331.8247985839844
+              ]
+            },
+            {
+              "id": "p7-r39",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.3225775957107544,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.73209798401891,
+                280.32111167907715,
+                281.0642381531099,
+                331.8183069229126
+              ],
+              "bbox": [
+                42.73209762573242,
+                280.32110595703125,
+                281.0642395019531,
+                331.81829833984375
+              ]
+            },
+            {
+              "id": "p7-r40",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.3113209009170532,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                509.6395351346685,
+                268.76839005947113,
+                542.4236799208498,
+                281.5866800546646
+              ],
+              "bbox": [
+                509.6395263671875,
+                268.7684020996094,
+                542.4237060546875,
+                281.586669921875
+              ]
+            },
+            {
+              "id": "p7-r41",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.2801539897918701,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.81498756197935,
+                370.7155762910843,
+                278.4127497804758,
+                381.22034084796906
+              ],
+              "bbox": [
+                42.81498718261719,
+                370.715576171875,
+                278.4127502441406,
+                381.2203369140625
+              ]
+            },
+            {
+              "id": "p7-r42",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.27609357237815857,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                459.76353429299036,
+                173.59528440237045,
+                542.5570054870943,
+                186.78626388311386
+              ],
+              "bbox": [
+                459.7635192871094,
+                173.5952911376953,
+                542.5570068359375,
+                186.78627014160156
+              ]
+            },
+            {
+              "id": "p7-r43",
+              "page": 7,
+              "class_name": "ref_text",
+              "class_id": 15,
+              "confidence": 0.2720149755477905,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                43.85049282516564,
+                300.02607703208923,
+                278.6408528702035,
+                321.3397400379181
+              ],
+              "bbox": [
+                43.850494384765625,
+                300.02606201171875,
+                278.6408386230469,
+                321.3397521972656
+              ]
+            },
+            {
+              "id": "p7-r44",
+              "page": 7,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.25752905011177063,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                41.509821559842784,
+                163.6240966618061,
+                281.77295031468515,
+                333.5948804616928
+              ],
+              "bbox": [
+                41.509822845458984,
+                163.6240997314453,
+                281.77294921875,
+                333.5948791503906
+              ]
+            },
+            {
+              "id": "p7-r45",
+              "page": 7,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.2563404440879822,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                509.6354220058378,
+                268.77446269989014,
+                542.4172594270653,
+                281.1688723564148
+              ],
+              "bbox": [
+                509.63543701171875,
+                268.77447509765625,
+                542.417236328125,
+                281.16888427734375
+              ]
+            },
+            {
+              "id": "p7-r46",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.25461116433143616,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                355.2665369023276,
+                241.8487765789032,
+                541.9524257090869,
+                255.6954506635666
+              ],
+              "bbox": [
+                355.26654052734375,
+                241.84877014160156,
+                541.9524536132812,
+                255.69544982910156
+              ]
+            }
+          ],
+          "execution_ids": [
+            "270c0c13f2394b1aa966d5caef8bba44"
+          ]
+        },
+        "confidence": 0.15,
+        "running_matter": {
+          "header": 3,
+          "footer": 0
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "body": 23,
+        "footnote": 1
+      },
+      "requires_review": true
+    }
+  ]
+}

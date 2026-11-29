@@ -1,0 +1,183 @@
+{
+  "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+  "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+  "document_id": "008b7f597d744e4fae53ea75b7c12149",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+      "document_id": "008b7f597d744e4fae53ea75b7c12149",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "bb510c265d6c4b299f814335f18b0d96",
+      "started_at": "2026-11-29T15:34:44.054702+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 8
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "1e515dce7042e054e279e2484ecaf0819921fea0bd84d51db3a26027a120a55d",
+      "completed_at": "2026-11-29T15:34:44.749434+00:00",
+      "duration_ms": 687.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+      "document_id": "008b7f597d744e4fae53ea75b7c12149",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "810f44bea0694c3d847ac75a56452f5e",
+      "started_at": "2026-11-29T15:34:44.749434+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 4
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "630c9613e781f055f2770645aecfa6b6534b419ab8aeaad943fbb7d77b9f111f",
+      "completed_at": "2026-11-29T15:34:45.443703+00:00",
+      "duration_ms": 704.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+      "document_id": "008b7f597d744e4fae53ea75b7c12149",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2107970acb044d7cba5fb05121aabad8",
+      "started_at": "2026-11-29T15:34:45.443703+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/3",
+          "matched_regions": 2
+        }
+      ],
+      "page": 3,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/3",
+      "response_sha256": "17867703bb0be8f1b5602c653c7d59fbd65b3dec8640e30715b8faa7b5ade498",
+      "completed_at": "2026-11-29T15:34:46.141955+00:00",
+      "duration_ms": 703.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+      "document_id": "008b7f597d744e4fae53ea75b7c12149",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "780f1db280474445876d4beac3928852",
+      "started_at": "2026-11-29T15:34:46.146197+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/4",
+          "matched_regions": 2
+        }
+      ],
+      "page": 4,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/4",
+      "response_sha256": "bc64fa5af42865fde8f1d32270db93a9a85a833a077e017bc69f209bee350560",
+      "completed_at": "2026-11-29T15:34:46.847704+00:00",
+      "duration_ms": 703.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+      "document_id": "008b7f597d744e4fae53ea75b7c12149",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "68f86afecaf541bd8d6c7d3e022c844a",
+      "started_at": "2026-11-29T15:34:46.859087+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/5",
+          "matched_regions": 2
+        }
+      ],
+      "page": 5,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/5",
+      "response_sha256": "676aa294ba675a16d77f8e14155e55987503dbf4e02a4996e47c62959987a1b6",
+      "completed_at": "2026-11-29T15:34:47.557521+00:00",
+      "duration_ms": 703.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "status": "structural_validation_passed",
+  "blocking_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "review_pages": [],
+  "ground_truth_verified": false,
+  "xml": {
+    "status": "text_preserved",
+    "nodes_checked": 167,
+    "unconfirmed_nodes": []
+  },
+  "source_order_recovery": {
+    "status": "recoverable_error",
+    "text_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scanned_pages": [],
+    "pages_reordered": [],
+    "unresolved_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "status": "recoverable_error",
+        "source_tokens": 508,
+        "extracted_tokens": 496,
+        "missing_source_tokens": [
+          "reme",
+          "selné",
+          "rado",
+          "vých",
+          "dru",
+          "hovú",
+          "auto",
+          "busová",
+          "do",
+          "pravy",
+          "individu",
+          "álne",
+          "integrova",
+          "ného",
+          "ného",
+          "využíva",
+          "kultúr",
+          "nospoločenské",
+          "nepo",
+          "tláčajú",
+          "vy",
+          "bavenie",
+          "cyklotu",
+          "ristické"
+        ],
+        "added_extracted_tokens": [
+          "remeselné",
+          "individuálne",
+          "radových",
+          "druhovú",
+          "vybavenie",
+          "autobusová",
+          "integrovaného",
+          "dopravy",
+          "využívaného",
+          "kultúrnospoločenské",
+          "nepotláčajú",
+          "cykloturistické"
+        ]
+      },
+      {
+        "page": 2,
+        "status": "recoverable_error",
+        "source_tokens": 537,
+        "extracted_tokens": 527,
+        "missing_source_tokens": [
+          "dru",
+          "hovú",
+          "ga",
+          "ráže",
+          "pozem",
+          "koch",
+          "rado",
+          "vých",
+          "do",
+          "pravu",
+          "po",
+          "po",
+          "zemkov",
+          "zemkov",
+          "zá",
+          "zá",
+          "kladné",
+          "kladné",
+          "majú",
+          "cej"
+        ],
+        "added_extracted_tokens": [
+          "garáže",
+          "základné",
+          "základné",
+          "druhovú",
+          "radových",
+          "pozemkoch",
+          "pozemkov",
+          "pozemkov",
+          "dopravu",
+          "majúcej"
+        ]
+      },
+      {
+        "page": 3,
+        "status": "recoverable_error",
+        "source_tokens": 592,
+        "extracted_tokens": 584,
+        "missing_source_tokens": [
+          "pieskovi",
+          "ská",
+          "ská",
+          "nehy",
+          "gienické",
+          "ze",
+          "leň",
+          "rekre",
+          "ačné",
+          "zá",
+          "kladné",
+          "ihri",
+          "navrho",
+          "vaná",
+          "cen",
+          "trá"
+        ],
+        "added_extracted_tokens": [
+          "základné",
+          "zeleň",
+          "pieskoviská",
+          "ihriská",
+          "nehygienické",
+          "rekreačné",
+          "navrhovaná",
+          "centrá"
+        ]
+      },
+      {
+        "page": 4,
+        "status": "recoverable_error",
+        "source_tokens": 561,
+        "extracted_tokens": 561,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 5,
+        "status": "recoverable_error",
+        "source_tokens": 485,
+        "extracted_tokens": 475,
+        "missing_source_tokens": [
+          "dopln",
+          "kové",
+          "za",
+          "riadenia",
+          "vy",
+          "bavenie",
+          "prí",
+          "prí",
+          "prí",
+          "pustné",
+          "pustné",
+          "pustné",
+          "od",
+          "stavovanie",
+          "areá",
+          "lov",
+          "archi",
+          "tektúrou",
+          "križovat",
+          "kou"
+        ],
+        "added_extracted_tokens": [
+          "zariadenia",
+          "doplnkové",
+          "prípustné",
+          "prípustné",
+          "prípustné",
+          "architektúrou",
+          "vybavenie",
+          "odstavovanie",
+          "areálov",
+          "križovatkou"
+        ]
+      }
+    ]
+  },
+  "completeness": {
+    "status": "matched_extraction",
+    "issues": 0,
+    "source_review": 0
+  }
+}

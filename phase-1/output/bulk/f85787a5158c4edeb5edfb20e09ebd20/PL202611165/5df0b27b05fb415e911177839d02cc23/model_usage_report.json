@@ -1,0 +1,17 @@
+{
+  "trace_id": "9443f1e59570494d898ff86f54ff25ea",
+  "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+  "document_id": "008b7f597d744e4fae53ea75b7c12149",
+  "mode": "DOCUMENT_PROCESSING",
+  "executed_models": {
+    "DocLayout-YOLO-universal.pt": 5
+  },
+  "requests": 5,
+  "responses": 5,
+  "failures": 0,
+  "fallback_executions": 0,
+  "used_responses": 5,
+  "native_pages": 5,
+  "ocr_pages": 0,
+  "paddleocr": "NOT_REQUIRED"
+}

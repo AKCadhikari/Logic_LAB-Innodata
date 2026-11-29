@@ -1,0 +1,235 @@
+{
+  "status": "validation_partial",
+  "blocking_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "review_pages": [
+    13
+  ],
+  "ground_truth_verified": false,
+  "xml": {
+    "status": "text_preserved",
+    "nodes_checked": 178,
+    "unconfirmed_nodes": []
+  },
+  "source_order_recovery": {
+    "status": "recoverable_error",
+    "text_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "scanned_pages": [],
+    "pages_reordered": [],
+    "unresolved_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "status": "recoverable_error",
+        "source_tokens": 131,
+        "extracted_tokens": 131,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 2,
+        "status": "recoverable_error",
+        "source_tokens": 169,
+        "extracted_tokens": 169,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 3,
+        "status": "recoverable_error",
+        "source_tokens": 182,
+        "extracted_tokens": 182,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 4,
+        "status": "recoverable_error",
+        "source_tokens": 233,
+        "extracted_tokens": 233,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 5,
+        "status": "recoverable_error",
+        "source_tokens": 190,
+        "extracted_tokens": 189,
+        "missing_source_tokens": [
+          "r"
+        ],
+        "added_extracted_tokens": []
+      },
+      {
+        "page": 6,
+        "status": "recoverable_error",
+        "source_tokens": 167,
+        "extracted_tokens": 167,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 7,
+        "status": "recoverable_error",
+        "source_tokens": 149,
+        "extracted_tokens": 149,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 8,
+        "status": "recoverable_error",
+        "source_tokens": 129,
+        "extracted_tokens": 128,
+        "missing_source_tokens": [
+          "w"
+        ],
+        "added_extracted_tokens": []
+      },
+      {
+        "page": 9,
+        "status": "recoverable_error",
+        "source_tokens": 123,
+        "extracted_tokens": 123,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 10,
+        "status": "recoverable_error",
+        "source_tokens": 96,
+        "extracted_tokens": 94,
+        "missing_source_tokens": [
+          "25",
+          "h"
+        ],
+        "added_extracted_tokens": []
+      },
+      {
+        "page": 11,
+        "status": "recoverable_error",
+        "source_tokens": 65,
+        "extracted_tokens": 63,
+        "missing_source_tokens": [
+          "t",
+          "j"
+        ],
+        "added_extracted_tokens": []
+      },
+      {
+        "page": 12,
+        "status": "recoverable_error",
+        "source_tokens": 93,
+        "extracted_tokens": 92,
+        "missing_source_tokens": [
+          "k"
+        ],
+        "added_extracted_tokens": []
+      },
+      {
+        "page": 13,
+        "status": "recoverable_error",
+        "source_tokens": 55,
+        "extracted_tokens": 55,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 14,
+        "status": "recoverable_error",
+        "source_tokens": 355,
+        "extracted_tokens": 354,
+        "missing_source_tokens": [
+          "beschikkingen",
+          "2017"
+        ],
+        "added_extracted_tokens": [
+          "2017beschikkingen"
+        ]
+      },
+      {
+        "page": 15,
+        "status": "recoverable_error",
+        "source_tokens": 427,
+        "extracted_tokens": 427,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      },
+      {
+        "page": 16,
+        "status": "recoverable_error",
+        "source_tokens": 414,
+        "extracted_tokens": 411,
+        "missing_source_tokens": [
+          "bij",
+          "2019",
+          "de",
+          "partijen",
+          "te",
+          "mei"
+        ],
+        "added_extracted_tokens": [
+          "te2019",
+          "meipartijen",
+          "debij"
+        ]
+      },
+      {
+        "page": 17,
+        "status": "recoverable_error",
+        "source_tokens": 91,
+        "extracted_tokens": 91,
+        "reason": "Native PDF text order differs and could not be safely reconciled."
+      }
+    ]
+  },
+  "completeness": {
+    "status": "review_required",
+    "issues": 5,
+    "source_review": 1
+  }
+}

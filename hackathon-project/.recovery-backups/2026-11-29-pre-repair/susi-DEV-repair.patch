@@ -1,0 +1,268 @@
+diff --git a/hackathon-project/project/config/default.example.json b/hackathon-project/project/config/default.example.json
+index 1c403601..7f9e2250 100644
+--- a/hackathon-project/project/config/default.example.json
++++ b/hackathon-project/project/config/default.example.json
+@@ -5,8 +5,8 @@
+   "ocr_dpi": 200,
+   "ocr_backend": "automatic",
+   "ocr_automatic_primary": "glm-ocr",
+-  "ocr_automatic_secondary": "paddleocr-vl",
+-  "ocr_automatic_tertiary": "paddleocr",
++  "ocr_automatic_secondary": "paddleocr",
++  "ocr_automatic_tertiary": "",
+   "paddle_vl_model": "MedAIBase/PaddleOCR-VL:0.9b",
+   "paddle_ocr_unknown_lang": "en",
+   "workspace_workers": 1,
+diff --git a/hackathon-project/project/config/settings.py b/hackathon-project/project/config/settings.py
+index 1be958a7..f8b65ac5 100644
+--- a/hackathon-project/project/config/settings.py
++++ b/hackathon-project/project/config/settings.py
+@@ -16,8 +16,8 @@ class Settings:
+     ocr_enabled: bool = True
+     ocr_backend: str = "automatic"         # automatic | glm-ocr | paddleocr-vl | paddleocr | tesseract
+     ocr_automatic_primary: str = "glm-ocr"
+-    ocr_automatic_secondary: str = "paddleocr-vl"
+-    ocr_automatic_tertiary: str = "paddleocr"  # empty disables the third attempt
++    ocr_automatic_secondary: str = "paddleocr"
++    ocr_automatic_tertiary: str = ""  # empty disables the third attempt
+     glm_ocr_url: str = "http://localhost:11434"
+     glm_ocr_model: str = "glm-ocr:q8_0"
+     glm_ocr_timeout_s: int = 300
+diff --git a/hackathon-project/project/ocr/router.py b/hackathon-project/project/ocr/router.py
+index 8ff24f0d..91917c76 100644
+--- a/hackathon-project/project/ocr/router.py
++++ b/hackathon-project/project/ocr/router.py
+@@ -15,12 +15,21 @@ from utils.textutil import language_profile, norm_cmp
+ from utils import execution_audit as audit
+ 
+ 
++def should_open_glm_circuit(engine, attempt, timeout_s) -> bool:
++    """Skip repeated GLM calls after a slow inference fails in this document."""
++    return (engine == "glm-ocr" and attempt.get("document_inference_attempted")
++            and attempt.get("status") in {"timeout", "rejected"}
++            and attempt.get("seconds", 0) >= max(60, timeout_s * 0.5))
++
++
+ class OCRRouter:
+     def __init__(self, settings: Settings, evidence: Path):
+         self.settings = settings
+         self.evidence = evidence
+         self.paddle = paddle.PaddleOCR(settings)
+         self.model_status = {}
++        self.glm_circuit_open = False
++        self.glm_circuit_reason = ""
+         mode = settings.ocr_backend
+         order = (settings.ocr_automatic_primary, settings.ocr_automatic_secondary, settings.ocr_automatic_tertiary)
+         if mode not in ENGINE_MODES or (mode == "automatic" and (
+@@ -39,6 +48,14 @@ class OCRRouter:
+         provisional = None
+         for engine_index, engine in enumerate(self.engines):
+             fallback_reason = None
++            if engine == "glm-ocr" and self.glm_circuit_open:
++                fallback_reason = self.glm_circuit_reason
++                attempt = {"engine": engine, "model": self.models.get(engine), "status": "skipped",
++                           "issues": [fallback_reason], "fallback_reason": fallback_reason}
++                attempts.append(attempt)
++                if event:
++                    event(attempt)
++                continue
+             if engine_index:
+                 previous = attempts[-1]
+                 fallback_reason = (provisional[1]["review_reason"] if provisional else
+@@ -114,6 +131,12 @@ class OCRRouter:
+                 attempts.append(attempt)
+                 if event:
+                     event(attempt)
++                if should_open_glm_circuit(engine, attempt, self.settings.glm_ocr_timeout_s):
++                    self.glm_circuit_open = True
++                    self.glm_circuit_reason = (
++                        f"GLM-OCR took {attempt['seconds']:.0f}s and failed; "
++                        "fallback OCR on this and later pages requires manual review."
++                    )
+                 if result is not None and self.settings.audit_private_responses:
+                     try:
+                         self._save(result, len(attempts))
+@@ -132,6 +155,9 @@ class OCRRouter:
+                         info.update(requires_review=True, review_reason="OCR confidence requires corroboration.")
+                     if info.get("review_reason"):
+                         result.warnings.append(info["review_reason"])
++                    if self.glm_circuit_open and engine != "glm-ocr":
++                        info.update(requires_review=True, review_reason=self.glm_circuit_reason)
++                        result.warnings.append(self.glm_circuit_reason)
+                     if provisional:
+                         from rapidfuzz import fuzz
+                         a, b = provisional[0].text(), result.text()
+diff --git a/hackathon-project/project/tests/test_execution_audit.py b/hackathon-project/project/tests/test_execution_audit.py
+index f4365b2c..3f81433f 100644
+--- a/hackathon-project/project/tests/test_execution_audit.py
++++ b/hackathon-project/project/tests/test_execution_audit.py
+@@ -9,6 +9,8 @@ import pytest
+ from config.settings import Settings
+ from layout.model import Block, DocIR, PageIR
+ from reporting.execution import anchor_ir, reports
++from ui import workspace_routes
++from ui.server import app
+ from utils import execution_audit as audit, ollama
+ from xml_engine.serializer import to_xml
+ 
+@@ -65,6 +67,30 @@ def test_mocked_http_preserves_zero_metrics_and_tracks_used_and_discarded_output
+         audit.test_mode.reset(token)
+ 
+ 
++def test_execution_audit_accepts_review_jobs(tmp_path, monkeypatch):
++    doc = DocIR("review-doc", "review.pdf", pages=[PageIR(1, 500, 700, [Block("p", "review text")])])
++
++    class ReviewWorkspace:
++        def extracted(self, document_id, *, reviewed=True):
++            return doc, Settings(), {"execution_evidence": {}}
++
++        def get(self, document_id):
++            return {"jobs": [{"id": 7, "status": "review"}]}
++
++        def source(self, document_id):
++            return tmp_path / document_id / "source.pdf"
++
++    monkeypatch.setattr(workspace_routes, "workspace", lambda: ReviewWorkspace())
++    monkeypatch.setattr(workspace_routes, "to_xml", lambda *_args, **_kwargs: "<document/>")
++    monkeypatch.setattr("reporting.execution.reports", lambda *_args, **_kwargs: {"audit.json": {}})
++
++    with app.test_request_context("/api/documents/review-doc/execution-audit"):
++        response = workspace_routes.document_execution_audit("review-doc")
++
++    assert response.status_code == 200
++    assert response.get_json() == {"audit.json": {}}
++
++
+ @pytest.mark.parametrize("code,body,delay,expected", [
+     (404, b'{"error":"unknown model"}', 0, "http_error"),
+     (200, b'not json', 0, "invalid"),
+diff --git a/hackathon-project/project/tests/test_ocr_selector.py b/hackathon-project/project/tests/test_ocr_selector.py
+index de92c7c2..d4c0e095 100644
+--- a/hackathon-project/project/tests/test_ocr_selector.py
++++ b/hackathon-project/project/tests/test_ocr_selector.py
+@@ -6,7 +6,7 @@ import pytest
+ from config.settings import Settings
+ from ocr import glm, paddle
+ from ocr.recognition import RecognitionError
+-from ocr.router import OCRRouter
++from ocr.router import OCRRouter, should_open_glm_circuit
+ from ocr.summary import observed_runs
+ 
+ 
+@@ -76,6 +76,56 @@ def test_automatic_conflict_preserves_one_result_and_requires_review(tmp_path, m
+     assert "disagree" in debug["review_reason"]
+ 
+ 
++def test_automatic_defaults_use_local_paddle_fallback():
++    settings = Settings()
++    assert settings.ocr_automatic_primary == "glm-ocr"
++    assert settings.ocr_automatic_secondary == "paddleocr"
++    assert settings.ocr_automatic_tertiary == ""
++
++
++def test_slow_failed_glm_attempt_meets_document_circuit_threshold():
++    failed = {"document_inference_attempted": True, "status": "rejected", "seconds": 196}
++    assert should_open_glm_circuit("glm-ocr", failed, timeout_s=300)
++    assert not should_open_glm_circuit("glm-ocr", {**failed, "seconds": 149}, timeout_s=300)
++    assert not should_open_glm_circuit("glm-ocr", {**failed, "status": "accepted"}, timeout_s=300)
++    assert not should_open_glm_circuit("glm-ocr", {**failed, "document_inference_attempted": False}, timeout_s=300)
++
++
++def test_document_circuit_skips_glm_but_keeps_local_ocr_for_later_pages(tmp_path, monkeypatch):
++    settings = Settings(ocr_automatic_primary="glm-ocr", ocr_automatic_secondary="paddleocr",
++                        ocr_automatic_tertiary="")
++    router = OCRRouter(settings, tmp_path)
++    monkeypatch.setattr("ocr.router.should_open_glm_circuit", lambda engine, *_: engine == "glm-ocr")
++    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
++    glm_calls = []
++
++    def timeout(*args):
++        glm_calls.append(1)
++        raise RecognitionError("Ollama inference timed out.", status="timeout")
++
++    monkeypatch.setattr(glm, "recognise", timeout)
++    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda self, page, language, dpi:
++                        paddle.parse(page.number + 1, [["A measured pressure reading."], [.97],
++                                    [[[10, 12], [240, 12], [240, 28], [10, 28]]]], 144, "latin-fixture"))
++
++    source = tmp_path / "two-pages.pdf"
++    with pymupdf.open() as created:
++        created.new_page()
++        created.new_page()
++        created.save(source)
++    with pymupdf.open(source) as pdf:
++        result1, info1 = router.recognise(pdf.load_page(0), "en", 180, {}, lambda _: None)
++        result2, info2 = router.recognise(pdf.load_page(1), "en", 180, {}, lambda _: None)
++
++    assert result1.engine == result2.engine == "paddleocr"
++    assert info1["requires_review"] and info2["requires_review"]
++    assert info2["attempts"][0]["status"] == "skipped"
++    assert "manual review" in info2["fallback_reason"]
++    assert len(glm_calls) == 1
++
++
++
++
+ def test_metrics_exclude_test_and_replayed_executions():
+     base = {"task": "page_ocr", "provider": "ollama", "ocr_engine": "glm-ocr", "executed": True,
+             "validation": "passed", "model": "glm-ocr:q8_0", "duration_ms": 71,
+diff --git a/hackathon-project/project/tests/test_workspace.py b/hackathon-project/project/tests/test_workspace.py
+index 85cc9d42..82ff0ef9 100644
+--- a/hackathon-project/project/tests/test_workspace.py
++++ b/hackathon-project/project/tests/test_workspace.py
+@@ -187,7 +187,7 @@ def test_ocr_preference_and_independent_job_snapshots(workspace):
+         client.patch(profile, json={"engine": "automatic"})
+ 
+ 
+-def test_upload_review_export_compare_and_sync(workspace):
++def test_upload_review_export_compare_and_sync(workspace, monkeypatch):
+     client, root = workspace
+     assert client.get("/api/documents").status_code == 200
+     assert client.get("/api/summary").status_code == 200
+@@ -206,6 +206,18 @@ def test_upload_review_export_compare_and_sync(workspace):
+     assert doc["pages"][0]["source"] == "native"
+     execution = client.get(new + "/execution-audit")
+     assert execution.status_code == 200
++    ws = app.extensions["workspace"]
++    original_get = ws.get
++
++    def review_state(document_id):
++        result = original_get(document_id)
++        if document_id == doc["id"]:
++            result["jobs"][0]["status"] = "review"
++        return result
++
++    monkeypatch.setattr(ws, "get", review_state)
++    assert client.get(new + "/execution-audit").status_code == 200
++    monkeypatch.setattr(ws, "get", original_get)
+     usage = execution.json["model_usage_report.json"]
+     assert usage["requests"] == usage["responses"] == usage["used_responses"] == 1
+     layout_execution = next(item for item in execution.json["ai_execution_report.json"]["executions"]
+diff --git a/hackathon-project/project/ui/workspace_routes.py b/hackathon-project/project/ui/workspace_routes.py
+index 94d04ff1..444495b2 100644
+--- a/hackathon-project/project/ui/workspace_routes.py
++++ b/hackathon-project/project/ui/workspace_routes.py
+@@ -712,7 +712,8 @@ def document_execution_audit(document_id: str):
+     if snapshot is None:
+         return fail("Finish extraction before opening the execution audit.", 409)
+     ir, settings, result = snapshot
+-    job = next(item for item in ws.get(document_id)["jobs"] if item["status"] == "completed")
++    job = next((item for item in ws.get(document_id)["jobs"]
++                if item["status"] in {"completed", "review"}), None)
+     folder = ws.source(document_id).parent
+     evidence = result.get("execution_evidence") or {}
+     comparisons = []
+@@ -721,11 +722,11 @@ def document_execution_audit(document_id: str):
+         if record.get("trace_id") == evidence.get("trace_id") or (
+                 not evidence and record.get("document_sha256") == ir.meta.get("source_sha256")):
+             comparisons.append(record)
+-    stored_xml = folder / str(job["id"]) / "output" / "source.xml"
++    stored_xml = folder / str(job["id"]) / "output" / "source.xml" if job else None
+     locations = {}
+     to_xml(ir, settings, locations)
+     data = reports(ir, {**evidence, "executions": [*evidence.get("executions", []), *comparisons]},
+-                   stored_xml.read_bytes() if stored_xml.is_file() else None, locations)
++                   stored_xml.read_bytes() if stored_xml and stored_xml.is_file() else None, locations)
+     if name := request.args.get("report"):
+         if name not in data:
+             return fail("Unknown audit report.", 404)

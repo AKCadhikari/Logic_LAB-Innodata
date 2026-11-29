@@ -1,0 +1,5306 @@
+{
+  "trace_id": "f0cea31a93a14ccca6842638de18e932",
+  "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+  "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "dad8c90b774846ffb6e5ecca4141c17c",
+      "started_at": "2026-11-29T15:10:10.379203+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 9
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "71bc5bec9568aa2381c1e500bafeed4d1864417bee37e76c0a97fc64d97f9011",
+      "completed_at": "2026-11-29T15:10:13.225967+00:00",
+      "duration_ms": 2843.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c25465fcea49449dae7a27ae14f5e24c",
+      "started_at": "2026-11-29T15:10:13.235351+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 18
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "d07aea0c5b4d84461039501c2db8981334544bd14fe33a5b28aa19aec8d0f4be",
+      "completed_at": "2026-11-29T15:10:15.062800+00:00",
+      "duration_ms": 1829.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f99cc7a8d1b640e49c3531d2d4c64c38",
+      "started_at": "2026-11-29T15:10:15.078808+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/3",
+          "matched_regions": 3
+        }
+      ],
+      "page": 3,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/3",
+      "response_sha256": "42ce8f616aab65ab81ee9ca7b3cae02b4a9abfd3cebd1f6926ebbdc5d9a33ddc",
+      "completed_at": "2026-11-29T15:10:16.898413+00:00",
+      "duration_ms": 1828.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b97d2322a0f548b18618ccf1ddac125e",
+      "started_at": "2026-11-29T15:10:16.909723+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/4",
+          "matched_regions": 15
+        }
+      ],
+      "page": 4,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/4",
+      "response_sha256": "9b8602ba5c60b3c8d90398dba0f5ccff286bf5238d41a2332d471016376f34c2",
+      "completed_at": "2026-11-29T15:10:18.653943+00:00",
+      "duration_ms": 1734.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "36b75aee27674ee49cb7dbcb0daf182c",
+      "started_at": "2026-11-29T15:10:18.665127+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/5",
+          "matched_regions": 12
+        }
+      ],
+      "page": 5,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/5",
+      "response_sha256": "e995349e03b88bbcb918df168c506cc13ac0b05127452837ba9a9e79ba78e4df",
+      "completed_at": "2026-11-29T15:10:20.405458+00:00",
+      "duration_ms": 1734.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d14f6dfd3fe84833942be27dd5c1c825",
+      "started_at": "2026-11-29T15:10:20.407546+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/6",
+          "matched_regions": 10
+        }
+      ],
+      "page": 6,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/6",
+      "response_sha256": "1911bc27ab45bf7782efa565101f65ca941c96c5ebdad6e03ba74e3d46388da6",
+      "completed_at": "2026-11-29T15:10:22.210563+00:00",
+      "duration_ms": 1813.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "04e486c32ac6405284e046f26e621aec",
+      "started_at": "2026-11-29T15:10:22.226328+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/7",
+          "matched_regions": 8
+        }
+      ],
+      "page": 7,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/7",
+      "response_sha256": "6191a7d043629e0c3c4bf0097ae497db387de0a9fbdeabd698c6251d73c05a41",
+      "completed_at": "2026-11-29T15:10:23.924888+00:00",
+      "duration_ms": 1704.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8eb77f22402a4d5e8c8e3d9714ae6845",
+      "started_at": "2026-11-29T15:10:23.942353+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/8",
+          "matched_regions": 12
+        }
+      ],
+      "page": 8,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/8",
+      "response_sha256": "d1f0a96ff8fecc68a3ee1999fd16c304dde3155323fd5ad51f7f008dcbc4aae1",
+      "completed_at": "2026-11-29T15:10:25.693524+00:00",
+      "duration_ms": 1750.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2ab08bce6e2d4ed098355aa99c72be3f",
+      "started_at": "2026-11-29T15:10:25.711667+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/9",
+          "matched_regions": 6
+        }
+      ],
+      "page": 9,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/9",
+      "response_sha256": "514876df2a0a223c8b320961da3b1f43ac912ee23f1c6adf8aac221b304e62db",
+      "completed_at": "2026-11-29T15:10:27.497821+00:00",
+      "duration_ms": 1781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "4a7a97d79e054e87af64aafc2687691e",
+      "started_at": "2026-11-29T15:10:27.508871+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/10",
+          "matched_regions": 9
+        }
+      ],
+      "page": 10,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/10",
+      "response_sha256": "0476eee5be2d897bb6a0e0aa6e7b711772b9a242b7e49286864439a88327cc90",
+      "completed_at": "2026-11-29T15:10:29.310270+00:00",
+      "duration_ms": 1797.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c96a17517699468c94cf2e54bbd69dbe",
+      "started_at": "2026-11-29T15:10:29.314572+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/11",
+          "matched_regions": 8
+        }
+      ],
+      "page": 11,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/11",
+      "response_sha256": "0d255eab94ed0771d369c3036b76a9c28ed173117cd6ef4eb4374260bc7e5d76",
+      "completed_at": "2026-11-29T15:10:31.124522+00:00",
+      "duration_ms": 1797.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d138b86b2e4744f3b784e19a84544ac5",
+      "started_at": "2026-11-29T15:10:31.138268+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/12",
+          "matched_regions": 4
+        }
+      ],
+      "page": 12,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/12",
+      "response_sha256": "97c525a21edde61e293ed7ae6ff3b5dbb39b4953cedddc58b0d0348873608d3f",
+      "completed_at": "2026-11-29T15:10:32.923554+00:00",
+      "duration_ms": 1781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "9df63d873e9040b09b1c726db04c1729",
+      "started_at": "2026-11-29T15:10:32.928989+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/13",
+          "matched_regions": 9
+        }
+      ],
+      "page": 13,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/13",
+      "response_sha256": "8604e34742b1c5099e253788d42c948cf571789868a5a9b7d443084217c21ae4",
+      "completed_at": "2026-11-29T15:10:34.658724+00:00",
+      "duration_ms": 1734.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "890086cb22464cce9c2286b739b4ffc7",
+      "started_at": "2026-11-29T15:10:34.675471+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/14",
+          "matched_regions": 10
+        }
+      ],
+      "page": 14,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/14",
+      "response_sha256": "fa9af741f9836756ced2a57b64323a90a86981911f19a2cff545e5cf4f4c6c0b",
+      "completed_at": "2026-11-29T15:10:36.448747+00:00",
+      "duration_ms": 1765.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "0dd0e302232c4426b3f3e3f79cae5e1b",
+      "started_at": "2026-11-29T15:10:36.455913+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/15",
+          "matched_regions": 7
+        }
+      ],
+      "page": 15,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/15",
+      "response_sha256": "b297e00319453b54c2873d775f594e9a261c47f0fdefc4d8779a1e6a4a896bb6",
+      "completed_at": "2026-11-29T15:10:38.192818+00:00",
+      "duration_ms": 1734.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "73470d3d71984faabf2ee37dec293870",
+      "started_at": "2026-11-29T15:10:38.272153+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "5eb54d459bbdf0b0a002afedbd2c491823453eb107f6453b5eab8632cac21218",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "78cb16eac90f87330ca9d7294b18998a7e9ba7dbd302040a478fd820e54005d3",
+      "completed_at": "2026-11-29T15:10:38.654223+00:00",
+      "duration_ms": 375.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "949376ac44e844e785ec3bffc85f0a9e",
+      "started_at": "2026-11-29T15:10:38.678937+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "49fc2ced05d78def7fde28b6afbd90cd07bdd26e49cc425d37700218e99952b6",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "62aabbaf4b238c7b7cfebb07c8010359e2ff4595fe087137d8a91525d04ff7da",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:10:39.244945+00:00",
+      "duration_ms": 562.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "38b00323f0f1445c97a30f8500a84e04",
+      "started_at": "2026-11-29T15:10:39.306319+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 1,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "e78706d936a4a48d3c96d4e1856d8b104887b75a81349fcfdc0e156236d38d0c",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b3779064a3f51649cf19196735f99c495db604d1bded9a152c09ecb7669c0eb4",
+      "completed_at": "2026-11-29T15:10:39.790649+00:00",
+      "duration_ms": 484.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f6375933d4b743d7b2486a828feb57fd",
+      "started_at": "2026-11-29T15:10:39.884290+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/h1",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/1/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/1/block/12"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 1,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "453f078bd293465fc804e417673e4d7463ef383a718c2ea1bf1d56dd8d5623b0",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "22e0daacb42c6b4a103ef700debfb5fcbf5a7ac045aff3f8822f533faa18770a",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:10:40.568080+00:00",
+      "duration_ms": 687.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b5a54e8271f0498a8e0e8a157348ac8a",
+      "started_at": "2026-11-29T15:10:43.105539+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 1,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "fc119dc0d31f040f348373125b0546e9daed0a14bb693ead9fdedaa8e1679581",
+      "input_reference": "pdf/page/1/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "e56a0167ebf7ffe96acaa497b586d1e2de852cf6e0b5f67c1c58805034920903",
+      "worker_rss_bytes": 488501248,
+      "worker_cpu_seconds": 16.062,
+      "completed_at": "2026-11-29T15:10:51.264879+00:00",
+      "duration_ms": 8157.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f45388737354492589e448285c4087be",
+      "started_at": "2026-11-29T15:10:53.404900+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 1,
+      "input_type": "rendered_png",
+      "input_sha256": "1a0736f3e5ebdaa0a260139c56271bf62e32ba63b963f5eeabdb22898f488b1b",
+      "input_reference": "pdf/page/1/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "226eb175c6fe8a46a6fc80fe60a3a2cb620cf0352c339777ce1bda476252ef2c",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 164540342800,
+        "load_duration": 1075899900,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 54866965000,
+        "eval_count": 4096,
+        "eval_duration": 108543813000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:13:40.009728+00:00",
+      "duration_ms": 166610.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b66146fcb7fc43948084589366a78af9",
+      "started_at": "2026-11-29T15:13:44.220989+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "df64e6aed4995438710219967aa9a5eaf96a3a0521cad40eda26230d127b36a8",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "a25b4eb7002ce37bb5f3db598efafc6b8e2d2d347bda8bd6ea4a7ed1a2aab8e3",
+      "completed_at": "2026-11-29T15:13:44.655150+00:00",
+      "duration_ms": 437.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f5f7be57260a49398194fbba9bdf4819",
+      "started_at": "2026-11-29T15:13:44.664989+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "714e2e60c1c920bf515f074af68fe358579655a6b0e0c0676b3597db49d51c94",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "d538a1d1b03d6b48e8655dfc5e54cd947545d83b697ef76f6d75b342cd2494cb",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:45.270365+00:00",
+      "duration_ms": 594.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "096cb88c32bf4a0a801d92189838f165",
+      "started_at": "2026-11-29T15:13:45.292477+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 2,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "667b1cc4d142b07a33b305fd4889bbff8d2c6e42818166e9ed6d3b93d2de0b4e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "01e4792b1d75db44650bed01e0378db759878b8a4f3e66c2b5208a9c28112043",
+      "completed_at": "2026-11-29T15:13:45.839473+00:00",
+      "duration_ms": 547.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "4b3608c80bde43cb9b1e72fd05b9d5dd",
+      "started_at": "2026-11-29T15:13:45.912207+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[12]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[13]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[14]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[15]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[16]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[17]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[18]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[19]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[20]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[21]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[22]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[23]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[24]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[25]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[26]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[27]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[28]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[29]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[30]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/2/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[31]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/2/block/20"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 2,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "6988fedb401b26f09b290f8e550b3acf590f38b6ae3d04cd0bc936ffd9ba8fff",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "380a4e22ce76a1e529f237c0532dc814445c1e9d252d742412def2b623f1be0e",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:46.662326+00:00",
+      "duration_ms": 750.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8a5e04605f124850a7ee1e3d1a7c7967",
+      "started_at": "2026-11-29T15:13:46.713117+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "3c493468a654ac899b095045a77dc3b9ce42f6bf2b27accd34d161a8597b7827",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "da0b07064cb8e3ab96fa3bd5ed6e03d6ff1be272c7d975399ead257971f88ec9",
+      "completed_at": "2026-11-29T15:13:47.172081+00:00",
+      "duration_ms": 453.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "cdf7454d10ed4bca8774d0cc4b4f0de7",
+      "started_at": "2026-11-29T15:13:47.185398+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "2f64fa7a6bc698e08ee7132487f469fa19d14374a09d51f1754073e76388cd34",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "92df168c82c6ed52bcdb492157a2f6bf3e5ef6f47edae82f5af5f0c5ba1f21c6",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:47.937329+00:00",
+      "duration_ms": 750.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "eadc427f069a4346875b444b8db0bed5",
+      "started_at": "2026-11-29T15:13:47.972786+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 3,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "af599ce201e90ef5eced6164ae02c793e57129c3d100789e6849a56c8a50c644",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b35766ef114279a6c42e954263ffb95692c5846212b683743e818b3742e3b1af",
+      "completed_at": "2026-11-29T15:13:48.509803+00:00",
+      "duration_ms": 547.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b4e437c9c58c4a0c81a4d4213bf8b31e",
+      "started_at": "2026-11-29T15:13:48.576079+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[32]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/h4",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/3/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/3/block/12"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 3,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "05ec9416442d5d4c57ada5fafb5e868713395729013fc6ca892e897d34780419",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "cfae16eff9f54f9d8a8700c7a948c0798606e05bbea622d87ff060b3f7c1c02d",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:49.369155+00:00",
+      "duration_ms": 797.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a226d28fbd9b41059e6d005e53643d46",
+      "started_at": "2026-11-29T15:13:49.414304+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "1e1e9bd9fa81bb0beac49a4e1e71888ea5b690fcd9c92356e18c353d74131da9",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "120bcabfd5129b1fef71d96f092e1402086266803eb8126baff188b1aa29ea79",
+      "completed_at": "2026-11-29T15:13:49.822399+00:00",
+      "duration_ms": 422.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a7229215c3f948d3b2595d6cb60d4f3a",
+      "started_at": "2026-11-29T15:13:49.832521+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "40ac4a0177bdc56f51812f27a108e2b544a7fc5159e20c65b0758e1b0fc1c009",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "18b57fc16eb0e704963b8a2d7646f14bdd2fb76b62ef05490aa5cbc627fb0aaf",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:50.466740+00:00",
+      "duration_ms": 641.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8a7643dd59284ab3a49bb31419c0fdc6",
+      "started_at": "2026-11-29T15:13:50.494498+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 4,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "502b33ecd9fedb4b0ac0a024a195a8db3f5fe0d96c4b8d3645f7e8d1a4eeecbb",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "d174c15cc314f2ae95910f95037b132c222a4d69963aca803bc3f601d0729331",
+      "completed_at": "2026-11-29T15:13:51.023705+00:00",
+      "duration_ms": 516.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f066c8744ce144bbbe255237d6782219",
+      "started_at": "2026-11-29T15:13:51.083709+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/4/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/4/block/16"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 4,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "82392c8bf05f7f43668e0292a2789f124898afb72a793f0fa3865d1b85bb5785",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "3ca26555373f81c3d4670114b50ef44cd3a14e294ff821b9f8711e41cbf8724f",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:51.834177+00:00",
+      "duration_ms": 750.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d695bc19bafb4f9c8794a57a53851f40",
+      "started_at": "2026-11-29T15:13:51.880801+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "ab693822eaeaf36083c43de59d77c12fa4bf03f64a9cc86d6960b463d97c5d59",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "93f55bbee560df72da152aaddb2feacbe98b92210a484a85e0817fe83ca5772d",
+      "completed_at": "2026-11-29T15:13:52.290456+00:00",
+      "duration_ms": 422.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2289febc1c01454f8770bd0bacce2caa",
+      "started_at": "2026-11-29T15:13:52.311598+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "d04cfe4e418287de323c102b9dd97c3d5c1d32fd409b0b1f0dfacccc4966bb01",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "aa2c537ac13eca1dda2687138c3fe1f307e678d7ddcd3805d473a0ae6e04bd65",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:52.943888+00:00",
+      "duration_ms": 625.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "5892ac8d97b54f44b2ac6165cdd69aa5",
+      "started_at": "2026-11-29T15:13:52.975403+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 5,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "94be34e161aaed718a96ee787638ffc43172346caeb9c79a0d1d736de2a2f63f",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "1c328a9fc60894ec4385a97870575147fc3d0749fb7ad9f99d50ac2f8fbbc603",
+      "completed_at": "2026-11-29T15:13:53.492896+00:00",
+      "duration_ms": 531.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "964db3e4ee634c11964ed93cb3f8751d",
+      "started_at": "2026-11-29T15:13:53.566569+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[12]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[13]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/5/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/5/block/17"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 5,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "7e90a56e2f85bde0083bb0e3a20c72d7dc598a2d7de8ea86c64ccf4eb40621e6",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b9ba58e4e4269ceacb324756232be6f8501dd11eaf3f4d5217123c49e9a0574c",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:13:54.357644+00:00",
+      "duration_ms": 796.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "1a5826abbfd04d5ab9f62becbdeda415",
+      "started_at": "2026-11-29T15:13:54.463385+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 5,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "1b661649e3f452a36f27de4f1368c11a835b15e581f851957847f274b2519d2a",
+      "input_reference": "pdf/page/5/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "36330ff2c4c1d3b07dc3b09b8e9b8986fb025a3c5b7b34424429e811900c1c27",
+      "worker_rss_bytes": 471740416,
+      "worker_cpu_seconds": 13.062,
+      "completed_at": "2026-11-29T15:14:00.839230+00:00",
+      "duration_ms": 6375.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "84ae4a84cac74a32a26c3ed63487f136",
+      "started_at": "2026-11-29T15:14:00.882980+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 5,
+      "input_type": "rendered_png",
+      "input_sha256": "020bf1002305f656af5bd9da1528d5df44c4d0d7f5610fe2778d4b546332652b",
+      "input_reference": "pdf/page/5/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "dd228f019cea23d265a9760ee47f1292e9f50375586cca6fd22a847744e17ab0",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 165666918200,
+        "load_duration": 1058244400,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 55735059000,
+        "eval_count": 4096,
+        "eval_duration": 108811810000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:16:48.618431+00:00",
+      "duration_ms": 167734.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "efd3cea3d73e4ade8ffb6a716d61465f",
+      "started_at": "2026-11-29T15:16:48.695224+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "6d0af6eee329ca113080edd13becbfebde4b9562d6c5d1e828634a76352e949a",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "46f7bbda21de7692dc5e14d1d7a5468269f1bfde0b30cf1a15b8b4b9728323a1",
+      "completed_at": "2026-11-29T15:16:49.167566+00:00",
+      "duration_ms": 484.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "498ed4a0978440ec927bff09331d011e",
+      "started_at": "2026-11-29T15:16:49.184359+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "435c72f29919a39148d0bae787b7dae5f5dae26500e765014775ce9bdf46648a",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "d383c5ef74da11fb2df0e78042333ed3c6777468a8d2a18761d2a2189cc39eff",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:16:49.898559+00:00",
+      "duration_ms": 703.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "e44760c50c39426ab111348113eeafd2",
+      "started_at": "2026-11-29T15:16:49.944437+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 6,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "d5ace9659037c6a631f6adee51c1a4c79873cbdc3495cf3757104b3f2db9bac4",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "c5d1b74bc8eb2babf3ed90959e7b18a05d6964305a52a52a19f4d673fa57f77b",
+      "completed_at": "2026-11-29T15:16:50.557193+00:00",
+      "duration_ms": 609.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "fd2285f5d57d4f24834112f81eaf741d",
+      "started_at": "2026-11-29T15:16:50.620723+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/6/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/6/block/15"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 6,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "f929389d0738dea2363711c2762a8e6d8c89360d2f4d0ef4468fc7f162e6c83e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "200f0684f6c6e4ef1a823ba986acd7f7cd798640697416d012c6dd3e46e40acb",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:16:51.335524+00:00",
+      "duration_ms": 703.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "6d5511515a164af9bb64f0049dab8723",
+      "started_at": "2026-11-29T15:16:51.383322+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "77475b8e7285faf85a83199b90e8819a852f92eb31ce4993db0cff3ae512aaa7",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "7e7edf2821603129cc9c3f5cf8654755910e68cfc776bf717cadc7326d6bce72",
+      "completed_at": "2026-11-29T15:16:51.874093+00:00",
+      "duration_ms": 500.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "cd3334f43bac431d9f713b5d6b238b52",
+      "started_at": "2026-11-29T15:16:51.890064+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "ebc0d98be6990d0260a5817fae95076f515262acdc714539cc449f8b51021cfa",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "c33fcbfc7ba028db506eb34a71921f4357ed17b74a9e894eee970902f46fb65b",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:16:52.702978+00:00",
+      "duration_ms": 812.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2361d149ddcc43dcbe11549100cdc2ce",
+      "started_at": "2026-11-29T15:16:52.737163+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 7,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "d4beccdeb71a6ddeefb7cb5ad64e2db244a3453bceed638ff35ddc811ff226d3",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "36afb930ef48f3f00dc51256c4c70f537f47b62f091f8aa5fb9abb240f3cb492",
+      "completed_at": "2026-11-29T15:16:53.323812+00:00",
+      "duration_ms": 594.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "ecaa3e55468d4b879c8990a90058a331",
+      "started_at": "2026-11-29T15:16:53.400055+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[12]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[13]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[14]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/ul",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/ul/li",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[15]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[16]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[17]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/7/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[18]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/7/block/14"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 7,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "715c061c4ac5161be507cd312eaa2d5a03f95ed8340fc5babf7b671de80e5551",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b2e1ebf6e6b226f90ab7cf8b04c443be6b47e29594cf863f97dfaab683b41cee",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:16:54.303896+00:00",
+      "duration_ms": 906.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "08091c7f99ae4c7fabdc696cdb293a58",
+      "started_at": "2026-11-29T15:16:54.432463+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 7,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "d51ac21b370520f90865e8d9440bc37688049b4dc82ae44b9ded266edd737d28",
+      "input_reference": "pdf/page/7/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "aa9d1f238122a83570d5999920233205440382ccb6fe0c8cc1b94100de34c187",
+      "worker_rss_bytes": 472731648,
+      "worker_cpu_seconds": 14.5,
+      "completed_at": "2026-11-29T15:17:01.485754+00:00",
+      "duration_ms": 7062.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "05e2724197bd4a5faf5119a43a21816f",
+      "started_at": "2026-11-29T15:17:01.533839+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 7,
+      "input_type": "rendered_png",
+      "input_sha256": "cfbd95d40a34bdeabab957ff9c5b447f207ba64d0bfec98202017e1649ac7758",
+      "input_reference": "pdf/page/7/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "2078893a94f745ccb41d9e7477671993d0e4f8bebc9b016ac1deabca1e08432d",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 73540843300,
+        "load_duration": 1048557800,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 59464790000,
+        "eval_count": 561,
+        "eval_duration": 12945272000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:18:17.128221+00:00",
+      "duration_ms": 75594.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b8563d04107e4cef81c31b3f51a46b74",
+      "started_at": "2026-11-29T15:18:17.212801+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "d99f46f20b4a68dcb5068a0e7d197db0ce2f40f4287df9daff215b85f081c848",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b4088367106ac4f7d1deecd09da22da0355e1bcc350a3614fb512684de57ce27",
+      "completed_at": "2026-11-29T15:18:17.789948+00:00",
+      "duration_ms": 578.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "be19d340452e46a0870e9b2eef729ab5",
+      "started_at": "2026-11-29T15:18:17.805190+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "27aa7d2224115f058035bad06bcdfc941e142d2f23d5fa68713e9b7db744a764",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "6fab315f6644662313ac06f4e5a2a4feb076e2e9890f19490d85053f5a55dbaa",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:18:18.586345+00:00",
+      "duration_ms": 781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "203a4291c9ac4e44a01fc214be0c1c0d",
+      "started_at": "2026-11-29T15:18:18.617711+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 8,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "3dab52c9506223359d47a7aa6bb4ad438a419c9b9d396b51ed220ba5dbf24a41",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "aa0e96bd8c3815a953f473618298e0f0cc32f3a90236ca12bfb2273e2d137883",
+      "completed_at": "2026-11-29T15:18:19.243840+00:00",
+      "duration_ms": 625.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d13f75dd161b4d5c8406b1b80ba20e82",
+      "started_at": "2026-11-29T15:18:19.321127+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[19]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/p",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/h3",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/8/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/8/block/13"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 8,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "5a4547c77e977c6357a33c2863137f7da79ee65d0d6b844fa987513fe538412e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "656edd3e6e263e50351b67cf30db52a0a732368495c197ef52179edc549199ef",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:18:20.149384+00:00",
+      "duration_ms": 828.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "bcc18b000eb74d729f304e17f22aba90",
+      "started_at": "2026-11-29T15:18:20.289977+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 8,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "aad16364c338b0ca776b77804a3cc6e7e426c5bdb38a630a8062c6c50a697195",
+      "input_reference": "pdf/page/8/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "0f8c9f397fbe1ce01ef01646be877e7e5dcf66c68f078a73180f334f0536a0ae",
+      "worker_rss_bytes": 488198144,
+      "worker_cpu_seconds": 12.266,
+      "completed_at": "2026-11-29T15:18:26.259389+00:00",
+      "duration_ms": 5969.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "ba41a8e65a394922bff042a268d341d7",
+      "started_at": "2026-11-29T15:18:26.305203+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 8,
+      "input_type": "rendered_png",
+      "input_sha256": "39e7f649b593e2ce99759e255f16d511fb73bfa32f03d2d451519459a5c24d1c",
+      "input_reference": "pdf/page/8/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "f7485a1355bfc8441e96ed1579d36c50cbf03c6a14d56ff06900585df00c543f",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 170577769400,
+        "load_duration": 1046067400,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 59749300000,
+        "eval_count": 4096,
+        "eval_duration": 109709550000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:21:18.940579+00:00",
+      "duration_ms": 172641.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "6312876eedc943e8bb9e5627dff8f6fd",
+      "started_at": "2026-11-29T15:21:19.008886+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "320472ef18780c76b9e062d4e64215073a4ad890f408e0d88fb0b627c5058155",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "01298ba1170ff4600a049b7dcb1a23f0c081206e0029f8115dba218ba4b5295e",
+      "completed_at": "2026-11-29T15:21:19.446503+00:00",
+      "duration_ms": 438.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "67eb63ca995b47f9b3820efd6e9870a3",
+      "started_at": "2026-11-29T15:21:19.452127+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "1dab507a09195f2f20768704c8ee6be7f8cab42f6dc2e5be82067b44cf2c39c0",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "0ec8b647673a599448284ce3ab0cf9d1577efa7c7d49e4234e93e296be62e7af",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:21:20.224662+00:00",
+      "duration_ms": 766.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "51f916062e124c3f956bfe66f38b7d3e",
+      "started_at": "2026-11-29T15:21:20.259672+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 9,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "c5fe7cf960e94cf1de1b59da5c0e474fd2114fd41735aa6adee9651ce3fa1ecc",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "0c734d7a0e5e3b916423da83a2c50f6cb31dd986ac80a2c7d7b8bac4d26e1d7c",
+      "completed_at": "2026-11-29T15:21:20.791417+00:00",
+      "duration_ms": 531.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "ad56ebdbe54547e8ad8886a2dc479dd6",
+      "started_at": "2026-11-29T15:21:20.859053+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[12]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/9/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[13]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/9/block/11"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 9,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "82e06ee626589a24ee54a4bfc5141be4c6b53c47cff389aa31eb145e6925e9a5",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "95d537d069d8bad212a514895402e3dc8584905d242511ea90e23da495ded3a4",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:21:21.679838+00:00",
+      "duration_ms": 813.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "6f84cdceef5e40a6a534ab0390faa542",
+      "started_at": "2026-11-29T15:21:21.799145+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 9,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "9835a2cfdf7c1ee3e599a6522f3bf82bff38fad5ec0d5e24cfcdb412618b26c1",
+      "input_reference": "pdf/page/9/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "8fb1f2508ead3e5acf31d75c6049b31dc61b88a7bff6cdf358f30911d0186df5",
+      "worker_rss_bytes": 475185152,
+      "worker_cpu_seconds": 12.578,
+      "completed_at": "2026-11-29T15:21:27.993409+00:00",
+      "duration_ms": 6187.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "dfb53055581142ee9211989ebff87ef4",
+      "started_at": "2026-11-29T15:21:28.039217+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 9,
+      "input_type": "rendered_png",
+      "input_sha256": "01f7427b5078209af143e74d0a322846552047f52c59b11f71b003fd69cd26ec",
+      "input_reference": "pdf/page/9/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "3be29bb89f86cd72694befe62a9017bee1e0b38093524f5fef620b835c7b7534",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 168216180400,
+        "load_duration": 1054415400,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 58538861000,
+        "eval_count": 4096,
+        "eval_duration": 108544524000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:24:18.292423+00:00",
+      "duration_ms": 170250.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d5cd5b0eefb444e8add8478ba0deffea",
+      "started_at": "2026-11-29T15:24:18.368482+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "33eaa02a827714773dfbff1a46d4ad4a42f0bc7410e08ab04283721656876daf",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "dc16d8d0b5a80effb80a4571448370109d6d9b983e649f3f8045b30b755d47a8",
+      "completed_at": "2026-11-29T15:24:18.892244+00:00",
+      "duration_ms": 532.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "58b481f279354cd5a2e8d53ae09ca35d",
+      "started_at": "2026-11-29T15:24:18.904764+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "e69abf94f2477e70d0ce4bb26c5a7d7d4a350bd937b5b2f1165b0fa8a00ddce9",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "eea90aedaa30f0aa43bf3a53bacaa3f7658ca74d24ea5b80be31ec25be8ae751",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:24:19.749774+00:00",
+      "duration_ms": 859.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "5445d24bfa85492b878811448e7616b5",
+      "started_at": "2026-11-29T15:24:19.784208+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 10,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "67cbaff03b413b9bb3584314b792c257f2288b0d9681217759c1c86e11ae7706",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "e04bdd1428cae1ebad862899618a8a107ef8fef57438ab0ba2fe11d1a39e94b3",
+      "completed_at": "2026-11-29T15:24:20.382242+00:00",
+      "duration_ms": 594.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b2f95c96808648d5a4934bf48207b97b",
+      "started_at": "2026-11-29T15:24:20.455472+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[14]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[15]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[16]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[17]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[18]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[19]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[20]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[21]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[22]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[23]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[24]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/10/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[25]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/10/block/12"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 10,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "70f0ab80f642e9a8f46b572a7d6d2f9699326084916930f9e1d62c0e76cadb51",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "35779faf2be30d832794544da1215db7461de0c50dbbc1a031d36e397eb56477",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:24:21.349418+00:00",
+      "duration_ms": 891.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "6f208658951c41ad9eca72bc592a7ae0",
+      "started_at": "2026-11-29T15:24:21.469919+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 10,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "215d0e4e7fe54e6502555207b585ce6c728f94f8b6088f386d2a7206ba662791",
+      "input_reference": "pdf/page/10/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "770e37eb4b25f9dc79f8f3b22dd3e4e410165bf7dde210f2d2231e7c3199542a",
+      "worker_rss_bytes": 473165824,
+      "worker_cpu_seconds": 13.875,
+      "completed_at": "2026-11-29T15:24:28.264199+00:00",
+      "duration_ms": 6781.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "1afc67b5931c4fa5b379eab4d23451c1",
+      "started_at": "2026-11-29T15:24:28.309753+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 10,
+      "input_type": "rendered_png",
+      "input_sha256": "9cb403fa8e6054dfd3d0b29fb3abd7c776005ec989f6b0a6fcaadc70778f6fe6",
+      "input_reference": "pdf/page/10/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "383567fd7de06c21d03f5d12376bed1e17fcccdb6ae2a85ecca9f5770e1a152d",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 74684405300,
+        "load_duration": 1063594700,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57753756000,
+        "eval_count": 736,
+        "eval_duration": 15807698000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:25:45.055612+00:00",
+      "duration_ms": 76750.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "de15cea3d94f4de9a6bfa1c7cddf165f",
+      "started_at": "2026-11-29T15:25:45.111070+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "8e2765f6a723857ead6f3a4bca5d99ef974c084cf308d713a0917ef5d2209dce",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "87c6743c0b960f4bade6e82d1e89c68dbaba965ef41a549af434405e3688c50a",
+      "completed_at": "2026-11-29T15:25:45.554014+00:00",
+      "duration_ms": 438.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "181aa81f0dad470392f12c616b2f75c0",
+      "started_at": "2026-11-29T15:25:45.573171+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "d77ee4e9a6c1ee641bf3c37cffac701ee1119f4519d05b49e392e0dab16d0633",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "918b252f6e6ab82277a7c426154cc2c8d3299cb6f4346e6b9af37396e7ab29b7",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:25:46.299479+00:00",
+      "duration_ms": 734.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "5fa73e2a462d4436adaa90c1170fed26",
+      "started_at": "2026-11-29T15:25:46.339302+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 11,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "cbdcb986445f3ebeeccb49dcf47f2892db83bf9800c407db41b3b59817758640",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "41f76039df6fb5db8645bc918392f4dae1feb81879e1a7a306b548d8f94d00db",
+      "completed_at": "2026-11-29T15:25:46.886979+00:00",
+      "duration_ms": 547.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "060967796e62466ca28468e0ab8e2dfa",
+      "started_at": "2026-11-29T15:25:46.958219+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[26]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[27]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[28]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/section/h5",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/section/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/section/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/h6",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/11/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/11/block/13"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 11,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "c0aa5d2750a5b4fa12b89b3143fd1bdda4c2b93ad3f3447944a9ad6a764c6b16",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "8a0d365ffd62886f0727dd0531d036dc6001d38a654e8d35db71fecd4d81b2fd",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:25:47.726216+00:00",
+      "duration_ms": 766.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "0b70be68adc84e52ac4e903a84d1f9ee",
+      "started_at": "2026-11-29T15:25:47.841999+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 11,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "9dcd4b04932d1b780aede0eee4a557cadeb85f23731771dbaef763d26784bb31",
+      "input_reference": "pdf/page/11/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "7ae2fde565db7515f787b0fd3c48f2fe9c6053e499173b6614d81b7e46a8d34f",
+      "worker_rss_bytes": 473100288,
+      "worker_cpu_seconds": 11.938,
+      "completed_at": "2026-11-29T15:25:53.624131+00:00",
+      "duration_ms": 5781.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "e1f1e3c62b9d46bd9bc6a58f3eb36b11",
+      "started_at": "2026-11-29T15:25:53.671536+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 11,
+      "input_type": "rendered_png",
+      "input_sha256": "04da7ca2b4aba93c7abf7fb772bef0205cef4aa5f5e1ed888491a366e21a4c87",
+      "input_reference": "pdf/page/11/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "486c7022d2ad874e1e199c07309a6fa6650082b4b32135b592c066e9041b4ada",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 68868704900,
+        "load_duration": 1307386800,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57260697000,
+        "eval_count": 478,
+        "eval_duration": 10246035000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:27:04.592602+00:00",
+      "duration_ms": 70906.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "32f2ef2927c24c28aaf36b51d2301a81",
+      "started_at": "2026-11-29T15:27:04.661081+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "c12f56f1df31aaafe604757f646c7e8860f32c5bb951f5253e9301ef3b2511e7",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "10ae99aef5c1febfef32e0f40ff698bdee3ca85427a77e473f4bf3aa434a9937",
+      "completed_at": "2026-11-29T15:27:05.104772+00:00",
+      "duration_ms": 438.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "4b1fb3f40e4e4377bfe71265ca13df71",
+      "started_at": "2026-11-29T15:27:05.116425+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "f9409a14d34c07acdb749662d1e8c025df7ce57a900e513719c4a190bb78e6bd",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "95259d1ba5b88bbbefb9fac98b8d7547564d95d6d19f7f97b6c76d0f67085e49",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:27:05.737811+00:00",
+      "duration_ms": 625.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "e69df78940424553a7129e704f0ff3e7",
+      "started_at": "2026-11-29T15:27:05.772650+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 12,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "a4e41afbd74fa255751b59a3f1fcf987eb06d5525a1765c6753b45412ed1d397",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "980afe4c97a745644bc559ba6853998163b60bdec4d1de6a84447e7b168d90b7",
+      "completed_at": "2026-11-29T15:27:06.309741+00:00",
+      "duration_ms": 531.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "35d0a25ba1294187b408a6b90e015889",
+      "started_at": "2026-11-29T15:27:06.377400+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/ol[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/ol[1]/li",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/12/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/12/block/8"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 12,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "6a6fd4bc6cf88665541037dcff8e1c66c99399454013aa2870ee665694efe465",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "7bcf221f686fe299f9d2488534c7cac305f229d7a69354a32ed6fd49fd563fcc",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:27:07.033104+00:00",
+      "duration_ms": 656.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a4d7d5da2891446eb50b7b5f8c577670",
+      "started_at": "2026-11-29T15:27:07.078184+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "13c3694a2cfc655092bc7f06c70d9b412299b8ccd5b16daa93f5538bc0cb8b6f",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "5eb525020993a789d3b0a60c207cf5be75a7239075a62617cb187bcc8960c28b",
+      "completed_at": "2026-11-29T15:27:07.467443+00:00",
+      "duration_ms": 375.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8223062f196e4b8fb624ca84347f322f",
+      "started_at": "2026-11-29T15:27:07.478954+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "463ddf1f73fc4a48faea59f729f71f6cea4035889c683bae5d2bfdb9c2621b9d",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "84aec4a306e17b7ebeb003496e2c71a768b2034d425ddc4691a9ce6fedd05cf8",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:27:08.086020+00:00",
+      "duration_ms": 609.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "79831d7f76a64dc2b6d1209071acd7ea",
+      "started_at": "2026-11-29T15:27:08.115997+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 13,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "e0dfd57c0fe964b78ea9c88b7897059435b8b54f358f4e4134d8ed6c0f66deb7",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "3a53d0d69d15925f7eea9821e2c863dbaca964c77c49e489f523d934f87ae5be",
+      "completed_at": "2026-11-29T15:27:08.613060+00:00",
+      "duration_ms": 500.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "e05c818333b246039a0a5c8e07c5a3c2",
+      "started_at": "2026-11-29T15:27:08.674668+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[11]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[12]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[13]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[14]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[15]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/ol[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/ol[2]/li",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[16]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[17]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[18]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[19]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/13/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[20]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/13/block/14"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 13,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "f124d096459037a68efc9a7039c364f5a23662a8bae0bfb075429afa0791f8ee",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "25ebc823fe5dec69b2a986bd8275b0b2b9409c9d1d73257da2c6bf6c0b7cf461",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:27:09.425640+00:00",
+      "duration_ms": 750.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f58d71a5a09345ce8f5110890bdfa890",
+      "started_at": "2026-11-29T15:27:09.540671+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 13,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "7ac371663eb8c186e99cd946009d3c186ff8b0570a7578a5241dae1a2c07f448",
+      "input_reference": "pdf/page/13/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "ff89d4bcb921f67c8a413813cc0aeecce4cdaa18d00a5716239267343203871e",
+      "worker_rss_bytes": 484929536,
+      "worker_cpu_seconds": 11.875,
+      "completed_at": "2026-11-29T15:27:15.335445+00:00",
+      "duration_ms": 5797.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "edd417c1e8614edeaca7b17f22ed4dee",
+      "started_at": "2026-11-29T15:27:15.378421+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 13,
+      "input_type": "rendered_png",
+      "input_sha256": "622c0a76b0ddad7a0de0c5924b550411f587491a0303c8fce4bf80565a7dc067",
+      "input_reference": "pdf/page/13/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "0f9a13047b5a8c74af3ad4073d7cec68a32631caaf7301c1790cdff8823c2d6e",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 167882208200,
+        "load_duration": 1055568900,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57583892000,
+        "eval_count": 4096,
+        "eval_duration": 109177608000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:30:05.328329+00:00",
+      "duration_ms": 169953.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "3d7c7656e7f748a9896bfb76e4f01d90",
+      "started_at": "2026-11-29T15:30:05.407186+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "5b8c0bd3be26e6c110a41163a635b3d8d34ece1f18c8f2d7dfcb5612fa29a1e5",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "70868c70d1fad90e3c61fc2e54b11a604ede66edc763732b8fd10ec9ab9522f2",
+      "completed_at": "2026-11-29T15:30:05.882686+00:00",
+      "duration_ms": 469.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d317f31464cc452084ee5291bbc43e70",
+      "started_at": "2026-11-29T15:30:05.894950+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "56c599d59571a878b3cb805cded3fbafc099b29ce317327becdfa6145760cf6f",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "e621cff4f796116fd2a2b4d0abb69d7b9e8c50725ebe6e2ace8fe6251a53eaf1",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:30:06.685505+00:00",
+      "duration_ms": 781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "ffd87366b0b44828b32de3dbc17bc3d4",
+      "started_at": "2026-11-29T15:30:06.719177+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 14,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "1e86466f8934b06b593557cdca94077757a1a9c5499d6fba12c31961d730e5de",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "2de3764ab85b7ccc060801e023e120d1f4c4be9012e0ab3cb685ca83a14675f7",
+      "completed_at": "2026-11-29T15:30:07.316764+00:00",
+      "duration_ms": 594.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "1de351436b084dd3af99f36c89ad1c57",
+      "started_at": "2026-11-29T15:30:07.396630+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[21]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[22]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[23]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[1]/p[24]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/h4",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[7]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[8]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[9]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/14/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/section[2]/p[10]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/14/block/15"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 14,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "79878db127e531b701dedc7d62b2a47515f74ffc07a1ad3436316ac92d5ec47f",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "8f40114ce393899501001ec4b3584f8dcbb9004383cc90fa23d9e52d7eee77c7",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:30:08.262200+00:00",
+      "duration_ms": 859.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "945885fc6eb543c2a5f7ac56ce1e757a",
+      "started_at": "2026-11-29T15:30:08.380981+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 14,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "11a41ca06a0efc77ced23cc7e660f1d9d36d8e2b700d86a606425f2160e770e4",
+      "input_reference": "pdf/page/14/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "b0ba80373030c19a6de47f2c726f30716a50185f4c06738786e243f6d1f0120f",
+      "worker_rss_bytes": 485867520,
+      "worker_cpu_seconds": 12.547,
+      "completed_at": "2026-11-29T15:30:14.403521+00:00",
+      "duration_ms": 6016.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "537ccf258c08469393e291167e59c9a8",
+      "started_at": "2026-11-29T15:30:14.450063+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 14,
+      "input_type": "rendered_png",
+      "input_sha256": "dcde8ccaeaf422b7afcfe862c66f6e6f2e36401d8742d90d2fa9c5b36db0a130",
+      "input_reference": "pdf/page/14/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "25b18fd5a41ab51f9e1830c872b0aeaa35ef8323757e354caca1f0efa1c29466",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 70388861500,
+        "load_duration": 1069651600,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 58562698000,
+        "eval_count": 508,
+        "eval_duration": 10691119000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:31:26.908301+00:00",
+      "duration_ms": 72468.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f050b9dcbfe54e6e98cf39c12b128c84",
+      "started_at": "2026-11-29T15:31:26.972879+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "00875c0209595b9de4eb5b859509c10a8951ae4d4e951a45a178b6c6322f8ada",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "6ba67e3405bee64c062f83f34795987111f290e8c6c72fa3f72318b24b31b337",
+      "completed_at": "2026-11-29T15:31:27.369237+00:00",
+      "duration_ms": 390.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a7c550e5e72740f99f29bb7634e5dcbb",
+      "started_at": "2026-11-29T15:31:27.377604+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "fa7c94a1c56cb14f03379bb5ede40b52690ce9ccdc8ca9256a9baaab3491139e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "bf699726e199255d593bcbf9c8efba33ca531d1c0371ef96f73d1a8cfb31c18b",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:31:27.876557+00:00",
+      "duration_ms": 500.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "62c8738e35b84661ac1b17b5852b2df6",
+      "started_at": "2026-11-29T15:31:27.900113+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 15,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "95880497899829fd2fb9946ee92096fbd3d5f0f1383e38fce7bb000bff901d74",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "62ce3b977e5bfb7991fa21edf650d7f2b17757b857e6a80f3d4aeac3f2f609d7",
+      "completed_at": "2026-11-29T15:31:28.381047+00:00",
+      "duration_ms": 484.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "30e17279cead4d27a971f46b16e3857e",
+      "started_at": "2026-11-29T15:31:28.425953+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara+eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[3]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[4]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[5]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[11]/p[6]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[12]/h2",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[12]/p[1]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "f0cea31a93a14ccca6842638de18e932/page/15/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[12]/p[2]",
+          "block_id": "f0cea31a93a14ccca6842638de18e932/page/15/block/10"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "tesseract",
+      "fallback_reason": null,
+      "page": 15,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "bb60e7593527eb010e9f571c45d684c1e4f6a4b7ec7340d2681492b43d0c9e6e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "5a5f34df19af57344ffdfc06110e95a64e86dbf8c7fede94f0ae0ab7b592e896",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:31:28.948769+00:00",
+      "duration_ms": 516.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f1b232e9d2e24e9098c3cde343dd45bf",
+      "started_at": "2026-11-29T15:31:29.077293+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "OCR confidence requires corroboration.",
+      "page": 15,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "bec89a5ffadceb52cda422a54f42d21d20b421c50023873b256e833532236685",
+      "input_reference": "pdf/page/15/render",
+      "image_shape": [
+        5262,
+        3720
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "2c08853854ce4c3baf43141b4fe86064bb827f63d05ddf3c56a846b40149b1f2",
+      "worker_rss_bytes": 473825280,
+      "worker_cpu_seconds": 9.594,
+      "completed_at": "2026-11-29T15:31:33.755562+00:00",
+      "duration_ms": 4687.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "f0cea31a93a14ccca6842638de18e932",
+      "document_id": "3af3ad44b4594ef28c68c0a0f71f10fa",
+      "document_sha256": "5a6f980244d1212b71c1e63da29e9fc2578a9668173c51b5094cb87a057d37a6",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b0affa807a1c4773a0702fe4d0c92850",
+      "started_at": "2026-11-29T15:31:33.798419+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 15,
+      "input_type": "rendered_png",
+      "input_sha256": "745eaeb76d3d46c420882a22c92963523be99eeeda157fe7f7c1a2817e614ad7",
+      "input_reference": "pdf/page/15/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "05f521f752e262508ffbd90fbabcbff1f3a4512fe008ffec389b33065a171efd",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 168433376300,
+        "load_duration": 1054120100,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57941664000,
+        "eval_count": 4096,
+        "eval_duration": 109359467000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T15:34:24.268424+00:00",
+      "duration_ms": 170469.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    }
+  ]
+}

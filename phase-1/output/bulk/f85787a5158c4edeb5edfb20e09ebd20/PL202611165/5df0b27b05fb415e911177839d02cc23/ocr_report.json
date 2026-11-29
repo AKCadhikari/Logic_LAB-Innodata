@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "required": 0,
+    "glm_ocr": 0,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3782,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.21,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 9,
+        "execution_ids": [
+          "bb510c265d6c4b299f814335f18b0d96"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "latin": 2791
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.747,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "it",
+          "sk"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 4148,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.22,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 3,
+        "execution_ids": [
+          "810f44bea0694c3d847ac75a56452f5e"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "sk",
+        "script": "latin",
+        "scripts": {
+          "latin": 3088
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.734,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "sk"
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 4441,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.25,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 4,
+        "execution_ids": [
+          "2107970acb044d7cba5fb05121aabad8"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "sk",
+        "script": "latin",
+        "scripts": {
+          "latin": 3257
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.724,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "sk"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 4263,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.21,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 3,
+        "execution_ids": [
+          "780f1db280474445876d4beac3928852"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "sk",
+        "script": "latin",
+        "scripts": {
+          "latin": 3230
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.729,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "sk"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3680,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.2,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 7,
+        "execution_ids": [
+          "68f86afecaf541bd8d6c7d3e022c844a"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "latin": 2848
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.736,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "it",
+          "sk"
+        ]
+      }
+    }
+  ]
+}

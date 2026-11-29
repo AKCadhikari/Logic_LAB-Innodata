@@ -1,0 +1,5429 @@
+{
+  "id": "3e8817a4-10b0-4cc5-9594-8f5cea78855b",
+  "document_id": "bd8b04e57a314b42809d27bf2f099312",
+  "filename": "20249053212252.pdf",
+  "phase": "1",
+  "mode": "unified",
+  "created": "2026-11-29T10:05:45.245294+00:00",
+  "job_id": 88,
+  "output_folder": "D:\\Logic_LAB\\Logic_LAB\\phase-1\\output\\bulk\\3f81b1a1c0964e7c91b30fd2dcfdafc3\\20249053212252\\3e8817a410b04cc595948f5cea78855b",
+  "outputs": {
+    "xml": {
+      "filename": "20249053212252.xml",
+      "path": "D:\\Logic_LAB\\Logic_LAB\\phase-1\\output\\bulk\\3f81b1a1c0964e7c91b30fd2dcfdafc3\\20249053212252\\3e8817a410b04cc595948f5cea78855b\\20249053212252.xml",
+      "size_bytes": 72694,
+      "valid": true,
+      "draft": true
+    },
+    "pptx": null
+  },
+  "applied": [],
+  "review": [],
+  "status": "manual_review_required",
+  "xml_profile": "sample",
+  "export_phases": {
+    "xml_generation": {
+      "status": "completed",
+      "seconds": 0.06
+    },
+    "assets": {
+      "status": "completed",
+      "seconds": 0.38
+    },
+    "validation": {
+      "status": "completed",
+      "seconds": 0.09
+    }
+  },
+  "source_order_recovery": {
+    "status": "recoverable_error",
+    "text_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scanned_pages": [],
+    "pages_reordered": [],
+    "unresolved_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "status": "recoverable_error",
+        "source_tokens": 247,
+        "extracted_tokens": 294,
+        "missing_source_tokens": [
+          "전이선에대한일반화된편광",
+          "분광학을해석적인방법으로연구하였다",
+          "또한편광회전각과타원율을",
+          "측정하기위한실험구도를제시하였다"
+        ],
+        "added_extracted_tokens": [
+          "new",
+          "physics",
+          "sae",
+          "mulli",
+          "http",
+          "org",
+          "of",
+          "in",
+          "the",
+          "the",
+          "the",
+          "0",
+          "an",
+          "and",
+          "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+          "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+          "this",
+          "is",
+          "is",
+          "open",
+          "access",
+          "article",
+          "distributed",
+          "under",
+          "terms",
+          "creative",
+          "commons",
+          "attribution",
+          "non",
+          "non"
+        ]
+      },
+      {
+        "page": 2,
+        "status": "recoverable_error",
+        "source_tokens": 275,
+        "extracted_tokens": 611,
+        "missing_source_tokens": [
+          "1200",
+          "new",
+          "physics",
+          "sae",
+          "mulli",
+          "vol",
+          "74",
+          "no",
+          "11",
+          "november",
+          "2024",
+          "의해서처음제안된이후",
+          "많은실험및이론적연구",
+          "가수행되어왔으며",
+          "특히변조를사용하지않는레",
+          "이저주파수안정화에많이사용되고있다",
+          "이론적인면",
+          "에서는nakayama가간단한해석적모델을제안하였으며",
+          "이모델을쉽게사용하는방법이보고되었다",
+          "모델보다더정확한해석적해가다준위원자에",
+          "대한비율방정식을기반으로연구되어",
+          "포화흡수분광학",
+          "과편광분광학에대해서보고되었다",
+          "펌프광의세",
+          "기가큰경우에는해석적해를구하는것이",
+          "다준위원자에",
+          "대해서는가능하지않지만",
+          "fg",
+          "fg",
+          "fg"
+        ],
+        "added_extracted_tokens": [
+          "의해서",
+          "처음",
+          "제안된",
+          "이후",
+          "많은",
+          "실험",
+          "실험",
+          "실험",
+          "및",
+          "및",
+          "이론적",
+          "연구가",
+          "연구가",
+          "수행되어",
+          "있으며",
+          "2",
+          "2",
+          "2",
+          "특히",
+          "변조를",
+          "사용하지",
+          "않는",
+          "레이저",
+          "레이저",
+          "주파수",
+          "주파수",
+          "안정화에",
+          "안정화에",
+          "맞이",
+          "사용되고"
+        ]
+      },
+      {
+        "page": 3,
+        "status": "recoverable_error",
+        "source_tokens": 368,
+        "extracted_tokens": 1200,
+        "missing_source_tokens": [
+          "analytical",
+          "solutions",
+          "for",
+          "elliptical",
+          "polarization",
+          "of",
+          "probe",
+          "beam",
+          "heung",
+          "ryoul",
+          "noh",
+          "jaewan",
+          "kim",
+          "1201",
+          "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+          "2π",
+          "λ",
+          "파수벡터",
+          "선편광된조사광에대한해석적결과는참고문헌",
+          "에보고되어있고",
+          "본연구와는조사광의편광이다르다는",
+          "차이점이있다",
+          "그러나조사광의rabi",
+          "진동수의1차까지고",
+          "려하는경우에는조사광의편광상태가밀도행렬요소에",
+          "비례계수로나타나기때문에최종적인감수율에는영향을",
+          "주지않는다",
+          "의eq",
+          "의z1과eq",
+          "의z3의비례계수인c1과c2를각각c"
+        ],
+        "added_extracted_tokens": [
+          "원자가",
+          "느낄는",
+          "폴프판에",
+          "대한",
+          "대한",
+          "대한",
+          "대한",
+          "조사판의",
+          "조사판의",
+          "조사판의",
+          "조사판의",
+          "조사판의",
+          "조사판의",
+          "조사판의",
+          "상대",
+          "감진동수이다",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k",
+          "k"
+        ]
+      },
+      {
+        "page": 4,
+        "status": "recoverable_error",
+        "source_tokens": 276,
+        "extracted_tokens": 702,
+        "missing_source_tokens": [
+          "1202",
+          "new",
+          "physics",
+          "sae",
+          "mulli",
+          "vol",
+          "74",
+          "no",
+          "11",
+          "11",
+          "november",
+          "2024",
+          "계산에서감쇄율등의물리량은87rb",
+          "원자의상수",
+          "들을사용하였고",
+          "온도는20",
+          "원자증기셀의길이는5",
+          "펌프광의rabi",
+          "진동수는ωc",
+          "γ이다",
+          "편광회전각",
+          "변화스펙트럼은분산적인모양을나타내고타원율변화",
+          "스펙트럼은로런츠형임을확인할수있다",
+          "타원율은eq",
+          "에서l의1차항까지만고려한함수를이",
+          "용하였다",
+          "일반적으로l의2차항은1차항에비하여매우",
+          "γt",
+          "γ",
+          "2인경우에는δ"
+        ],
+        "added_extracted_tokens": [
+          "fig",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ]
+      },
+      {
+        "page": 5,
+        "status": "recoverable_error",
+        "source_tokens": 463,
+        "extracted_tokens": 459,
+        "missing_source_tokens": [
+          "의재원으로한",
+          "국연구재단의",
+          "fre",
+          "quency",
+          "j",
+          "exper",
+          "iment"
+        ],
+        "added_extracted_tokens": [
+          "의재원으로한국연구재단의",
+          "frequency",
+          "experiment"
+        ]
+      }
+    ]
+  },
+  "source_warnings": [
+    {
+      "page": 3,
+      "node": "/document/body/section[2]/section[3]/figure_wrap[25]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[2]/section[3]/figure_wrap[32]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[2]/section[3]/figure_wrap[35]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/figure_wrap[2]",
+      "kind": "unverified_formula_transcription"
+    }
+  ],
+  "source_review": {
+    "issues": [],
+    "items": [
+      {
+        "page": 2,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "OCR needs a visual check against the PDF.",
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[9]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[10]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[12]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[14]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[15]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "OCR needs a visual check against the PDF.",
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "At least one block has an uncertain language or unsupported script.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[20]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[21]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[22]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[23]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[25]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[26]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[28]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[29]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[30]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[31]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[32]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[34]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[35]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[37]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[38]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[39]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[42]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[43]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[45]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[48]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[49]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[51]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "OCR needs a visual check against the PDF.",
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[56]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[59]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[60]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[61]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[63]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[64]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[67]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[68]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[69]",
+        "kind": "unverified_formula_transcription"
+      }
+    ],
+    "blocking_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": [
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[9]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "node": "/document/body/section[2]/section[3]/p[9]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[10]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "node": "/document/body/section[2]/section[3]/p[10]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[12]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "node": "/document/body/section[2]/section[3]/p[12]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[14]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "node": "/document/body/section[2]/section[3]/p[14]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": "/document/body/section[2]/section[3]/p[15]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "node": "/document/body/section[2]/section[3]/p[15]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "At least one block has an uncertain language or unsupported script.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[20]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[20]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[21]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[21]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[22]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[22]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[23]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[23]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[25]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[25]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[26]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[26]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[28]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[28]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[29]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[29]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[30]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[30]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[31]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[31]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[32]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[32]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[34]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[34]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[35]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[35]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[37]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[37]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[38]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[38]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[39]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[39]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[42]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[42]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[43]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[43]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[45]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[45]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[48]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[48]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[49]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[49]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[2]/section[3]/p[51]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[2]/section[3]/p[51]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[56]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[56]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[59]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[59]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[60]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[60]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[61]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[61]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[63]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[63]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[64]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[64]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[67]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[67]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[68]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[68]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": "/document/body/section[2]/section[3]/p[69]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "node": "/document/body/section[2]/section[3]/p[69]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 1,
+        "node": null,
+        "reason": "The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 1,
+          "source": "native",
+          "health": "healthy",
+          "review_reasons": [
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 247,
+            "extracted_tokens": 294,
+            "missing_source_tokens": [
+              "전이선에대한일반화된편광",
+              "분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을",
+              "측정하기위한실험구도를제시하였다"
+            ],
+            "added_extracted_tokens": [
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "http",
+              "org",
+              "of",
+              "in",
+              "the",
+              "the",
+              "the",
+              "0",
+              "an",
+              "and",
+              "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+              "this",
+              "is",
+              "is",
+              "open",
+              "access",
+              "article",
+              "distributed",
+              "under",
+              "terms",
+              "creative",
+              "commons",
+              "attribution",
+              "non",
+              "non"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": null,
+        "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 2,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 275,
+            "extracted_tokens": 611,
+            "missing_source_tokens": [
+              "1200",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "november",
+              "2024",
+              "의해서처음제안된이후",
+              "많은실험및이론적연구",
+              "가수행되어왔으며",
+              "특히변조를사용하지않는레",
+              "이저주파수안정화에많이사용되고있다",
+              "이론적인면",
+              "에서는nakayama가간단한해석적모델을제안하였으며",
+              "이모델을쉽게사용하는방법이보고되었다",
+              "모델보다더정확한해석적해가다준위원자에",
+              "대한비율방정식을기반으로연구되어",
+              "포화흡수분광학",
+              "과편광분광학에대해서보고되었다",
+              "펌프광의세",
+              "기가큰경우에는해석적해를구하는것이",
+              "다준위원자에",
+              "대해서는가능하지않지만",
+              "fg",
+              "fg",
+              "fg"
+            ],
+            "added_extracted_tokens": [
+              "의해서",
+              "처음",
+              "제안된",
+              "이후",
+              "많은",
+              "실험",
+              "실험",
+              "실험",
+              "및",
+              "및",
+              "이론적",
+              "연구가",
+              "연구가",
+              "수행되어",
+              "있으며",
+              "2",
+              "2",
+              "2",
+              "특히",
+              "변조를",
+              "사용하지",
+              "않는",
+              "레이저",
+              "레이저",
+              "주파수",
+              "주파수",
+              "안정화에",
+              "안정화에",
+              "맞이",
+              "사용되고"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": null,
+        "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. At least one block has an uncertain language or unsupported script. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 3,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "At least one block has an uncertain language or unsupported script.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 368,
+            "extracted_tokens": 1200,
+            "missing_source_tokens": [
+              "analytical",
+              "solutions",
+              "for",
+              "elliptical",
+              "polarization",
+              "of",
+              "probe",
+              "beam",
+              "heung",
+              "ryoul",
+              "noh",
+              "jaewan",
+              "kim",
+              "1201",
+              "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+              "2π",
+              "λ",
+              "파수벡터",
+              "선편광된조사광에대한해석적결과는참고문헌",
+              "에보고되어있고",
+              "본연구와는조사광의편광이다르다는",
+              "차이점이있다",
+              "그러나조사광의rabi",
+              "진동수의1차까지고",
+              "려하는경우에는조사광의편광상태가밀도행렬요소에",
+              "비례계수로나타나기때문에최종적인감수율에는영향을",
+              "주지않는다",
+              "의eq",
+              "의z1과eq",
+              "의z3의비례계수인c1과c2를각각c"
+            ],
+            "added_extracted_tokens": [
+              "원자가",
+              "느낄는",
+              "폴프판에",
+              "대한",
+              "대한",
+              "대한",
+              "대한",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "상대",
+              "감진동수이다",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": null,
+        "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 4,
+          "source": "ocr",
+          "health": "healthy",
+          "review_reasons": [
+            "OCR needs a visual check against the PDF.",
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 276,
+            "extracted_tokens": 702,
+            "missing_source_tokens": [
+              "1202",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "11",
+              "november",
+              "2024",
+              "계산에서감쇄율등의물리량은87rb",
+              "원자의상수",
+              "들을사용하였고",
+              "온도는20",
+              "원자증기셀의길이는5",
+              "펌프광의rabi",
+              "진동수는ωc",
+              "γ이다",
+              "편광회전각",
+              "변화스펙트럼은분산적인모양을나타내고타원율변화",
+              "스펙트럼은로런츠형임을확인할수있다",
+              "타원율은eq",
+              "에서l의1차항까지만고려한함수를이",
+              "용하였다",
+              "일반적으로l의2차항은1차항에비하여매우",
+              "γt",
+              "γ",
+              "2인경우에는δ"
+            ],
+            "added_extracted_tokens": [
+              "fig",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 5,
+        "node": null,
+        "reason": "The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 5,
+          "source": "native",
+          "health": "healthy",
+          "review_reasons": [
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 463,
+            "extracted_tokens": 459,
+            "missing_source_tokens": [
+              "의재원으로한",
+              "국연구재단의",
+              "fre",
+              "quency",
+              "j",
+              "exper",
+              "iment"
+            ],
+            "added_extracted_tokens": [
+              "의재원으로한국연구재단의",
+              "frequency",
+              "experiment"
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "total": 44,
+      "passed": 0,
+      "warnings": 0,
+      "recoverable_errors": 44,
+      "critical_errors": 0,
+      "not_executed": 0,
+      "not_applicable": 0
+    }
+  },
+  "error": "The XML passed structural validation but remains a draft because source evidence needs review. Resolve the listed source review items before exporting the PowerPoint.",
+  "source_validation": {
+    "status": "needs_source_review",
+    "checks": [
+      {
+        "category": "xml_structure",
+        "status": "passed",
+        "applicable": true,
+        "expected": 1,
+        "checked": 1,
+        "evidence": [
+          "Generated XML parsed and passed schema checks."
+        ]
+      },
+      {
+        "category": "xml_assets",
+        "status": "passed",
+        "applicable": true,
+        "expected": 38,
+        "checked": 38,
+        "evidence": [
+          "Every XML image reference resolves to a saved asset."
+        ]
+      },
+      {
+        "category": "xml_vs_extracted_content",
+        "status": "passed",
+        "applicable": true,
+        "expected": 111,
+        "checked": 111,
+        "evidence": [
+          {
+            "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence."
+          }
+        ]
+      },
+      {
+        "category": "headings_and_paragraphs",
+        "status": "passed",
+        "applicable": true,
+        "expected": 109,
+        "checked": 109,
+        "evidence": [
+          {
+            "represented": 109,
+            "expected": 109
+          }
+        ]
+      },
+      {
+        "category": "reading_order",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 5,
+        "checked": 5,
+        "evidence": [
+          {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 247,
+            "extracted_tokens": 294,
+            "missing_source_tokens": [
+              "전이선에대한일반화된편광",
+              "분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을",
+              "측정하기위한실험구도를제시하였다"
+            ],
+            "added_extracted_tokens": [
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "http",
+              "org",
+              "of",
+              "in",
+              "the",
+              "the",
+              "the",
+              "0",
+              "an",
+              "and",
+              "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+              "this",
+              "is",
+              "is",
+              "open",
+              "access",
+              "article",
+              "distributed",
+              "under",
+              "terms",
+              "creative",
+              "commons",
+              "attribution",
+              "non",
+              "non"
+            ]
+          },
+          {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 275,
+            "extracted_tokens": 611,
+            "missing_source_tokens": [
+              "1200",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "november",
+              "2024",
+              "의해서처음제안된이후",
+              "많은실험및이론적연구",
+              "가수행되어왔으며",
+              "특히변조를사용하지않는레",
+              "이저주파수안정화에많이사용되고있다",
+              "이론적인면",
+              "에서는nakayama가간단한해석적모델을제안하였으며",
+              "이모델을쉽게사용하는방법이보고되었다",
+              "모델보다더정확한해석적해가다준위원자에",
+              "대한비율방정식을기반으로연구되어",
+              "포화흡수분광학",
+              "과편광분광학에대해서보고되었다",
+              "펌프광의세",
+              "기가큰경우에는해석적해를구하는것이",
+              "다준위원자에",
+              "대해서는가능하지않지만",
+              "fg",
+              "fg",
+              "fg"
+            ],
+            "added_extracted_tokens": [
+              "의해서",
+              "처음",
+              "제안된",
+              "이후",
+              "많은",
+              "실험",
+              "실험",
+              "실험",
+              "및",
+              "및",
+              "이론적",
+              "연구가",
+              "연구가",
+              "수행되어",
+              "있으며",
+              "2",
+              "2",
+              "2",
+              "특히",
+              "변조를",
+              "사용하지",
+              "않는",
+              "레이저",
+              "레이저",
+              "주파수",
+              "주파수",
+              "안정화에",
+              "안정화에",
+              "맞이",
+              "사용되고"
+            ]
+          },
+          {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 368,
+            "extracted_tokens": 1200,
+            "missing_source_tokens": [
+              "analytical",
+              "solutions",
+              "for",
+              "elliptical",
+              "polarization",
+              "of",
+              "probe",
+              "beam",
+              "heung",
+              "ryoul",
+              "noh",
+              "jaewan",
+              "kim",
+              "1201",
+              "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+              "2π",
+              "λ",
+              "파수벡터",
+              "선편광된조사광에대한해석적결과는참고문헌",
+              "에보고되어있고",
+              "본연구와는조사광의편광이다르다는",
+              "차이점이있다",
+              "그러나조사광의rabi",
+              "진동수의1차까지고",
+              "려하는경우에는조사광의편광상태가밀도행렬요소에",
+              "비례계수로나타나기때문에최종적인감수율에는영향을",
+              "주지않는다",
+              "의eq",
+              "의z1과eq",
+              "의z3의비례계수인c1과c2를각각c"
+            ],
+            "added_extracted_tokens": [
+              "원자가",
+              "느낄는",
+              "폴프판에",
+              "대한",
+              "대한",
+              "대한",
+              "대한",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "상대",
+              "감진동수이다",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k"
+            ]
+          },
+          {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 276,
+            "extracted_tokens": 702,
+            "missing_source_tokens": [
+              "1202",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "11",
+              "november",
+              "2024",
+              "계산에서감쇄율등의물리량은87rb",
+              "원자의상수",
+              "들을사용하였고",
+              "온도는20",
+              "원자증기셀의길이는5",
+              "펌프광의rabi",
+              "진동수는ωc",
+              "γ이다",
+              "편광회전각",
+              "변화스펙트럼은분산적인모양을나타내고타원율변화",
+              "스펙트럼은로런츠형임을확인할수있다",
+              "타원율은eq",
+              "에서l의1차항까지만고려한함수를이",
+              "용하였다",
+              "일반적으로l의2차항은1차항에비하여매우",
+              "γt",
+              "γ",
+              "2인경우에는δ"
+            ],
+            "added_extracted_tokens": [
+              "fig",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 463,
+            "extracted_tokens": 459,
+            "missing_source_tokens": [
+              "의재원으로한",
+              "국연구재단의",
+              "fre",
+              "quency",
+              "j",
+              "exper",
+              "iment"
+            ],
+            "added_extracted_tokens": [
+              "의재원으로한국연구재단의",
+              "frequency",
+              "experiment"
+            ]
+          }
+        ]
+      },
+      {
+        "category": "pdf_source_evidence",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 5,
+        "checked": 5,
+        "evidence": [
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[9]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[9]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[10]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[10]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[12]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[12]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[14]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[14]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[15]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[15]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "At least one block has an uncertain language or unsupported script.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[20]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[20]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[21]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[21]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[22]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[22]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[23]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[23]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[26]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[26]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[28]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[28]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[29]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[29]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[30]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[30]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[31]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[31]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[32]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[32]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[34]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[34]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[35]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[35]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[37]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[37]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[38]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[38]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[39]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[39]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[42]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[42]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[43]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[43]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[45]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[45]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[48]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[48]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[49]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[49]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[51]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[51]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[56]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[56]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[59]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[59]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[60]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[60]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[61]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[61]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[63]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[63]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[64]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[64]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[67]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[67]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[68]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[68]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[69]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[69]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 1,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 1,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 1,
+                "status": "recoverable_error",
+                "source_tokens": 247,
+                "extracted_tokens": 294,
+                "missing_source_tokens": [
+                  "전이선에대한일반화된편광",
+                  "분광학을해석적인방법으로연구하였다",
+                  "또한편광회전각과타원율을",
+                  "측정하기위한실험구도를제시하였다"
+                ],
+                "added_extracted_tokens": [
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "http",
+                  "org",
+                  "of",
+                  "in",
+                  "the",
+                  "the",
+                  "the",
+                  "0",
+                  "an",
+                  "and",
+                  "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+                  "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+                  "this",
+                  "is",
+                  "is",
+                  "open",
+                  "access",
+                  "article",
+                  "distributed",
+                  "under",
+                  "terms",
+                  "creative",
+                  "commons",
+                  "attribution",
+                  "non",
+                  "non"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 2,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 2,
+                "status": "recoverable_error",
+                "source_tokens": 275,
+                "extracted_tokens": 611,
+                "missing_source_tokens": [
+                  "1200",
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "vol",
+                  "74",
+                  "no",
+                  "11",
+                  "november",
+                  "2024",
+                  "의해서처음제안된이후",
+                  "많은실험및이론적연구",
+                  "가수행되어왔으며",
+                  "특히변조를사용하지않는레",
+                  "이저주파수안정화에많이사용되고있다",
+                  "이론적인면",
+                  "에서는nakayama가간단한해석적모델을제안하였으며",
+                  "이모델을쉽게사용하는방법이보고되었다",
+                  "모델보다더정확한해석적해가다준위원자에",
+                  "대한비율방정식을기반으로연구되어",
+                  "포화흡수분광학",
+                  "과편광분광학에대해서보고되었다",
+                  "펌프광의세",
+                  "기가큰경우에는해석적해를구하는것이",
+                  "다준위원자에",
+                  "대해서는가능하지않지만",
+                  "fg",
+                  "fg",
+                  "fg"
+                ],
+                "added_extracted_tokens": [
+                  "의해서",
+                  "처음",
+                  "제안된",
+                  "이후",
+                  "많은",
+                  "실험",
+                  "실험",
+                  "실험",
+                  "및",
+                  "및",
+                  "이론적",
+                  "연구가",
+                  "연구가",
+                  "수행되어",
+                  "있으며",
+                  "2",
+                  "2",
+                  "2",
+                  "특히",
+                  "변조를",
+                  "사용하지",
+                  "않는",
+                  "레이저",
+                  "레이저",
+                  "주파수",
+                  "주파수",
+                  "안정화에",
+                  "안정화에",
+                  "맞이",
+                  "사용되고"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. At least one block has an uncertain language or unsupported script. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 3,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "At least one block has an uncertain language or unsupported script.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 3,
+                "status": "recoverable_error",
+                "source_tokens": 368,
+                "extracted_tokens": 1200,
+                "missing_source_tokens": [
+                  "analytical",
+                  "solutions",
+                  "for",
+                  "elliptical",
+                  "polarization",
+                  "of",
+                  "probe",
+                  "beam",
+                  "heung",
+                  "ryoul",
+                  "noh",
+                  "jaewan",
+                  "kim",
+                  "1201",
+                  "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+                  "2π",
+                  "λ",
+                  "파수벡터",
+                  "선편광된조사광에대한해석적결과는참고문헌",
+                  "에보고되어있고",
+                  "본연구와는조사광의편광이다르다는",
+                  "차이점이있다",
+                  "그러나조사광의rabi",
+                  "진동수의1차까지고",
+                  "려하는경우에는조사광의편광상태가밀도행렬요소에",
+                  "비례계수로나타나기때문에최종적인감수율에는영향을",
+                  "주지않는다",
+                  "의eq",
+                  "의z1과eq",
+                  "의z3의비례계수인c1과c2를각각c"
+                ],
+                "added_extracted_tokens": [
+                  "원자가",
+                  "느낄는",
+                  "폴프판에",
+                  "대한",
+                  "대한",
+                  "대한",
+                  "대한",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "상대",
+                  "감진동수이다",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 4,
+              "source": "ocr",
+              "health": "healthy",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 4,
+                "status": "recoverable_error",
+                "source_tokens": 276,
+                "extracted_tokens": 702,
+                "missing_source_tokens": [
+                  "1202",
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "vol",
+                  "74",
+                  "no",
+                  "11",
+                  "11",
+                  "november",
+                  "2024",
+                  "계산에서감쇄율등의물리량은87rb",
+                  "원자의상수",
+                  "들을사용하였고",
+                  "온도는20",
+                  "원자증기셀의길이는5",
+                  "펌프광의rabi",
+                  "진동수는ωc",
+                  "γ이다",
+                  "편광회전각",
+                  "변화스펙트럼은분산적인모양을나타내고타원율변화",
+                  "스펙트럼은로런츠형임을확인할수있다",
+                  "타원율은eq",
+                  "에서l의1차항까지만고려한함수를이",
+                  "용하였다",
+                  "일반적으로l의2차항은1차항에비하여매우",
+                  "γt",
+                  "γ",
+                  "2인경우에는δ"
+                ],
+                "added_extracted_tokens": [
+                  "fig",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 5,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 5,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 5,
+                "status": "recoverable_error",
+                "source_tokens": 463,
+                "extracted_tokens": 459,
+                "missing_source_tokens": [
+                  "의재원으로한",
+                  "국연구재단의",
+                  "fre",
+                  "quency",
+                  "j",
+                  "exper",
+                  "iment"
+                ],
+                "added_extracted_tokens": [
+                  "의재원으로한국연구재단의",
+                  "frequency",
+                  "experiment"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "category": "pdf_native_text_content",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 5,
+        "checked": 5,
+        "evidence": [
+          {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 247,
+            "extracted_tokens": 294,
+            "missing_source_tokens": [
+              "전이선에대한일반화된편광",
+              "분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을",
+              "측정하기위한실험구도를제시하였다"
+            ],
+            "added_extracted_tokens": [
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "http",
+              "org",
+              "of",
+              "in",
+              "the",
+              "the",
+              "the",
+              "0",
+              "an",
+              "and",
+              "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+              "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+              "this",
+              "is",
+              "is",
+              "open",
+              "access",
+              "article",
+              "distributed",
+              "under",
+              "terms",
+              "creative",
+              "commons",
+              "attribution",
+              "non",
+              "non"
+            ]
+          },
+          {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 275,
+            "extracted_tokens": 611,
+            "missing_source_tokens": [
+              "1200",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "november",
+              "2024",
+              "의해서처음제안된이후",
+              "많은실험및이론적연구",
+              "가수행되어왔으며",
+              "특히변조를사용하지않는레",
+              "이저주파수안정화에많이사용되고있다",
+              "이론적인면",
+              "에서는nakayama가간단한해석적모델을제안하였으며",
+              "이모델을쉽게사용하는방법이보고되었다",
+              "모델보다더정확한해석적해가다준위원자에",
+              "대한비율방정식을기반으로연구되어",
+              "포화흡수분광학",
+              "과편광분광학에대해서보고되었다",
+              "펌프광의세",
+              "기가큰경우에는해석적해를구하는것이",
+              "다준위원자에",
+              "대해서는가능하지않지만",
+              "fg",
+              "fg",
+              "fg"
+            ],
+            "added_extracted_tokens": [
+              "의해서",
+              "처음",
+              "제안된",
+              "이후",
+              "많은",
+              "실험",
+              "실험",
+              "실험",
+              "및",
+              "및",
+              "이론적",
+              "연구가",
+              "연구가",
+              "수행되어",
+              "있으며",
+              "2",
+              "2",
+              "2",
+              "특히",
+              "변조를",
+              "사용하지",
+              "않는",
+              "레이저",
+              "레이저",
+              "주파수",
+              "주파수",
+              "안정화에",
+              "안정화에",
+              "맞이",
+              "사용되고"
+            ]
+          },
+          {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 368,
+            "extracted_tokens": 1200,
+            "missing_source_tokens": [
+              "analytical",
+              "solutions",
+              "for",
+              "elliptical",
+              "polarization",
+              "of",
+              "probe",
+              "beam",
+              "heung",
+              "ryoul",
+              "noh",
+              "jaewan",
+              "kim",
+              "1201",
+              "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+              "2π",
+              "λ",
+              "파수벡터",
+              "선편광된조사광에대한해석적결과는참고문헌",
+              "에보고되어있고",
+              "본연구와는조사광의편광이다르다는",
+              "차이점이있다",
+              "그러나조사광의rabi",
+              "진동수의1차까지고",
+              "려하는경우에는조사광의편광상태가밀도행렬요소에",
+              "비례계수로나타나기때문에최종적인감수율에는영향을",
+              "주지않는다",
+              "의eq",
+              "의z1과eq",
+              "의z3의비례계수인c1과c2를각각c"
+            ],
+            "added_extracted_tokens": [
+              "원자가",
+              "느낄는",
+              "폴프판에",
+              "대한",
+              "대한",
+              "대한",
+              "대한",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "조사판의",
+              "상대",
+              "감진동수이다",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k",
+              "k"
+            ]
+          },
+          {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 276,
+            "extracted_tokens": 702,
+            "missing_source_tokens": [
+              "1202",
+              "new",
+              "physics",
+              "sae",
+              "mulli",
+              "vol",
+              "74",
+              "no",
+              "11",
+              "11",
+              "november",
+              "2024",
+              "계산에서감쇄율등의물리량은87rb",
+              "원자의상수",
+              "들을사용하였고",
+              "온도는20",
+              "원자증기셀의길이는5",
+              "펌프광의rabi",
+              "진동수는ωc",
+              "γ이다",
+              "편광회전각",
+              "변화스펙트럼은분산적인모양을나타내고타원율변화",
+              "스펙트럼은로런츠형임을확인할수있다",
+              "타원율은eq",
+              "에서l의1차항까지만고려한함수를이",
+              "용하였다",
+              "일반적으로l의2차항은1차항에비하여매우",
+              "γt",
+              "γ",
+              "2인경우에는δ"
+            ],
+            "added_extracted_tokens": [
+              "fig",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 463,
+            "extracted_tokens": 459,
+            "missing_source_tokens": [
+              "의재원으로한",
+              "국연구재단의",
+              "fre",
+              "quency",
+              "j",
+              "exper",
+              "iment"
+            ],
+            "added_extracted_tokens": [
+              "의재원으로한국연구재단의",
+              "frequency",
+              "experiment"
+            ]
+          }
+        ]
+      },
+      {
+        "category": "numerical_values",
+        "status": "passed",
+        "applicable": true,
+        "expected": 405,
+        "checked": 405,
+        "evidence": []
+      },
+      {
+        "category": "mathematical_equations",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 72,
+        "checked": 72,
+        "evidence": [
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[9]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[9]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[10]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[10]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[12]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[12]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[14]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[14]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": "/document/body/section[2]/section[3]/p[15]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "node": "/document/body/section[2]/section[3]/p[15]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[20]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[20]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[21]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[21]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[22]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[22]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[23]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[23]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[26]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[26]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[28]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[28]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[29]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[29]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[30]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[30]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[31]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[31]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[32]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[32]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[34]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[34]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[35]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[35]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[37]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[37]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[38]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[38]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[39]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[39]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[42]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[42]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[43]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[43]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[45]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[45]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[48]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[48]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[49]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[49]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[2]/section[3]/p[51]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[2]/section[3]/p[51]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[56]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[56]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[59]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[59]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[60]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[60]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[61]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[61]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[63]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[63]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[64]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[64]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[67]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[67]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[68]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[68]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": "/document/body/section[2]/section[3]/p[69]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "node": "/document/body/section[2]/section[3]/p[69]",
+              "kind": "unverified_formula_transcription"
+            }
+          }
+        ]
+      },
+      {
+        "category": "figures",
+        "status": "passed",
+        "applicable": true,
+        "expected": 2,
+        "checked": 2,
+        "evidence": [
+          {
+            "represented": 2,
+            "expected": 2
+          }
+        ]
+      },
+      {
+        "category": "tables",
+        "status": "not_applicable",
+        "applicable": false,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          {
+            "represented": 0,
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "category": "figure_and_table_captions",
+        "status": "passed",
+        "applicable": true,
+        "expected": 2,
+        "checked": 2,
+        "evidence": [
+          {
+            "represented": 2,
+            "expected": 2
+          }
+        ]
+      },
+      {
+        "category": "author_and_affiliation_content",
+        "status": "not_applicable",
+        "applicable": false,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          "No author or affiliation content was found in the source IR or PDF metadata."
+        ]
+      },
+      {
+        "category": "citations_and_references",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 40,
+        "checked": 18,
+        "evidence": [
+          "Polarization Spectroscopy, Phys. Rev. Lett. 36, 1170 (1976). [2] G. P. T. Lancaster et al., A polarisation spectrome-",
+          "ter locked diode laser for trapping cold atoms, Opt. Commun. 170, 79 (1999). [3] C. P. Pearman et al., Polarization spectroscopy of",
+          "a closed atomic transition: applications to laser frequency locking, J. Phys. B: At. Mol. Opt. Phys. 35, 5141 (2002). [4] Y. Yoshikawa et al., Frequency stabilization of a",
+          "laser diode with use of light-induced birefringence in an atomic vapor, Appl. Opt. 42, 6645 (2003). [5] V. B. Tiwari et al., Laser frequency stabilization us-",
+          "ing Doppler-free bi-polarization spectroscopy, Opt. Commun. 263, 249 (2006). [6] M. L. Harris et al., Polarization spectroscopy in",
+          "rubidium and cesium, Phys. Rev. A 73, 062509 (2006). [7] H. D. Do, G. Moon and H. R. Noh, Polarization",
+          "spectroscopy of rubidium atoms: Theory and experiment, Phys. Rev. A 77, 032513 (2008). [8] J. Ang’ong’a and B. Gadway, Polarization spec-",
+          "D2 Lines in Doppler-Free Spectroscopic Techniques",
+          "with Optical Pumping, Jpn. J. Appl. Phys. 24, 1",
+          "olution laser spectroscopy, Phys. Scr. 1997, 64",
+          "Soc. 57, 1381 (2016).",
+          "25, 701 (2008).",
+          "[14] H. D. Do et al., Analytic calculation of the line-",
+          "Opt. Commun. 281, 4042 (2008).",
+          "for the Jg = 0 →Je = 1 transition: an analytical",
+          "study, J. Opt. Soc. Am. B 33, 1523 (2016).",
+          "Phys. Soc. 59, 253 (2011).",
+          "[17] C. Javaux et al., Modulation-free pump-probe spec-",
+          "troscopy of strontium atoms, Eur. Phys. J. D 57,",
+          "[18] X. Fu et al., Polarization spectroscopy of the 1S0–",
+          "3P1 transition of mercury isotopes at 253.7 nm,",
+          "Chin. Opt. Lett. 13, 073001 (2015)."
+        ]
+      },
+      {
+        "category": "page_count_and_order",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 5,
+        "checked": 5,
+        "evidence": [
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 1,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 1,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 1,
+                "status": "recoverable_error",
+                "source_tokens": 247,
+                "extracted_tokens": 294,
+                "missing_source_tokens": [
+                  "전이선에대한일반화된편광",
+                  "분광학을해석적인방법으로연구하였다",
+                  "또한편광회전각과타원율을",
+                  "측정하기위한실험구도를제시하였다"
+                ],
+                "added_extracted_tokens": [
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "http",
+                  "org",
+                  "of",
+                  "in",
+                  "the",
+                  "the",
+                  "the",
+                  "0",
+                  "an",
+                  "and",
+                  "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+                  "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+                  "this",
+                  "is",
+                  "is",
+                  "open",
+                  "access",
+                  "article",
+                  "distributed",
+                  "under",
+                  "terms",
+                  "creative",
+                  "commons",
+                  "attribution",
+                  "non",
+                  "non"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 2,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 2,
+                "status": "recoverable_error",
+                "source_tokens": 275,
+                "extracted_tokens": 611,
+                "missing_source_tokens": [
+                  "1200",
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "vol",
+                  "74",
+                  "no",
+                  "11",
+                  "november",
+                  "2024",
+                  "의해서처음제안된이후",
+                  "많은실험및이론적연구",
+                  "가수행되어왔으며",
+                  "특히변조를사용하지않는레",
+                  "이저주파수안정화에많이사용되고있다",
+                  "이론적인면",
+                  "에서는nakayama가간단한해석적모델을제안하였으며",
+                  "이모델을쉽게사용하는방법이보고되었다",
+                  "모델보다더정확한해석적해가다준위원자에",
+                  "대한비율방정식을기반으로연구되어",
+                  "포화흡수분광학",
+                  "과편광분광학에대해서보고되었다",
+                  "펌프광의세",
+                  "기가큰경우에는해석적해를구하는것이",
+                  "다준위원자에",
+                  "대해서는가능하지않지만",
+                  "fg",
+                  "fg",
+                  "fg"
+                ],
+                "added_extracted_tokens": [
+                  "의해서",
+                  "처음",
+                  "제안된",
+                  "이후",
+                  "많은",
+                  "실험",
+                  "실험",
+                  "실험",
+                  "및",
+                  "및",
+                  "이론적",
+                  "연구가",
+                  "연구가",
+                  "수행되어",
+                  "있으며",
+                  "2",
+                  "2",
+                  "2",
+                  "특히",
+                  "변조를",
+                  "사용하지",
+                  "않는",
+                  "레이저",
+                  "레이저",
+                  "주파수",
+                  "주파수",
+                  "안정화에",
+                  "안정화에",
+                  "맞이",
+                  "사용되고"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. At least one block has an uncertain language or unsupported script. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 3,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "At least one block has an uncertain language or unsupported script.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 3,
+                "status": "recoverable_error",
+                "source_tokens": 368,
+                "extracted_tokens": 1200,
+                "missing_source_tokens": [
+                  "analytical",
+                  "solutions",
+                  "for",
+                  "elliptical",
+                  "polarization",
+                  "of",
+                  "probe",
+                  "beam",
+                  "heung",
+                  "ryoul",
+                  "noh",
+                  "jaewan",
+                  "kim",
+                  "1201",
+                  "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+                  "2π",
+                  "λ",
+                  "파수벡터",
+                  "선편광된조사광에대한해석적결과는참고문헌",
+                  "에보고되어있고",
+                  "본연구와는조사광의편광이다르다는",
+                  "차이점이있다",
+                  "그러나조사광의rabi",
+                  "진동수의1차까지고",
+                  "려하는경우에는조사광의편광상태가밀도행렬요소에",
+                  "비례계수로나타나기때문에최종적인감수율에는영향을",
+                  "주지않는다",
+                  "의eq",
+                  "의z1과eq",
+                  "의z3의비례계수인c1과c2를각각c"
+                ],
+                "added_extracted_tokens": [
+                  "원자가",
+                  "느낄는",
+                  "폴프판에",
+                  "대한",
+                  "대한",
+                  "대한",
+                  "대한",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "조사판의",
+                  "상대",
+                  "감진동수이다",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k",
+                  "k"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "OCR needs a visual check against the PDF. At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 4,
+              "source": "ocr",
+              "health": "healthy",
+              "review_reasons": [
+                "OCR needs a visual check against the PDF.",
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 4,
+                "status": "recoverable_error",
+                "source_tokens": 276,
+                "extracted_tokens": 702,
+                "missing_source_tokens": [
+                  "1202",
+                  "new",
+                  "physics",
+                  "sae",
+                  "mulli",
+                  "vol",
+                  "74",
+                  "no",
+                  "11",
+                  "11",
+                  "november",
+                  "2024",
+                  "계산에서감쇄율등의물리량은87rb",
+                  "원자의상수",
+                  "들을사용하였고",
+                  "온도는20",
+                  "원자증기셀의길이는5",
+                  "펌프광의rabi",
+                  "진동수는ωc",
+                  "γ이다",
+                  "편광회전각",
+                  "변화스펙트럼은분산적인모양을나타내고타원율변화",
+                  "스펙트럼은로런츠형임을확인할수있다",
+                  "타원율은eq",
+                  "에서l의1차항까지만고려한함수를이",
+                  "용하였다",
+                  "일반적으로l의2차항은1차항에비하여매우",
+                  "γt",
+                  "γ",
+                  "2인경우에는δ"
+                ],
+                "added_extracted_tokens": [
+                  "fig",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 5,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 5,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 5,
+                "status": "recoverable_error",
+                "source_tokens": 463,
+                "extracted_tokens": 459,
+                "missing_source_tokens": [
+                  "의재원으로한",
+                  "국연구재단의",
+                  "fre",
+                  "quency",
+                  "j",
+                  "exper",
+                  "iment"
+                ],
+                "added_extracted_tokens": [
+                  "의재원으로한국연구재단의",
+                  "frequency",
+                  "experiment"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "category": "page_metadata",
+        "status": "passed",
+        "applicable": true,
+        "expected": 5,
+        "checked": 5,
+        "evidence": [
+          {
+            "pages": 5,
+            "document_language": "multiple",
+            "page_languages": [
+              null,
+              "korean",
+              "korean",
+              "korean",
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "category": "bounding_boxes",
+        "status": "passed",
+        "applicable": true,
+        "expected": 105,
+        "checked": 105,
+        "evidence": [
+          {
+            "valid_bounding_boxes": 105
+          }
+        ]
+      },
+      {
+        "category": "powerpoint_package",
+        "status": "validation_not_executed",
+        "applicable": true,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          "PowerPoint correction was blocked before it ran."
+        ]
+      }
+    ],
+    "summary": {
+      "total": 18,
+      "passed": 9,
+      "warnings": 0,
+      "recoverable_errors": 6,
+      "critical_errors": 0,
+      "not_executed": 1,
+      "not_applicable": 2
+    },
+    "automatic_recovery": {
+      "targeted_retry_pages": [
+        2,
+        3,
+        4
+      ],
+      "native_reading_order_pages": [],
+      "ocr_fallback_pages": [],
+      "verified_equations": 32,
+      "powerpoint_corrections_applied": 0,
+      "remaining_unresolved_checks": 7,
+      "bounded_attempts": {
+        "ocr_engines_per_page": 4,
+        "glm_retries_per_engine": "configured, capped at 2"
+      }
+    },
+    "accuracy_claim": "Not measured; native PDF text is cross-checked when available, and XML is compared with extracted PDF evidence. Scanned-page accuracy and visual fidelity still require independent labelled or human verification."
+  },
+  "validation": {
+    "xml": {
+      "valid": true,
+      "well_formed": true,
+      "declaration_utf8": true,
+      "xsd": {
+        "profile": "sample",
+        "file": "sample.xsd",
+        "authority": "DocuSync local schema",
+        "valid": true,
+        "errors": []
+      },
+      "issues": [],
+      "pages": 5,
+      "empty_pages": [],
+      "tables": 0,
+      "figures": 38,
+      "formulas": 72,
+      "formula_transcriptions": 32,
+      "formulas_for_review": 40,
+      "headings": 11,
+      "chars": 15498,
+      "assets": {
+        "valid": true,
+        "total_references": 38,
+        "resolved_references": 38,
+        "missing_references": [],
+        "invalid_paths": [],
+        "duplicate_references": {},
+        "missing_figure_assets": [],
+        "missing_equation_assets": [],
+        "manual_review": [
+          {
+            "kind": "equation",
+            "page": "2",
+            "xml_node": "/document/body/section[2]/section[3]/p[9]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "2",
+            "xml_node": "/document/body/section[2]/section[3]/p[10]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "2",
+            "xml_node": "/document/body/section[2]/section[3]/p[12]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "2",
+            "xml_node": "/document/body/section[2]/section[3]/p[14]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "2",
+            "xml_node": "/document/body/section[2]/section[3]/p[15]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[20]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[21]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[22]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[23]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[25]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[26]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[28]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[29]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[30]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[31]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[32]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[34]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[35]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[37]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[38]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[39]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[42]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[43]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[45]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[48]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[49]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[2]/section[3]/p[51]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[56]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[59]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[60]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[61]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[63]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[64]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[67]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[68]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "4",
+            "xml_node": "/document/body/section[2]/section[3]/p[69]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          }
+        ],
+        "references": [
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_IMG1.png",
+            "kind": "figure",
+            "page": "2",
+            "id": "P2_IMG1",
+            "caption": "Fig. 1. (Color online) (a) Schematic diagram for polarization spectroscopy. (b) Elliptic polarization for probe beam. (c) Energy level diagram for the Fg = 0 →Fe = 1 transition.",
+            "bbox": [
+              "311.53",
+              "106.01",
+              "552.47",
+              "302.27"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[1]/img",
+            "format": "png",
+            "width": 604,
+            "height": 491
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_FORMULA1.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "326.85",
+              "579.43",
+              "558.31",
+              "614.31"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[2]/img",
+            "format": "png",
+            "width": 579,
+            "height": 88
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_FORMULA2.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "67.54",
+              "679.68",
+              "260.67",
+              "701.66"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[3]/img",
+            "format": "png",
+            "width": 484,
+            "height": 56
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_FORMULA3.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "74.12",
+              "698.41",
+              "290.77",
+              "725.14"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[4]/img",
+            "format": "png",
+            "width": 542,
+            "height": 67
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_FORMULA4.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "337.32",
+              "689.71",
+              "462.58",
+              "708.06"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[5]/img",
+            "format": "png",
+            "width": 314,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P2_FORMULA5.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "345.71",
+              "705.93",
+              "524.81",
+              "727.88"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[6]/img",
+            "format": "png",
+            "width": 449,
+            "height": 56
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA1.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "317.29",
+              "165.85",
+              "557.52",
+              "202.22"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[7]/img",
+            "format": "png",
+            "width": 601,
+            "height": 92
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA2.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "321.41",
+              "195.02",
+              "556.76",
+              "228.26"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[8]/img",
+            "format": "png",
+            "width": 589,
+            "height": 84
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA3.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "73.62",
+              "316.63",
+              "252.47",
+              "353.57"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[9]/img",
+            "format": "png",
+            "width": 448,
+            "height": 93
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA4.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "317.55",
+              "221.27",
+              "557.57",
+              "256.63"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[10]/img",
+            "format": "png",
+            "width": 601,
+            "height": 89
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA5.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "108.42",
+              "346.73",
+              "292.14",
+              "377.89"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[11]/img",
+            "format": "png",
+            "width": 460,
+            "height": 79
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA6.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "74.41",
+              "371.30",
+              "251.61",
+              "407.00"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[12]/img",
+            "format": "png",
+            "width": 444,
+            "height": 90
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA7.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA7",
+            "caption": null,
+            "bbox": [
+              "342.46",
+              "334.08",
+              "489.50",
+              "364.85"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[13]/img",
+            "format": "png",
+            "width": 368,
+            "height": 78
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA8.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA8",
+            "caption": null,
+            "bbox": [
+              "108.00",
+              "399.68",
+              "292.48",
+              "433.29"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[14]/img",
+            "format": "png",
+            "width": 462,
+            "height": 85
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA9.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA9",
+            "caption": null,
+            "bbox": [
+              "375.26",
+              "358.76",
+              "557.53",
+              "391.36"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[15]/img",
+            "format": "png",
+            "width": 456,
+            "height": 83
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA10.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA10",
+            "caption": null,
+            "bbox": [
+              "311.04",
+              "421.24",
+              "536.85",
+              "460.29"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[16]/img",
+            "format": "png",
+            "width": 566,
+            "height": 98
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA11.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA11",
+            "caption": null,
+            "bbox": [
+              "328.90",
+              "506.24",
+              "470.06",
+              "538.41"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[17]/img",
+            "format": "png",
+            "width": 354,
+            "height": 82
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA12.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA12",
+            "caption": null,
+            "bbox": [
+              "328.83",
+              "533.91",
+              "555.87",
+              "564.71"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[18]/img",
+            "format": "png",
+            "width": 568,
+            "height": 78
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA13.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA13",
+            "caption": null,
+            "bbox": [
+              "108.39",
+              "445.07",
+              "198.25",
+              "479.50"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[19]/img",
+            "format": "png",
+            "width": 226,
+            "height": 87
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA14.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA14",
+            "caption": null,
+            "bbox": [
+              "108.54",
+              "471.30",
+              "232.84",
+              "505.87"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[20]/img",
+            "format": "png",
+            "width": 312,
+            "height": 87
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA15.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA15",
+            "caption": null,
+            "bbox": [
+              "49.06",
+              "567.99",
+              "209.39",
+              "586.27"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[21]/img",
+            "format": "png",
+            "width": 402,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA16.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA16",
+            "caption": null,
+            "bbox": [
+              "62.36",
+              "579.61",
+              "190.88",
+              "614.23"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[22]/img",
+            "format": "png",
+            "width": 323,
+            "height": 87
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA17.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA17",
+            "caption": null,
+            "bbox": [
+              "46.96",
+              "609.00",
+              "278.33",
+              "643.79"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[23]/img",
+            "format": "png",
+            "width": 579,
+            "height": 88
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA18.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA18",
+            "caption": null,
+            "bbox": [
+              "48.77",
+              "637.05",
+              "231.44",
+              "655.37"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[24]/img",
+            "format": "png",
+            "width": 458,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA19.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA19",
+            "caption": null,
+            "bbox": [
+              "63.80",
+              "653.50",
+              "173.26",
+              "671.99"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[25]/img",
+            "format": "png",
+            "width": 275,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA20.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA20",
+            "caption": null,
+            "bbox": [
+              "65.51",
+              "718.04",
+              "182.10",
+              "748.87"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[26]/img",
+            "format": "png",
+            "width": 293,
+            "height": 78
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA21.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA21",
+            "caption": null,
+            "bbox": [
+              "85.26",
+              "743.88",
+              "291.59",
+              "778.58"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[27]/img",
+            "format": "png",
+            "width": 516,
+            "height": 88
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P3_FORMULA22.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA22",
+            "caption": null,
+            "bbox": [
+              "350.59",
+              "587.54",
+              "497.02",
+              "609.48"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[28]/img",
+            "format": "png",
+            "width": 367,
+            "height": 56
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_IMG1.png",
+            "kind": "figure",
+            "page": "4",
+            "id": "P4_IMG1",
+            "caption": "Fig. 2. (Color online) Polarization rotation angle (black curve) and ellipticity (red curve) as a function of laser detuning.",
+            "bbox": [
+              "43.65",
+              "106.01",
+              "290.27",
+              "294.74"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[29]/img",
+            "format": "png",
+            "width": 617,
+            "height": 472
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA1.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "101.73",
+              "490.87",
+              "215.39",
+              "528.86"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[30]/img",
+            "format": "png",
+            "width": 285,
+            "height": 96
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA2.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "325.49",
+              "175.94",
+              "555.41",
+              "194.28"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[31]/img",
+            "format": "png",
+            "width": 576,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA3.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "344.98",
+              "193.93",
+              "555.43",
+              "212.25"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[32]/img",
+            "format": "png",
+            "width": 527,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA4.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "339.99",
+              "368.52",
+              "555.76",
+              "388.11"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[33]/img",
+            "format": "png",
+            "width": 541,
+            "height": 50
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA5.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "325.72",
+              "436.39",
+              "555.05",
+              "454.86"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[34]/img",
+            "format": "png",
+            "width": 574,
+            "height": 48
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA6.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "345.02",
+              "456.13",
+              "555.26",
+              "474.46"
+            ],
+            "xml_node": "/document/body/section[2]/section[3]/figure_wrap[35]/img",
+            "format": "png",
+            "width": 527,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA7.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA7",
+            "caption": null,
+            "bbox": [
+              "45.81",
+              "719.63",
+              "118.42",
+              "738.25"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[1]/img",
+            "format": "png",
+            "width": 183,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA8.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA8",
+            "caption": null,
+            "bbox": [
+              "66.23",
+              "738.95",
+              "281.38",
+              "757.34"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[2]/img",
+            "format": "png",
+            "width": 539,
+            "height": 47
+          },
+          {
+            "src": "output_images/20249053212252/20249053212252_P4_FORMULA9.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA9",
+            "caption": null,
+            "bbox": [
+              "80.84",
+              "756.38",
+              "289.73",
+              "776.83"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[3]/img",
+            "format": "png",
+            "width": 523,
+            "height": 53
+          }
+        ],
+        "files": [
+          "output_images/20249053212252/20249053212252_P2_FORMULA1.png",
+          "output_images/20249053212252/20249053212252_P2_FORMULA2.png",
+          "output_images/20249053212252/20249053212252_P2_FORMULA3.png",
+          "output_images/20249053212252/20249053212252_P2_FORMULA4.png",
+          "output_images/20249053212252/20249053212252_P2_FORMULA5.png",
+          "output_images/20249053212252/20249053212252_P2_IMG1.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA1.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA10.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA11.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA12.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA13.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA14.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA15.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA16.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA17.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA18.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA19.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA2.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA20.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA21.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA22.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA3.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA4.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA5.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA6.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA7.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA8.png",
+          "output_images/20249053212252/20249053212252_P3_FORMULA9.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA1.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA2.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA3.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA4.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA5.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA6.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA7.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA8.png",
+          "output_images/20249053212252/20249053212252_P4_FORMULA9.png",
+          "output_images/20249053212252/20249053212252_P4_IMG1.png"
+        ]
+      },
+      "source_geometry_review": [
+        {
+          "page": 2,
+          "reason": "Equation 1 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 2,
+          "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 2,
+          "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 2,
+          "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 2,
+          "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 1 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 6 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 7 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 8 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 9 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 10 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 11 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 12 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 13 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 14 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 15 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 16 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 17 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 18 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 19 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 20 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 21 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 22 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 41 requires text review. The two rendered crops produced different mathematical tokens.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 1 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 6 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 7 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 8 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 9 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 10 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 12 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 15 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 17 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        }
+      ]
+    },
+    "pptx": {
+      "valid": false,
+      "status": "blocked_by_source_review"
+    }
+  },
+  "content_validation": {
+    "status": "validation_partial",
+    "blocking_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "review_pages": [
+      2,
+      3,
+      4
+    ],
+    "ground_truth_verified": false,
+    "xml": {
+      "status": "text_preserved",
+      "nodes_checked": 179,
+      "unconfirmed_nodes": []
+    },
+    "source_order_recovery": {
+      "status": "recoverable_error",
+      "text_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scanned_pages": [],
+      "pages_reordered": [],
+      "unresolved_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "status": "recoverable_error",
+          "source_tokens": 247,
+          "extracted_tokens": 294,
+          "missing_source_tokens": [
+            "전이선에대한일반화된편광",
+            "분광학을해석적인방법으로연구하였다",
+            "또한편광회전각과타원율을",
+            "측정하기위한실험구도를제시하였다"
+          ],
+          "added_extracted_tokens": [
+            "new",
+            "physics",
+            "sae",
+            "mulli",
+            "http",
+            "org",
+            "of",
+            "in",
+            "the",
+            "the",
+            "the",
+            "0",
+            "an",
+            "and",
+            "전이선에대한일반화된편광분광학을해석적인방법으로연구하였다",
+            "또한편광회전각과타원율을측정하기위한실험구도를제시하였다",
+            "this",
+            "is",
+            "is",
+            "open",
+            "access",
+            "article",
+            "distributed",
+            "under",
+            "terms",
+            "creative",
+            "commons",
+            "attribution",
+            "non",
+            "non"
+          ]
+        },
+        {
+          "page": 2,
+          "status": "recoverable_error",
+          "source_tokens": 275,
+          "extracted_tokens": 611,
+          "missing_source_tokens": [
+            "1200",
+            "new",
+            "physics",
+            "sae",
+            "mulli",
+            "vol",
+            "74",
+            "no",
+            "11",
+            "november",
+            "2024",
+            "의해서처음제안된이후",
+            "많은실험및이론적연구",
+            "가수행되어왔으며",
+            "특히변조를사용하지않는레",
+            "이저주파수안정화에많이사용되고있다",
+            "이론적인면",
+            "에서는nakayama가간단한해석적모델을제안하였으며",
+            "이모델을쉽게사용하는방법이보고되었다",
+            "모델보다더정확한해석적해가다준위원자에",
+            "대한비율방정식을기반으로연구되어",
+            "포화흡수분광학",
+            "과편광분광학에대해서보고되었다",
+            "펌프광의세",
+            "기가큰경우에는해석적해를구하는것이",
+            "다준위원자에",
+            "대해서는가능하지않지만",
+            "fg",
+            "fg",
+            "fg"
+          ],
+          "added_extracted_tokens": [
+            "의해서",
+            "처음",
+            "제안된",
+            "이후",
+            "많은",
+            "실험",
+            "실험",
+            "실험",
+            "및",
+            "및",
+            "이론적",
+            "연구가",
+            "연구가",
+            "수행되어",
+            "있으며",
+            "2",
+            "2",
+            "2",
+            "특히",
+            "변조를",
+            "사용하지",
+            "않는",
+            "레이저",
+            "레이저",
+            "주파수",
+            "주파수",
+            "안정화에",
+            "안정화에",
+            "맞이",
+            "사용되고"
+          ]
+        },
+        {
+          "page": 3,
+          "status": "recoverable_error",
+          "source_tokens": 368,
+          "extracted_tokens": 1200,
+          "missing_source_tokens": [
+            "analytical",
+            "solutions",
+            "for",
+            "elliptical",
+            "polarization",
+            "of",
+            "probe",
+            "beam",
+            "heung",
+            "ryoul",
+            "noh",
+            "jaewan",
+            "kim",
+            "1201",
+            "원자가느끼는펌프광에대한조사광의상대각진동수이다",
+            "2π",
+            "λ",
+            "파수벡터",
+            "선편광된조사광에대한해석적결과는참고문헌",
+            "에보고되어있고",
+            "본연구와는조사광의편광이다르다는",
+            "차이점이있다",
+            "그러나조사광의rabi",
+            "진동수의1차까지고",
+            "려하는경우에는조사광의편광상태가밀도행렬요소에",
+            "비례계수로나타나기때문에최종적인감수율에는영향을",
+            "주지않는다",
+            "의eq",
+            "의z1과eq",
+            "의z3의비례계수인c1과c2를각각c"
+          ],
+          "added_extracted_tokens": [
+            "원자가",
+            "느낄는",
+            "폴프판에",
+            "대한",
+            "대한",
+            "대한",
+            "대한",
+            "조사판의",
+            "조사판의",
+            "조사판의",
+            "조사판의",
+            "조사판의",
+            "조사판의",
+            "조사판의",
+            "상대",
+            "감진동수이다",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k",
+            "k"
+          ]
+        },
+        {
+          "page": 4,
+          "status": "recoverable_error",
+          "source_tokens": 276,
+          "extracted_tokens": 702,
+          "missing_source_tokens": [
+            "1202",
+            "new",
+            "physics",
+            "sae",
+            "mulli",
+            "vol",
+            "74",
+            "no",
+            "11",
+            "11",
+            "november",
+            "2024",
+            "계산에서감쇄율등의물리량은87rb",
+            "원자의상수",
+            "들을사용하였고",
+            "온도는20",
+            "원자증기셀의길이는5",
+            "펌프광의rabi",
+            "진동수는ωc",
+            "γ이다",
+            "편광회전각",
+            "변화스펙트럼은분산적인모양을나타내고타원율변화",
+            "스펙트럼은로런츠형임을확인할수있다",
+            "타원율은eq",
+            "에서l의1차항까지만고려한함수를이",
+            "용하였다",
+            "일반적으로l의2차항은1차항에비하여매우",
+            "γt",
+            "γ",
+            "2인경우에는δ"
+          ],
+          "added_extracted_tokens": [
+            "fig",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ]
+        },
+        {
+          "page": 5,
+          "status": "recoverable_error",
+          "source_tokens": 463,
+          "extracted_tokens": 459,
+          "missing_source_tokens": [
+            "의재원으로한",
+            "국연구재단의",
+            "fre",
+            "quency",
+            "j",
+            "exper",
+            "iment"
+          ],
+          "added_extracted_tokens": [
+            "의재원으로한국연구재단의",
+            "frequency",
+            "experiment"
+          ]
+        }
+      ]
+    },
+    "completeness": {
+      "status": "review_required",
+      "issues": 0,
+      "source_review": 43
+    }
+  },
+  "xml_assets": [
+    "output_images/20249053212252/20249053212252_P2_FORMULA1.png",
+    "output_images/20249053212252/20249053212252_P2_FORMULA2.png",
+    "output_images/20249053212252/20249053212252_P2_FORMULA3.png",
+    "output_images/20249053212252/20249053212252_P2_FORMULA4.png",
+    "output_images/20249053212252/20249053212252_P2_FORMULA5.png",
+    "output_images/20249053212252/20249053212252_P2_IMG1.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA1.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA10.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA11.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA12.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA13.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA14.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA15.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA16.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA17.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA18.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA19.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA2.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA20.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA21.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA22.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA3.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA4.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA5.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA6.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA7.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA8.png",
+    "output_images/20249053212252/20249053212252_P3_FORMULA9.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA1.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA2.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA3.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA4.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA5.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA6.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA7.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA8.png",
+    "output_images/20249053212252/20249053212252_P4_FORMULA9.png",
+    "output_images/20249053212252/20249053212252_P4_IMG1.png"
+  ],
+  "archive": null,
+  "metadata": {
+    "settings": "sample",
+    "pdf_metadata": {
+      "format": "PDF 1.5",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.25",
+      "creationDate": "D:20241120110405+09'00'",
+      "modDate": "D:20241120110405+09'00'"
+    },
+    "source_sha256": "ad399270be051cf29eaa1d6dcb250b80a7673e036fe00575cad70398e14a4d90",
+    "selected_ocr_engine": "automatic",
+    "ocr_metadata_version": 2,
+    "execution_trace_id": "5d5dc1ca4b4c41af929a7f7784640c0f",
+    "asset_stem": "20249053212252"
+  },
+  "extraction_seconds": 676.29
+}

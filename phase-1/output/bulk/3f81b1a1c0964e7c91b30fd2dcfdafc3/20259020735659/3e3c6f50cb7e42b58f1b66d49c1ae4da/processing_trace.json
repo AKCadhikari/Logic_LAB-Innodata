@@ -1,0 +1,3702 @@
+{
+  "trace_id": "78f98ddd70254b7da26c16f79999f615",
+  "document_sha256": "25d73bbe1bfb550c0d7d7619be13122f3f64e76df49c660ca19f9043f9dbc2be",
+  "document_id": "745c69bfbc4349a9a75299ccaddef190",
+  "mode": "DOCUMENT_PROCESSING",
+  "pages": [
+    {
+      "page": 1,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 93.2,
+          "input_language": "en",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "2239920f86114c989cabc85bcea69080"
+          ],
+          "inference_ms": 91047.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "213f021b5a484ed6bb88877215cf5f59",
+        "2239920f86114c989cabc85bcea69080",
+        "3bee7d0c195748e5a42e0ff545265fd0"
+      ]
+    },
+    {
+      "page": 2,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 105.09,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "892b767ca6374115abc6649fa74c7e4a"
+          ],
+          "inference_ms": 105032.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "c722c72ebe7c4863aaa8ca070061183c",
+        "892b767ca6374115abc6649fa74c7e4a",
+        "dc046477d7224ac59d4b891f98866cd9",
+        "a451d488ae46407698660ca006a16fbe",
+        "1051739f6971432a8c39455043a7434c",
+        "d3da9e8845764a5bbf2881acb485e158",
+        "85e2be0fb10b4b629389e52ab6df6255",
+        "cacd310228f34028b5c36c0ab32c83ad",
+        "ded677578a3a4c51b0521bac3785e3bc",
+        "35a9ef33ebac4fc797f915bd42d7246d",
+        "c334a4cf679448aabf6badead0ab602c",
+        "145285412f624d77874b04f997170e5f",
+        "c35e8c162620408bb188cfb2c83987a4",
+        "db59bf9d205c4f7ea28849ae1d712888",
+        "4df41fab95134c7fa5c668116de45174",
+        "af808e78b8a74032bdf18acb450c0faa",
+        "c471795a03a544db953ad690861e5de1",
+        "71e26cf6f01e4cd181fe4c57aa538699",
+        "a20b13317c404b8995ddde01d3779470",
+        "71c7809d542243f78b9dd31c6bdaf150"
+      ]
+    },
+    {
+      "page": 3,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 90.27,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "28beced68e6b4e369ea3edd5c47cf64d"
+          ],
+          "inference_ms": 90219.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "daf27fcf377846098db43403a9a79fe8",
+        "28beced68e6b4e369ea3edd5c47cf64d",
+        "6e1f9137658441d88a77460e5d641712",
+        "f0f91373943c4138a4e20d18f419f8f2",
+        "034767cfcea84ce3b5de1f6377d4bf8f",
+        "6d9597306c85401fb975f2f2da1bcb34",
+        "0784319cd623437b9f98570a28a78e5d",
+        "a46803307f574ae69e367bf6a9dff889",
+        "3a779176144643fd9cc54d7574222282",
+        "096941343ef547e9a46b70e44194cf00",
+        "f3037b40ea8b4a82b7e968c2495bd9d7",
+        "b714fa17571f488797ceeaa576b11a6e",
+        "21309c885d804cac9c409f12265c360d",
+        "0636da065f4242acafa541770de70a55",
+        "40af21a6339e4997b57442846a02f7cd",
+        "b84ff29bf7b94d5fa99f7560dbd9b528",
+        "121e615bb3ad4c34b871fe221d4d06e5",
+        "f2234ece08e148f88ebc92fbb74fc592"
+      ]
+    },
+    {
+      "page": 4,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 80.59,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "bcd74e99d10840db821f51732f7d5579"
+          ],
+          "inference_ms": 80531.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "449f9a1ca94e4ddfb2d17638d34737f5",
+        "bcd74e99d10840db821f51732f7d5579",
+        "116e9ed587824384855f185151d6dada",
+        "ff1001ed26a242819a1ca1b5e7a24fb6"
+      ]
+    },
+    {
+      "page": 5,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 73.61,
+          "input_language": "und",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "c574a10c6d6743af8a41a5b8fa11c97d"
+          ],
+          "inference_ms": 73516.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "c574a10c6d6743af8a41a5b8fa11c97d"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "cf59f37e2b7c4f1f8f3ee462615749af",
+        "c574a10c6d6743af8a41a5b8fa11c97d",
+        "6c603a76b7fe45b6a69f6a73d57676e7"
+      ]
+    },
+    {
+      "page": 6,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 73.83,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "a51a98912a434626b3d7322f291dc43b"
+          ],
+          "inference_ms": 73750.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "a3d2d8d88a39492d81abc04a5e10cf38",
+        "a51a98912a434626b3d7322f291dc43b",
+        "94256d0d8d984a31a088e01836e0791c",
+        "52e7e6b7870b4c65a63f790f327c908f"
+      ]
+    },
+    {
+      "page": 7,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 82.53,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "8911773063bb4e7babc32343b6d41fab"
+          ],
+          "inference_ms": 82453.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "899ad297b35245b892e2c4d31446826a",
+        "8911773063bb4e7babc32343b6d41fab",
+        "59c70b247c5a422abbf299545ae6bf30",
+        "fec26603345e421a8d741db20072c160"
+      ]
+    },
+    {
+      "page": 8,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [],
+      "ocr_attempts": [],
+      "ocr_status": null,
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "3f50ff107edf4ecd9d65da402006cd23",
+        "2299256a4da94f11abd34b376dcfd316"
+      ]
+    },
+    {
+      "page": 9,
+      "method": "OCR_OUTPUT_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": "glm-ocr",
+      "executed_ocr_engines": [
+        "glm-ocr"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "glm-ocr",
+          "model": "glm-ocr:q8_0",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 84.66,
+          "input_language": "ja",
+          "language_configuration": "model-default",
+          "execution_ids": [
+            "8668a7d127fd4bd387138cbe3b990063"
+          ],
+          "inference_ms": 84422.0,
+          "document_inference_attempted": true
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "reused_cache": false,
+      "execution_ids": [
+        "426851e09105472b96d0fa434cdd4b53",
+        "8668a7d127fd4bd387138cbe3b990063",
+        "aabd3ee55ef848509320004a2bfd86ff",
+        "ccf8479429b64f49b775943d3715f276"
+      ]
+    },
+    {
+      "page": 10,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [],
+      "ocr_attempts": [],
+      "ocr_status": null,
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "f184512644e54cc5848c53866f368195",
+        "e121b77029394a6c9eb260b80641b216"
+      ]
+    },
+    {
+      "page": 11,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": false,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [],
+      "ocr_attempts": [],
+      "ocr_status": null,
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "b2c5902c495348f799aa74d0c758b289",
+        "aa1b6918ec7645e9ae7849579027c71a"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "48a4516ae05fbddcc987fb34114fd390d9c560c52a60aa043a2d2b54c97920f0",
+      "xml_node": "/document/header/page_header",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        60.94490051269531,
+        42.918487548828125,
+        365.3476257324219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "d1c0cec7873f000f8671ef3d860b18a2182b53577520d86169421047e4dbf8a2",
+      "xml_node": "/document/header/h1",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        48.437801361083984,
+        65.96319580078125,
+        546.8378295898438,
+        85.4823989868164
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "8806a3d1d1a2cdb94f7818397b974c87284edcee60c70094292fd3a06aef326c",
+      "xml_node": "/document/body/section[1]/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        264.5787048339844,
+        114.77293395996094,
+        530.0786743164062,
+        129.6259307861328
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "41c9380c124834ecec6248c5d25742f91e28fb323c0c5e2d270a1334159183f3",
+      "xml_node": "/document/body/section[2]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        78.58100128173828,
+        159.8794403076172,
+        516.6944580078125,
+        176.02293395996094
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "aa6e27dc4a3d19335a921ad7e4f3faf3ff3ab108ca1fb736ba95ea7803aaddc7",
+      "xml_node": "/document/body/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        114.77040100097656,
+        191.40928649902344,
+        480.76947021484375,
+        206.242431640625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/6",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ee3d4e03a919d84b74a3248185c05d4e6ec96b250250d53d5c9cc160b9f5cf38",
+      "xml_node": "/document/body/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        65.1968994140625,
+        220.7794189453125,
+        532.3135375976562,
+        368.0552978515625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a55a11013360a8012e9b160de717303355cd72992132c74400be5baba878894b",
+      "xml_node": "/document/body/section[2]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        65.1968994140625,
+        374.3464050292969,
+        402.8553466796875,
+        385.6419982910156
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "fd290e4cbf9ce3f2389522683e2dd187269f07b7f4ad224d226910fa3990552b",
+      "xml_node": "/document/body/section[3]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        128.22340393066406,
+        430.3982238769531,
+        206.97340393066406,
+        443.95220947265625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "198e1c298dde6f042f7c6c3dd01a3bc6462f4d5c0597e0acaab9fc9e2fef91ec",
+      "xml_node": "/document/body/section[3]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.77159881591797,
+        458.8601989746094,
+        292.9591979980469,
+        687.793212890625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/10",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "bd01e11e1b2d2c80253c5e1b696da89c5965140d74d2fae2064c35fde0fc47ee",
+      "xml_node": "/document/body/section[3]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.77159881591797,
+        700.0784912109375,
+        286.651611328125,
+        722.8544921875
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/11",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "34ff4cbb0187600eafd39d50fc739285071ad64e20668d6d6753ac1db68cd5a0",
+      "xml_node": "/document/body/section[3]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.77159881591797,
+        722.5784912109375,
+        282.0836181640625,
+        743.8544921875
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "0091a672a3312c7272228db356e59c792ce8e8fad9da76a293e37572b23d15e3",
+      "xml_node": "/document/body/section[3]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.77159881591797,
+        743.5784912109375,
+        269.76123046875,
+        764.8544921875
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/13",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a02bcb8bbf76807787504a8e4723001ca6723f78cf848b6f601522ec85bfa8c9",
+      "xml_node": "/document/body/section[3]/p[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        94.77159881591797,
+        764.5784912109375,
+        237.41961669921875,
+        775.3544921875
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/1/block/14",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "b3875a6e54b83dae70febee5c5922f57b50dd2dcc134639b69c14d4a3ad813dc",
+      "xml_node": "/document/body/section[3]/p[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.7243957519531,
+        415.66021728515625,
+        553.0906372070312,
+        774.1931762695312
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "043066daf2109523a7490d4bfad4766da5719950a2b5f96d192fc0537e84f32a",
+      "xml_node": "/document/body/section[3]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.03150177001953,
+        43.618499755859375,
+        80.03150177001953,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/2",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "45ead0f71fafffd9ca6fed67e61ae5209bcd6cd652ac7344ea8d771ed5b53d61",
+      "xml_node": "/document/body/section[3]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.8,
+        44.800000000000004,
+        455.04,
+        56.32
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "328abd3a4768ead4f8e55a0d83442d9a5c94bf64d7ee74f8a89a3d7570f33ec9",
+      "xml_node": "/document/body/section[3]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        128.37789916992188,
+        55.04249954223633
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "82e27319e097f50da6fea499fe963e084eeab26416cef705703b9da0dd8aa0fa",
+      "xml_node": "/document/body/section[3]/page_header[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        144.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/5",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "1d7955c55eef66980da33b53d798910a58027e94f0d27a35f3b224265fd3ffc9",
+      "xml_node": "/document/body/section[3]/p[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7716,
+        73.93919999999991,
+        292.9846000000001,
+        341.2669215517241
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "32ed9265096178304bb51ab7e22e4d19c97d0531fc2f8ac0019e6451ca5192a2",
+      "xml_node": "/document/body/section[3]/p[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7716,
+        347.5392,
+        288.4945,
+        485.2669215517241
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/7",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/ol",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        47.36,
+        503.68,
+        287.68,
+        516.48
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/8",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "20a7e926650660c27b188a40e65d506866dee4d8792a701138096dab14a32941",
+      "xml_node": "/document/body/section[3]/ol/li",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/9",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "ff1c09546702473491d48c435311e706419a14690985885fb1d3626406203ba6",
+      "xml_node": "/document/body/section[3]/section[1]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        55.7716,
+        528.0301999999999,
+        166.0216,
+        536.4507909090909
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "22fa949b648c9fe0fc187d58022c10bd9962617b00367d454f8bc6629b7c8095",
+      "xml_node": "/document/body/section[3]/section[1]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7716,
+        549.1392000000001,
+        288.4244,
+        586.0669215517241
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/11",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "abb458877beea9deb8df8a2dfcdc48e9b77937e900aa9bdbf66f13e31db8093b",
+      "xml_node": "/document/body/section[3]/section[1]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/12",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "5433d52aa3849b583b891b4443714dfd4d6f3d13409b6f5df8624619f5a5e240",
+      "xml_node": "/document/body/section[3]/section[1]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/13",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "edcd2ba5d091ad70dcfeb2f3418843e0fc68efee8a27cebaee0dfa5e90ad46f5",
+      "xml_node": "/document/body/section[3]/section[1]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/14",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "d5ece73443c1474a66bbbbfbe8dec1773cd580d7b4518e834e012064f91f9a42",
+      "xml_node": "/document/body/section[3]/section[1]/p[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/15",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "3a5dd73404ecf0f91b837c380369e24ee0661f59e29071d58d9bef1efbfb86b8",
+      "xml_node": "/document/body/section[3]/section[1]/p[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/16",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "8c01c317fdb39d0c03b08dfd70318da51364de4ffb57bdee72da4f6397a585b4",
+      "xml_node": "/document/body/section[3]/section[1]/p[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/17",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "4dba938429d5c9ce1d36ef612dd8252efbfb4fa2d566cc5132bd77a6098d8402",
+      "xml_node": "/document/body/section[3]/section[1]/p[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/18",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "83b87ada2641354a9ef55e05d8e38c7d10d3ee08ec52b4d827afd5bf544d1d3b",
+      "xml_node": "/document/body/section[3]/section[1]/p[9]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/19",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "fd68dc07db0d8099d6ae910edbf579bc2ca47eaeb19ab89258a9ddf648bf754b",
+      "xml_node": "/document/body/section[3]/section[1]/p[10]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/20",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "f359c2d30c32ccdfd561b109f26d5d40b14bac9e073991c4180c4d89dd710a0b",
+      "xml_node": "/document/body/section[3]/section[1]/p[11]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/21",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "f8050da4bfe4a98e6d21977f333da054cdb9ab316d09790ecdbb930bbf619d9c",
+      "xml_node": "/document/body/section[3]/section[1]/p[12]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/22",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "3a5c5a03ce85c446113af3c20fc245a13be0fce8c170103f4155208ebb9d19f7",
+      "xml_node": "/document/body/section[3]/section[1]/p[13]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/23",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "6aa10158b492f18e15c5a28162ffbced605a3e0333a7eefbfdd211673c413fa4",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        307.40203857421875,
+        69.6429672241211,
+        538.5767822265625,
+        107.8599624633789
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/24",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "91d870b05377548db25730f1ee47a5ee37449d9dc061594ef1560183abf3d611",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.62677001953125,
+        177.6217041015625,
+        535.892333984375,
+        195.04017639160156
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/25",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "f8bc736685480cb6c8cb7d176f0ed6bc57470ca812fd1265c3409d1aa4572d7f",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        308.6895751953125,
+        199.3140106201172,
+        536.8592529296875,
+        229.7887420654297
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/26",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "1865cb3c13584170cc61db9d4e6c9d4f580a31d649f328a8b95e78c4abea0c70",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        309.0146484375,
+        233.45509338378906,
+        537.8775024414062,
+        264.5033264160156
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/27",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "dd9aa833bc8c7f3af02e2869e008847fe06a54728a5ef7ab13a0eeaf22c1ad12",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.03900146484375,
+        331.2289733886719,
+        536.1116943359375,
+        351.97784423828125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/28",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "b1c230d0329d4800f148b6582ce41c7f2e5c7de2be2cde22bad4b1c7998393a5",
+      "xml_node": "/document/body/section[3]/section[1]/figure_wrap[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        309.8580627441406,
+        358.30084228515625,
+        535.16552734375,
+        379.8721923828125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/29",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "876fdf0db53ab707336b84d7e39aae5cfee6bebd1e3df0f6e38a03d16acdfe18",
+      "xml_node": "/document/body/section[3]/section[1]/p[14]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8503,
+        390.1038,
+        548.4947000000002,
+        413.2669215517241
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/30",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "b5e576416fe62249aa45c6efa2db410fec64a232de5c787eb3b7da3c1186c356",
+      "xml_node": "/document/body/section[3]/section[1]/p[15]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8503,
+        419.5392,
+        553.0038999999999,
+        528.6589557692307
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/31",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "565f1490f7f173e53d934be58b1e92b71dce3e31f0521b04434165a4c5232ae6",
+      "xml_node": "/document/body/section[3]/section[2]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        315.8503,
+        542.4302,
+        399.1003,
+        550.8507909090908
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/32",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "892b767ca6374115abc6649fa74c7e4a"
+      ],
+      "ir_text_sha256": "f1973019849f96beb591d2c6b17f33a28cf61e321adcd9e8e4a04f5c6bbaed74",
+      "xml_node": "/document/body/section[3]/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8503,
+        563.5391999999999,
+        553.0902999999998,
+        773.2669215517242
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/33",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "3fe752f9241f943daa4def8a3b1367adb7b75e524031be352b33dfe8bc4061ca",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.738975524902344,
+        594.2767333984375,
+        277.4789733886719,
+        610.8353271484375
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/2/block/34",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "9c4e811cc27ffdf2668a4db00f3dd26cc5d659e17e855cc0fb46c35a8e6d1844",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        49.806976318359375,
+        682.4666137695312,
+        279.23162841796875,
+        708.9635009765625
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/3/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f58d9e2b6e7940159bc334036266742ce1bc416aee7cca0468737b8a32f76e7a",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        62.36220169067383,
+        43.618499755859375,
+        140.29820251464844,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/3/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0a7766a0acd6998543d563c77a499a355a4e1c661a813099ad8eff131921ead",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        406.7297058105469,
+        43.618499755859375,
+        496.0633239746094,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/3",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "60f907558fc6df8164ee60993b72c88ecda1f8421c6b6e0d025103a17d787283",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        407.68,
+        46.08,
+        528.32,
+        53.44
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/3/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "620c9c332101a5bae955c66ae72268fbcd3972766179522c8deede6a249addb7",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        516.661376953125,
+        43.618499755859375,
+        528.661376953125,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/3/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "bed786b268143f7c4a8b97a5f9eb145f785b60b21122c133fe087bf9fb19da73",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        157.7838134765625,
+        70.86627197265625,
+        437.4918212890625,
+        229.67425537109375
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "b71158a0ef8053166e011e106ad2141619278cb28b3d41708cd501a4333aa380",
+      "xml_node": "/document/body/section[3]/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        275.53919999999994,
+        288.40369999999996,
+        298.25895576923074
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/7",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "83b65218d38b42697b18cd0d682b6667974c74eb2f81d37117a179087f40ea5a",
+      "xml_node": "/document/body/section[3]/section[2]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        318.7392,
+        292.92170000000004,
+        370.06692155172414
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/8",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "5e7eacb0d053582bad000af86a96431af701888e8a5556ed0d66fb6a335ffd1f",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        49.80034637451172,
+        374.8184509277344,
+        278.0846252441406,
+        396.4118347167969
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/9",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "7e3464b12d661320d251ba2de0e8ea44c888070ce732dbca6d9d5925c7f40149",
+      "xml_node": "/document/body/section[3]/section[2]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.6592,
+        405.1392,
+        292.91269999999986,
+        542.8669215517241
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "6a58f9ed179c28d17ad436239e8c1fb24f16edbb5147ec2ce48a97e0750f1558",
+      "xml_node": "/document/body/section[3]/section[2]/p[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/11",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "ac83db05982ae6a85406818af8f329ce6a63decb29686dc0ef3f0cc541c521a8",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        48.612518310546875,
+        549.8619995117188,
+        283.09033203125,
+        584.7138671875
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/12",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "ea619e1f441ff86a22a043f01e0170f7931da03ae3e4df8b819d5900501d4b11",
+      "xml_node": "/document/body/section[3]/section[2]/p[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        592.3392,
+        288.4946,
+        672.6319895348837
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/13",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "973ea0036433bb8b9feb0364c70791e39d4b085d41dee0126e7909b39d41b298",
+      "xml_node": "/document/body/section[3]/section[2]/p[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        678.7392,
+        288.3746000000001,
+        701.4589557692308
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/14",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "67d9cb3a36a690f8c286ea483a06448419c1c259c60cdf571f5e55951b113e18",
+      "xml_node": "/document/body/section[3]/section[2]/p[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/15",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "6f2bdf304a274bab005d3f1f6980cbb5b88100a4eec485eb119928d4e4b242f2",
+      "xml_node": "/document/body/section[3]/section[2]/p[9]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/16",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "b447a715e748e99e74689ab4d0b16a84b844add3180519660df955d3279513ec",
+      "xml_node": "/document/body/section[3]/section[2]/p[10]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        376.3392,
+        548.5363999999997,
+        442.23198953488367
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/17",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "6d785e4f5ea688bc715e8a66d461771287ddd05e866b93f5aca8d06faf02b58c",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.3857421875,
+        449.59246826171875,
+        540.26611328125,
+        467.50274658203125
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/18",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "6152a5680d6b2a12f1635a15ab57b2a2f9bbe26d42b63647c549e0119c6ba4ab",
+      "xml_node": "/document/body/section[3]/section[2]/p[11]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        475.793,
+        490.1533,
+        485.4319895348837
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/19",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "fe5d1db67b664a79874b7d38b05d279433ff82f059373fd6f06fadff5352a701",
+      "xml_node": "/document/body/section[3]/section[2]/p[12]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/20",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "e8043f9f2e83b59d717fbecfdd52e1e29f26834aebc7f27118f71c9186e90370",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.3149108886719,
+        519.5865478515625,
+        540.6621704101562,
+        539.6324462890625
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/21",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        309.2711486816406,
+        491.7606201171875,
+        542.1094360351562,
+        517.975830078125
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/22",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "b040360b7d42f211ab430fc2ae59f3e51b8d476585cef057aa9dd8a05dd90118",
+      "xml_node": "/document/body/section[3]/section[2]/p[13]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        549.1392000000001,
+        552.9613999999999,
+        687.0589557692308
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/23",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "7e05046f419c729b5aad4d8db3b40f599dba8c299a2fb0fd653964546b7970e5",
+      "xml_node": "/document/body/section[3]/section[2]/p[14]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        693.1392,
+        548.5094000000005,
+        715.6669215517242
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/24",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "5bb9c2831b99a1f0b6a032f91047e174b64d31490e5dae2c219862cbbb23ce1f",
+      "xml_node": "/document/body/section[3]/section[2]/p[15]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/25",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "06e8c3a13b12239b1ae9961a01deab7c052dc08aab430e24fe2970a94d32e762",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[9]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        309.2473449707031,
+        725.1148681640625,
+        543.2194213867188,
+        751.4121704101562
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/26",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "28beced68e6b4e369ea3edd5c47cf64d"
+      ],
+      "ir_text_sha256": "7fcaa1418400b0db38cfdc895440748d4604a12c9b9ac4f889d71c52e32f8723",
+      "xml_node": "/document/body/section[3]/section[2]/p[16]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        765.1392,
+        552.9554000000003,
+        773.4589557692308
+      ]
+    },
+    {
+      "page": 3,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/3/block/27",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [],
+      "ir_text_sha256": "0b80bfb709fc74f657a6dab74d61ee0f7dadbaffb6573f2f83552950f405be5c",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[10]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        49.911216735839844,
+        705.8836669921875,
+        281.15362548828125,
+        727.8425903320312
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/4/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1d0ebea552eb43d0b1e1561f6de8ae92e3de7f1abec52399244d1caed7dbdfa6",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.03150177001953,
+        43.618499755859375,
+        80.03150177001953,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/4/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "328abd3a4768ead4f8e55a0d83442d9a5c94bf64d7ee74f8a89a3d7570f33ec9",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        128.37789916992188,
+        55.04249954223633
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/3",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "1e0e6052125a623ac25e26d1fceb3183a0b01549c4bcc7d90587e825c89e6e26",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.64,
+        44.800000000000004,
+        455.04,
+        56.32
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/4/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "82e27319e097f50da6fea499fe963e084eeab26416cef705703b9da0dd8aa0fa",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        144.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/5",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "2fca346db656187102ce806ac732e06a62df0dbb2829e511a770556d398e1a6e",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[9]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        72.32000000000001,
+        46.72,
+        80.0,
+        53.120000000000005
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "ef5e481ed8c8e32848bce75e5712308b813d8b08a4a8271aad8ea8955a84a860",
+      "xml_node": "/document/body/section[3]/section[2]/p[17]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7716,
+        73.93919999999991,
+        288.4891,
+        96.4670215517242
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/7",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "f17ac8e05c608d9f0d1f512cb8d8a00713aefbadc805f311061b81e485db42d0",
+      "xml_node": "/document/body/section[3]/section[2]/p[18]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/8",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[2]/ol",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        343.36,
+        201.6,
+        511.68,
+        215.36
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/9",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "302740cd2144dd0f58cb1dad0080dde54235a39d97a880c82cfd981c6683813f",
+      "xml_node": "/document/body/section[3]/section[2]/ol/li",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "b822ac3d5f3e763f7904ab11d74f2d5b748b049a07cad0d332869dabcae4ab1e",
+      "xml_node": "/document/body/section[3]/section[2]/p[19]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        232.3392,
+        548.5094000000005,
+        384.4669215517241
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/11",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "bcd74e99d10840db821f51732f7d5579"
+      ],
+      "ir_text_sha256": "32ebe172151469951642d03f25cbf1dd9c34e9094992add7ab4047071415f5dd",
+      "xml_node": "/document/body/section[3]/section[2]/p[20]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        419.5392,
+        553.0094,
+        528.6589557692307
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/4/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "2d660c5100956a91777feef6dabb1438b5fb72ee3b416d0ec93154342ab7f62b",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[11]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        47.977813720703125,
+        245.40753173828125,
+        289.1058044433594,
+        504.6507263183594
+      ]
+    },
+    {
+      "page": 4,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/4/block/13",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/4/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "8fc20e09ecbdb827a9fd1ede9de3322dae70d2ec894463984f04aa5fc6295cca",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[12]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        86.497802734375,
+        559.90771484375,
+        508.77777099609375,
+        743.685302734375
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f58d9e2b6e7940159bc334036266742ce1bc416aee7cca0468737b8a32f76e7a",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[10]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        62.36220169067383,
+        43.618499755859375,
+        140.29820251464844,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0a7766a0acd6998543d563c77a499a355a4e1c661a813099ad8eff131921ead",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[11]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        406.7297058105469,
+        43.618499755859375,
+        496.0633239746094,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "210e3b160c355818509425b9d9e9fd3ea2e287f2c43a13e5be8817140db0b9e6",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[12]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        516.661376953125,
+        43.618499755859375,
+        528.661376953125,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/4",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "c574a10c6d6743af8a41a5b8fa11c97d"
+      ],
+      "ir_text_sha256": "ab1c68cc09fb3b82db97b5580b170220c2a3d3c024d49aca9daca50f1d067f92",
+      "xml_node": "/document/body/section[3]/section[2]/p[21]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        73.93919999999991,
+        553.0110999999998,
+        226.25895576923074
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/5",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "c574a10c6d6743af8a41a5b8fa11c97d"
+      ],
+      "ir_text_sha256": "83d601fce91cdbc8a6a1d57fdd5788b4233587c084e95fb932ddc913ff4b7997",
+      "xml_node": "/document/body/section[3]/section[2]/p[22]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        232.3392,
+        548.5544000000003,
+        355.6669215517241
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/6",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "2e7d7f7a2358f0e1e9925ca0719edc708088827c0e434c4103a5f92721c38de5",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[13]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        56.569793701171875,
+        72.78326416015625,
+        280.5137939453125,
+        247.8046875
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "057782ffca458e65a39b707e5102a094f3360b7b9fecfef0db366a1efbce038c",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[14]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        56.43780517578125,
+        411.5536193847656,
+        538.8377685546875,
+        539.713623046875
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[15]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        107.3634033203125,
+        303.520263671875,
+        229.72019958496094,
+        388.0842590332031
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/5/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a37753661ba5957232bce1a342753db4dfa498577d6e8777bebed565bb62f3c0",
+      "xml_node": "/document/body/section[3]/section[2]/figure_wrap[16]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        91.96380615234375,
+        601.6556396484375,
+        503.3117980957031,
+        743.6852416992188
+      ]
+    },
+    {
+      "page": 5,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/5/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "c574a10c6d6743af8a41a5b8fa11c97d"
+      ],
+      "ir_text_sha256": "5d11ee37e860dc96fc5aba04b055af49109819c76bdeb4788210180fb27b0b90",
+      "xml_node": "/document/body/section[3]/section[2]/p[23]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        170.6183,
+        767.6025,
+        424.6875999999999,
+        774.5434696969696
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/6/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "0fecf9247f3ddc84db8a804fa3065c013baf6b7c2458c2ba2bf56c2e1d42ddd4",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[13]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.03150177001953,
+        43.618499755859375,
+        80.03150177001953,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/2",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "0ef3609f8295aab4fb4ee78e214f6175019d1a705bbba5eebc04c776221d9687",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[14]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.8,
+        44.480000000000004,
+        455.04,
+        56.0
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/6/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "328abd3a4768ead4f8e55a0d83442d9a5c94bf64d7ee74f8a89a3d7570f33ec9",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[15]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        128.37789916992188,
+        55.04249954223633
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/6/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "82e27319e097f50da6fea499fe963e084eeab26416cef705703b9da0dd8aa0fa",
+      "xml_node": "/document/body/section[3]/section[2]/page_header[16]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        144.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/5",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "ir_text_sha256": "59a34e78623a366c9d3a7a6dc85d91d05b9d562d45ec188d0c4a15408181a523",
+      "xml_node": "/document/body/section[3]/section[2]/p[24]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7716,
+        73.93919999999991,
+        293.0115999999999,
+        139.66692155172416
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "ir_text_sha256": "e7a2d1953dc1a3a25beadb9af7b65648dd145719897bfc8f80b0962e508244f8",
+      "xml_node": "/document/body/section[3]/section[3]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        55.7716,
+        153.63019999999995,
+        139.0216,
+        162.0507909090909
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/7",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "ir_text_sha256": "21493c88bf9db767ccf9557e98a117ce979ff5f077291032294933a596a37e6a",
+      "xml_node": "/document/body/section[3]/section[3]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/8",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "ir_text_sha256": "4bcc7e279b319d60b352745e99e8348e413d85b07c484015d088cf8571277086",
+      "xml_node": "/document/body/section[3]/section[3]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        131.53919999999994,
+        553.0903999999998,
+        240.46692155172423
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/6/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7ae77594274710845b4d2e728d2a652b3ca754e20151c8b4328e36e68117e02a",
+      "xml_node": "/document/body/section[3]/section[3]/figure_wrap[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        53.622589111328125,
+        311.7952880859375,
+        541.6529541015625,
+        502.58807373046875
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/10",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/6/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c18e371bcc27b59764d1f23f1f30b9086ad0b687ce73125e7af8648c59545f63",
+      "xml_node": "/document/body/section[3]/section[3]/figure_wrap[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        168.66140747070312,
+        563.3057250976562,
+        427.8205871582031,
+        737.0081176757812
+      ]
+    },
+    {
+      "page": 6,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/6/block/11",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "a51a98912a434626b3d7322f291dc43b"
+      ],
+      "ir_text_sha256": "feb94d29c27cad0a4a9c43c0d3b8ca94b78e5c2b2621578969d9beb6c779fca4",
+      "xml_node": "/document/body/section[3]/section[3]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        180.2686,
+        745.0581,
+        415.02600000000007,
+        751.9990696969696
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f58d9e2b6e7940159bc334036266742ce1bc416aee7cca0468737b8a32f76e7a",
+      "xml_node": "/document/body/section[3]/section[3]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        62.36220169067383,
+        43.618499755859375,
+        140.29820251464844,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0a7766a0acd6998543d563c77a499a355a4e1c661a813099ad8eff131921ead",
+      "xml_node": "/document/body/section[3]/section[3]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        406.7297058105469,
+        43.618499755859375,
+        496.0633239746094,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/3",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "1e56446fb6098f58ac503fa11d8cc2cfad6314cbdc5a9afbf69131628018eb36",
+      "xml_node": "/document/body/section[3]/section[3]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        407.68,
+        46.08,
+        528.32,
+        53.44
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c75de23d89df36ba921287616ee8edb4c986e328a78e033e57c1e5e2b59c838e",
+      "xml_node": "/document/body/section[3]/section[3]/page_header[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        516.661376953125,
+        43.618499755859375,
+        528.661376953125,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/5",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "493021413588d1eb02e4c69042ddbec2eeb47bb04e607cf6cb965bd0cf0dcdf0",
+      "xml_node": "/document/body/section[3]/section[3]/p[4]",
+      "xml_corresponds_to_ir": false,
+      "bbox": [
+        46.7717,
+        73.93919999999991,
+        292.98470000000015,
+        226.06692155172414
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "8c1241c3260dbcb480bf7474343fd9ce2abeb7a85dad02971aa0a0dd87bd3fcd",
+      "xml_node": "/document/body/section[3]/section[3]/p[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        232.3392,
+        288.43070000000006,
+        326.8669215517242
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "419f2e19932d71e5ea412ac0cfb6608d19eb287175744296644745a228d26722",
+      "xml_node": "/document/body/section[3]/section[3]/figure_wrap[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        48.788818359375,
+        367.2364807128906,
+        286.40802001953125,
+        524.561279296875
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "87e3593082403103843180012204efb8a726316a6ac9e8b8437191d2111a08d3",
+      "xml_node": "/document/body/section[3]/section[3]/figure_wrap[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        47.478424072265625,
+        590.167724609375,
+        287.7184143066406,
+        750.3892822265625
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/9",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[3]/ol",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        348.16,
+        85.12,
+        507.2,
+        97.60000000000001
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "905416114f4beede91a4951c348455e7a2330a8474754201b12436d0778df5bf",
+      "xml_node": "/document/body/section[3]/section[3]/ol/li",
+      "xml_corresponds_to_ir": true,
+      "bbox": null
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/11",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "a4671b48e43d89d796d46b7142615923fe18a3be0e1d40ae08d20b4c706773f9",
+      "xml_node": "/document/body/section[3]/section[3]/p[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        117.13919999999996,
+        548.5094000000005,
+        154.06692155172414
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/12",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "d17d589bcb66eb84989ef610550bb779006b91297701d6e053486d837200109c",
+      "xml_node": "/document/body/section[3]/section[4]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        315.8504,
+        168.03009999999995,
+        462.1004,
+        176.4506909090909
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/13",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8911773063bb4e7babc32343b6d41fab"
+      ],
+      "ir_text_sha256": "b89bc303013d6fbe782f603a574bd4114fd867ba2e479da1a60f899d85de75c4",
+      "xml_node": "/document/body/section[3]/section[4]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        189.13919999999996,
+        553.0903999999998,
+        485.2669215517241
+      ]
+    },
+    {
+      "page": 7,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/7/block/14",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/7/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a2d22ff9ca2c25de0f11407019eaa6a582512c555ee0391fe50b5c156e9ffbb0",
+      "xml_node": "/document/body/section[3]/section[4]/figure_wrap[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        316.5955505371094,
+        553.8558959960938,
+        538.7587280273438,
+        746.6527099609375
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7ed8f0f3b707956d9fb1e889e11153e0aa0a854983081d262fbe5eede32da7ca",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.03150177001953,
+        43.618499755859375,
+        80.03150177001953,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "63cea3a0942de3eff7da0f2df7d085dd10c4129623b5069b6dbf287d8d0fbcac",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "328abd3a4768ead4f8e55a0d83442d9a5c94bf64d7ee74f8a89a3d7570f33ec9",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        128.37789916992188,
+        55.04249954223633
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "82e27319e097f50da6fea499fe963e084eeab26416cef705703b9da0dd8aa0fa",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        144.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7b957f49547ffe2128d253cede1ca203451cdff13fcac90475fa03e042d144f9",
+      "xml_node": "/document/body/section[3]/section[4]/figure_wrap[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        76.12979125976562,
+        70.65045166015625,
+        519.145751953125,
+        301.77044677734375
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/6",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[4]/ol[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        156.36749267578125,
+        303.32513427734375,
+        442.9294128417969,
+        327.9383239746094
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7b10834fb1d14629c88251a8a994e4234450143778bbe0c27050e7432f9d4e9b",
+      "xml_node": "/document/body/section[3]/section[4]/ol[1]/li[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        156.36749267578125,
+        303.32513427734375,
+        219.23150634765625,
+        314.10113525390625
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "6ea68fb7f1c2ed0a56ca7fe7401650eb5004f71f865dfd432b5fc1d4336bc49c",
+      "xml_node": "/document/body/section[3]/section[4]/ol[1]/li[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        246.14169311523438,
+        303.32513427734375,
+        442.9294128417969,
+        327.9383239746094
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "299498b06445235a6992c0953ce3c921156b26b71624474ecf8b66ae56e4b558",
+      "xml_node": "/document/body/section[3]/section[4]/figure_wrap[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        59.134185791015625,
+        362.6506652832031,
+        536.141357421875,
+        529.1026611328125
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/10",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[3]/section[4]/ol[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        152.5511016845703,
+        530.6572875976562,
+        460.14471435546875,
+        555.150146484375
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/11",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "d5f890d9cc4a893587084f9254aa383191349e3d3b9f52d69c4d56e9327e2889",
+      "xml_node": "/document/body/section[3]/section[4]/ol[2]/li[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        152.5511016845703,
+        530.6572875976562,
+        214.5351104736328,
+        541.4332885742188
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7323c9d41c895a01bbc299a97444ad0016b7f78f172d8820964f6d119ee144f2",
+      "xml_node": "/document/body/section[3]/section[4]/ol[2]/li[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        238.26280212402344,
+        530.6572875976562,
+        460.14471435546875,
+        555.150146484375
+      ]
+    },
+    {
+      "page": 8,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/8/block/13",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/8/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "792e87873dcb6ddd25c7988fc8585a4f6ce68709c3689aeba869fa9ee44d10c1",
+      "xml_node": "/document/body/section[3]/section[4]/figure_wrap[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        170.05380249023438,
+        588.392822265625,
+        425.2218017578125,
+        761.19287109375
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/9/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f58d9e2b6e7940159bc334036266742ce1bc416aee7cca0468737b8a32f76e7a",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        62.36220169067383,
+        43.618499755859375,
+        140.29820251464844,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/2",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "1406999d7caaa28487e3e1ae78a4412433c775fab7562bc0b29f52d3b8265a9b",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        109.76,
+        46.08,
+        139.84,
+        53.44
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/9/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0a7766a0acd6998543d563c77a499a355a4e1c661a813099ad8eff131921ead",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        406.7297058105469,
+        43.618499755859375,
+        496.0633239746094,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/4",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "tesseract",
+      "execution_ids": [],
+      "ir_text_sha256": "84ad19656b9e4e1b337811d8e814b1347004ce8aa59b35fe51f288dd650acc88",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        407.68,
+        46.08,
+        528.32,
+        53.44
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/9/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ff2ccb6ba423d356bd549ed4bfb76e96976a0dcde05a09996a1cdb9f83422ec4",
+      "xml_node": "/document/body/section[3]/section[4]/page_header[9]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        516.661376953125,
+        43.618499755859375,
+        528.661376953125,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/6",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "ir_text_sha256": "1432199da9a82df6414d1bd14b2e078b9c1da9c273f3795cf31bce80e9fe7349",
+      "xml_node": "/document/body/section[3]/section[4]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        47.36,
+        71.36,
+        288.32,
+        171.20000000000002
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/7",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "ir_text_sha256": "b1cfe9856fcef19114ba6fbcc1f437457208e5725a1d31845ca3d8b326ea9c07",
+      "xml_node": "/document/body/section[3]/section[4]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        47.04,
+        171.84,
+        288.0,
+        256.64
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/8",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "ir_text_sha256": "a331f2e925a38973df8d17c8b09cab622c390fdfba667e7bb0bb8df41410a286",
+      "xml_node": "/document/body/section[3]/section[4]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.7717,
+        261.13919999999996,
+        288.43070000000006,
+        341.2669215517241
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/9/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "14e39b90a2c817f2bd33bfd4b42c4b75211985eb72186ec909c8ef53df9a735b",
+      "xml_node": "/document/body/section[3]/section[4]/figure_wrap[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        49.072296142578125,
+        363.9722900390625,
+        286.69146728515625,
+        518.804443359375
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/10",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "ir_text_sha256": "61fb0df26222e8f0611a5447224419477134e825da97ffb3cb7ce66c217f7107",
+      "xml_node": "/document/body/section[3]/section[5]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        315.8504,
+        81.63019999999995,
+        462.1004,
+        90.05079090909089
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/11",
+      "extraction_id": null,
+      "source": "ocr",
+      "ocr_engine": "glm-ocr",
+      "execution_ids": [
+        "8668a7d127fd4bd387138cbe3b990063"
+      ],
+      "ir_text_sha256": "ca2bd61cf52e309472bfed1ca224fca4d893849853a71811e6d1c8f81ce27fc7",
+      "xml_node": "/document/body/section[3]/section[5]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8504,
+        102.73919999999998,
+        553.0634,
+        355.6669215517241
+      ]
+    },
+    {
+      "page": 9,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/9/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/9/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "3079aeb697582c6f840fe90f35d2186c143a201d5ef0fb5842bb88e8a373dffd",
+      "xml_node": "/document/body/section[3]/section[5]/figure_wrap[1]",
+      "xml_corresponds_to_ir": false,
+      "bbox": [
+        86.90341186523438,
+        588.1474609375,
+        508.3721923828125,
+        748.7757568359375
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a512db2741cd20693e4b16f19891e72b9ff12cead72761fc5e92d2aaf34740c1",
+      "xml_node": "/document/body/section[3]/section[5]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        68.03150177001953,
+        43.618499755859375,
+        80.03150177001953,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "63cea3a0942de3eff7da0f2df7d085dd10c4129623b5069b6dbf287d8d0fbcac",
+      "xml_node": "/document/body/section[3]/section[5]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "328abd3a4768ead4f8e55a0d83442d9a5c94bf64d7ee74f8a89a3d7570f33ec9",
+      "xml_node": "/document/body/section[3]/section[5]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        96.37789916992188,
+        43.618499755859375,
+        128.37789916992188,
+        55.04249954223633
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "82e27319e097f50da6fea499fe963e084eeab26416cef705703b9da0dd8aa0fa",
+      "xml_node": "/document/body/section[3]/section[5]/page_header[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        144.37789916992188,
+        43.618499755859375,
+        456.3778991699219,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "26e079f9a1172c4ab91773cf0e42461e32db2d0641c88a222caf68e5d0656d3a",
+      "xml_node": "/document/body/section[3]/section[5]/figure_wrap[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        162.64138793945312,
+        70.86637878417969,
+        432.6341857910156,
+        253.07916259765625
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/6",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ca6a82156c29f5c6fdba9bf2b460dab454ef1e0cafffb19e6361ce442c27cbd7",
+      "xml_node": "/document/body/section[3]/section[5]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        46.77159881591797,
+        300.4603271484375,
+        288.4756164550781,
+        414.1932373046875
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e54e78b15280cfdac4fc40a2aa29b806fbcaccefff35b66589a88a47d67cba63",
+      "xml_node": "/document/body/section[4]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        128.22340393066406,
+        430.3982238769531,
+        206.97340393066406,
+        443.95220947265625
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "b51e3d0a8a12975302768d4c8d26b34ad23bb0e3c8a723b69720593fd88c0d82",
+      "xml_node": "/document/body/section[4]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        44.52159881591797,
+        458.8601989746094,
+        293.0115661621094,
+        601.663330078125
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "283a98018175255e9f3b090d606cd376dd2e8bec8c68b5bb887f368666e9adb0",
+      "xml_node": "/document/body/section[4]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        44.52159881591797,
+        602.8602294921875,
+        288.4215393066406,
+        673.663330078125
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/10",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "61a8e1b02fb12b322c296d6ef35107a51105eead87b84b85917cb40963474705",
+      "xml_node": "/document/body/section[4]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        53.52159881591797,
+        674.8602294921875,
+        288.4215393066406,
+        774.1931762695312
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/11",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c8435d52a4ef0c574f9a480da77616f232b40fe4d614e96e5ebb305f917a12c8",
+      "xml_node": "/document/body/section[4]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        304.60040283203125,
+        300.4603271484375,
+        548.5003662109375,
+        313.663330078125
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "cb3e8cf5a27e455e89194c2854fbbed57424170dfd2044cec7cf82edc009ccf3",
+      "xml_node": "/document/body/section[4]/p[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        313.60040283203125,
+        314.8602294921875,
+        552.9826049804688,
+        370.99322509765625
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/13",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "28deeba2af70364e881d91cd164fd0c3b69df452f8bd1bea6f73cefab43b2ff9",
+      "xml_node": "/document/body/section[4]/section[1]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        396.17718505859375,
+        387.1982116699219,
+        459.17718505859375,
+        399.2762145996094
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/14",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "3267bd7e116556e5c39add6db841225ff530cfccc0758ae73f34eb92c399c8ae",
+      "xml_node": "/document/body/section[4]/section[1]/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        306.8503112792969,
+        415.66021728515625,
+        548.5725708007812,
+        457.3932189941406
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/15",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "10a0ecfbd96cfac7fd536cb2078c48415228e845a27c9d4cb991a6aab0f80abe",
+      "xml_node": "/document/body/section[4]/section[2]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        397.527099609375,
+        463.8982238769531,
+        457.8271179199219,
+        475.9762268066406
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/16",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "233e29d7b9f2606346d6b222503aa2df15224a7a23c5567fb2e97c5271ae0249",
+      "xml_node": "/document/body/section[4]/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        482.54022216796875,
+        501.84759521484375,
+        494.2762145996094
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/17",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        494.7001953125,
+        550.602783203125,
+        774.2761840820312
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/18",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "d3be527c8a025058f241b412d18431a56203710f1e676e6a2c5dafc71f57b652",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        494.7001953125,
+        550.5775756835938,
+        539.0762329101562
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/19",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "98e42dd18cd944a3119b7babfc869b6d5a5dd7edc06a2679ee9aa6788465f8ba",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        539.5001831054688,
+        550.5409545898438,
+        583.876220703125
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/20",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "474e7a4081be2c10abbd551456d7eba46e85ef3564d3b3e1d4f642676dd5b0d6",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        584.3002319335938,
+        550.5096435546875,
+        639.876220703125
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/21",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "76abb349f65014ee3c85e722689dfb7347fe3ec0c9a9ee3e25ba2e9179ed395e",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        640.3002319335938,
+        550.602783203125,
+        684.6763305664062
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/22",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ba61306761d4f2b123e89c4771fe1414822ab42cb3407df0e01f6783f4712e0d",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        685.1002197265625,
+        550.5897827148438,
+        718.2761840820312
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/23",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "20ccc68b062c606422db8aec30518bb2ba68e286ed8a5e1eae6a4cf110ac30e9",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        718.7001953125,
+        550.5628051757812,
+        763.0762329101562
+      ]
+    },
+    {
+      "page": 10,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/10/block/24",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/10/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e4703e425b8c4dced43f89115d805bd631a60bcc44b491d659217a7380c1526a",
+      "xml_node": "/document/body/section[4]/section[2]/ol[1]/li[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81878662109375,
+        762.5401611328125,
+        550.4918212890625,
+        774.2761840820312
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/1",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f58d9e2b6e7940159bc334036266742ce1bc416aee7cca0468737b8a32f76e7a",
+      "xml_node": "/document/body/section[4]/section[2]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        62.36220169067383,
+        43.618499755859375,
+        140.29820251464844,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/2",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0a7766a0acd6998543d563c77a499a355a4e1c661a813099ad8eff131921ead",
+      "xml_node": "/document/body/section[4]/section[2]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        406.7297058105469,
+        43.618499755859375,
+        496.0633239746094,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/3",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "bb668ca95563216088b98a62557fa1e26802563f3919ac78ae30533bb9ed422c",
+      "xml_node": "/document/body/section[4]/section[2]/page_header[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        516.661376953125,
+        43.618499755859375,
+        528.661376953125,
+        55.114498138427734
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/4",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "331aa73d10500dc052c4acf75bfe6057556cefeeec4b34963ca11e5f3ec6b5a5",
+      "xml_node": "/document/body/section[4]/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        66.61419677734375,
+        68.62643432617188,
+        290.4613342285156,
+        102.76239776611328
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/5",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        103.18640899658203,
+        290.524658203125,
+        393.96240234375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/6",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "62669b75bd808f1fa18089c6769850396e6a8c94e7bb738cfdf3e50881afc880",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        103.18640899658203,
+        290.3805847167969,
+        158.76239013671875
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/7",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "9f455ac77fb851cbff56b1be6abaf907fc4ae7a99b99bed496804f612315be6b",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        159.1864013671875,
+        290.42779541015625,
+        192.3624267578125
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/8",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a9d8f1903fb5d765abcffa67aca9413c94d11d87bde8b4637f5207f539934ded",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        192.786376953125,
+        290.524658203125,
+        237.16229248046875
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/9",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c58300af3555231105d29884448bf8d886616a2503d78b25e3bf9df930804360",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        237.58642578125,
+        290.4420166015625,
+        281.9622802734375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/10",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "da72691b283a4abd465fe62f5480df6f407b29183f1757efc188a9a1411ec03e",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        282.38629150390625,
+        290.44061279296875,
+        315.5623779296875
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/11",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1242e19173daedc131376e17ad15fa45688b8c16a47a7b3e0cb9b0bd8e3b80c8",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        315.98638916015625,
+        290.4405822753906,
+        360.3623962402344
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/12",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a415fd8f040d3d21b6419571f9d7d2c82059584bb059f5b64bc06433a32c732d",
+      "xml_node": "/document/body/section[4]/section[2]/ol[2]/li[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.74020004272461,
+        360.7864074707031,
+        290.5046081542969,
+        393.96240234375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/13",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c960cea3804f3ce6cf95b141ec4ba8a7427a29301f39ccfbdb6fda0d13c425b6",
+      "xml_node": "/document/body/section[4]/section[2]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        326.6929016113281,
+        69.58643341064453,
+        357.7889099121094,
+        80.36243438720703
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/14",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        80.78638458251953,
+        550.6101684570312,
+        382.7624206542969
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/15",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "cc8f9ac69fb6b762f6d6adf1f1a5c8eefea1fe94001fa6d7912ba560a21753ef",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        80.78638458251953,
+        550.5294189453125,
+        125.16242218017578
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/16",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ffc4ca750b9870f8f822c497ece4c0aca48baa551b566101798429cd02a22200",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        125.58643341064453,
+        550.5194702148438,
+        169.96240234375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/17",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "20b141818e62d52dbe796c6fd0d42ed2079c975f3736115a773cc24bc9862eb1",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        170.38641357421875,
+        550.5802001953125,
+        203.5623779296875
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/18",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "5bfa6f85732a500ff735b0d2312c399bae594591e1425c3ed56fd55a98b7d54c",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        203.98638916015625,
+        550.521484375,
+        225.9622802734375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/19",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "d5f00ada3bb91bd8f9f9d2aca857d05716b5b32f07b034cbdcc980473e45bd9e",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[5]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        226.38629150390625,
+        550.5289306640625,
+        270.76239013671875
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/20",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "08ce985a2741a237e2dac7387ce49548a293cff8c353ee62a68a061a49232fd8",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[6]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        271.186279296875,
+        550.6101684570312,
+        304.3624267578125
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/21",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "3aee8731a3552061a2218ae49a16354123bd06d2116a6432f7a2feaf59402077",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[7]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        304.786376953125,
+        550.5673217773438,
+        337.96240234375
+      ]
+    },
+    {
+      "page": 11,
+      "block_id": "78f98ddd70254b7da26c16f79999f615/page/11/block/22",
+      "extraction_id": "78f98ddd70254b7da26c16f79999f615/page/11/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1cd176fcc96ea23840fa5ebf4a2ad316d0a0ac8b6acb48a8a0ca8df42df73486",
+      "xml_node": "/document/body/section[4]/section[2]/ol[3]/li[8]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        310.81890869140625,
+        338.3863220214844,
+        550.5906372070312,
+        382.7624206542969
+      ]
+    }
+  ],
+  "pptx": [],
+  "deterministic_stages": [
+    "PyMuPDF native extraction",
+    "Pydantic IR",
+    "XML serialization"
+  ],
+  "xml_sha256": "444ee643e3e6c032709cb310f5c3b49c4aa391cd1200e08110de8ca756f263c1",
+  "qwen_execution_id": null
+}

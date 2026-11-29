@@ -351,7 +351,8 @@ def test_retry_reuses_saved_pair_and_targets_source_review_pages(workspace, monk
     assert settings["ocr_retry_pages"] == [1]
 
 
-def test_automatic_recovery_uses_one_bounded_targeted_retry(workspace, monkeypatch):
+@pytest.mark.parametrize("engine", ["automatic", "paddleocr"])
+def test_automatic_recovery_uses_one_bounded_targeted_retry(workspace, monkeypatch, engine):
     client, _ = workspace
     pdf, deck = documents()
     url, batch = stage(client, [("Bounded recovery", [("source.pdf", pdf), ("source.pptx", deck)])])
@@ -360,11 +361,12 @@ def test_automatic_recovery_uses_one_bounded_targeted_retry(workspace, monkeypat
     with ws.db() as db:
         batch_row = db.execute("SELECT owner,phase FROM bulk_batches WHERE id=?", (batch["id"],)).fetchone()
         db.execute("UPDATE bulk_batches SET started=? WHERE id=?", ("2026-11-29T00:00:00+00:00", batch["id"]))
+        db.execute("UPDATE bulk_batches SET ocr_engine=? WHERE id=?", (engine, batch["id"]))
         db.execute("INSERT INTO documents(id,filename,created,owner,phase,source_pptx,bulk_path) VALUES (?,?,?,?,?,?,?)",
                    (job_id, "source.pdf", "2026-11-29T00:00:00+00:00", batch_row["owner"], batch_row["phase"],
                     "source.pptx", f"bulk/{batch['id']}/Bounded recovery"))
         settings = ws.settings.to_dict()
-        settings["ocr_backend"] = "paddleocr"
+        settings["ocr_backend"] = engine
         result = {"final_export": {"source_review": {"blocking_pages": [3], "items": [
                        {"page": 3, "kind": "source_extraction_requires_review"}]},
                    "source_validation": {"summary": {"recoverable_errors": 1}}}}

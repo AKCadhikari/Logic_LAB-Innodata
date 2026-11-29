@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "equations": [
+    {
+      "id": "617a3fba604644db831ceca4cb0d68f5/page/4/block/9",
+      "kind": "display",
+      "page": 4,
+      "bbox": [
+        220.33938598632812,
+        143.02162170410156,
+        233.67196655273438,
+        151.0005645751953
+      ],
+      "number": null,
+      "status": "native_text",
+      "encoding": "unicode",
+      "unicode": "i=1",
+      "latex": "i=1",
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow></math>",
+      "extraction": "native",
+      "ocr_engine": null,
+      "recognition_confidence": null,
+      "verification": null,
+      "execution_ids": [],
+      "xml_node": "/document/body/section[4]/figure_wrap",
+      "xml_id": "F1",
+      "image": "output_images/20259008801743/20259008801743_P4_FORMULA1.png"
+    }
+  ]
+}

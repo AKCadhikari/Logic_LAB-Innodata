@@ -1,0 +1,20 @@
+{
+  "trace_id": "5d5dc1ca4b4c41af929a7f7784640c0f",
+  "document_sha256": "ad399270be051cf29eaa1d6dcb250b80a7673e036fe00575cad70398e14a4d90",
+  "document_id": "bd8b04e57a314b42809d27bf2f099312",
+  "mode": "DOCUMENT_PROCESSING",
+  "executed_models": {
+    "DocLayout-YOLO-universal.pt": 5,
+    "glm-ocr:q8_0": 75,
+    "Docling PDF layout pipeline": 5,
+    "kor+eng": 2
+  },
+  "requests": 87,
+  "responses": 87,
+  "failures": 0,
+  "fallback_executions": 0,
+  "used_responses": 9,
+  "native_pages": 2,
+  "ocr_pages": 3,
+  "paddleocr": "NOT_REQUIRED"
+}

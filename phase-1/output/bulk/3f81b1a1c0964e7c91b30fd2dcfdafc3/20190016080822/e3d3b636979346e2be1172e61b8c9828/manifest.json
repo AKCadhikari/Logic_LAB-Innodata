@@ -1,0 +1,20 @@
+{
+  "document_id": "f3dff1db2a5a4136a03ab244725a3ced",
+  "xml_profile": "sample",
+  "status": "manual_review_required",
+  "outputs": {
+    "xml": "20190016080822.xml",
+    "pptx": null
+  },
+  "images": [
+    "output_images/20190016080822/20190016080822_P2_IMG1.png",
+    "output_images/20190016080822/20190016080822_P2_IMG2.png",
+    "output_images/20190016080822/20190016080822_P2_IMG3.png",
+    "output_images/20190016080822/20190016080822_P2_IMG4.png",
+    "output_images/20190016080822/20190016080822_P3_FORMULA1.png",
+    "output_images/20190016080822/20190016080822_P3_IMG1.png",
+    "output_images/20190016080822/20190016080822_P5_FORMULA1.png",
+    "output_images/20190016080822/20190016080822_P6_IMG1.png"
+  ],
+  "image_originals": []
+}

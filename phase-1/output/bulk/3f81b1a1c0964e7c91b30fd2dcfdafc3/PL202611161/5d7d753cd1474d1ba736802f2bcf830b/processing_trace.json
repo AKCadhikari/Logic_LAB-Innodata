@@ -1,0 +1,864 @@
+{
+  "trace_id": "1cb65dad14d04668a87581ded7f6a93b",
+  "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+  "document_id": "f7647888087341f7b607784ccb64ae2d",
+  "mode": "DOCUMENT_PROCESSING",
+  "pages": [
+    {
+      "page": 1,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": true,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [
+        "tesseract"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "tesseract",
+          "model": "ara+eng",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 4.75,
+          "input_language": "ar",
+          "execution_ids": [
+            "d956a0428cd24962a7683c0789f247b6"
+          ],
+          "inference_ms": 4656.0
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "8220e97c2c324944ae835bbf9d28e24d",
+        "d956a0428cd24962a7683c0789f247b6",
+        "d1f34e7fa76f4b87845c221d8015f664"
+      ]
+    },
+    {
+      "page": 2,
+      "method": "NATIVE_EXTRACTION_USED",
+      "ocr_required": true,
+      "selected_ocr_engine": "automatic",
+      "ocr_engine_used": null,
+      "executed_ocr_engines": [
+        "tesseract"
+      ],
+      "ocr_attempts": [
+        {
+          "engine": "tesseract",
+          "model": "ara+eng",
+          "status": "accepted",
+          "issues": [],
+          "seconds": 3.26,
+          "input_language": "ar",
+          "execution_ids": [
+            "9e6659eba8a142eb9d6faa345434ec98"
+          ],
+          "inference_ms": 3187.0
+        }
+      ],
+      "ocr_status": "accepted",
+      "source_execution_ids": [],
+      "reused_cache": false,
+      "execution_ids": [
+        "6e02587a8e2647ccb420e2320f71086c",
+        "9e6659eba8a142eb9d6faa345434ec98",
+        "f137a6d1c45e4821a3e6ee7362b3f77b"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/1",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "5fea54e825f7abfca34b17718044ea6e5a2c2ea100a15b430fc48dc8324b4a92",
+      "xml_node": "/document/header/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        78.56159973144531,
+        63.03523254394531,
+        150.5733642578125,
+        80.21791076660156
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/2",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "6c25a6f1fece684b8048d944cab0b5b542fa5a07061bfa791f164eda84cbe914",
+      "xml_node": "/document/header/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        182.93739318847656,
+        70.91114807128906,
+        320.9974060058594,
+        82.43114471435547
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/3",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[1]/figure_wrap",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        727.2241821289062,
+        114.02210998535156,
+        793.6768188476562,
+        178.2422332763672
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/4",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f5e7ae86fd82fe2b47fb1396b36bde47b90a5da872428f2338543ec5016aa4a7",
+      "xml_node": "/document/body/section[1]/section[1]/h4",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        749.5028686523438,
+        190.91949462890625,
+        768.15087890625,
+        315.9049072265625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/5",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1fb24bdce895c3072495da57aa3fb335cf4f045eaa203b323c5fbe0ac8476a3c",
+      "xml_node": "/document/body/section[1]/section[1]/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        182.93739318847656,
+        54.09778594970703,
+        684.573974609375,
+        90.1337890625
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/6",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "5fea54e825f7abfca34b17718044ea6e5a2c2ea100a15b430fc48dc8324b4a92",
+      "xml_node": "/document/body/section[1]/section[1]/section/h6",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        78.56159973144531,
+        63.03523254394531,
+        150.5733642578125,
+        80.21791076660156
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/7",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "6bf120d16a564809eb46dbe0e66c5b6a8a83b46814b264e1c3aa8c43406c8be3",
+      "xml_node": "/document/body/section[1]/section[2]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        271.1148986816406,
+        120.92379760742188,
+        499.5867614746094,
+        142.90480041503906
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/8",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "8c63a10c162e16153b224deaa90c566e39bbe1de998a7ef62b68f6c264c0e863",
+      "xml_node": "/document/body/section[1]/section[2]/h1",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        165.98150634765625,
+        155.7021026611328,
+        607.3154907226562,
+        190.55909729003906
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/9",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c191365605c0318e984208a06c9c115305a33a15e245d4f3506719637ac1990f",
+      "xml_node": "/document/body/section[1]/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        67.00120544433594,
+        193.79791259765625,
+        710.8252563476562,
+        339.5860290527344
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/10",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7b09c912df07cbbf57d942e20a28c1815331661d22384e4614d8c8199c3a60d6",
+      "xml_node": "/document/body/section[1]/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        63.41189956665039,
+        339.1036682128906,
+        137.71990966796875,
+        355.88665771484375
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/11",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "70b6cb7f7e527dadbf35cff81f2df8d3b8768d0d17d5b8789b7d1cdd6db2ff04",
+      "xml_node": "/document/body/section[1]/section[2]/section/h6",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        394.6252136230469,
+        341.54205322265625,
+        710.8262329101562,
+        356.0020446777344
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/12",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "ef6a59ab3c2905cd1533630957609c3563409edd69a5504799a5abaf0bab8efb",
+      "xml_node": "/document/body/section[1]/section[3]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        230.643798828125,
+        372.3463439941406,
+        541.4459838867188,
+        394.3273620605469
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/13",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "59bfe9b92124a59c1ac5a1606dde65cd7a8984e3bd1e563e8c54747e6df65356",
+      "xml_node": "/document/body/section[1]/section[3]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        61.487518310546875,
+        404.41204833984375,
+        718.5835571289062,
+        523.8720703125
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/14",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "300c481aec35dad89a601832941a7c4d8726fbe0cca45c1a15af99968783e728",
+      "xml_node": "/document/body/section[1]/section[3]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        53.337799072265625,
+        511.0090637207031,
+        159.63880920410156,
+        527.7920532226562
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/15",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "c59efbc6fb5971ea051aef72d0c242078426c022eb9279fe68ade4a1ebf2dd97",
+      "xml_node": "/document/body/section[1]/section[3]/section[1]/h5",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        252.97509765625,
+        544.6380004882812,
+        518.5550537109375,
+        562.739990234375
+      ]
+    },
+    {
+      "page": 1,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/block/16",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/1/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "0a20a7921544452e985f14e3aead11779eaef80707216a77720eb284533cde30",
+      "xml_node": "/document/body/section[1]/section[3]/section[1]/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        51.703887939453125,
+        574.0656127929688,
+        720.0216064453125,
+        1073.8416748046875
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/1",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f1982075c033ebc528b951fa57cfae7e4380ea71a8b35393e0b831593e84b82d",
+      "xml_node": "/document/body/section[1]/section[3]/section[1]/page_header[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        596.0172729492188,
+        59.47835922241211,
+        668.345458984375,
+        69.87835693359375
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/2",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "6c25a6f1fece684b8048d944cab0b5b542fa5a07061bfa791f164eda84cbe914",
+      "xml_node": "/document/body/section[1]/section[3]/section[1]/page_header[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        530.28662109375,
+        70.80250549316406,
+        668.3465576171875,
+        82.32250213623047
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/3",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "0341afb40d88141adb1ee1a33b85169f90b8086c3cf13cd7459a67cb7f6c9565",
+      "xml_node": "/document/body/section[1]/section[3]/section[2]/h5",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        163.4918975830078,
+        53.98902130126953,
+        772.279296875,
+        90.0250244140625
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/4",
+      "extraction_id": null,
+      "source": "layout",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xml_node": "/document/body/section[1]/section[3]/section[2]/figure_wrap",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        727.3280639648438,
+        113.923583984375,
+        791.2496337890625,
+        177.86907958984375
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/5",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "f5e7ae86fd82fe2b47fb1396b36bde47b90a5da872428f2338543ec5016aa4a7",
+      "xml_node": "/document/body/section[1]/section[3]/section[3]/h4",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        749.115478515625,
+        190.91949462890625,
+        767.7634887695312,
+        315.9049072265625
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/6",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "a0b1c6be19e0fbce1b67e5c396393d5aac7a40b0f84287b19f14f132016a3901",
+      "xml_node": "/document/body/section[1]/section[3]/section[3]/section/h5",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        233.5406036376953,
+        121.21441650390625,
+        539.7052001953125,
+        139.31642150878906
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/7",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "7b701b7e498f109347294f405e4ae3bac2390557ea90bfaa6c69162def519f87",
+      "xml_node": "/document/body/section[1]/section[3]/section[3]/section/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.481300354003906,
+        151.59649658203125,
+        719.2988891601562,
+        346.9706115722656
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/8",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "47007894a644e2ad79f97f1dfcf0f0c8963b18a71cd180d5278fbc29f54e0515",
+      "xml_node": "/document/body/section[1]/section[4]/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        269.7506103515625,
+        364.6325378417969,
+        500.6656188964844,
+        386.6135559082031
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/9",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "41005aa3092b4483eaf5ec1013ccb9513b6344681649fe90ec6eeb868dd6fb61",
+      "xml_node": "/document/body/section[2]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        104.51830291748047,
+        397.9934387207031,
+        671.3320922851562,
+        432.8504333496094
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/10",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "65d584644ec1fd5a99e049ff695ccdb133d390c37647b8e900ccd9310f7d15da",
+      "xml_node": "/document/body/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        397.7248229980469,
+        438.42779541015625,
+        712.1006469726562,
+        590.8878173828125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/11",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "2c0c363cdfcfe06df4c7206812255040900463334559ebd95297eb177361de8d",
+      "xml_node": "/document/body/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        61.589900970458984,
+        438.42779541015625,
+        377.89501953125,
+        539.1378173828125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/12",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "300c481aec35dad89a601832941a7c4d8726fbe0cca45c1a15af99968783e728",
+      "xml_node": "/document/body/section[2]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        64.6875,
+        574.0247802734375,
+        170.9884796142578,
+        590.8078002929688
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/13",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "bc66a06072baa0292834d51142c05dc2531b181314fb2e74274eb7c42b6b7c76",
+      "xml_node": "/document/body/section[2]/section/h3",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        226.76040649414062,
+        605.1415405273438,
+        546.8221435546875,
+        627.1224975585938
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/14",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "73e6f943cdee4098054d012866749cee9085b5db631928e1ee71e2af1d5147ae",
+      "xml_node": "/document/body/section[2]/section/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        49.36320114135742,
+        637.916015625,
+        719.3298950195312,
+        771.404052734375
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/15",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "300c481aec35dad89a601832941a7c4d8726fbe0cca45c1a15af99968783e728",
+      "xml_node": "/document/body/section[2]/section/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        66.08419799804688,
+        771.5130004882812,
+        172.3851776123047,
+        788.2960205078125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/16",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "cde1c6dfa436a96aedac659d610dae582e9dad382218dac3aeebdee586dc9fde",
+      "xml_node": "/document/body/section[2]/section/section[1]/h6",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        667.2978515625,
+        773.947998046875,
+        719.329833984375,
+        788.4080200195312
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/17",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "db4a7350f7b9839e78af4a6e8d2c8cf8b8a543186a15414188a358bd31ba4353",
+      "xml_node": "/document/body/section[2]/section/section[2]/h5",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        200.77000427246094,
+        803.4735107421875,
+        571.89453125,
+        821.5755004882812
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/18",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "d9789e7cb0b7bbb704f06490b97836570d898df8c758ec210534209261027d78",
+      "xml_node": "/document/body/section[2]/section/section[2]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        391.375,
+        835.6727294921875,
+        719.1363525390625,
+        913.2527465820312
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/19",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "863d05db4a760ad1098b739c1e24e942971efefbba9eec1c5ad8dc7cea20041a",
+      "xml_node": "/document/body/section[2]/section/section[2]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        652.7335815429688,
+        913.0440063476562,
+        719.1175537109375,
+        929.0280151367188
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/20",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "8feedad84afb1ba6b754c4c3e0d5b2fb18c9ac6dcf4ae69507f4c9f72bf4fe59",
+      "xml_node": "/document/body/section[2]/section/section[2]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        396.0535888671875,
+        927.8159790039062,
+        721.5537719726562,
+        1026.528076171875
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/21",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "be5c7dc8ce8774d512db83edb1188a17e22d02200acf9d8f66ce45216e93b59f",
+      "xml_node": "/document/body/section[3]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        653.8255615234375,
+        1026.3360595703125,
+        719.1055908203125,
+        1042.320068359375
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/22",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "aeaf2dbef56ad1d171ee8d5fae58b92a48a94a1628de23a981e0cf8f53c68ebb",
+      "xml_node": "/document/body/section[3]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        392.5855712890625,
+        1043.6280517578125,
+        719.1170654296875,
+        1058.0880126953125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/23",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1e15da6d9d8d3bae02c1a561680b081a782ca37aa931ccf6d65e90a1c828cf94",
+      "xml_node": "/document/body/section[3]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        669.3775634765625,
+        1059.4080810546875,
+        719.1055297851562,
+        1073.8680419921875
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/24",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "593bc2bcc28deb2afb918192d1c33e19b6e696bb40a030bb5d8fda9cc27f24d4",
+      "xml_node": "/document/body/section[4]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        313.45758056640625,
+        838.092041015625,
+        379.1575622558594,
+        854.0760498046875
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/25",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "e953eb36fb401a9b0a1fdb97a603e698316113a1e293899f20bfac679677daf4",
+      "xml_node": "/document/body/section[4]/p[1]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        52.14659881591797,
+        853.5599975585938,
+        379.2055969238281,
+        889.811767578125
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/26",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "b37d8f2b64784144683be4a4e536cbc825893621e329cccbdcfbbdb21df788c6",
+      "xml_node": "/document/body/section[4]/p[2]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        53.70320129394531,
+        891.8276977539062,
+        379.1722412109375,
+        939.2283325195312
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/27",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "04ac9586cfe918778d09c6e0d6b60debeccf3527f5931f66c444c2c23495e649",
+      "xml_node": "/document/body/section[4]/p[3]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        311.4858093261719,
+        939.728515625,
+        379.1658020019531,
+        955.7125244140625
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/28",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "1f9206a39b018e4b28418bfefd0796304b9e1052ab2104b37ee06d9bd79139e7",
+      "xml_node": "/document/body/section[4]/p[4]",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        56.23381042480469,
+        957.7164916992188,
+        379.165771484375,
+        1021.6045532226562
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/29",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "89575f0318f7c90759f5d40793c17cbd204b5278add341bdec1ef5c083127817",
+      "xml_node": "/document/body/section[5]/h2",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        302.5818176269531,
+        1022.1085205078125,
+        379.1537780761719,
+        1038.092529296875
+      ]
+    },
+    {
+      "page": 2,
+      "block_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/block/30",
+      "extraction_id": "1cb65dad14d04668a87581ded7f6a93b/page/2/pymupdf",
+      "source": "native",
+      "ocr_engine": null,
+      "execution_ids": [],
+      "ir_text_sha256": "052f67b89aa8cf7950e84fced956657fda5b19c610e69a632d373dfcaba36dc9",
+      "xml_node": "/document/body/section[5]/p",
+      "xml_corresponds_to_ir": true,
+      "bbox": [
+        50.39099884033203,
+        1037.5765380859375,
+        379.1898498535156,
+        1073.840576171875
+      ]
+    }
+  ],
+  "pptx": [],
+  "deterministic_stages": [
+    "PyMuPDF native extraction",
+    "Pydantic IR",
+    "XML serialization"
+  ],
+  "xml_sha256": "9a4a8f58aab08bf1437136088e10a0537d0b8fb34920af6b0ac4ea36e4a047ab",
+  "qwen_execution_id": null
+}

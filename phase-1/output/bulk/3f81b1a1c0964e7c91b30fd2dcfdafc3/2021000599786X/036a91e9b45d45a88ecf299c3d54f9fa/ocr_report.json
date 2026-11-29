@@ -1,0 +1,575 @@
+{
+  "summary": {
+    "required": 0,
+    "glm_ocr": 1,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3903,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 3.96,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 36,
+        "execution_ids": [
+          "caa4eb5fc0fd4be884dbc3b8063c2e8d"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "latin": 1982,
+          "hangul": 467
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3187,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 1.01,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 12,
+        "execution_ids": [
+          "9a718a1313d24e8fa2ddec3a163db8d1"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 1862,
+          "latin": 122
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2987,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 1.11,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 15,
+        "execution_ids": [
+          "5faefabdb54d4c8386f0f33d9b12c85a"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 1708,
+          "latin": 171
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2989,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 163.09,
+            "input_language": "ko",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "b6b757bfc70e48419fe69c0ec01eb78e"
+            ],
+            "inference_ms": 160859.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ko",
+          "script": "hangul",
+          "scripts": {
+            "hangul": 1269,
+            "latin": 137,
+            "han": 2
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 163.37,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 25,
+        "execution_ids": [
+          "05959f8a6a454648a19b532937659467"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "hangul",
+        "scripts": {
+          "latin": 245,
+          "hangul": 1384
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2939,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.24,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 24,
+        "execution_ids": [
+          "b16c4bb5eaab43fcba6053e062f1f334"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 1381,
+          "latin": 334
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2928,
+      "ocr_required": false,
+      "ocr": {
+        "engine": null,
+        "status": "review_required",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "Recognised text contains unusual control or replacement characters."
+            ],
+            "seconds": 169.66,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "f2aba39440694124b392f720b7866b53"
+            ],
+            "inference_ms": 169547.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 4.11,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: Recognised text contains unusual control or replacement characters.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "latin_PP-OCRv5_mobile_rec",
+            "status": "timeout",
+            "issues": [
+              "PaddleOCR timed out."
+            ],
+            "seconds": 90.06,
+            "input_language": "en",
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "f418c45fc5c14a53a65ac8dfc1827628"
+            ],
+            "inference_ms": 82391.0
+          }
+        ],
+        "requires_review": true,
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+      },
+      "seconds": 264.48,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 28,
+        "execution_ids": [
+          "eb95ae9be34c4af69b043c883c4dbd84"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "hangul": 483,
+          "latin": 572
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.812,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2861,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.6,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 15,
+        "execution_ids": [
+          "669b70c00abf46978ebc8947706d402f"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 1698,
+          "latin": 90
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2904,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 1.23,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 15,
+        "execution_ids": [
+          "9a338a68f95549a982e52de7a2a1ebfb"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 1924,
+          "latin": 22
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 4259,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.79,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 34,
+        "execution_ids": [
+          "17d494b75f03468b99e49c7d45ed76cf"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 436
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2350,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.77,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 22,
+        "execution_ids": [
+          "78ddd775b59340ff801274f922cdec82"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 654,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.11,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 8,
+        "execution_ids": [
+          "88921f5c730a4f57be9ae01f9fc8e4f3"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 255
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2052,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.51,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 29,
+        "execution_ids": [
+          "6843ad92e2de40c4bf9658382f22e0c3"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "ko",
+        "script": "hangul",
+        "scripts": {
+          "hangul": 4
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ko"
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1832,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.6,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 28,
+        "execution_ids": [
+          "56e889be0bc8407d8661cf838bdabce7"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "valid": true,
+  "well_formed": true,
+  "declaration_utf8": true,
+  "xsd": {
+    "profile": "sample",
+    "file": "sample.xsd",
+    "authority": "DocuSync local schema",
+    "valid": true,
+    "errors": []
+  },
+  "issues": [],
+  "pages": 7,
+  "empty_pages": [],
+  "tables": 0,
+  "figures": 11,
+  "formulas": 0,
+  "formula_transcriptions": 0,
+  "formulas_for_review": 0,
+  "headings": 15,
+  "chars": 22119,
+  "assets": {
+    "valid": true,
+    "total_references": 11,
+    "resolved_references": 11,
+    "missing_references": [],
+    "invalid_paths": [],
+    "duplicate_references": {},
+    "missing_figure_assets": [],
+    "missing_equation_assets": [],
+    "manual_review": [],
+    "references": [
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P4_IMG1.png",
+        "kind": "figure",
+        "page": "4",
+        "id": "P4_IMG1",
+        "caption": null,
+        "bbox": [
+          "315.24",
+          "241.32",
+          "532.08",
+          "385.08"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/figure_wrap[1]/img",
+        "format": "png",
+        "width": 543,
+        "height": 360
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P4_IMG2.png",
+        "kind": "figure",
+        "page": "4",
+        "id": "P4_IMG2",
+        "caption": null,
+        "bbox": [
+          "315.24",
+          "466.92",
+          "532.08",
+          "609.72"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/figure_wrap[2]/img",
+        "format": "png",
+        "width": 543,
+        "height": 358
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P4_IMG3.png",
+        "kind": "figure",
+        "page": "4",
+        "id": "P4_IMG3",
+        "caption": "الشكل ٣ عينة فضلات من أفراخ فروج اللحم، يلاحظ وجود كيس بيض طفيلي نن السهم الصبغة زيل نلسن",
+        "bbox": [
+          "53.64",
+          "118.08",
+          "270.60",
+          "261.84"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/figure_wrap[3]/img",
+        "format": "png",
+        "width": 543,
+        "height": 360
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P4_IMG4.png",
+        "kind": "figure",
+        "page": "4",
+        "id": "P4_IMG4",
+        "caption": "الشكل ٤ مقطع عرضي في جدار الأمعاء لأفراخ فروج اللحم مخمج تجربيا بطفيلي   عند اليوم السابع بعد الخمج، يلاحظ وجود تتخر قمم بعض الزغابات المعوية",
+        "bbox": [
+          "53.76",
+          "325.56",
+          "270.48",
+          "469.68"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/figure_wrap[4]/img",
+        "format": "png",
+        "width": 543,
+        "height": 362
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P5_IMG1.png",
+        "kind": "figure",
+        "page": "5",
+        "id": "P5_IMG1",
+        "caption": null,
+        "bbox": [
+          "315.96",
+          "170.76",
+          "531.24",
+          "313.32"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/figure_wrap[5]/img",
+        "format": "png",
+        "width": 540,
+        "height": 358
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P5_IMG2.png",
+        "kind": "figure",
+        "page": "5",
+        "id": "P5_IMG2",
+        "caption": null,
+        "bbox": [
+          "316.44",
+          "390.96",
+          "530.88",
+          "532.68"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[1]/img",
+        "format": "png",
+        "width": 537,
+        "height": 355
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P5_IMG3.png",
+        "kind": "figure",
+        "page": "5",
+        "id": "P5_IMG3",
+        "caption": null,
+        "bbox": [
+          "55.32",
+          "280.56",
+          "268.92",
+          "422.16"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[2]/img",
+        "format": "png",
+        "width": 535,
+        "height": 355
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P5_IMG4.png",
+        "kind": "figure",
+        "page": "5",
+        "id": "P5_IMG4",
+        "caption": null,
+        "bbox": [
+          "53.64",
+          "513.60",
+          "270.60",
+          "657.36"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[3]/img",
+        "format": "png",
+        "width": 543,
+        "height": 360
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P6_IMG1.png",
+        "kind": "figure",
+        "page": "6",
+        "id": "P6_IMG1",
+        "caption": null,
+        "bbox": [
+          "315.24",
+          "118.08",
+          "532.08",
+          "262.44"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[4]/img",
+        "format": "png",
+        "width": 543,
+        "height": 362
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P6_IMG2.png",
+        "kind": "figure",
+        "page": "6",
+        "id": "P6_IMG2",
+        "caption": null,
+        "bbox": [
+          "315.36",
+          "344.28",
+          "531.96",
+          "488.04"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[5]/img",
+        "format": "png",
+        "width": 542,
+        "height": 361
+      },
+      {
+        "src": "output_images/2019001878574X/2019001878574X_P6_IMG3.png",
+        "kind": "figure",
+        "page": "6",
+        "id": "P6_IMG3",
+        "caption": null,
+        "bbox": [
+          "53.76",
+          "172.92",
+          "270.36",
+          "321.36"
+        ],
+        "xml_node": "/document/body/section[4]/section[2]/section/figure_wrap[6]/img",
+        "format": "png",
+        "width": 542,
+        "height": 372
+      }
+    ],
+    "files": [
+      "output_images/2019001878574X/2019001878574X_P4_IMG1.png",
+      "output_images/2019001878574X/2019001878574X_P4_IMG2.png",
+      "output_images/2019001878574X/2019001878574X_P4_IMG3.png",
+      "output_images/2019001878574X/2019001878574X_P4_IMG4.png",
+      "output_images/2019001878574X/2019001878574X_P5_IMG1.png",
+      "output_images/2019001878574X/2019001878574X_P5_IMG2.png",
+      "output_images/2019001878574X/2019001878574X_P5_IMG3.png",
+      "output_images/2019001878574X/2019001878574X_P5_IMG4.png",
+      "output_images/2019001878574X/2019001878574X_P6_IMG1.png",
+      "output_images/2019001878574X/2019001878574X_P6_IMG2.png",
+      "output_images/2019001878574X/2019001878574X_P6_IMG3.png"
+    ]
+  },
+  "source_geometry_review": []
+}

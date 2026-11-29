@@ -1,0 +1,391 @@
+{
+  "status": "review_required",
+  "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence.",
+  "source_pages": 9,
+  "xml_paragraphs": 214,
+  "missing_paragraphs": 0,
+  "duplicate_paragraphs": 0,
+  "numerical_discrepancies": 0,
+  "totals": {
+    "paragraph_expected": 251,
+    "figures_expected": 1,
+    "figures_represented": 1,
+    "heading_expected": 12,
+    "equations_expected": 23,
+    "equations_represented": 23,
+    "equations_transcribed": 2,
+    "numeric_expected": 476,
+    "numeric_represented": 476,
+    "paragraph_represented": 251,
+    "heading_represented": 12
+  },
+  "issues": [],
+  "source_review": [
+    {
+      "page": 2,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "OCR needs a visual check against the PDF.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one source block contains replacement or XML-incompatible characters.",
+        "At least one equation has no corroborated text transcription.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[1]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[2]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[3]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[4]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[5]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[6]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[7]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[8]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 3,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "OCR needs a visual check against the PDF.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one source block contains replacement or XML-incompatible characters.",
+        "At least one equation has no corroborated text transcription.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[1]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[2]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[3]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "OCR needs a visual check against the PDF.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one source block contains replacement or XML-incompatible characters.",
+        "At least one equation has no corroborated text transcription.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[5]/figure_wrap[4]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[5]/figure_wrap[5]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 5,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "At least one block has an uncertain language or unsupported script.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 6,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "OCR needs a visual check against the PDF.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one source block contains replacement or XML-incompatible characters.",
+        "At least one equation has no corroborated text transcription.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[6]/section/figure_wrap[2]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[6]/section/figure_wrap[3]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "OCR needs a visual check against the PDF.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one source block contains replacement or XML-incompatible characters.",
+        "At least one equation has no corroborated text transcription.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[4]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[5]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[6]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[7]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[8]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[9]",
+      "kind": "unverified_formula_transcription"
+    }
+  ],
+  "mathematics": [
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[1]",
+      "label": "2.1",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[2]",
+      "label": "2.2",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[3]",
+      "label": "2.3",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[4]",
+      "label": "2.4",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[5]",
+      "label": "2.5",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[6]",
+      "label": "2.6",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[7]",
+      "label": "2.7",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[4]/figure_wrap[8]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[1]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[2]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap[3]",
+      "label": "3.2",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[5]/figure_wrap[4]",
+      "label": "3.3",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[5]/figure_wrap[5]",
+      "label": "3.4",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[5]/section[1]/figure_wrap",
+      "label": "3.5",
+      "encoding": "latex",
+      "verification": "two_pass_agreement",
+      "has_source_crop": true
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[6]/section/figure_wrap[1]",
+      "label": "3.6",
+      "encoding": "latex",
+      "verification": "two_pass_agreement",
+      "has_source_crop": true
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[6]/section/figure_wrap[2]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[6]/section/figure_wrap[3]",
+      "label": "3.8",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[4]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[5]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[6]",
+      "label": "3.9",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[7]",
+      "label": "3.10",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[8]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 7,
+      "node": "/document/body/section[6]/section/figure_wrap[9]",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    }
+  ]
+}

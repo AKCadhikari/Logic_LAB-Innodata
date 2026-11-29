@@ -1,0 +1,895 @@
+{
+  "status": "needs_source_review",
+  "checks": [
+    {
+      "category": "xml_structure",
+      "status": "passed",
+      "applicable": true,
+      "expected": 1,
+      "checked": 1,
+      "evidence": [
+        "Generated XML parsed and passed schema checks."
+      ]
+    },
+    {
+      "category": "xml_assets",
+      "status": "passed",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        "Every XML image reference resolves to a saved asset."
+      ]
+    },
+    {
+      "category": "xml_vs_extracted_content",
+      "status": "passed",
+      "applicable": true,
+      "expected": 44,
+      "checked": 44,
+      "evidence": [
+        {
+          "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence."
+        }
+      ]
+    },
+    {
+      "category": "headings_and_paragraphs",
+      "status": "passed",
+      "applicable": true,
+      "expected": 44,
+      "checked": 44,
+      "evidence": [
+        {
+          "represented": 44,
+          "expected": 44
+        }
+      ]
+    },
+    {
+      "category": "reading_order",
+      "status": "recoverable_error",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "page": 1,
+          "status": "recoverable_error",
+          "source_tokens": 1277,
+          "extracted_tokens": 1307,
+          "missing_source_tokens": [
+            "7ش",
+            "7ش",
+            "سيا6سية",
+            "تو8صية",
+            "مر6سوم",
+            "8صيغته",
+            "6سنوات",
+            "6سلمان",
+            "6سلمان",
+            "6سعود",
+            "6سعود",
+            "األأ6سا6سي",
+            "ر6سمنا",
+            "6سمو",
+            "ؤ6ساء",
+            "مر6سومنا",
+            "سيا6سات",
+            "واإلإر7شادات",
+            "اخلا8صة",
+            "8صلة",
+            "8صلة",
+            "8صلة",
+            "صا8صاتها",
+            "ا6سترياد",
+            "8صنع",
+            "ا6ستخدام",
+            "8صورة",
+            "واال7شرتاطات",
+            "7شكل",
+            "7شكل"
+          ],
+          "added_extracted_tokens": [
+            "قرارات",
+            "وأنظمة",
+            "تو",
+            "صية",
+            "ش",
+            "ش",
+            "مر",
+            "مر",
+            "سوم",
+            "صيغته",
+            "و",
+            "سنوات",
+            "سيا",
+            "سيا",
+            "سية",
+            "سلمان",
+            "سلمان",
+            "سعود",
+            "سعود",
+            "األأ",
+            "األأ",
+            "سا",
+            "سي",
+            "أ",
+            "ر",
+            "سمنا",
+            "ص",
+            "ص",
+            "ص",
+            "ص"
+          ]
+        },
+        {
+          "page": 2,
+          "status": "recoverable_error",
+          "source_tokens": 1009,
+          "extracted_tokens": 1043,
+          "missing_source_tokens": [
+            "برئا6سة",
+            "6سلمان",
+            "6سلمان",
+            "6سلمان",
+            "6سلمان",
+            "6سعود",
+            "6سعود",
+            "6سعود",
+            "6سعود",
+            "7ش",
+            "7ش",
+            "8صاحب",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "تو8صية",
+            "تيغو6سيغالبا",
+            "تيغو6سيغالبا",
+            "مر6سوم",
+            "8صيغته",
+            "األأ6سا6سي",
+            "ر6سمنا",
+            "6سمو",
+            "ؤ6ساء",
+            "مر6سومنا",
+            "أوا8صر",
+            "7شعبيهما",
+            "واال6ستثمارية"
+          ],
+          "added_extracted_tokens": [
+            "ص",
+            "ص",
+            "ص",
+            "صحيفة",
+            "صحيفة",
+            "صحيفة",
+            "و",
+            "و",
+            "سيلة",
+            "منا",
+            "سبة",
+            "ش",
+            "ش",
+            "ضوابط",
+            "صرفها",
+            "وا",
+            "ستحقاقها",
+            "سري",
+            "س",
+            "س",
+            "س",
+            "س",
+            "س",
+            "ضبط",
+            "صو",
+            "صو",
+            "يو",
+            "ضح",
+            "ستني",
+            "الر"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pdf_source_evidence",
+      "status": "recoverable_error",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "category": "source_extraction_requires_review",
+          "status": "recoverable_error",
+          "page": 1,
+          "node": null,
+          "reason": "Source evidence needs review.",
+          "evidence": {
+            "page": 1,
+            "kind": "source_extraction_requires_review",
+            "source": "native",
+            "reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ]
+          }
+        },
+        {
+          "category": "source_extraction_requires_review",
+          "status": "recoverable_error",
+          "page": 2,
+          "node": null,
+          "reason": "Source evidence needs review.",
+          "evidence": {
+            "page": 2,
+            "kind": "source_extraction_requires_review",
+            "source": "native",
+            "reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ]
+          }
+        },
+        {
+          "category": "page_quality_gate",
+          "status": "recoverable_error",
+          "page": 1,
+          "node": null,
+          "reason": "OCR needs a visual check against the PDF. At least one source block contains replacement or XML-incompatible characters. The original PDF source text could not be verified.",
+          "evidence": {
+            "page": 1,
+            "source": "native",
+            "health": "corrupt",
+            "review_reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ],
+            "native_decoding_risk": false,
+            "native_order_corroborated": null,
+            "native_text_check": {
+              "page": 1,
+              "status": "recoverable_error",
+              "source_tokens": 1277,
+              "extracted_tokens": 1307,
+              "missing_source_tokens": [
+                "7ش",
+                "7ش",
+                "سيا6سية",
+                "تو8صية",
+                "مر6سوم",
+                "8صيغته",
+                "6سنوات",
+                "6سلمان",
+                "6سلمان",
+                "6سعود",
+                "6سعود",
+                "األأ6سا6سي",
+                "ر6سمنا",
+                "6سمو",
+                "ؤ6ساء",
+                "مر6سومنا",
+                "سيا6سات",
+                "واإلإر7شادات",
+                "اخلا8صة",
+                "8صلة",
+                "8صلة",
+                "8صلة",
+                "صا8صاتها",
+                "ا6سترياد",
+                "8صنع",
+                "ا6ستخدام",
+                "8صورة",
+                "واال7شرتاطات",
+                "7شكل",
+                "7شكل"
+              ],
+              "added_extracted_tokens": [
+                "قرارات",
+                "وأنظمة",
+                "تو",
+                "صية",
+                "ش",
+                "ش",
+                "مر",
+                "مر",
+                "سوم",
+                "صيغته",
+                "و",
+                "سنوات",
+                "سيا",
+                "سيا",
+                "سية",
+                "سلمان",
+                "سلمان",
+                "سعود",
+                "سعود",
+                "األأ",
+                "األأ",
+                "سا",
+                "سي",
+                "أ",
+                "ر",
+                "سمنا",
+                "ص",
+                "ص",
+                "ص",
+                "ص"
+              ]
+            }
+          }
+        },
+        {
+          "category": "page_quality_gate",
+          "status": "recoverable_error",
+          "page": 2,
+          "node": null,
+          "reason": "OCR needs a visual check against the PDF. At least one source block contains replacement or XML-incompatible characters. The original PDF source text could not be verified.",
+          "evidence": {
+            "page": 2,
+            "source": "native",
+            "health": "corrupt",
+            "review_reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ],
+            "native_decoding_risk": false,
+            "native_order_corroborated": null,
+            "native_text_check": {
+              "page": 2,
+              "status": "recoverable_error",
+              "source_tokens": 1009,
+              "extracted_tokens": 1043,
+              "missing_source_tokens": [
+                "برئا6سة",
+                "6سلمان",
+                "6سلمان",
+                "6سلمان",
+                "6سلمان",
+                "6سعود",
+                "6سعود",
+                "6سعود",
+                "6سعود",
+                "7ش",
+                "7ش",
+                "8صاحب",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "تو8صية",
+                "تيغو6سيغالبا",
+                "تيغو6سيغالبا",
+                "مر6سوم",
+                "8صيغته",
+                "األأ6سا6سي",
+                "ر6سمنا",
+                "6سمو",
+                "ؤ6ساء",
+                "مر6سومنا",
+                "أوا8صر",
+                "7شعبيهما",
+                "واال6ستثمارية"
+              ],
+              "added_extracted_tokens": [
+                "ص",
+                "ص",
+                "ص",
+                "صحيفة",
+                "صحيفة",
+                "صحيفة",
+                "و",
+                "و",
+                "سيلة",
+                "منا",
+                "سبة",
+                "ش",
+                "ش",
+                "ضوابط",
+                "صرفها",
+                "وا",
+                "ستحقاقها",
+                "سري",
+                "س",
+                "س",
+                "س",
+                "س",
+                "س",
+                "ضبط",
+                "صو",
+                "صو",
+                "يو",
+                "ضح",
+                "ستني",
+                "الر"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "category": "pdf_native_text_content",
+      "status": "recoverable_error",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "page": 1,
+          "status": "recoverable_error",
+          "source_tokens": 1277,
+          "extracted_tokens": 1307,
+          "missing_source_tokens": [
+            "7ش",
+            "7ش",
+            "سيا6سية",
+            "تو8صية",
+            "مر6سوم",
+            "8صيغته",
+            "6سنوات",
+            "6سلمان",
+            "6سلمان",
+            "6سعود",
+            "6سعود",
+            "األأ6سا6سي",
+            "ر6سمنا",
+            "6سمو",
+            "ؤ6ساء",
+            "مر6سومنا",
+            "سيا6سات",
+            "واإلإر7شادات",
+            "اخلا8صة",
+            "8صلة",
+            "8صلة",
+            "8صلة",
+            "صا8صاتها",
+            "ا6سترياد",
+            "8صنع",
+            "ا6ستخدام",
+            "8صورة",
+            "واال7شرتاطات",
+            "7شكل",
+            "7شكل"
+          ],
+          "added_extracted_tokens": [
+            "قرارات",
+            "وأنظمة",
+            "تو",
+            "صية",
+            "ش",
+            "ش",
+            "مر",
+            "مر",
+            "سوم",
+            "صيغته",
+            "و",
+            "سنوات",
+            "سيا",
+            "سيا",
+            "سية",
+            "سلمان",
+            "سلمان",
+            "سعود",
+            "سعود",
+            "األأ",
+            "األأ",
+            "سا",
+            "سي",
+            "أ",
+            "ر",
+            "سمنا",
+            "ص",
+            "ص",
+            "ص",
+            "ص"
+          ]
+        },
+        {
+          "page": 2,
+          "status": "recoverable_error",
+          "source_tokens": 1009,
+          "extracted_tokens": 1043,
+          "missing_source_tokens": [
+            "برئا6سة",
+            "6سلمان",
+            "6سلمان",
+            "6سلمان",
+            "6سلمان",
+            "6سعود",
+            "6سعود",
+            "6سعود",
+            "6سعود",
+            "7ش",
+            "7ش",
+            "8صاحب",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "هندورا6س",
+            "تو8صية",
+            "تيغو6سيغالبا",
+            "تيغو6سيغالبا",
+            "مر6سوم",
+            "8صيغته",
+            "األأ6سا6سي",
+            "ر6سمنا",
+            "6سمو",
+            "ؤ6ساء",
+            "مر6سومنا",
+            "أوا8صر",
+            "7شعبيهما",
+            "واال6ستثمارية"
+          ],
+          "added_extracted_tokens": [
+            "ص",
+            "ص",
+            "ص",
+            "صحيفة",
+            "صحيفة",
+            "صحيفة",
+            "و",
+            "و",
+            "سيلة",
+            "منا",
+            "سبة",
+            "ش",
+            "ش",
+            "ضوابط",
+            "صرفها",
+            "وا",
+            "ستحقاقها",
+            "سري",
+            "س",
+            "س",
+            "س",
+            "س",
+            "س",
+            "ضبط",
+            "صو",
+            "صو",
+            "يو",
+            "ضح",
+            "ستني",
+            "الر"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "numerical_values",
+      "status": "passed",
+      "applicable": true,
+      "expected": 191,
+      "checked": 191,
+      "evidence": []
+    },
+    {
+      "category": "mathematical_equations",
+      "status": "not_applicable",
+      "applicable": false,
+      "expected": 0,
+      "checked": 0,
+      "evidence": []
+    },
+    {
+      "category": "figures",
+      "status": "passed",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "represented": 2,
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "category": "tables",
+      "status": "not_applicable",
+      "applicable": false,
+      "expected": 0,
+      "checked": 0,
+      "evidence": [
+        {
+          "represented": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "category": "figure_and_table_captions",
+      "status": "not_applicable",
+      "applicable": false,
+      "expected": 0,
+      "checked": 0,
+      "evidence": [
+        {
+          "represented": 0,
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "category": "author_and_affiliation_content",
+      "status": "not_applicable",
+      "applicable": false,
+      "expected": 0,
+      "checked": 0,
+      "evidence": [
+        "No author or affiliation content was found in the source IR or PDF metadata."
+      ]
+    },
+    {
+      "category": "citations_and_references",
+      "status": "not_applicable",
+      "applicable": false,
+      "expected": 0,
+      "checked": 0,
+      "evidence": [
+        "No citation or reference blocks were found in the source IR."
+      ]
+    },
+    {
+      "category": "page_count_and_order",
+      "status": "recoverable_error",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "category": "page_quality_gate",
+          "status": "recoverable_error",
+          "page": 1,
+          "node": null,
+          "reason": "OCR needs a visual check against the PDF. At least one source block contains replacement or XML-incompatible characters. The original PDF source text could not be verified.",
+          "evidence": {
+            "page": 1,
+            "source": "native",
+            "health": "corrupt",
+            "review_reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ],
+            "native_decoding_risk": false,
+            "native_order_corroborated": null,
+            "native_text_check": {
+              "page": 1,
+              "status": "recoverable_error",
+              "source_tokens": 1277,
+              "extracted_tokens": 1307,
+              "missing_source_tokens": [
+                "7ش",
+                "7ش",
+                "سيا6سية",
+                "تو8صية",
+                "مر6سوم",
+                "8صيغته",
+                "6سنوات",
+                "6سلمان",
+                "6سلمان",
+                "6سعود",
+                "6سعود",
+                "األأ6سا6سي",
+                "ر6سمنا",
+                "6سمو",
+                "ؤ6ساء",
+                "مر6سومنا",
+                "سيا6سات",
+                "واإلإر7شادات",
+                "اخلا8صة",
+                "8صلة",
+                "8صلة",
+                "8صلة",
+                "صا8صاتها",
+                "ا6سترياد",
+                "8صنع",
+                "ا6ستخدام",
+                "8صورة",
+                "واال7شرتاطات",
+                "7شكل",
+                "7شكل"
+              ],
+              "added_extracted_tokens": [
+                "قرارات",
+                "وأنظمة",
+                "تو",
+                "صية",
+                "ش",
+                "ش",
+                "مر",
+                "مر",
+                "سوم",
+                "صيغته",
+                "و",
+                "سنوات",
+                "سيا",
+                "سيا",
+                "سية",
+                "سلمان",
+                "سلمان",
+                "سعود",
+                "سعود",
+                "األأ",
+                "األأ",
+                "سا",
+                "سي",
+                "أ",
+                "ر",
+                "سمنا",
+                "ص",
+                "ص",
+                "ص",
+                "ص"
+              ]
+            }
+          }
+        },
+        {
+          "category": "page_quality_gate",
+          "status": "recoverable_error",
+          "page": 2,
+          "node": null,
+          "reason": "OCR needs a visual check against the PDF. At least one source block contains replacement or XML-incompatible characters. The original PDF source text could not be verified.",
+          "evidence": {
+            "page": 2,
+            "source": "native",
+            "health": "corrupt",
+            "review_reasons": [
+              "OCR needs a visual check against the PDF.",
+              "At least one source block contains replacement or XML-incompatible characters.",
+              "The original PDF source text could not be verified."
+            ],
+            "native_decoding_risk": false,
+            "native_order_corroborated": null,
+            "native_text_check": {
+              "page": 2,
+              "status": "recoverable_error",
+              "source_tokens": 1009,
+              "extracted_tokens": 1043,
+              "missing_source_tokens": [
+                "برئا6سة",
+                "6سلمان",
+                "6سلمان",
+                "6سلمان",
+                "6سلمان",
+                "6سعود",
+                "6سعود",
+                "6سعود",
+                "6سعود",
+                "7ش",
+                "7ش",
+                "8صاحب",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "هندورا6س",
+                "تو8صية",
+                "تيغو6سيغالبا",
+                "تيغو6سيغالبا",
+                "مر6سوم",
+                "8صيغته",
+                "األأ6سا6سي",
+                "ر6سمنا",
+                "6سمو",
+                "ؤ6ساء",
+                "مر6سومنا",
+                "أوا8صر",
+                "7شعبيهما",
+                "واال6ستثمارية"
+              ],
+              "added_extracted_tokens": [
+                "ص",
+                "ص",
+                "ص",
+                "صحيفة",
+                "صحيفة",
+                "صحيفة",
+                "و",
+                "و",
+                "سيلة",
+                "منا",
+                "سبة",
+                "ش",
+                "ش",
+                "ضوابط",
+                "صرفها",
+                "وا",
+                "ستحقاقها",
+                "سري",
+                "س",
+                "س",
+                "س",
+                "س",
+                "س",
+                "ضبط",
+                "صو",
+                "صو",
+                "يو",
+                "ضح",
+                "ستني",
+                "الر"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "category": "page_metadata",
+      "status": "passed",
+      "applicable": true,
+      "expected": 2,
+      "checked": 2,
+      "evidence": [
+        {
+          "pages": 2,
+          "document_language": "arabic",
+          "page_languages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "category": "bounding_boxes",
+      "status": "passed",
+      "applicable": true,
+      "expected": 46,
+      "checked": 46,
+      "evidence": [
+        {
+          "valid_bounding_boxes": 46
+        }
+      ]
+    },
+    {
+      "category": "powerpoint_package",
+      "status": "validation_not_executed",
+      "applicable": true,
+      "expected": 0,
+      "checked": 0,
+      "evidence": [
+        "PowerPoint correction was blocked before it ran."
+      ]
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "passed": 8,
+    "warnings": 0,
+    "recoverable_errors": 4,
+    "critical_errors": 0,
+    "not_executed": 1,
+    "not_applicable": 5
+  },
+  "automatic_recovery": {
+    "targeted_retry_pages": [
+      1,
+      2
+    ],
+    "native_reading_order_pages": [],
+    "ocr_fallback_pages": [],
+    "verified_equations": 0,
+    "powerpoint_corrections_applied": 0,
+    "remaining_unresolved_checks": 5,
+    "bounded_attempts": {
+      "ocr_engines_per_page": 4,
+      "glm_retries_per_engine": "configured, capped at 2"
+    }
+  },
+  "accuracy_claim": "Not measured; native PDF text is cross-checked when available, and XML is compared with extracted PDF evidence. Scanned-page accuracy and visual fidelity still require independent labelled or human verification."
+}

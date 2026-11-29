@@ -1,0 +1,1088 @@
+{
+  "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+  "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+  "document_id": "2ae8033742084bf8a4746c59b25c2192",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2e2138c86f154245b864f6089258253a",
+      "started_at": "2026-11-29T10:44:06.429188+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 12
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "c317be453abbef343e939f07d58bb3b6f904649e17b2299a0ce4e73a75c22593",
+      "completed_at": "2026-11-29T10:44:09.302336+00:00",
+      "duration_ms": 2875.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "63d6b0cb27ec400bb0480d032880fbf5",
+      "started_at": "2026-11-29T10:44:09.308378+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 2
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "36f9cd7903d5567a27f042bab0cdacd7f5affb8dbb2fdf21ab7f566eec8bbf5d",
+      "completed_at": "2026-11-29T10:44:11.143141+00:00",
+      "duration_ms": 1828.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a86f5f5cba01410fa405e2ff64442981",
+      "started_at": "2026-11-29T10:44:11.149252+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/3",
+          "matched_regions": 2
+        }
+      ],
+      "page": 3,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/3",
+      "response_sha256": "83861220b2ef04227e7ea3fd6cca7ee19c2ae04fc7b549e87028dcb130843ada",
+      "completed_at": "2026-11-29T10:44:12.942148+00:00",
+      "duration_ms": 1781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "3d04f77de0564beb804ac66414d36ef8",
+      "started_at": "2026-11-29T10:44:12.959082+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/4",
+          "matched_regions": 7
+        }
+      ],
+      "page": 4,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/4",
+      "response_sha256": "f0466cde62edca3286fa8b469838a0146cb60c338f56184263cd472205a8d424",
+      "completed_at": "2026-11-29T10:44:14.738714+00:00",
+      "duration_ms": 1782.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "fd5e0676b34d474eb7b6ad6f599c5459",
+      "started_at": "2026-11-29T10:44:14.742789+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/5",
+          "matched_regions": 1
+        }
+      ],
+      "page": 5,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/5",
+      "response_sha256": "32c9b93404a9146ac57ee623d8dedc7457b5c61200ba5149887016449caeaa62",
+      "completed_at": "2026-11-29T10:44:16.462608+00:00",
+      "duration_ms": 1719.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "7a8ee906bd6e4adfb3e745cfd146865e",
+      "started_at": "2026-11-29T10:44:16.472406+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/6",
+          "matched_regions": 21
+        }
+      ],
+      "page": 6,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/6",
+      "response_sha256": "e66b183952bf9023ae27c91f658fc82181327071e9a256b3bb398de04ee56898",
+      "completed_at": "2026-11-29T10:44:18.259976+00:00",
+      "duration_ms": 1797.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "9259df971ce041b6b7e1ef9cc209d529",
+      "started_at": "2026-11-29T10:44:18.522908+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "277f4d81340edd601a21d9bad745a46605ae56f33e80c0d082cd4451009c3d50",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "35078d2f02be94659acc91a7e65d04c12b2c0c9d96ac64b471d65df8be050fc5",
+      "completed_at": "2026-11-29T10:44:18.792774+00:00",
+      "duration_ms": 281.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "379e087859114f80b76480c0c301b3ff",
+      "started_at": "2026-11-29T10:44:18.821940+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng+deu+fra+ita+nld+ces+slk",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "1b2a1a9635cbe2296af860f596b6d5576fc94fa7d3006fa5b240b6b174962b6c",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "992bae113ad3d052cdab994ebc4edd43fc7b16b5c803a284cdfd0cf15981161b",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:44:19.377351+00:00",
+      "duration_ms": 547.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "fb133d5b185a4541883ce4470e2b59c1",
+      "started_at": "2026-11-29T10:44:21.651704+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[4]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[5]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[6]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[7]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[8]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/2/block/5"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 2,
+      "input_type": "rendered_png",
+      "input_sha256": "1a0bb4742706f09ae82a7aaf94a8ab1c53688aea37164fe9e81e409220a50454",
+      "input_reference": "pdf/page/2/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "ff34ed76a85b184da94c59356d715f356bdb63e37c7b9c8eeffab3a5cc91ed7e",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 69558034900,
+        "load_duration": 28990300,
+        "prompt_eval_count": 3216,
+        "prompt_eval_duration": 64024742000,
+        "eval_count": 253,
+        "eval_duration": 5412734000,
+        "prompt_eval_cached_count": 5
+      },
+      "completed_at": "2026-11-29T10:45:33.270857+00:00",
+      "duration_ms": 71609.0,
+      "validation_issue_count": 0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "52c5611ff3444d77b27d0c063e9d31b2",
+      "started_at": "2026-11-29T10:45:33.356057+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "83d091ca7405cfc600152292ee26c27badbe009bb39bc0e6dc1afcf30bf29104",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "37cf746f41378a7eabfc0f8cf2270e703abedf62467a4408de12d2df3a2d6113",
+      "completed_at": "2026-11-29T10:45:33.695972+00:00",
+      "duration_ms": 328.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "75d0133efcd94136be45bca0f40d15d2",
+      "started_at": "2026-11-29T10:45:33.729935+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng+deu+fra+ita+nld+ces+slk",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "0c65c0a8b050299c089edaf48a1e74052acccadc62a807ef11eacacee50f740a",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "5d10a49eb2d0f4d22b2a25369d5133adf047a198a5006a856a500deadd7ad782",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:45:34.496814+00:00",
+      "duration_ms": 765.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "39874617fcce4daba7be20d314559553",
+      "started_at": "2026-11-29T10:45:34.773895+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[9]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[10]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[11]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/3/block/3"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 3,
+      "input_type": "rendered_png",
+      "input_sha256": "01e09d900531d5abdb4dc4d39a643d8de8921021fd1bfe3f61981b7580487d56",
+      "input_reference": "pdf/page/3/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "e442db1543a900c62df07dd53e3cab46241935bb8739ddd043ab1170f77e2397",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 72718207700,
+        "load_duration": 1073509700,
+        "prompt_eval_count": 3280,
+        "prompt_eval_duration": 70315536000,
+        "eval_count": 58,
+        "eval_duration": 1219659000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T10:46:49.563411+00:00",
+      "duration_ms": 74797.0,
+      "validation_issue_count": 0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "cd43ec1c9e31449c8a246f5233a59826",
+      "started_at": "2026-11-29T10:46:49.732331+00:00",
+      "task": "orientation_detection",
+      "provider": "tesseract",
+      "model": "osd",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "9add1e320e2352abfdff3caf455db82f2ecf46904028f98b6d0741cc1ca20c9a",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "cf79ed8d3a472a536f20a125412549a5195d3a2b50bad908f84633b942544dd1",
+      "completed_at": "2026-11-29T10:46:50.214694+00:00",
+      "duration_ms": 484.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "ab21136996694a98b1854ff65b13207d",
+      "started_at": "2026-11-29T10:46:50.262712+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng+deu+fra+ita+nld+ces+slk",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "input_type": "rendered_png",
+      "input_sha256": "b94030362bc4f0f56b2df5ae3a0f2ef317180004fc954866ae6d23918ba9ca58",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b2a738f3b1f38ca203d082dcc5a03e95d3b64df6a562cae33f2aa585cef1e190",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:46:51.813544+00:00",
+      "duration_ms": 1547.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a2ad05e7aba94b4f90ead050f244c547",
+      "started_at": "2026-11-29T10:46:52.247722+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/h2",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[1]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[2]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[3]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[4]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[5]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[6]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[7]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[8]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[9]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[10]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[11]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[12]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[13]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[14]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[15]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[16]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/20"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[17]",
+          "block_id": "0c6bee6da4964d51841f233ab8281cf4/page/6/block/21"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 6,
+      "input_type": "rendered_png",
+      "input_sha256": "703e61233c7728794fdc935faa9cf9bac2e8d03c7f66983f73534751355c04ac",
+      "input_reference": "pdf/page/6/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "5e165ca1d109b49d0853247b97d1c1dd8502ab1485ca5dfd1337bc457b53508a",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 80142244100,
+        "load_duration": 1080465600,
+        "prompt_eval_count": 3152,
+        "prompt_eval_duration": 65138639000,
+        "eval_count": 630,
+        "eval_duration": 13794705000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T10:48:14.473390+00:00",
+      "duration_ms": 82219.0,
+      "validation_issue_count": 0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c9d1b01b2cdd442fa230360f63f118da",
+      "started_at": "2026-11-29T10:48:14.577956+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/1",
+          "matched_regions": 6
+        }
+      ],
+      "page": 1,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/1",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "c20d4961e21116e8a5583c7d78e4c070ddc63cdd04d93d91ef1a7e5b27387115",
+      "completed_at": "2026-11-29T10:48:23.579861+00:00",
+      "duration_ms": 9000.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "9f8056f912704657a46943473f098c0a",
+      "started_at": "2026-11-29T10:48:23.583620+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 2,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/2",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "e7d244e82cc01bf3df115f250b0cd3e6cb1056aaed2fe153a67abe64c2846a17",
+      "completed_at": "2026-11-29T10:48:25.787082+00:00",
+      "duration_ms": 2204.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "621453d4be0a4716a8e9931502149e1f",
+      "started_at": "2026-11-29T10:48:25.900195+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/2",
+          "matched_blocks": 1,
+          "matched_fragments": 0
+        }
+      ],
+      "purpose": "independent_geometry_and_masthead_check",
+      "page": 2,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "b85ff049d747c701f7f5b968810d305585fd0ca24fbfa0996c2f9bcaadffb6f6",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "a00367c02b3c4f32161c79195367af22f6bda2ee5c51173cbe9945f31913a8e3",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:48:26.283582+00:00",
+      "duration_ms": 391.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "92666f7cf4fd45de9eadd479376d2449",
+      "started_at": "2026-11-29T10:48:26.288859+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 3,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/3",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "c4ca105eac06ce4860b1a59c568d89e8bb25792b94013141df3464dd29ae76de",
+      "completed_at": "2026-11-29T10:48:28.515080+00:00",
+      "duration_ms": 2234.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "97154556246d41b6beb838f9292cf365",
+      "started_at": "2026-11-29T10:48:28.663748+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/3",
+          "matched_blocks": 2,
+          "matched_fragments": 0
+        }
+      ],
+      "purpose": "independent_geometry_and_masthead_check",
+      "page": 3,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "49cdcb40a832153635a6dca433f4800294e937decb479007bef578a4ada04578",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "f036b6a6e2fef9410c447a18c2481e98b5a36f7980d77f58a8e37d00e47afb7f",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:48:29.207168+00:00",
+      "duration_ms": 546.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "3fb042ab95474f4abb87b1054e6a6af3",
+      "started_at": "2026-11-29T10:48:29.228447+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 4,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/4",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "9e68cafdba9d5ee9a110845c9d3e63ad8d7c02d67f5d7406bd3cca395f65e4bf",
+      "completed_at": "2026-11-29T10:48:31.249502+00:00",
+      "duration_ms": 2031.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "e23ad17b192049a5870f6f2ee0b58697",
+      "started_at": "2026-11-29T10:48:31.266454+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 5,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/5",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "a7ead6911633ba809374ad0fa25ee12e3b106a8a00376232a0b0d9d627117d65",
+      "completed_at": "2026-11-29T10:48:33.238129+00:00",
+      "duration_ms": 1969.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "798888ce61ab421aa399048592ebaa07",
+      "started_at": "2026-11-29T10:48:33.248162+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 6,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/6",
+      "input_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "response_sha256": "4f99b933d99e25a21ae5481a4217356123c085899efc7c68d836487649f91206",
+      "completed_at": "2026-11-29T10:48:35.516371+00:00",
+      "duration_ms": 2266.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "0c6bee6da4964d51841f233ab8281cf4",
+      "document_id": "2ae8033742084bf8a4746c59b25c2192",
+      "document_sha256": "b8f7a5dc41b707f3c30c19f375dcaa84e00ef4dfdb2930ec6a828e6e764db6d8",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d58075d33f224b80a9ef3d24fbe4e725",
+      "started_at": "2026-11-29T10:48:35.704778+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/6",
+          "matched_blocks": 18,
+          "matched_fragments": 0
+        }
+      ],
+      "purpose": "independent_geometry_and_masthead_check",
+      "page": 6,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "90179c1f0178cdad5683e13a41a8d183ad459da52f9228a480b1c3110f06b5be",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "d281e8d6475743b0cf2768a2b474bb5cd049ce929efbb045e9776ac1a39d214d",
+      "return_code": 0,
+      "completed_at": "2026-11-29T10:48:36.664872+00:00",
+      "duration_ms": 954.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    }
+  ]
+}

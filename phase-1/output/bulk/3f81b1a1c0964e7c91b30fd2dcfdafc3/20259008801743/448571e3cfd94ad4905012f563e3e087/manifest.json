@@ -1,0 +1,13 @@
+{
+  "document_id": "d27fb18d96bd487884f0b155cc33b807",
+  "xml_profile": "sample",
+  "status": "manual_review_required",
+  "outputs": {
+    "xml": "20259008801743.xml",
+    "pptx": null
+  },
+  "images": [
+    "output_images/20259008801743/20259008801743_P4_FORMULA1.png"
+  ],
+  "image_originals": []
+}

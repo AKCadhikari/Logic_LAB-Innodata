@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "required": 2,
+    "glm_ocr": 0,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 2,
+    "tesseract": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 7095,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 4.75,
+            "input_language": "ar",
+            "execution_ids": [
+              "d956a0428cd24962a7683c0789f247b6"
+            ],
+            "inference_ms": 4656.0
+          }
+        ],
+        "confidence": 80.20462201366892,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 4752,
+            "latin": 147
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0
+      },
+      "seconds": 4.78,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 70,
+        "execution_ids": [
+          "8220e97c2c324944ae835bbf9d28e24d"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.152,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 5003
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 5971,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 3.26,
+            "input_language": "ar",
+            "execution_ids": [
+              "9e6659eba8a142eb9d6faa345434ec98"
+            ],
+            "inference_ms": 3187.0
+          }
+        ],
+        "confidence": 81.13745599871193,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 4239,
+            "latin": 120
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0
+      },
+      "seconds": 3.29,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "applied",
+        "regions": 67,
+        "execution_ids": [
+          "6e02587a8e2647ccb420e2320f71086c"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.227,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 4349
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    }
+  ]
+}

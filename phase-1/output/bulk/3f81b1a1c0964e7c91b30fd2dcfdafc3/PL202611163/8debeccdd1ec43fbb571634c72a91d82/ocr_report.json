@@ -1,0 +1,1670 @@
+{
+  "summary": {
+    "required": 15,
+    "glm_ocr": 0,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 15,
+    "tesseract": 15
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.3,
+            "input_language": "ar",
+            "execution_ids": [
+              "9aa6637e46e1422883347285c2eca782",
+              "d5347b971c1d4e69a88f9be6157abaa0"
+            ],
+            "inference_ms": 1172.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 10.86,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "b846108a53cf4f92b1083ab8ab8eb321"
+            ],
+            "inference_ms": 8313.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 167.97,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "11976b76f54b430aaa35410b563cc61c"
+            ],
+            "inference_ms": 165875.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 4.16,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 77.60185161631017,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 500,
+            "latin": 28
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "d5347b971c1d4e69a88f9be6157abaa0"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.827
+      },
+      "seconds": 185.35,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 22,
+        "execution_ids": [
+          "5efad164a1e7495e9b4b03ce334a35fb"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.753,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 412,
+          "latin": 8
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.6,
+        "method": "compatible-metadata-hint",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.48,
+            "input_language": "ar",
+            "execution_ids": [
+              "bac9185b2c624091bdf6d832ffea3c22",
+              "33a8f096d87a4481a1acd800183552b5"
+            ],
+            "inference_ms": 1313.0
+          }
+        ],
+        "confidence": 84.72323099271127,
+        "requires_review": false,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 647,
+            "latin": 7
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "33a8f096d87a4481a1acd800183552b5"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic"
+      },
+      "seconds": 2.64,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 19,
+        "execution_ids": [
+          "6c17aebf36b74480afce44c4d30928e6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.822,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 647,
+          "latin": 7
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.53,
+            "input_language": "ar",
+            "execution_ids": [
+              "16f5dafb0ddf4826b3eb525465823ac0",
+              "403fed26715e4e3eaf5ca635a1946718"
+            ],
+            "inference_ms": 1390.0
+          }
+        ],
+        "confidence": 83.51631400121673,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 702,
+            "latin": 26
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "403fed26715e4e3eaf5ca635a1946718"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic"
+      },
+      "seconds": 2.79,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 7,
+        "execution_ids": [
+          "0da420afbbad42619782caccaf639d42"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.81,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 702,
+          "latin": 24
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.41,
+            "input_language": "ar",
+            "execution_ids": [
+              "0df561a6e1434103910dbe5aa6cad0c3",
+              "3279a2d41eff462caf961f28c305efd9"
+            ],
+            "inference_ms": 1249.0
+          }
+        ],
+        "confidence": 82.20799084004514,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 649,
+            "latin": 20
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "3279a2d41eff462caf961f28c305efd9"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic"
+      },
+      "seconds": 2.54,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 10,
+        "execution_ids": [
+          "46bc0afc71804a339c19fb2d95d6211f"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.797,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 649,
+          "latin": 20
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.5,
+            "input_language": "ar",
+            "execution_ids": [
+              "0403dd5dec6d48b3b475718ac31cd63f",
+              "83b573014803428c8d955138f5f023df"
+            ],
+            "inference_ms": 1344.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 10.83,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "fe1edc2d00e0409cb8eccfee443bf589"
+            ],
+            "inference_ms": 10656.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 167.03,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "922a2ad24747491f9b67f9e98bd01735"
+            ],
+            "inference_ms": 166984.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 72.86595778121166,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 692,
+            "latin": 33
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "83b573014803428c8d955138f5f023df"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.882
+      },
+      "seconds": 180.6,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 17,
+        "execution_ids": [
+          "9cabdb681e9f426a9bc4fd2b344c7051"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.707,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 692,
+          "latin": 30
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.44,
+            "input_language": "ar",
+            "execution_ids": [
+              "fc2b2614b64e4e25884d898e1710e2a8",
+              "0c0cca6c138541c28e8979ceb94434e2"
+            ],
+            "inference_ms": 1265.0
+          }
+        ],
+        "confidence": 80.39784470742099,
+        "requires_review": false,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 529,
+            "latin": 11
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "0c0cca6c138541c28e8979ceb94434e2"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic"
+      },
+      "seconds": 2.68,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 18,
+        "execution_ids": [
+          "d0c552282dc04273b02f91eaf6754923"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.78,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 529,
+          "latin": 4
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.7,
+            "input_language": "ar",
+            "execution_ids": [
+              "cfc271b5d7f54889b31560c5aa21eb4f",
+              "546c18f3b6104caeb4556672886abc70"
+            ],
+            "inference_ms": 1546.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 11.74,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "63a481223be14ce397d1d67c290c7be7"
+            ],
+            "inference_ms": 11547.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 71.64,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "806729768ae940eebd92173411a3f1c3"
+            ],
+            "inference_ms": 71594.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 74.99837548067444,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 775,
+            "latin": 12
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "546c18f3b6104caeb4556672886abc70"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.513
+      },
+      "seconds": 86.48,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 14,
+        "execution_ids": [
+          "c4ea1dae92ff45359989d2a38f34e8d8"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.727,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 775,
+          "latin": 12
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.42,
+            "input_language": "ar",
+            "execution_ids": [
+              "412bb9738b68412aa75cba77d8431eab",
+              "ee3b4816285c4c4dbcd1ca2a60788dca"
+            ],
+            "inference_ms": 1281.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 9.45,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "f24f92985d1e4935a7f50f15a78a21bb"
+            ],
+            "inference_ms": 9297.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 168.64,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "136ea389a12a447aac4de7f4ee5843d1"
+            ],
+            "inference_ms": 168594.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 69.86566591539263,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "latin": 32,
+            "arab": 573
+          },
+          "direction": "mixed",
+          "base_direction": "ltr",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "ee3b4816285c4c4dbcd1ca2a60788dca"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.82
+      },
+      "seconds": 180.81,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 12,
+        "execution_ids": [
+          "48188c5669fb4bc8b3bee56887f525b3"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.678,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "latin": 30,
+          "arab": 573
+        },
+        "direction": "mixed",
+        "base_direction": "ltr",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.56,
+            "input_language": "ar",
+            "execution_ids": [
+              "a056bd36c2a3482586aa296b8da5a4dd",
+              "15949da4f0af497498c88e26354e3e45"
+            ],
+            "inference_ms": 1375.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 10.84,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "f1880fc57d1342d6a603c96612e0f07a"
+            ],
+            "inference_ms": 10703.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 168.78,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "f2cf0bc0254e4fa782df40def8a179d3"
+            ],
+            "inference_ms": 168719.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 77.83857773788016,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 695,
+            "latin": 22
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "15949da4f0af497498c88e26354e3e45"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.926
+      },
+      "seconds": 182.59,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 11,
+        "execution_ids": [
+          "86479c1d108e4f8e9e207778ffef680f"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.755,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 695,
+          "latin": 17
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.67,
+            "input_language": "ar",
+            "execution_ids": [
+              "15a107f95b5a45e3a11684019e485206",
+              "7223cb70067246bb86ba1376c7160ebf"
+            ],
+            "inference_ms": 1484.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 11.31,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "0618db78d6cf48538daef61c1359990b"
+            ],
+            "inference_ms": 11188.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 77.25,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "4a079b1fbd444ef082a4f53428019e49"
+            ],
+            "inference_ms": 77203.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 77.48032787834468,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 692,
+            "latin": 14
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "7223cb70067246bb86ba1376c7160ebf"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.496
+      },
+      "seconds": 91.69,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 24,
+        "execution_ids": [
+          "678df1aa18f34b78b96f2f8bb3bbe39b"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.752,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 692,
+          "latin": 10
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.45,
+            "input_language": "ar",
+            "execution_ids": [
+              "f74e348677414764a093e6c6c40416f9",
+              "36181160045040928e30441ddd20c637"
+            ],
+            "inference_ms": 1298.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 9.81,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "8cbb4d61cb514a6ca9d9bc323dce0b93"
+            ],
+            "inference_ms": 9672.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 70.11,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "9f88e025e0ed4dbea6faf248b9b22f15"
+            ],
+            "inference_ms": 70047.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 73.877716070738,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 618,
+            "latin": 31
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "36181160045040928e30441ddd20c637"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.558
+      },
+      "seconds": 82.65,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 22,
+        "execution_ids": [
+          "9ac546eca0cc46a4a88bc0d4aecfe1c6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.717,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 618,
+          "latin": 23
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.31,
+            "input_language": "ar",
+            "execution_ids": [
+              "2ec5b3c41e6b4f76abfe8b8c2efefd32",
+              "e3dfe68dff0d4f018f349bdeb67c72c9"
+            ],
+            "inference_ms": 1141.0
+          }
+        ],
+        "confidence": 80.63595608483406,
+        "requires_review": false,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 581,
+            "latin": 6
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "e3dfe68dff0d4f018f349bdeb67c72c9"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null,
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic"
+      },
+      "seconds": 2.45,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 14,
+        "execution_ids": [
+          "3f7f3b115ca747c0aaea082aaa8ad70c"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.782,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 581,
+          "latin": 6
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.39,
+            "input_language": "ar",
+            "execution_ids": [
+              "adeb4f9d41ce4fa1946c633ca0ea26e9",
+              "d4581a913f6f4d4e8d17f055372fb8a4"
+            ],
+            "inference_ms": 1235.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 9.75,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "e579523f360f49a1b612058a2865f5f5"
+            ],
+            "inference_ms": 9578.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 168.2,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "0641ec095b3b46b28e28b5034a7a145e"
+            ],
+            "inference_ms": 168141.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 72.66553825622871,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 506,
+            "latin": 48
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "d4581a913f6f4d4e8d17f055372fb8a4"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.839
+      },
+      "seconds": 180.48,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 14,
+        "execution_ids": [
+          "dd4712b049b04910911000e50a418ab6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.705,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 465,
+          "latin": 16
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 14,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.7,
+            "input_language": "ar",
+            "execution_ids": [
+              "3f776a93995940b388253bf81939c960",
+              "5ec0e24d47b842679134974e4f6496fa"
+            ],
+            "inference_ms": 1500.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 10.34,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "5f8a77091cb74ffebe22115878eeb529"
+            ],
+            "inference_ms": 10172.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 70.89,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "8b6362072a26459d88d2da2b4c024137"
+            ],
+            "inference_ms": 70828.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 73.59949798079296,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 758,
+            "latin": 22
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "5ec0e24d47b842679134974e4f6496fa"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.519
+      },
+      "seconds": 84.41,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 16,
+        "execution_ids": [
+          "445269a9538c4060aa3189680df492a6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.714,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 758,
+          "latin": 20
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 15,
+      "source": "ocr",
+      "health": "absent",
+      "native_chars": 0,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "tesseract",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "tesseract",
+            "model": "ara+eng",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 1.09,
+            "input_language": "ar",
+            "execution_ids": [
+              "873a3ecb20ee47849f6b561060e86a9a",
+              "eac57df3cabd4bd0869b26e36231201c"
+            ],
+            "inference_ms": 999.0
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 7.86,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "OCR confidence requires corroboration.",
+            "execution_ids": [
+              "fb1767f101ae42c3ad060a1e0a979cc0"
+            ],
+            "inference_ms": 7688.0
+          },
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 170.28,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "execution_ids": [
+              "dd8db91d6f4c45ebb5c76b1fc1540972"
+            ],
+            "inference_ms": 170219.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "ar",
+            "language_configuration": "model-default",
+            "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+            "document_inference_attempted": false
+          }
+        ],
+        "confidence": 70.66454472148556,
+        "requires_review": true,
+        "model": "ara+eng",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 362,
+            "latin": 8
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "eac57df3cabd4bd0869b26e36231201c"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "langs": "ara+eng",
+        "rotate": 0,
+        "skew": 0.0,
+        "osd_script": "Arabic",
+        "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+        "fallback_similarity": 0.791
+      },
+      "seconds": 180.28,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 19,
+        "execution_ids": [
+          "12135b16bee34b5bad0800e289dc3c19"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.685,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 362,
+          "latin": 3
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    }
+  ]
+}

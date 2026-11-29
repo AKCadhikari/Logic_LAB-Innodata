@@ -1,0 +1,5650 @@
+{
+  "source": "PDF text spans and positioned blocks",
+  "blocks": [
+    {
+      "page": 1,
+      "node": "/document/body/section[1]/figure_wrap",
+      "bbox": [
+        0.0,
+        0.0,
+        594.0,
+        391.5
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[1]/section/h3",
+      "bbox": [
+        143.0843048095703,
+        185.51492309570312,
+        549.2553100585938,
+        260.10693359375
+      ],
+      "line_boxes": [
+        [
+          143.0843048095703,
+          185.51492309570312,
+          549.2553100585938,
+          260.10693359375
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 60.25469970703125,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 51.78139877319336,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[1]/section/h1",
+      "bbox": [
+        129.4853057861328,
+        244.9039764404297,
+        549.395263671875,
+        320.2494201660156
+      ],
+      "line_boxes": [
+        [
+          129.4853057861328,
+          244.9039764404297,
+          549.395263671875,
+          320.2494201660156
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 60.25469970703125,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 51.78139877319336,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 60.25469970703125,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[1]/section/p",
+      "bbox": [
+        154.95199584960938,
+        304.9039611816406,
+        535.3959350585938,
+        380.2494201660156
+      ],
+      "line_boxes": [
+        [
+          154.95199584960938,
+          304.9039611816406,
+          535.3959350585938,
+          380.2494201660156
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 52.304500579833984,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-CondensedBold",
+          "font_size_pt": 60.863399505615234,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#ffffff",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[2]/h2",
+      "bbox": [
+        54.060001373291016,
+        423.5039978027344,
+        197.6306915283203,
+        434.052001953125
+      ],
+      "line_boxes": [
+        [
+          54.060001373291016,
+          423.5039978027344,
+          197.6306915283203,
+          434.052001953125
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[2]/section[1]/h4",
+      "bbox": [
+        54.060001373291016,
+        449.0220031738281,
+        518.6777954101562,
+        465.1919860839844
+      ],
+      "line_boxes": [
+        [
+          54.060001373291016,
+          449.0220031738281,
+          518.6777954101562,
+          465.1919860839844
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Italic",
+          "font_size_pt": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[2]/section[2]/h4",
+      "bbox": [
+        54.060001373291016,
+        470.0220031738281,
+        509.0038757324219,
+        486.1919860839844
+      ],
+      "line_boxes": [
+        [
+          54.060001373291016,
+          470.0220031738281,
+          509.0038757324219,
+          486.1919860839844
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Italic",
+          "font_size_pt": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[2]/section[2]/p",
+      "bbox": [
+        16.756000518798828,
+        641.2672119140625,
+        22.076000213623047,
+        744.0
+      ],
+      "line_boxes": [
+        [
+          16.756000518798828,
+          641.2672119140625,
+          22.076000213623047,
+          744.0
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Light",
+          "font_size_pt": 4.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "HiraginoSansCNS-W3",
+          "font_size_pt": 4.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[2]/section[3]/h4",
+      "bbox": [
+        54.060001373291016,
+        491.0220031738281,
+        178.80001831054688,
+        507.1919860839844
+      ],
+      "line_boxes": [
+        [
+          54.060001373291016,
+          491.0220031738281,
+          178.80001831054688,
+          507.1919860839844
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Italic",
+          "font_size_pt": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[3]/h2",
+      "bbox": [
+        54.0,
+        504.34454345703125,
+        376.557861328125,
+        642.0601806640625
+      ],
+      "line_boxes": [
+        [
+          54.0,
+          504.34454345703125,
+          376.557861328125,
+          642.0601806640625
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "AkzidenzGroteskBE-Cn",
+          "font_size_pt": 119.64869689941406,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#283944",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[3]/p[1]",
+      "bbox": [
+        53.997901916503906,
+        543.8159790039062,
+        395.0977478027344,
+        728.8440551757812
+      ],
+      "line_boxes": [
+        [
+          107.84190368652344,
+          543.8159790039062,
+          373.3538818359375,
+          557.8800048828125
+        ],
+        [
+          107.84190368652344,
+          562.81201171875,
+          374.52984619140625,
+          576.8760375976562
+        ],
+        [
+          107.84190368652344,
+          581.8079833984375,
+          381.789794921875,
+          595.8720092773438
+        ],
+        [
+          107.84190368652344,
+          600.8040161132812,
+          382.6897277832031,
+          614.8680419921875
+        ],
+        [
+          53.997901916503906,
+          619.7999877929688,
+          373.4017639160156,
+          633.864013671875
+        ],
+        [
+          53.997901916503906,
+          638.7960205078125,
+          393.8017883300781,
+          652.8600463867188
+        ],
+        [
+          53.997901916503906,
+          657.7919921875,
+          389.5537414550781,
+          671.8560180664062
+        ],
+        [
+          53.997901916503906,
+          676.7880249023438,
+          395.0977478027344,
+          690.85205078125
+        ],
+        [
+          53.997901916503906,
+          695.7839965820312,
+          385.7617492675781,
+          709.8480224609375
+        ],
+        [
+          53.997901916503906,
+          714.780029296875,
+          337.2818298339844,
+          728.8440551757812
+        ]
+      ],
+      "line_center_spacing_pt": [
+        18.996,
+        18.996,
+        18.996,
+        18.996,
+        18.996,
+        18.996,
+        18.996,
+        18.996,
+        18.996
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 12.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[3]/p[2]",
+      "bbox": [
+        423.239990234375,
+        686.3895263671875,
+        516.9051513671875,
+        706.4290161132812
+      ],
+      "line_boxes": [
+        [
+          423.239990234375,
+          686.3895263671875,
+          516.9051513671875,
+          694.5859985351562
+        ],
+        [
+          423.239990234375,
+          698.301025390625,
+          498.8830261230469,
+          706.4290161132812
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.877
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-ExtraBlackObl",
+          "font_size_pt": 6.5,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "color": "#cccccc",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.5,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Light",
+          "font_size_pt": 7.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[3]/p[3]",
+      "bbox": [
+        423.24102783203125,
+        710.2990112304688,
+        506.1000061035156,
+        730.3399658203125
+      ],
+      "line_boxes": [
+        [
+          423.24102783203125,
+          710.2990112304688,
+          506.1000061035156,
+          718.3419799804688
+        ],
+        [
+          423.24102783203125,
+          722.2969970703125,
+          496.12640380859375,
+          730.3399658203125
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.998
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Light",
+          "font_size_pt": 7.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Light",
+          "font_size_pt": 7.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 1,
+      "node": "/document/body/section[3]/page_footer",
+      "bbox": [
+        416.856689453125,
+        750.0120239257812,
+        516.0006713867188,
+        757.4039916992188
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#a20041",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "right",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[3]/p[5]",
+      "bbox": [
+        277.76,
+        4.8,
+        488.64,
+        93.12
+      ],
+      "line_boxes": [
+        [
+          278.08,
+          4.8,
+          428.48,
+          22.72
+        ],
+        [
+          278.08,
+          32.64,
+          488.64,
+          45.12
+        ],
+        [
+          277.76,
+          56.32,
+          393.92,
+          68.8
+        ],
+        [
+          277.76,
+          78.4,
+          429.44,
+          93.12
+        ]
+      ],
+      "line_center_spacing_pt": [
+        25.12,
+        23.68,
+        23.2
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 2,
+      "node": "/document/body/section[3]/figure_wrap",
+      "bbox": [
+        152.16087341308594,
+        518.8742065429688,
+        254.23007202148438,
+        630.8460083007812
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[3]/p[9]",
+      "bbox": [
+        56.32,
+        36.800000000000004,
+        436.48,
+        120.96000000000001
+      ],
+      "line_boxes": [
+        [
+          56.32,
+          36.800000000000004,
+          255.04,
+          64.64
+        ],
+        [
+          57.6,
+          87.36,
+          436.48,
+          120.96000000000001
+        ]
+      ],
+      "line_center_spacing_pt": [
+        53.44
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[3]/p[10]",
+      "bbox": [
+        56.32,
+        141.76,
+        287.68,
+        193.28
+      ],
+      "line_boxes": [
+        [
+          57.28,
+          141.76,
+          265.28000000000003,
+          152.64000000000001
+        ],
+        [
+          56.32,
+          154.88,
+          287.68,
+          165.76
+        ],
+        [
+          56.64,
+          168.32,
+          284.8,
+          179.52
+        ],
+        [
+          56.32,
+          182.08,
+          280.32,
+          193.28
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.12,
+        13.6,
+        13.76
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/p[12]",
+      "bbox": [
+        78.48049926757812,
+        93.03211975097656,
+        305.8914489746094,
+        356.13427734375
+      ],
+      "line_boxes": [
+        [
+          91.9800033569336,
+          93.03211975097656,
+          277.7335205078125,
+          104.16612243652344
+        ],
+        [
+          78.48049926757812,
+          105.03059387207031,
+          283.26251220703125,
+          116.16459655761719
+        ],
+        [
+          78.48049926757812,
+          117.02906799316406,
+          305.8914489746094,
+          128.16307067871094
+        ],
+        [
+          78.48049926757812,
+          129.0275421142578,
+          304.4190673828125,
+          140.1615447998047
+        ],
+        [
+          78.48049926757812,
+          141.02601623535156,
+          304.9224853515625,
+          152.16001892089844
+        ],
+        [
+          78.48049926757812,
+          153.0244903564453,
+          295.42254638671875,
+          164.1584930419922
+        ],
+        [
+          78.48049926757812,
+          165.02296447753906,
+          300.7139892578125,
+          176.15696716308594
+        ],
+        [
+          78.48049926757812,
+          177.0214385986328,
+          294.5599365234375,
+          188.1554412841797
+        ],
+        [
+          78.48049926757812,
+          189.01991271972656,
+          304.4189758300781,
+          200.15391540527344
+        ],
+        [
+          78.48049926757812,
+          201.0183868408203,
+          298.6050109863281,
+          212.1523895263672
+        ],
+        [
+          78.48049926757812,
+          213.01686096191406,
+          286.47357177734375,
+          224.15086364746094
+        ],
+        [
+          78.48049926757812,
+          225.0153350830078,
+          304.3809814453125,
+          236.1493377685547
+        ],
+        [
+          78.48049926757812,
+          237.01380920410156,
+          289.61798095703125,
+          248.14781188964844
+        ],
+        [
+          78.48049926757812,
+          249.0122833251953,
+          190.3715057373047,
+          260.1462707519531
+        ],
+        [
+          91.97999572753906,
+          261.0107727050781,
+          301.5119934082031,
+          272.1447448730469
+        ],
+        [
+          78.48049926757812,
+          273.00927734375,
+          293.8930358886719,
+          284.14324951171875
+        ],
+        [
+          78.48049926757812,
+          285.0077819824219,
+          288.5539855957031,
+          296.1417541503906
+        ],
+        [
+          78.48049926757812,
+          297.00628662109375,
+          285.39056396484375,
+          308.1402587890625
+        ],
+        [
+          78.48049926757812,
+          309.0047912597656,
+          303.14605712890625,
+          320.1387634277344
+        ],
+        [
+          78.48049926757812,
+          321.0032958984375,
+          281.1914978027344,
+          332.13726806640625
+        ],
+        [
+          78.48049926757812,
+          333.0018005371094,
+          282.2460632324219,
+          344.1357727050781
+        ],
+        [
+          78.48049926757812,
+          345.00030517578125,
+          282.2099609375,
+          356.13427734375
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/p[13]",
+      "bbox": [
+        315.239501953125,
+        92.98432922363281,
+        542.6219482421875,
+        356.08648681640625
+      ],
+      "line_boxes": [
+        [
+          315.239501953125,
+          92.98432922363281,
+          524.2965087890625,
+          104.11833190917969
+        ],
+        [
+          315.239501953125,
+          104.98280334472656,
+          532.990966796875,
+          116.11680603027344
+        ],
+        [
+          315.239501953125,
+          116.98127746582031,
+          542.6219482421875,
+          128.1152801513672
+        ],
+        [
+          315.239501953125,
+          128.97975158691406,
+          535.3925170898438,
+          140.11375427246094
+        ],
+        [
+          315.239501953125,
+          140.9782257080078,
+          530.594970703125,
+          152.1122283935547
+        ],
+        [
+          315.239501953125,
+          152.97669982910156,
+          528.447998046875,
+          164.11070251464844
+        ],
+        [
+          315.239501953125,
+          164.9751739501953,
+          535.3450317382812,
+          176.1091766357422
+        ],
+        [
+          315.239501953125,
+          176.97364807128906,
+          348.4990234375,
+          188.10765075683594
+        ],
+        [
+          328.739013671875,
+          188.9721221923828,
+          527.2130737304688,
+          200.1061248779297
+        ],
+        [
+          315.239501953125,
+          200.97059631347656,
+          533.2359619140625,
+          212.10459899902344
+        ],
+        [
+          315.239501953125,
+          212.9690704345703,
+          536.9315185546875,
+          224.1030731201172
+        ],
+        [
+          315.239501953125,
+          224.96754455566406,
+          533.9968872070312,
+          236.10154724121094
+        ],
+        [
+          315.239501953125,
+          236.9660186767578,
+          528.5153198242188,
+          248.1000213623047
+        ],
+        [
+          315.239501953125,
+          248.96449279785156,
+          538.5083618164062,
+          260.0984802246094
+        ],
+        [
+          315.239501953125,
+          260.9629821777344,
+          532.7135009765625,
+          272.0969543457031
+        ],
+        [
+          315.239501953125,
+          272.96148681640625,
+          527.4600830078125,
+          284.095458984375
+        ],
+        [
+          315.239501953125,
+          284.9599914550781,
+          517.389892578125,
+          296.0939636230469
+        ],
+        [
+          315.239501953125,
+          296.95849609375,
+          537.4539794921875,
+          308.09246826171875
+        ],
+        [
+          315.239501953125,
+          308.9570007324219,
+          531.1383056640625,
+          320.0909729003906
+        ],
+        [
+          315.239501953125,
+          320.95550537109375,
+          533.1980590820312,
+          332.0894775390625
+        ],
+        [
+          315.239501953125,
+          332.9540100097656,
+          536.3899536132812,
+          344.0879821777344
+        ],
+        [
+          315.239501953125,
+          344.9525146484375,
+          537.9479370117188,
+          356.08648681640625
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[1]/h4",
+      "bbox": [
+        164.63670349121094,
+        406.02801513671875,
+        538.5067138671875,
+        423.0799865722656
+      ],
+      "line_boxes": [
+        [
+          164.63670349121094,
+          406.02801513671875,
+          538.5067138671875,
+          423.0799865722656
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 14.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#7f807f",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[2]/h4",
+      "bbox": [
+        167.36666870117188,
+        424.031982421875,
+        538.5067138671875,
+        441.083984375
+      ],
+      "line_boxes": [
+        [
+          167.36666870117188,
+          424.031982421875,
+          538.5067138671875,
+          441.083984375
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 14.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#7f807f",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[3]/h4",
+      "bbox": [
+        111.28268432617188,
+        442.0360107421875,
+        538.5067138671875,
+        459.0879821777344
+      ],
+      "line_boxes": [
+        [
+          111.28268432617188,
+          442.0360107421875,
+          538.5067138671875,
+          459.0879821777344
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 14.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#7f807f",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 14.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#283944",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/h4",
+      "bbox": [
+        125.7166748046875,
+        460.02801513671875,
+        537.3930053710938,
+        477.09197998046875
+      ],
+      "line_boxes": [
+        [
+          125.7166748046875,
+          460.02801513671875,
+          537.3930053710938,
+          477.09197998046875
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 14.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#283944",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/p[1]",
+      "bbox": [
+        -2.1000001430511475,
+        491.3894958496094,
+        535.1904296875,
+        499.58599853515625
+      ],
+      "line_boxes": [
+        [
+          -2.1000001430511475,
+          491.3894958496094,
+          535.1904296875,
+          499.58599853515625
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-ExtraBlackObl",
+          "font_size_pt": 6.5,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/p[2]",
+      "bbox": [
+        78.48049926757812,
+        537.0047607421875,
+        304.9414978027344,
+        728.1163330078125
+      ],
+      "line_boxes": [
+        [
+          78.48049926757812,
+          537.0047607421875,
+          295.4415283203125,
+          548.1387939453125
+        ],
+        [
+          78.48049926757812,
+          549.0032958984375,
+          275.3775634765625,
+          560.1373291015625
+        ],
+        [
+          91.97999572753906,
+          561.0017700195312,
+          287.261962890625,
+          572.1358032226562
+        ],
+        [
+          78.48049926757812,
+          573.0003051757812,
+          292.3074645996094,
+          584.1343383789062
+        ],
+        [
+          78.48049926757812,
+          584.998779296875,
+          279.7874450683594,
+          596.1328125
+        ],
+        [
+          78.48049926757812,
+          596.997314453125,
+          287.0055236816406,
+          608.13134765625
+        ],
+        [
+          78.48049926757812,
+          608.9957885742188,
+          276.8130187988281,
+          620.1298217773438
+        ],
+        [
+          78.48049926757812,
+          620.9943237304688,
+          296.4865417480469,
+          632.1283569335938
+        ],
+        [
+          78.48049926757812,
+          632.9927978515625,
+          296.5245361328125,
+          644.1268310546875
+        ],
+        [
+          78.48049926757812,
+          644.9913330078125,
+          300.7139587402344,
+          656.1253662109375
+        ],
+        [
+          78.48049926757812,
+          656.9898071289062,
+          304.9414978027344,
+          668.1238403320312
+        ],
+        [
+          78.48049926757812,
+          668.98828125,
+          291.2330322265625,
+          680.122314453125
+        ],
+        [
+          78.48049926757812,
+          680.98681640625,
+          301.7115173339844,
+          692.120849609375
+        ],
+        [
+          78.48049926757812,
+          692.9852905273438,
+          304.3905334472656,
+          704.1193237304688
+        ],
+        [
+          78.48049926757812,
+          704.9838256835938,
+          301.8255310058594,
+          716.1178588867188
+        ],
+        [
+          78.48049926757812,
+          716.9822998046875,
+          293.2945251464844,
+          728.1163330078125
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/aside",
+      "bbox": [
+        78.0,
+        750.0120239257812,
+        177.14402770996094,
+        757.4039916992188
+      ],
+      "line_boxes": [
+        [
+          78.0,
+          750.0120239257812,
+          177.14402770996094,
+          757.4039916992188
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#a20041",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/p[3]",
+      "bbox": [
+        315.239501953125,
+        536.9569702148438,
+        541.6339721679688,
+        728.0685424804688
+      ],
+      "line_boxes": [
+        [
+          315.239501953125,
+          536.9569702148438,
+          541.6339721679688,
+          548.0910034179688
+        ],
+        [
+          315.239501953125,
+          548.9555053710938,
+          536.9505615234375,
+          560.0895385742188
+        ],
+        [
+          315.239501953125,
+          560.9539794921875,
+          534.300048828125,
+          572.0880126953125
+        ],
+        [
+          315.239501953125,
+          572.9525146484375,
+          530.0059204101562,
+          584.0865478515625
+        ],
+        [
+          315.239501953125,
+          584.9509887695312,
+          529.5498657226562,
+          596.0850219726562
+        ],
+        [
+          315.239501953125,
+          596.9495239257812,
+          531.6598510742188,
+          608.0835571289062
+        ],
+        [
+          315.239501953125,
+          608.947998046875,
+          532.1909790039062,
+          620.08203125
+        ],
+        [
+          315.239501953125,
+          620.946533203125,
+          539.050048828125,
+          632.08056640625
+        ],
+        [
+          315.239501953125,
+          632.9450073242188,
+          533.2550659179688,
+          644.0790405273438
+        ],
+        [
+          315.239501953125,
+          644.9435424804688,
+          532.7134399414062,
+          656.0775756835938
+        ],
+        [
+          315.239501953125,
+          656.9420166015625,
+          538.02392578125,
+          668.0760498046875
+        ],
+        [
+          315.239501953125,
+          668.9405517578125,
+          533.2549438476562,
+          680.0745849609375
+        ],
+        [
+          315.239501953125,
+          680.9390258789062,
+          528.9893798828125,
+          692.0730590820312
+        ],
+        [
+          315.239501953125,
+          692.9375,
+          523.7454223632812,
+          704.071533203125
+        ],
+        [
+          315.239501953125,
+          704.93603515625,
+          515.3570556640625,
+          716.070068359375
+        ],
+        [
+          315.239501953125,
+          716.9345092773438,
+          533.2169799804688,
+          728.0685424804688
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.998
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[3]/section[4]/page_footer[1]",
+      "bbox": [
+        78.0,
+        750.0120239257812,
+        177.14402770996094,
+        757.4039916992188
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#a20041",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[3]/section[4]/p[4]",
+      "bbox": [
+        53.999996185302734,
+        93.03211975097656,
+        280.9834899902344,
+        728.087890625
+      ],
+      "line_boxes": [
+        [
+          54.0,
+          93.03211975097656,
+          268.2820739746094,
+          104.16612243652344
+        ],
+        [
+          54.0,
+          105.03059387207031,
+          271.4740295410156,
+          116.16459655761719
+        ],
+        [
+          54.0,
+          117.02906799316406,
+          271.88348388671875,
+          128.16307067871094
+        ],
+        [
+          54.0,
+          129.0275421142578,
+          261.91705322265625,
+          140.1615447998047
+        ],
+        [
+          54.0,
+          141.02601623535156,
+          264.7689514160156,
+          152.16001892089844
+        ],
+        [
+          54.0,
+          153.0244903564453,
+          264.6150207519531,
+          164.1584930419922
+        ],
+        [
+          54.0,
+          165.02296447753906,
+          263.5700378417969,
+          176.15696716308594
+        ],
+        [
+          54.0,
+          177.0214385986328,
+          97.4738998413086,
+          188.1554412841797
+        ],
+        [
+          67.49949645996094,
+          189.01991271972656,
+          259.114501953125,
+          200.15391540527344
+        ],
+        [
+          53.999996185302734,
+          201.0183868408203,
+          266.1825256347656,
+          212.1523895263672
+        ],
+        [
+          53.999996185302734,
+          213.01686096191406,
+          276.77496337890625,
+          224.15086364746094
+        ],
+        [
+          53.999996185302734,
+          225.0153350830078,
+          276.7559814453125,
+          236.1493377685547
+        ],
+        [
+          53.999996185302734,
+          237.01380920410156,
+          274.6375732421875,
+          248.14781188964844
+        ],
+        [
+          53.999996185302734,
+          249.0122833251953,
+          270.4100036621094,
+          260.1462707519531
+        ],
+        [
+          53.999996185302734,
+          261.0107727050781,
+          260.39697265625,
+          272.1447448730469
+        ],
+        [
+          53.999996185302734,
+          273.00927734375,
+          259.3235168457031,
+          284.14324951171875
+        ],
+        [
+          53.999996185302734,
+          285.0077819824219,
+          260.3684997558594,
+          296.1417541503906
+        ],
+        [
+          53.999996185302734,
+          297.00628662109375,
+          274.12451171875,
+          308.1402587890625
+        ],
+        [
+          53.999996185302734,
+          309.0047912597656,
+          266.71453857421875,
+          320.1387634277344
+        ],
+        [
+          53.999996185302734,
+          321.0032958984375,
+          102.54499816894531,
+          332.13726806640625
+        ],
+        [
+          67.49949645996094,
+          333.0018005371094,
+          273.3645324707031,
+          344.1357727050781
+        ],
+        [
+          53.999996185302734,
+          345.00030517578125,
+          261.96453857421875,
+          356.13427734375
+        ],
+        [
+          53.999996185302734,
+          356.9988098144531,
+          274.10552978515625,
+          368.1327819824219
+        ],
+        [
+          53.999996185302734,
+          368.997314453125,
+          266.73345947265625,
+          380.13128662109375
+        ],
+        [
+          53.999996185302734,
+          380.9958190917969,
+          273.61151123046875,
+          392.1297912597656
+        ],
+        [
+          53.999996185302734,
+          392.99432373046875,
+          252.44554138183594,
+          404.1282958984375
+        ],
+        [
+          53.999996185302734,
+          404.9928283691406,
+          267.8070068359375,
+          416.1268005371094
+        ],
+        [
+          53.999996185302734,
+          416.9913330078125,
+          279.9100036621094,
+          428.12530517578125
+        ],
+        [
+          53.999996185302734,
+          428.9898376464844,
+          270.2864074707031,
+          440.1238098144531
+        ],
+        [
+          53.999996185302734,
+          440.98834228515625,
+          266.8683776855469,
+          452.122314453125
+        ],
+        [
+          53.999996185302734,
+          452.9868469238281,
+          278.8650207519531,
+          464.1208190917969
+        ],
+        [
+          53.999996185302734,
+          464.9853515625,
+          273.07000732421875,
+          476.11932373046875
+        ],
+        [
+          53.999996185302734,
+          476.9838562011719,
+          271.51202392578125,
+          488.1178283691406
+        ],
+        [
+          53.999996185302734,
+          488.98236083984375,
+          270.98004150390625,
+          500.1163330078125
+        ],
+        [
+          53.999996185302734,
+          500.9808654785156,
+          270.9325256347656,
+          512.1148681640625
+        ],
+        [
+          53.999996185302734,
+          512.9793701171875,
+          272.1979675292969,
+          524.1134033203125
+        ],
+        [
+          53.999996185302734,
+          524.9778442382812,
+          255.65647888183594,
+          536.1118774414062
+        ],
+        [
+          53.999996185302734,
+          536.976318359375,
+          268.29150390625,
+          548.1103515625
+        ],
+        [
+          53.999996185302734,
+          548.974853515625,
+          267.2275085449219,
+          560.10888671875
+        ],
+        [
+          53.999996185302734,
+          560.973388671875,
+          264.05450439453125,
+          572.107421875
+        ],
+        [
+          53.999996185302734,
+          572.9718627929688,
+          266.2138671875,
+          584.1058959960938
+        ],
+        [
+          53.999996185302734,
+          584.9703369140625,
+          271.51202392578125,
+          596.1043701171875
+        ],
+        [
+          53.999996185302734,
+          596.9688720703125,
+          279.8815612792969,
+          608.1029052734375
+        ],
+        [
+          53.999996185302734,
+          608.9674072265625,
+          280.4989929199219,
+          620.1014404296875
+        ],
+        [
+          53.999996185302734,
+          620.9658813476562,
+          261.9739990234375,
+          632.0999145507812
+        ],
+        [
+          53.999996185302734,
+          632.96435546875,
+          280.9834899902344,
+          644.098388671875
+        ],
+        [
+          53.999996185302734,
+          644.962890625,
+          224.01199340820312,
+          656.096923828125
+        ],
+        [
+          67.49949645996094,
+          656.9613647460938,
+          279.0169982910156,
+          668.0953979492188
+        ],
+        [
+          53.999996185302734,
+          668.9598999023438,
+          279.42547607421875,
+          680.0939331054688
+        ],
+        [
+          53.999996185302734,
+          680.9583740234375,
+          260.406494140625,
+          692.0924072265625
+        ],
+        [
+          53.999996185302734,
+          692.9569091796875,
+          273.02252197265625,
+          704.0909423828125
+        ],
+        [
+          53.999996185302734,
+          704.9553833007812,
+          254.60202026367188,
+          716.0894165039062
+        ],
+        [
+          53.999996185302734,
+          716.953857421875,
+          270.4385070800781,
+          728.087890625
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.999,
+        11.998,
+        11.998
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[3]/section[4]/p[5]",
+      "bbox": [
+        290.9964904785156,
+        92.95588684082031,
+        518.54052734375,
+        680.1661376953125
+      ],
+      "line_boxes": [
+        [
+          290.9964904785156,
+          92.95588684082031,
+          513.752685546875,
+          104.08988952636719
+        ],
+        [
+          290.9964904785156,
+          104.95436096191406,
+          511.10198974609375,
+          116.08836364746094
+        ],
+        [
+          290.9964904785156,
+          116.95283508300781,
+          503.75860595703125,
+          128.0868377685547
+        ],
+        [
+          290.9964904785156,
+          128.95130920410156,
+          506.25714111328125,
+          140.08531188964844
+        ],
+        [
+          290.9964904785156,
+          140.9497833251953,
+          504.784423828125,
+          152.0837860107422
+        ],
+        [
+          290.9964904785156,
+          152.94825744628906,
+          516.906494140625,
+          164.08226013183594
+        ],
+        [
+          290.9964904785156,
+          164.9467315673828,
+          514.284423828125,
+          176.0807342529297
+        ],
+        [
+          290.9964904785156,
+          176.94520568847656,
+          507.9480895996094,
+          188.07920837402344
+        ],
+        [
+          290.9964904785156,
+          188.9436798095703,
+          364.5378723144531,
+          200.0776824951172
+        ],
+        [
+          304.4960021972656,
+          200.94215393066406,
+          502.44757080078125,
+          212.07615661621094
+        ],
+        [
+          290.9964904785156,
+          212.9406280517578,
+          503.3802795410156,
+          224.0746307373047
+        ],
+        [
+          290.9964904785156,
+          224.93910217285156,
+          511.1114196777344,
+          236.07310485839844
+        ],
+        [
+          290.9964904785156,
+          236.9375762939453,
+          507.21728515625,
+          248.0715789794922
+        ],
+        [
+          290.9964904785156,
+          248.93605041503906,
+          510.5699462890625,
+          260.0700378417969
+        ],
+        [
+          290.9964904785156,
+          260.9345397949219,
+          508.8133239746094,
+          272.0685119628906
+        ],
+        [
+          290.9964904785156,
+          272.93304443359375,
+          510.60797119140625,
+          284.0670166015625
+        ],
+        [
+          290.9964904785156,
+          284.9315490722656,
+          502.1244201660156,
+          296.0655212402344
+        ],
+        [
+          290.9964904785156,
+          296.9300537109375,
+          487.9124450683594,
+          308.06402587890625
+        ],
+        [
+          290.9964904785156,
+          308.9285583496094,
+          496.8520202636719,
+          320.0625305175781
+        ],
+        [
+          290.9964904785156,
+          320.92706298828125,
+          505.8388671875,
+          332.06103515625
+        ],
+        [
+          290.9964904785156,
+          332.9255676269531,
+          512.1375122070312,
+          344.0595397949219
+        ],
+        [
+          290.9964904785156,
+          344.924072265625,
+          503.04705810546875,
+          356.05804443359375
+        ],
+        [
+          290.9964904785156,
+          356.9225769042969,
+          502.1434631347656,
+          368.0565490722656
+        ],
+        [
+          290.9964904785156,
+          368.92108154296875,
+          514.3225708007812,
+          380.0550537109375
+        ],
+        [
+          290.9964904785156,
+          380.9195861816406,
+          510.05706787109375,
+          392.0535583496094
+        ],
+        [
+          290.9964904785156,
+          392.9180908203125,
+          518.54052734375,
+          404.05206298828125
+        ],
+        [
+          290.9964904785156,
+          404.9165954589844,
+          512.678955078125,
+          416.0505676269531
+        ],
+        [
+          290.9964904785156,
+          416.91510009765625,
+          340.26531982421875,
+          428.049072265625
+        ],
+        [
+          304.4960021972656,
+          428.9136047363281,
+          498.1724548339844,
+          440.0475769042969
+        ],
+        [
+          290.9964904785156,
+          440.912109375,
+          497.35552978515625,
+          452.04608154296875
+        ],
+        [
+          290.9964904785156,
+          452.9106140136719,
+          500.58551025390625,
+          464.0445861816406
+        ],
+        [
+          290.9964904785156,
+          464.90911865234375,
+          498.46697998046875,
+          476.0430908203125
+        ],
+        [
+          290.9964904785156,
+          476.9076232910156,
+          500.9378967285156,
+          488.0415954589844
+        ],
+        [
+          290.9964904785156,
+          488.9061279296875,
+          504.2809753417969,
+          500.04010009765625
+        ],
+        [
+          290.9964904785156,
+          500.9046325683594,
+          503.1789245605469,
+          512.0386352539062
+        ],
+        [
+          290.9964904785156,
+          512.903076171875,
+          511.44390869140625,
+          524.037109375
+        ],
+        [
+          290.9964904785156,
+          524.901611328125,
+          508.5084533691406,
+          536.03564453125
+        ],
+        [
+          290.9964904785156,
+          536.900146484375,
+          502.66595458984375,
+          548.0341796875
+        ],
+        [
+          290.9964904785156,
+          548.8986206054688,
+          515.8710327148438,
+          560.0326538085938
+        ],
+        [
+          290.9964904785156,
+          560.8970947265625,
+          515.8900756835938,
+          572.0311279296875
+        ],
+        [
+          290.9964904785156,
+          572.8956298828125,
+          509.9144287109375,
+          584.0296630859375
+        ],
+        [
+          290.9964904785156,
+          584.8941650390625,
+          503.72998046875,
+          596.0281982421875
+        ],
+        [
+          290.9964904785156,
+          596.8926391601562,
+          514.2939453125,
+          608.0266723632812
+        ],
+        [
+          290.9964904785156,
+          608.89111328125,
+          508.9928894042969,
+          620.025146484375
+        ],
+        [
+          290.9964904785156,
+          620.8896484375,
+          515.8709716796875,
+          632.023681640625
+        ],
+        [
+          290.9964904785156,
+          632.88818359375,
+          503.1314697265625,
+          644.022216796875
+        ],
+        [
+          290.9964904785156,
+          644.8866577148438,
+          503.16943359375,
+          656.0206909179688
+        ],
+        [
+          290.9964904785156,
+          656.8851318359375,
+          513.7239379882812,
+          668.0191650390625
+        ],
+        [
+          290.9964904785156,
+          668.8836669921875,
+          420.84368896484375,
+          680.1661376953125
+        ]
+      ],
+      "line_center_spacing_pt": [
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.999,
+        11.998,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        11.999,
+        11.999,
+        11.998,
+        11.998,
+        12.073
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Sabon-Roman",
+          "font_size_pt": 9.5,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[3]/section[4]/page_footer[2]",
+      "bbox": [
+        416.856689453125,
+        750.0120239257812,
+        516.0006713867188,
+        757.4039916992188
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#a20041",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers",
+          "font_size_pt": 6.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "#b2b2b2",
+          "superscript": false,
+          "subscript": false
+        },
+        {
+          "font_family": "Univers-Bold",
+          "font_size_pt": 6.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "#000000",
+          "superscript": false,
+          "subscript": false
+        }
+      ],
+      "alignment": "right",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": "native_text_measurement"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[3]/section[4]/page_header",
+      "bbox": [
+        16.64,
+        24.32,
+        112.32000000000001,
+        31.36
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/h2",
+      "bbox": [
+        17.92,
+        46.72,
+        83.84,
+        59.52
+      ],
+      "line_boxes": [
+        [
+          17.92,
+          46.72,
+          83.84,
+          59.52
+        ]
+      ],
+      "line_center_spacing_pt": [],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[1]",
+      "bbox": [
+        15.962376594543457,
+        81.39556121826172,
+        134.08792114257812,
+        228.45069885253906
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[1]",
+      "bbox": [
+        16.64,
+        236.16,
+        131.84,
+        370.24
+      ],
+      "line_boxes": [
+        [
+          17.6,
+          236.16,
+          63.04,
+          242.88
+        ],
+        [
+          16.96,
+          246.4,
+          128.96,
+          254.4
+        ],
+        [
+          16.96,
+          256.0,
+          115.84,
+          263.68
+        ],
+        [
+          16.64,
+          265.6,
+          131.84,
+          273.6
+        ],
+        [
+          17.28,
+          275.2,
+          129.6,
+          283.2
+        ],
+        [
+          16.96,
+          284.8,
+          129.6,
+          293.12
+        ],
+        [
+          16.96,
+          294.40000000000003,
+          123.84,
+          302.72
+        ],
+        [
+          16.96,
+          304.32,
+          121.92,
+          312.32
+        ],
+        [
+          16.96,
+          314.24,
+          99.52,
+          321.92
+        ],
+        [
+          16.96,
+          323.52,
+          129.28,
+          331.52
+        ],
+        [
+          16.96,
+          332.8,
+          105.60000000000001,
+          340.8
+        ],
+        [
+          17.28,
+          342.40000000000003,
+          125.76,
+          350.72
+        ],
+        [
+          16.96,
+          352.0,
+          123.2,
+          360.64
+        ],
+        [
+          16.96,
+          362.24,
+          94.4,
+          370.24
+        ]
+      ],
+      "line_center_spacing_pt": [
+        10.88,
+        9.44,
+        9.76,
+        9.6,
+        9.76,
+        9.6,
+        9.76,
+        9.76,
+        9.44,
+        9.28,
+        9.76,
+        9.76,
+        9.92
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[2]",
+      "bbox": [
+        16.96,
+        381.12,
+        128.32,
+        418.24
+      ],
+      "line_boxes": [
+        [
+          17.28,
+          381.12,
+          116.8,
+          389.12
+        ],
+        [
+          16.96,
+          390.72,
+          126.08,
+          399.04
+        ],
+        [
+          17.28,
+          400.64,
+          128.32,
+          408.64
+        ],
+        [
+          17.28,
+          410.56,
+          69.76,
+          418.24
+        ]
+      ],
+      "line_center_spacing_pt": [
+        9.76,
+        9.76,
+        9.76
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[3]",
+      "bbox": [
+        16.96,
+        429.44,
+        128.32,
+        475.84000000000003
+      ],
+      "line_boxes": [
+        [
+          17.28,
+          429.44,
+          128.32,
+          437.44
+        ],
+        [
+          16.96,
+          437.76,
+          97.28,
+          448.64
+        ],
+        [
+          17.28,
+          448.96000000000004,
+          119.36,
+          456.96000000000004
+        ],
+        [
+          16.96,
+          458.24,
+          106.56,
+          466.24
+        ],
+        [
+          17.6,
+          467.84000000000003,
+          116.48,
+          475.84000000000003
+        ]
+      ],
+      "line_center_spacing_pt": [
+        9.76,
+        9.76,
+        9.28,
+        9.6
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[4]",
+      "bbox": [
+        16.96,
+        487.04,
+        123.52,
+        514.88
+      ],
+      "line_boxes": [
+        [
+          17.28,
+          487.04,
+          123.52,
+          495.36
+        ],
+        [
+          17.28,
+          496.64,
+          112.0,
+          504.64
+        ],
+        [
+          16.96,
+          508.48,
+          43.2,
+          514.88
+        ]
+      ],
+      "line_center_spacing_pt": [
+        9.44,
+        11.04
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[5]",
+      "bbox": [
+        16.96,
+        525.76,
+        128.32,
+        562.88
+      ],
+      "line_boxes": [
+        [
+          16.96,
+          525.76,
+          114.88,
+          533.76
+        ],
+        [
+          16.96,
+          535.36,
+          128.32,
+          543.36
+        ],
+        [
+          17.6,
+          544.96,
+          112.64,
+          551.6800000000001
+        ],
+        [
+          17.28,
+          554.88,
+          106.56,
+          562.88
+        ]
+      ],
+      "line_center_spacing_pt": [
+        9.6,
+        8.96,
+        10.56
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[6]",
+      "bbox": [
+        17.6,
+        670.4,
+        117.12,
+        707.2
+      ],
+      "line_boxes": [
+        [
+          18.240000000000002,
+          670.4,
+          117.12,
+          676.8000000000001
+        ],
+        [
+          17.6,
+          680.0,
+          103.68,
+          688.0
+        ],
+        [
+          17.6,
+          689.28,
+          108.48,
+          697.28
+        ],
+        [
+          17.6,
+          699.2,
+          88.64,
+          707.2
+        ]
+      ],
+      "line_center_spacing_pt": [
+        10.4,
+        9.28,
+        9.92
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[7]",
+      "bbox": [
+        155.20000000000002,
+        91.2,
+        248.0,
+        119.36
+      ],
+      "line_boxes": [
+        [
+          164.16,
+          91.2,
+          237.44,
+          97.28
+        ],
+        [
+          155.20000000000002,
+          103.04,
+          248.0,
+          111.68
+        ],
+        [
+          163.84,
+          112.64,
+          232.64000000000001,
+          119.36
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.12,
+        8.64
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[8]",
+      "bbox": [
+        151.04,
+        136.96,
+        256.96,
+        255.04
+      ],
+      "line_boxes": [
+        [
+          164.48,
+          136.96,
+          193.28,
+          143.36
+        ],
+        [
+          155.20000000000002,
+          148.8,
+          228.16,
+          157.12
+        ],
+        [
+          163.52,
+          158.72,
+          237.12,
+          167.36
+        ],
+        [
+          154.88,
+          171.20000000000002,
+          241.28,
+          179.84
+        ],
+        [
+          163.52,
+          180.8,
+          215.04,
+          189.76
+        ],
+        [
+          154.56,
+          192.64000000000001,
+          218.24,
+          199.68
+        ],
+        [
+          163.52,
+          202.88,
+          256.96,
+          209.6
+        ],
+        [
+          154.56,
+          215.04,
+          203.52,
+          223.04
+        ],
+        [
+          163.52,
+          224.32,
+          240.0,
+          232.96
+        ],
+        [
+          151.04,
+          236.48000000000002,
+          221.12,
+          245.44
+        ],
+        [
+          163.52,
+          246.4,
+          233.92000000000002,
+          255.04
+        ]
+      ],
+      "line_center_spacing_pt": [
+        12.8,
+        10.08,
+        12.48,
+        9.76,
+        10.88,
+        10.08,
+        12.8,
+        9.6,
+        12.32,
+        9.76
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[9]",
+      "bbox": [
+        152.64000000000001,
+        270.4,
+        259.52,
+        327.68
+      ],
+      "line_boxes": [
+        [
+          164.48,
+          270.4,
+          190.08,
+          276.8
+        ],
+        [
+          152.64000000000001,
+          282.56,
+          255.04,
+          291.2
+        ],
+        [
+          163.52,
+          291.84000000000003,
+          233.92000000000002,
+          300.16
+        ],
+        [
+          163.52,
+          301.44,
+          259.52,
+          310.40000000000003
+        ],
+        [
+          163.20000000000002,
+          311.36,
+          249.28,
+          320.32
+        ],
+        [
+          163.52,
+          322.56,
+          184.32,
+          327.68
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.28,
+        9.12,
+        9.92,
+        9.92,
+        9.28
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[10]",
+      "bbox": [
+        151.68,
+        344.96,
+        256.96,
+        381.44
+      ],
+      "line_boxes": [
+        [
+          164.48,
+          344.96,
+          209.6,
+          352.96
+        ],
+        [
+          151.68,
+          357.44,
+          256.96,
+          366.08
+        ],
+        [
+          163.52,
+          367.04,
+          254.08,
+          375.36
+        ],
+        [
+          197.12,
+          378.24,
+          199.36,
+          381.44
+        ]
+      ],
+      "line_center_spacing_pt": [
+        12.8,
+        9.44,
+        8.64
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[11]",
+      "bbox": [
+        151.36,
+        390.40000000000003,
+        257.92,
+        536.32
+      ],
+      "line_boxes": [
+        [
+          164.48,
+          390.40000000000003,
+          192.64000000000001,
+          398.72
+        ],
+        [
+          151.36,
+          402.88,
+          257.92,
+          410.88
+        ],
+        [
+          163.52,
+          412.48,
+          224.64000000000001,
+          420.8
+        ],
+        [
+          151.36,
+          424.64,
+          209.6,
+          431.04
+        ],
+        [
+          163.52,
+          433.92,
+          254.4,
+          442.88
+        ],
+        [
+          164.16,
+          522.24,
+          178.88,
+          536.32
+        ]
+      ],
+      "line_center_spacing_pt": [
+        12.32,
+        9.76,
+        11.2,
+        10.56,
+        90.88
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[12]",
+      "bbox": [
+        163.84,
+        544.32,
+        244.8,
+        572.8000000000001
+      ],
+      "line_boxes": [
+        [
+          163.84,
+          544.32,
+          221.12,
+          551.36
+        ],
+        [
+          163.84,
+          554.24,
+          244.8,
+          562.88
+        ],
+        [
+          163.84,
+          564.16,
+          241.6,
+          572.8000000000001
+        ]
+      ],
+      "line_center_spacing_pt": [
+        10.72,
+        9.92
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[2]",
+      "bbox": [
+        157.5994415283203,
+        584.3023071289062,
+        251.57528686523438,
+        703.7182006835938
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[13]",
+      "bbox": [
+        279.04,
+        91.2,
+        389.12,
+        180.16
+      ],
+      "line_boxes": [
+        [
+          293.12,
+          91.2,
+          343.04,
+          97.60000000000001
+        ],
+        [
+          280.32,
+          103.36,
+          352.32,
+          112.0
+        ],
+        [
+          279.04,
+          115.2,
+          352.64,
+          123.84
+        ],
+        [
+          280.64,
+          127.04,
+          389.12,
+          136.32
+        ],
+        [
+          279.68,
+          139.84,
+          379.2,
+          146.24
+        ],
+        [
+          279.68,
+          151.68,
+          380.8,
+          160.64000000000001
+        ],
+        [
+          279.36,
+          164.16,
+          368.64,
+          172.8
+        ],
+        [
+          292.16,
+          173.76,
+          325.76,
+          180.16
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.28,
+        11.84,
+        12.16,
+        11.36,
+        13.12,
+        12.32,
+        8.48
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[14]",
+      "bbox": [
+        279.04,
+        198.4,
+        378.56,
+        243.20000000000002
+      ],
+      "line_boxes": [
+        [
+          292.8,
+          198.4,
+          343.04,
+          204.8
+        ],
+        [
+          279.68,
+          210.88,
+          378.56,
+          219.20000000000002
+        ],
+        [
+          279.04,
+          222.72,
+          372.8,
+          231.36
+        ],
+        [
+          279.04,
+          234.56,
+          371.84000000000003,
+          243.20000000000002
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.44,
+        12.0,
+        11.84
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[15]",
+      "bbox": [
+        279.04,
+        290.24,
+        388.48,
+        379.84000000000003
+      ],
+      "line_boxes": [
+        [
+          292.8,
+          290.24,
+          308.48,
+          296.32
+        ],
+        [
+          279.36,
+          302.40000000000003,
+          378.88,
+          311.04
+        ],
+        [
+          279.04,
+          314.56,
+          373.76,
+          322.56
+        ],
+        [
+          280.64,
+          326.40000000000003,
+          371.2,
+          334.08
+        ],
+        [
+          279.68,
+          337.6,
+          379.2,
+          346.56
+        ],
+        [
+          292.16,
+          347.84000000000003,
+          327.36,
+          356.48
+        ],
+        [
+          279.68,
+          360.32,
+          354.88,
+          368.96
+        ],
+        [
+          279.68,
+          372.16,
+          388.48,
+          379.84000000000003
+        ]
+      ],
+      "line_center_spacing_pt": [
+        13.44,
+        11.84,
+        11.68,
+        11.84,
+        10.08,
+        12.48,
+        11.36
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[16]",
+      "bbox": [
+        279.36,
+        396.48,
+        390.40000000000003,
+        441.28000000000003
+      ],
+      "line_boxes": [
+        [
+          293.12,
+          396.48,
+          313.6,
+          402.88
+        ],
+        [
+          280.0,
+          408.64,
+          367.04,
+          416.64
+        ],
+        [
+          279.36,
+          420.16,
+          385.28000000000003,
+          429.44
+        ],
+        [
+          280.0,
+          432.64,
+          390.40000000000003,
+          441.28000000000003
+        ]
+      ],
+      "line_center_spacing_pt": [
+        12.96,
+        12.16,
+        12.16
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/p[17]",
+      "bbox": [
+        279.04,
+        488.0,
+        380.16,
+        553.6
+      ],
+      "line_boxes": [
+        [
+          293.12,
+          488.0,
+          314.88,
+          494.08
+        ],
+        [
+          279.36,
+          499.52000000000004,
+          368.0,
+          508.48
+        ],
+        [
+          279.68,
+          512.32,
+          344.32,
+          520.0
+        ],
+        [
+          292.48,
+          521.6,
+          340.8,
+          528.32
+        ],
+        [
+          279.04,
+          533.44,
+          380.16,
+          542.08
+        ],
+        [
+          279.04,
+          545.28,
+          360.64,
+          553.6
+        ]
+      ],
+      "line_center_spacing_pt": [
+        12.96,
+        12.16,
+        8.8,
+        12.8,
+        11.68
+      ],
+      "direction": "ltr",
+      "cells": [],
+      "source_styles": [],
+      "alignment": "left",
+      "alignment_basis": "inferred_from_layout",
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[3]",
+      "bbox": [
+        400.7773742675781,
+        91.44690704345703,
+        518.8599853515625,
+        165.62930297851562
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[4]",
+      "bbox": [
+        400.7458801269531,
+        199.78561401367188,
+        519.1367797851562,
+        273.3849792480469
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[5]",
+      "bbox": [
+        400.6455993652344,
+        290.301025390625,
+        519.1920166015625,
+        363.9828796386719
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[6]",
+      "bbox": [
+        400.85302734375,
+        397.2297668457031,
+        519.0216064453125,
+        468.3261413574219
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/figure_wrap[7]",
+      "bbox": [
+        400.91400146484375,
+        485.9831848144531,
+        519.0494384765625,
+        561.9322509765625
+      ],
+      "line_boxes": [],
+      "line_center_spacing_pt": [],
+      "direction": null,
+      "cells": [],
+      "source_styles": [],
+      "alignment": null,
+      "alignment_basis": null,
+      "font_size_basis": null
+    }
+  ]
+}

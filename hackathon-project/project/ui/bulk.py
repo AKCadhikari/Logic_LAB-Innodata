@@ -268,7 +268,8 @@ class BulkQueue:
                                             if str(page).isdigit()}))
             db.execute("""
                 UPDATE bulk_jobs SET pending='retry',queued_at=?,canceled=0,error=NULL,finished=NULL,
-                    ocr_engine=COALESCE(?,ocr_engine),ocr_language=COALESCE(?,ocr_language),retry_pages=? WHERE id=?
+                    auto_retries=0,ocr_engine=COALESCE(?,ocr_engine),ocr_language=COALESCE(?,ocr_language),
+                    retry_pages=? WHERE id=?
             """, (now(), engine, language, pages_json, document_id))
         self.kick()
         return True
@@ -396,8 +397,7 @@ class BulkQueue:
                     pages = sorted({int(page) for page in pages if str(page).isdigit()})
                 except (TypeError, ValueError):
                     recoverable, pages = 0, []
-                if (recoverable and pages and self.ws.settings.ocr_enabled and
-                        (row["engine"] or "automatic") != "automatic"):
+                if recoverable and pages and self.ws.settings.ocr_enabled:
                     queued_recovery = db.execute("""
                         UPDATE bulk_jobs SET active=0,pending='retry',queued_at=?,auto_retries=auto_retries+1,
                             retry_pages=?,ocr_engine='automatic',canceled=0,error=NULL,finished=NULL

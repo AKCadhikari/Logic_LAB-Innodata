@@ -1,0 +1,14 @@
+{
+  "document_id": "f7647888087341f7b607784ccb64ae2d",
+  "xml_profile": "sample",
+  "status": "manual_review_required",
+  "outputs": {
+    "xml": "PL202611161.xml",
+    "pptx": null
+  },
+  "images": [
+    "output_images/PL202611161/PL202611161_P1_IMG1.png",
+    "output_images/PL202611161/PL202611161_P2_IMG1.png"
+  ],
+  "image_originals": []
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "equations": [
+    {
+      "id": "d6b49c2d10b54217ae39e636708c1b9a/page/3/block/67",
+      "kind": "display",
+      "page": 3,
+      "bbox": [
+        286.5799865722656,
+        610.219970703125,
+        304.8999938964844,
+        625.6599731445312
+      ],
+      "number": "3",
+      "status": "review_required",
+      "encoding": "unicode",
+      "unicode": "",
+      "latex": null,
+      "mathml": null,
+      "extraction": "ocr",
+      "ocr_engine": "tesseract",
+      "recognition_confidence": 94.6455,
+      "verification": null,
+      "execution_ids": [
+        "87c710cf089142318d3c86674c426e78",
+        "881aa8a03b7a421183455d1214c32ede"
+      ],
+      "xml_node": "/document/body/section[5]/figure_wrap",
+      "xml_id": "F6",
+      "image": "output_images/20190016080822/20190016080822_P3_FORMULA1.png"
+    },
+    {
+      "id": "d6b49c2d10b54217ae39e636708c1b9a/page/5/block/12",
+      "kind": "display",
+      "page": 5,
+      "bbox": [
+        480.6199951171875,
+        372.260009765625,
+        572.739990234375,
+        389.8599853515625
+      ],
+      "number": "1.1",
+      "status": "review_required",
+      "encoding": "unicode",
+      "unicode": "Fale إرشادات‎",
+      "latex": "Fale إرشادات‎",
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>F</mi><mi>a</mi><mi>l</mi><mi>e</mi><mi>إ</mi><mi>ر</mi><mi>ش</mi><mi>ا</mi><mi>د</mi><mi>ا</mi><mi>ت</mi><mi>‎</mi></mrow></math>",
+      "extraction": "ocr",
+      "ocr_engine": "tesseract",
+      "recognition_confidence": 79.88999966666667,
+      "verification": null,
+      "execution_ids": [
+        "4f911a6b4d434fb9bbe28d17f7fc8e24",
+        "41659bb8aa7e41728afd8d90e32e8533"
+      ],
+      "xml_node": "/document/body/section[12]/figure_wrap[1]",
+      "xml_id": "F7",
+      "image": "output_images/20190016080822/20190016080822_P5_FORMULA1.png"
+    }
+  ]
+}

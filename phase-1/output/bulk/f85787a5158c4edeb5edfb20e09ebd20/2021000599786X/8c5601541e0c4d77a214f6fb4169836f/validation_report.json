@@ -1,0 +1,260 @@
+{
+  "xml": {
+    "valid": true,
+    "well_formed": true,
+    "declaration_utf8": true,
+    "xsd": {
+      "profile": "sample",
+      "file": "sample.xsd",
+      "authority": "DocuSync local schema",
+      "valid": true,
+      "errors": []
+    },
+    "issues": [],
+    "pages": 13,
+    "empty_pages": [],
+    "tables": 4,
+    "figures": 12,
+    "formulas": 10,
+    "formula_transcriptions": 10,
+    "formulas_for_review": 0,
+    "headings": 14,
+    "chars": 38706,
+    "assets": {
+      "valid": true,
+      "total_references": 12,
+      "resolved_references": 12,
+      "missing_references": [],
+      "invalid_paths": [],
+      "duplicate_references": {},
+      "missing_figure_assets": [],
+      "missing_equation_assets": [],
+      "manual_review": [],
+      "references": [
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA1.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA1",
+          "caption": null,
+          "bbox": [
+            "51.02",
+            "101.67",
+            "168.73",
+            "136.44"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[1]/img",
+          "format": "png",
+          "width": 295,
+          "height": 88
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA2.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA2",
+          "caption": null,
+          "bbox": [
+            "185.03",
+            "111.87",
+            "222.10",
+            "136.44"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[2]/img",
+          "format": "png",
+          "width": 94,
+          "height": 63
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA3.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA3",
+          "caption": null,
+          "bbox": [
+            "240.28",
+            "101.67",
+            "279.24",
+            "136.44"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[3]/img",
+          "format": "png",
+          "width": 99,
+          "height": 88
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA4.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA4",
+          "caption": null,
+          "bbox": [
+            "129.77",
+            "188.56",
+            "172.08",
+            "211.25"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[4]/img",
+          "format": "png",
+          "width": 107,
+          "height": 58
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA5.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA5",
+          "caption": null,
+          "bbox": [
+            "185.03",
+            "188.56",
+            "225.67",
+            "211.25"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[5]/img",
+          "format": "png",
+          "width": 103,
+          "height": 58
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P4_FORMULA6.png",
+          "kind": "equation",
+          "page": "4",
+          "id": "P4_FORMULA6",
+          "caption": null,
+          "bbox": [
+            "240.28",
+            "188.56",
+            "280.92",
+            "211.25"
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap[6]/img",
+          "format": "png",
+          "width": 103,
+          "height": 58
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_FORMULA1.png",
+          "kind": "equation",
+          "page": "6",
+          "id": "P6_FORMULA1",
+          "caption": null,
+          "bbox": [
+            "86.59",
+            "430.86",
+            "127.23",
+            "478.49"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[1]/img",
+          "format": "png",
+          "width": 103,
+          "height": 120
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_FORMULA2.png",
+          "kind": "equation",
+          "page": "6",
+          "id": "P6_FORMULA2",
+          "caption": null,
+          "bbox": [
+            "134.78",
+            "430.86",
+            "171.86",
+            "478.49"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[2]/img",
+          "format": "png",
+          "width": 94,
+          "height": 120
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_FORMULA3.png",
+          "kind": "equation",
+          "page": "6",
+          "id": "P6_FORMULA3",
+          "caption": null,
+          "bbox": [
+            "185.77",
+            "394.02",
+            "222.40",
+            "414.44"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[3]/img",
+          "format": "png",
+          "width": 92,
+          "height": 52
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_FORMULA4.png",
+          "kind": "equation",
+          "page": "6",
+          "id": "P6_FORMULA4",
+          "caption": null,
+          "bbox": [
+            "182.97",
+            "430.86",
+            "223.61",
+            "478.49"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[4]/img",
+          "format": "png",
+          "width": 103,
+          "height": 120
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_IMG1.png",
+          "kind": "figure",
+          "page": "6",
+          "id": "P6_IMG1",
+          "caption": "Figure 1. ",
+          "bbox": [
+            "305.58",
+            "213.82",
+            "539.53",
+            "358.37"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[5]/img",
+          "format": "png",
+          "width": 586,
+          "height": 362
+        },
+        {
+          "src": "output_images/2021000599786X/2021000599786X_P6_IMG2.png",
+          "kind": "figure",
+          "page": "6",
+          "id": "P6_IMG2",
+          "caption": "Figure 2. ",
+          "bbox": [
+            "308.92",
+            "419.15",
+            "554.48",
+            "555.68"
+          ],
+          "xml_node": "/document/body/section[5]/figure_wrap[6]/img",
+          "format": "png",
+          "width": 615,
+          "height": 343
+        }
+      ],
+      "files": [
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA1.png",
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA2.png",
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA3.png",
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA4.png",
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA5.png",
+        "output_images/2021000599786X/2021000599786X_P4_FORMULA6.png",
+        "output_images/2021000599786X/2021000599786X_P6_FORMULA1.png",
+        "output_images/2021000599786X/2021000599786X_P6_FORMULA2.png",
+        "output_images/2021000599786X/2021000599786X_P6_FORMULA3.png",
+        "output_images/2021000599786X/2021000599786X_P6_FORMULA4.png",
+        "output_images/2021000599786X/2021000599786X_P6_IMG1.png",
+        "output_images/2021000599786X/2021000599786X_P6_IMG2.png"
+      ]
+    },
+    "source_geometry_review": []
+  },
+  "pptx": {
+    "valid": false,
+    "status": "blocked_by_source_review"
+  }
+}

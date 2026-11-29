@@ -1,0 +1,2384 @@
+{
+  "trace_id": "90436466f7084ca3819983e482691754",
+  "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+  "document_id": "836c2698af4742888ef7f17cdacf8158",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "1644ecb6c8384075a1c549fdb364b28c",
+      "started_at": "2026-11-29T11:20:26.518313+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 4
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "1f7368d45ede6c1ebaf92b7e3b3e71008dafb0cee3b87b2ef19c808c70243f45",
+      "completed_at": "2026-11-29T11:20:28.093095+00:00",
+      "duration_ms": 1578.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "4c0c3917864b464bae5d869ac104bbf8",
+      "started_at": "2026-11-29T11:20:28.096862+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 18
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "c9fa0ac3005a50fe95f85181979d653798606e163e9ddd9f89b955ff0b4cf972",
+      "completed_at": "2026-11-29T11:20:28.729111+00:00",
+      "duration_ms": 640.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "54938fc0d0fb4f04b4c1d09b3b1809cc",
+      "started_at": "2026-11-29T11:20:28.738761+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/3",
+          "matched_regions": 11
+        }
+      ],
+      "page": 3,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/3",
+      "response_sha256": "e20541eafb22528bb64c01cb8587aa7f48dc91c6d1544fb1567af8f66a9bd00f",
+      "completed_at": "2026-11-29T11:20:29.395439+00:00",
+      "duration_ms": 657.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "7af1f4ed51a64fb2ba70220a73ab14e4",
+      "started_at": "2026-11-29T11:20:29.398419+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/4",
+          "matched_regions": 13
+        }
+      ],
+      "page": 4,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/4",
+      "response_sha256": "5feaf476be054acb7c480c2ed21a380b424fba78409c3351bd5eaf3e89bab581",
+      "completed_at": "2026-11-29T11:20:30.173346+00:00",
+      "duration_ms": 766.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "400cad530dc743e788d9c30cdad145c3",
+      "started_at": "2026-11-29T11:20:30.176104+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/5",
+          "matched_regions": 20
+        }
+      ],
+      "page": 5,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/5",
+      "response_sha256": "9754ba97c39315fa3bd557b97c3a5a7bda71f69d2959865721b85094830150d1",
+      "completed_at": "2026-11-29T11:20:30.823581+00:00",
+      "duration_ms": 656.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f15d9ffbdf5d4e98b2a9e90c6be1580d",
+      "started_at": "2026-11-29T11:20:30.823581+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/6",
+          "matched_regions": 16
+        }
+      ],
+      "page": 6,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/6",
+      "response_sha256": "96eb4d61015993de16cbfc5c289310519d1af05515a90635232ad0caa98bf34b",
+      "completed_at": "2026-11-29T11:20:31.485851+00:00",
+      "duration_ms": 656.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c99fa32ab26f4642948fc0db26d095fb",
+      "started_at": "2026-11-29T11:20:31.501530+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/7",
+          "matched_regions": 23
+        }
+      ],
+      "page": 7,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/7",
+      "response_sha256": "b644623052a419bf0fe999122045fb97e23f72e184a35d50b20c94986e441380",
+      "completed_at": "2026-11-29T11:20:32.164645+00:00",
+      "duration_ms": 672.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c5875fca1d96419498d95e4cb3fa8480",
+      "started_at": "2026-11-29T11:20:32.222077+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "page": 1,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "8184448fea5543352866798afee261e3804824243c0e4c7c6b0054a10fe82882",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "b050342af247fb8728b61ba99548f906e2cf307b61045cabbb7927f4be0bf863",
+      "return_code": 0,
+      "completed_at": "2026-11-29T11:20:33.482830+00:00",
+      "duration_ms": 1265.0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "239ca26c648744539d5c6660a4573f21",
+      "started_at": "2026-11-29T11:20:35.586550+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/1/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/header/h1",
+          "block_id": "90436466f7084ca3819983e482691754/page/1/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/1/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/1/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/1/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/1/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/1/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/1/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/1/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p",
+          "block_id": "90436466f7084ca3819983e482691754/page/1/block/7"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 1,
+      "input_type": "rendered_png",
+      "input_sha256": "2698f2971181c8f5e1ae937da1eec135917cbc650446105669a2fe919d8068ff",
+      "input_reference": "pdf/page/1/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "4fc6bc1107d49455fe3c5a55556048d8932bb555ccd3af1e9769e74a17913a7c",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 65675973700,
+        "load_duration": 1058674400,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 56036524000,
+        "eval_count": 410,
+        "eval_duration": 8522450000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:21:43.342822+00:00",
+      "duration_ms": 67750.0,
+      "validation_issue_count": 0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b01574164755401da251b4f20ed91335",
+      "started_at": "2026-11-29T11:21:43.397138+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 2,
+      "input_type": "rendered_png",
+      "input_sha256": "e0aa31e7d89a0c9dc98b862d0e54aafdfc8030eac46930efeebb6d0eb523d151",
+      "input_reference": "pdf/page/2/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "61fd4c2c08180843029117dee3e90f5e1d4b4b3489a5f34a10dd4f2635f54dbf",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 168427599700,
+        "load_duration": 1060387800,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 59335654000,
+        "eval_count": 4096,
+        "eval_duration": 107967969000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:24:33.906378+00:00",
+      "duration_ms": 170515.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2e5ed05c257244259348fcba7e4cdc7a",
+      "started_at": "2026-11-29T11:24:40.597582+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/page_header[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[1]/h4",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/h3",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section[2]/p[6]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/20"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/21"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/22"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[1]/h5",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/22"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/23"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[1]/p",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/23"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/2/block/24"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[1]/section/h6",
+          "block_id": "90436466f7084ca3819983e482691754/page/2/block/24"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 2,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "3e9f0c149769309c6d94af75542c14461b0d412a88c5e527c6521eaa590a1d45",
+      "input_reference": "pdf/page/2/render",
+      "image_shape": [
+        3509,
+        2480
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "0154d8a7c582ec776bd7c236473fb7dedf6ef05b2de71c923d8b0ad8a8edb989",
+      "worker_rss_bytes": 445734912,
+      "worker_cpu_seconds": 44.766,
+      "completed_at": "2026-11-29T11:25:02.394831+00:00",
+      "duration_ms": 21797.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "363de1ab986149c78eb02fe2cd7e3ac0",
+      "started_at": "2026-11-29T11:25:02.461569+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 3,
+      "input_type": "rendered_png",
+      "input_sha256": "bffc8f642d6ab7ddbbb2d38c446ffddbaf52e4eb77674b04b63ab45d961bc437",
+      "input_reference": "pdf/page/3/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "9679910d5bc57c9cb9af18c7b133c85583a14a27e6c512f3ee3c4d385a015de7",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 163772194200,
+        "load_duration": 1057398400,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 54350178000,
+        "eval_count": 4096,
+        "eval_duration": 108278227000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:27:48.266461+00:00",
+      "duration_ms": 165813.0,
+      "validation_issue_count": 2,
+      "detected_language": "und",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "aa2b6105cad54bd68669f34cec08b53b",
+      "started_at": "2026-11-29T11:27:48.329404+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[1]/section/page_header[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[1]/section/p",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[2]/h4",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/section[2]/p",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/h3",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/3/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/h6",
+          "block_id": "90436466f7084ca3819983e482691754/page/3/block/16"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 3,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "059bcc6327a5ea007cf7534accd56a234c39b083194a4e41ca0049120c0eefc2",
+      "input_reference": "pdf/page/3/render",
+      "image_shape": [
+        3509,
+        2480
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "453adfafb569ff75c741ab1fcd0b11e014bfa5c6b96a4309b6fcebcc46139f4e",
+      "worker_rss_bytes": 425295872,
+      "worker_cpu_seconds": 49.172,
+      "completed_at": "2026-11-29T11:28:12.452944+00:00",
+      "duration_ms": 24125.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "2926db9549ca43fd8c6ae99ecc2b6d6c",
+      "started_at": "2026-11-29T11:28:12.573872+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 4,
+      "input_type": "rendered_png",
+      "input_sha256": "45cd53846a79e19828b63a6c5c98845b4b1767d9e3412f8cf23b926d643a18fa",
+      "input_reference": "pdf/page/4/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "ca6617be9335244af74eec2b9ce7a4aa6279e8665a8409a371a2cd6f802d657f",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 167079709400,
+        "load_duration": 1064710600,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57478596000,
+        "eval_count": 4096,
+        "eval_duration": 108437052000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:31:01.706055+00:00",
+      "duration_ms": 169140.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "69c3ef48888c4c239aff9363086c445a",
+      "started_at": "2026-11-29T11:31:01.793206+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/page_header[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[6]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[7]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[8]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[9]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[10]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[11]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[12]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/4/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[6]/section/section/p[13]",
+          "block_id": "90436466f7084ca3819983e482691754/page/4/block/20"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 4,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "66e0c4a927e74cbe44514562bd84eff260f546fdcb875cf1b7808bed73f56eb5",
+      "input_reference": "pdf/page/4/render",
+      "image_shape": [
+        3509,
+        2480
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "54c67fc1386e22638500e9269fd505a182a1d47d2cb6b4773332d5aa80e59039",
+      "worker_rss_bytes": 426352640,
+      "worker_cpu_seconds": 21.312,
+      "completed_at": "2026-11-29T11:31:12.078907+00:00",
+      "duration_ms": 10297.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "896502ba40ae4b5192743eb8b046ac0c",
+      "started_at": "2026-11-29T11:31:12.186108+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 5,
+      "input_type": "rendered_png",
+      "input_sha256": "4b6aa622105497339404774ea342e35eb66ac0a5363367ce4b0ac06d17a97a54",
+      "input_reference": "pdf/page/5/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "6c6d0576efbcac128641e8d88c68ec05fe736e77fe3b56f33a24fa5ca01a1804",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 166840041900,
+        "load_duration": 1056833900,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57463311000,
+        "eval_count": 4096,
+        "eval_duration": 108223317000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:34:01.076013+00:00",
+      "duration_ms": 168891.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "735e5eef26514b62ae0524fd5d24c455",
+      "started_at": "2026-11-29T11:34:01.165915+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/h6",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[6]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[7]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[8]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[9]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/21"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/22"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[10]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/22"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/5/block/23"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[7]/section/p[11]",
+          "block_id": "90436466f7084ca3819983e482691754/page/5/block/23"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 5,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "564403806ec847a6d1c41507f485e5e8e0fbfd7ed55ebbad2e0925611fe0a68c",
+      "input_reference": "pdf/page/5/render",
+      "image_shape": [
+        3509,
+        2480
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "83410951f41c865ee76921ae9845b63b960343278dec25774c5e6190283b1683",
+      "worker_rss_bytes": 426864640,
+      "worker_cpu_seconds": 24.875,
+      "completed_at": "2026-11-29T11:34:13.334405+00:00",
+      "duration_ms": 12172.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "584a9ca036ce40b68b17e7607eedc4a0",
+      "started_at": "2026-11-29T11:34:13.430398+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 6,
+      "input_type": "rendered_png",
+      "input_sha256": "8e1ca0ed9442799c7fcba7d2a366bf92310ba3a7eeafd8898afb0d898763f5a4",
+      "input_reference": "pdf/page/6/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "b78ffa4f0c9e99bc771e2b6a10c8a316007b6692f7e1cd5b63537432b1a3f336",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 166755151300,
+        "load_duration": 1069152700,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 57719516000,
+        "eval_count": 4096,
+        "eval_duration": 107880592000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:37:02.256274+00:00",
+      "duration_ms": 168828.0,
+      "validation_issue_count": 2,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8f7b44fd1d584bb78378bf7e6114ccab",
+      "started_at": "2026-11-29T11:37:02.329561+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "arabic_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/h4",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[6]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[7]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/p[8]",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/6/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[1]/h5",
+          "block_id": "90436466f7084ca3819983e482691754/page/6/block/20"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 6,
+      "language": "ar",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "4f4dbd304a01e06afe9e567d9b68f27317c65825ba9ef2c71797bc5a78dac0f4",
+      "input_reference": "pdf/page/6/render",
+      "image_shape": [
+        3509,
+        2480
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "d2fd476db968d4a73aaef4eb7e6243d589ebc9563299170133d498851ead790b",
+      "worker_rss_bytes": 428437504,
+      "worker_cpu_seconds": 30.375,
+      "completed_at": "2026-11-29T11:37:17.151232+00:00",
+      "duration_ms": 14828.0,
+      "validation_issue_count": 0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "a4730188c91340c195aec0c4fecb049c",
+      "started_at": "2026-11-29T11:37:17.230665+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "page": 7,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "7dd650d8120f652be4bfbc0f36122eef2015eb86f49d3af0a0ad6ae805a0f607",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "c7fd97a3ad632e0f08bd836c6945b75b154e7d32d9bdf0692b83b44ec37734db",
+      "return_code": 0,
+      "completed_at": "2026-11-29T11:37:19.053160+00:00",
+      "duration_ms": 1828.0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "8ba380196852418faeef9bb799442d58",
+      "started_at": "2026-11-29T11:37:19.088314+00:00",
+      "task": "page_ocr",
+      "provider": "ollama",
+      "model": "glm-ocr:q8_0",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "rejected",
+      "downstream": [],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "glm-ocr",
+      "fallback_reason": null,
+      "model_digest": "6e5935a916fc8d6878a67c60c2b99648f54e10b4a4af4cbbfb2c308953000e5f",
+      "page": 7,
+      "input_type": "rendered_png",
+      "input_sha256": "cc657449615f7615a9e4ffbf4bac4baf2b87ac90887bef020dc9f60031bfca97",
+      "input_reference": "pdf/page/7/render",
+      "prompt_template": "glm-ocr/text/v1",
+      "endpoint": "http://localhost:11434/api/generate",
+      "http_status": 200,
+      "response_sha256": "f818a0e4ca4378b1bfe8aa91a54818ffb79be07af01f97d0735b003586bce712",
+      "returned_model": "glm-ocr:q8_0",
+      "model_done": true,
+      "performance": {
+        "total_duration": 164808897000,
+        "load_duration": 1060741100,
+        "prompt_eval_count": 2896,
+        "prompt_eval_duration": 55913915000,
+        "eval_count": 4096,
+        "eval_duration": 107773153000,
+        "prompt_eval_cached_count": 0
+      },
+      "completed_at": "2026-11-29T11:40:05.952640+00:00",
+      "duration_ms": 166860.0,
+      "validation_issue_count": 2,
+      "detected_language": "und",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "EXECUTED_BUT_NOT_USED",
+        "FAILED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "4a297fd4783c423fad0635fe4e2f68a1",
+      "started_at": "2026-11-29T11:40:08.569001+00:00",
+      "task": "page_ocr",
+      "provider": "paddleocr",
+      "model": "latin_PP-OCRv5_mobile_rec",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[2]/h5",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[2]/hr",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[2]/ol",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/6"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[2]/ol/li[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/6"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[8]/section/section[2]/ol/li[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/ol[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/ol[1]/li",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/ol[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/ol[2]/li[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[9]/ol[2]/li[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/h2",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[1]/li",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/20"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/hr",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/21"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/22"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/22"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/23"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]/li[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/23"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/24"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]/li[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/24"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/25"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]/li[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/25"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/26"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]/li[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/26"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/27"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[2]/li[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/27"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/28"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/28"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/29"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/29"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/30"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[3]/li[1]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/30"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/31"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[3]/li[2]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/31"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/32"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[3]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/32"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/33"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/33"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/34"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[4]/li",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/34"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/35"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[4]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/35"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/36"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/36"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/37"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[5]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/37"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/38"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/ol[5]/li",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/38"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/39"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[6]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/39"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/40"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[7]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/40"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/41"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[8]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/41"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/42"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[9]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/42"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/43"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[10]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/43"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/44"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[11]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/44"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "90436466f7084ca3819983e482691754/page/7/block/45"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[10]/p[12]",
+          "block_id": "90436466f7084ca3819983e482691754/page/7/block/45"
+        }
+      ],
+      "selected_ocr_engine": "automatic",
+      "ocr_engine": "paddleocr",
+      "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+      "page": 7,
+      "language": "en",
+      "input_type": "rendered_grayscale_pixels",
+      "input_sha256": "8648635d103647a1fabe6fa4b94c8ff6fea367012ec74479a75395e3177d6a47",
+      "input_reference": "pdf/page/7/render",
+      "image_shape": [
+        1790,
+        1265
+      ],
+      "runtime_versions": {
+        "paddleocr": "3.7.0",
+        "paddlepaddle": "3.3.1"
+      },
+      "response_sha256": "01697c1cbb5780ff8eb50c917b648f8c8b8beb35ecc4b919c0493ac72f827851",
+      "worker_rss_bytes": 420716544,
+      "worker_cpu_seconds": 68.5,
+      "completed_at": "2026-11-29T11:40:41.879603+00:00",
+      "duration_ms": 33312.0,
+      "validation_issue_count": 0,
+      "detected_language": "en",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f34523202e374de3b1958557cb5679a8",
+      "started_at": "2026-11-29T11:40:41.969789+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 1,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/1",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "2dfeeeeae542b13fc96ae3302db0a14599ee1794e1afd040bec4d6f342aa5243",
+      "completed_at": "2026-11-29T11:40:48.496115+00:00",
+      "duration_ms": 6531.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d072a61a4bcc455781bbfc60945a882b",
+      "started_at": "2026-11-29T11:40:48.521648+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "eng",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/1",
+          "matched_blocks": 5,
+          "matched_fragments": 0
+        }
+      ],
+      "purpose": "independent_geometry_and_masthead_check",
+      "page": 1,
+      "language": "en",
+      "input_type": "rendered_png",
+      "input_sha256": "f4bb2116c8623b9b3f6f81eb1c5b8ce6713674dd214c0bea1f1a6a3c46f00cb3",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "ba4926d66954115a2251d32ea88583ceee279125076f83cbd4e091f86b392a86",
+      "return_code": 0,
+      "completed_at": "2026-11-29T11:40:49.603747+00:00",
+      "duration_ms": 1094.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "d54e9cb3405740ccb0f6acdb9e6c1410",
+      "started_at": "2026-11-29T11:40:49.623126+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/2",
+          "matched_regions": 10
+        }
+      ],
+      "page": 2,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/2",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "25081bf9e1f811fea450e7a4bb73f6e743993a41e1330c2bfc8eecd81db1b379",
+      "completed_at": "2026-11-29T11:40:50.493705+00:00",
+      "duration_ms": 875.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f127f660c42946768a6d635640e0c2c5",
+      "started_at": "2026-11-29T11:40:50.522929+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/3",
+          "matched_regions": 5
+        }
+      ],
+      "page": 3,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/3",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "3c5c5ad1ff031b21beb26ce929fcc19c679f1b346054a115f818fc73ed8a66ad",
+      "completed_at": "2026-11-29T11:40:51.390996+00:00",
+      "duration_ms": 875.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "98eeaf86834944fdb9858a4ff92a4bc4",
+      "started_at": "2026-11-29T11:40:51.409701+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/4",
+          "matched_regions": 9
+        }
+      ],
+      "page": 4,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/4",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "52993a0966fed72d27938f12069578a803db9290246ccd0d1808699122475c6f",
+      "completed_at": "2026-11-29T11:40:52.273640+00:00",
+      "duration_ms": 859.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "3237b0b3127b428f87c7386f95f264bf",
+      "started_at": "2026-11-29T11:40:52.293337+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/5",
+          "matched_regions": 11
+        }
+      ],
+      "page": 5,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/5",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "f347f252a4efca670eb92ad9646de14bd6bb7a72224ffbe8f5209d44c9004197",
+      "completed_at": "2026-11-29T11:40:53.135713+00:00",
+      "duration_ms": 844.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "655a4d68ca834c7a9062d0ac7e6f0a37",
+      "started_at": "2026-11-29T11:40:53.156126+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/6",
+          "matched_regions": 8
+        }
+      ],
+      "page": 6,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/6",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "75b1264c367c9ebde4a8d005d39ed342aed7a65272889559c21abff8e0946d4f",
+      "completed_at": "2026-11-29T11:40:53.999910+00:00",
+      "duration_ms": 843.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "90436466f7084ca3819983e482691754",
+      "document_id": "836c2698af4742888ef7f17cdacf8158",
+      "document_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "9e86ed497b5b41ccb6363388b6b0f996",
+      "started_at": "2026-11-29T11:40:54.023354+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 7,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/7",
+      "input_sha256": "3c230d457e9df22337d045f6c4a67906f64b69ea769e853d16f5898811a7f2f1",
+      "response_sha256": "a6aba4c19391eec0265220998ed01bbbb871019960eb9a6090aa6c44cdeec492",
+      "completed_at": "2026-11-29T11:40:54.899989+00:00",
+      "duration_ms": 891.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    }
+  ]
+}

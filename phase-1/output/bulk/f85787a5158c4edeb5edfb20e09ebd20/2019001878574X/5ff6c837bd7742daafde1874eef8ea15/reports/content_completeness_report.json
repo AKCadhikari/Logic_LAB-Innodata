@@ -1,0 +1,89 @@
+{
+  "status": "review_required",
+  "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence.",
+  "source_pages": 7,
+  "xml_paragraphs": 79,
+  "missing_paragraphs": 0,
+  "duplicate_paragraphs": 0,
+  "numerical_discrepancies": 0,
+  "totals": {
+    "paragraph_expected": 113,
+    "heading_expected": 21,
+    "figures_expected": 11,
+    "figures_represented": 11,
+    "caption_expected": 2,
+    "numeric_expected": 222,
+    "numeric_represented": 222,
+    "paragraph_represented": 113,
+    "heading_represented": 21,
+    "caption_represented": 2
+  },
+  "issues": [],
+  "source_review": [
+    {
+      "page": 1,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 2,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "At least one block has an uncertain language or unsupported script.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 3,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 4,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 5,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 6,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 7,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "At least one block has an uncertain language or unsupported script.",
+        "The page language or script could not be confidently identified.",
+        "The original PDF source text could not be verified."
+      ]
+    }
+  ],
+  "mathematics": []
+}

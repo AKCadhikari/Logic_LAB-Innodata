@@ -1,0 +1,801 @@
+{
+  "summary": {
+    "required": 0,
+    "glm_ocr": 5,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 5
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 854,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 19,
+        "execution_ids": [
+          "c54fa5ea8d2d49eea50e1a07c640d8cf"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 425
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 979,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 21,
+        "execution_ids": [
+          "883d43c1742d4f24a6d0a3810b919b21"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 576
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1197,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 18,
+        "execution_ids": [
+          "462138d5ce244fcc84a4c51e9e328c12"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 742
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1519,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 36,
+        "execution_ids": [
+          "e10cdf1edd3a4c80bcbe70eaec34b649"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 921
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1113,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 24,
+        "execution_ids": [
+          "630e220fb1484a33b1c88aa5ad8a8f10"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 601
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1067,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.03,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 23,
+        "execution_ids": [
+          "f2f4288c782e4ebebbe217e4a0d00baa"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 598
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 1021,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.02,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 24,
+        "execution_ids": [
+          "2caa547b33b94303a9f1c22add135720"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 564
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 829,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.02,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 23,
+        "execution_ids": [
+          "5dbd58852c924dd7bbcb7ed21e56b5eb"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 471
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 835,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.02,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 31,
+        "execution_ids": [
+          "b39c528028c44f2a8ae1c1f04f07c5aa"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 437
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.88,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 613,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 69.17,
+            "input_language": "nl",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "47bee90737ba481d81de9e45d42283a1"
+            ],
+            "inference_ms": 67031.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "nl",
+          "script": "latin",
+          "scripts": {
+            "latin": 432
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 69.19,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 30,
+        "execution_ids": [
+          "a3c01fc89f6b45c491e3bb719cae79ac"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 345
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 441,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 70.47,
+            "input_language": "nl",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "13a5a26b0e424e40bd1695f806db660c"
+            ],
+            "inference_ms": 70406.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "nl",
+          "script": "latin",
+          "scripts": {
+            "latin": 313
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.88,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 70.49,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 19,
+        "execution_ids": [
+          "87cd67850d45435a9994570bfd2feab7"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 223
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 628,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 70.94,
+            "input_language": "nl",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "641b922c42824f17a5e3b1a9935fc87e"
+            ],
+            "inference_ms": 70875.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "nl",
+          "script": "latin",
+          "scripts": {
+            "latin": 417
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.827,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 70.96,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 31,
+        "execution_ids": [
+          "00839d00d1254eb6a25eadb737078fe3"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 353
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 348,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 67.28,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "987d7adb7bf84302b02cde123127ab8b"
+            ],
+            "inference_ms": 67219.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "und",
+          "script": "latin",
+          "scripts": {
+            "latin": 224
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.0,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 67.31,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 15,
+        "execution_ids": [
+          "359881a90da04fe78ad7b97f5cd42fd6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "und",
+        "script": "latin",
+        "scripts": {
+          "latin": 151
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.0,
+        "method": "local-stopwords",
+        "review_required": true,
+        "languages": []
+      }
+    },
+    {
+      "page": 14,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2173,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.05,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 26,
+        "execution_ids": [
+          "c8792c855f3b46beb8e5a4ed6e5bf1a6"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 1604
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 15,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2603,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.05,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 13,
+        "execution_ids": [
+          "c119c5689c5e484588eb9c70d09c0d18"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 1948
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 16,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2538,
+      "ocr_required": false,
+      "ocr": {},
+      "seconds": 0.05,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 12,
+        "execution_ids": [
+          "6dc41be3b4a4443093922e83c3135b36"
+        ]
+      },
+      "review_required": false,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 1919
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    },
+    {
+      "page": 17,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 550,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 67.24,
+            "input_language": "nl",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "218b852ed3eb4daeb679adf2fba52e25"
+            ],
+            "inference_ms": 67172.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "nl",
+          "script": "latin",
+          "scripts": {
+            "latin": 396
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 67.27,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "no safe matches",
+        "regions": 6,
+        "execution_ids": [
+          "b3b3f66daa7c42469833e81f461638f6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "nl",
+        "script": "latin",
+        "scripts": {
+          "latin": 404
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.916,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "nl"
+        ]
+      }
+    }
+  ]
+}

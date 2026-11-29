@@ -1,0 +1,127 @@
+{
+  "status": "review_required",
+  "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence.",
+  "source_pages": 8,
+  "xml_paragraphs": 94,
+  "missing_paragraphs": 0,
+  "duplicate_paragraphs": 0,
+  "numerical_discrepancies": 0,
+  "totals": {
+    "paragraph_expected": 255,
+    "heading_expected": 16,
+    "figures_expected": 6,
+    "figures_represented": 6,
+    "equations_expected": 2,
+    "equations_represented": 2,
+    "numeric_expected": 160,
+    "numeric_represented": 160,
+    "paragraph_represented": 255,
+    "heading_represented": 16
+  },
+  "issues": [],
+  "source_review": [
+    {
+      "page": 1,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "At least one block has an uncertain language or unsupported script.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 2,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 3,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one equation has no corroborated text transcription.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "At least one block has an uncertain language or unsupported script.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 5,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR and embedded PDF text disagree on numeric values.",
+        "At least one block has an uncertain language or unsupported script.",
+        "At least one equation has no corroborated text transcription.",
+        "The original PDF source text could not be verified."
+      ]
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[12]/figure_wrap[1]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "kind": "source_extraction_requires_review",
+      "source": "native",
+      "reasons": [
+        "Local recognizers disagree on text, order, or numerical values.",
+        "Native PDF text order differs and could not be safely reconciled."
+      ]
+    },
+    {
+      "page": 7,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "At least one block has an uncertain language or unsupported script."
+      ]
+    },
+    {
+      "page": 8,
+      "kind": "source_extraction_requires_review",
+      "source": "ocr",
+      "reasons": [
+        "OCR needs a visual check against the PDF."
+      ]
+    }
+  ],
+  "mathematics": [
+    {
+      "page": 3,
+      "node": "/document/body/section[5]/figure_wrap",
+      "label": null,
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    },
+    {
+      "page": 5,
+      "node": "/document/body/section[12]/figure_wrap[1]",
+      "label": "1.1",
+      "encoding": null,
+      "verification": "review_required",
+      "has_source_crop": true
+    }
+  ]
+}

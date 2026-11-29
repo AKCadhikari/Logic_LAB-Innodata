@@ -1,0 +1,24 @@
+{
+  "status": "matched_extraction",
+  "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence.",
+  "source_pages": 5,
+  "xml_paragraphs": 72,
+  "missing_paragraphs": 0,
+  "duplicate_paragraphs": 0,
+  "numerical_discrepancies": 0,
+  "totals": {
+    "paragraph_expected": 118,
+    "heading_expected": 28,
+    "tables_expected": 4,
+    "tables_represented": 4,
+    "cell_expected": 21,
+    "numeric_expected": 192,
+    "numeric_represented": 192,
+    "paragraph_represented": 118,
+    "heading_represented": 28,
+    "cell_represented": 21
+  },
+  "issues": [],
+  "source_review": [],
+  "mathematics": []
+}

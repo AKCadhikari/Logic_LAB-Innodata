@@ -1,0 +1,118 @@
+{
+  "xml": {
+    "valid": true,
+    "well_formed": true,
+    "declaration_utf8": true,
+    "xsd": {
+      "profile": "sample",
+      "file": "sample.xsd",
+      "authority": "DocuSync local schema",
+      "valid": true,
+      "errors": []
+    },
+    "issues": [],
+    "pages": 17,
+    "empty_pages": [],
+    "tables": 0,
+    "figures": 5,
+    "formulas": 0,
+    "formula_transcriptions": 0,
+    "formulas_for_review": 0,
+    "headings": 7,
+    "chars": 21709,
+    "assets": {
+      "valid": true,
+      "total_references": 0,
+      "resolved_references": 0,
+      "missing_references": [],
+      "invalid_paths": [],
+      "duplicate_references": {},
+      "missing_figure_assets": [],
+      "missing_equation_assets": [],
+      "manual_review": [
+        {
+          "src": null,
+          "kind": "figure",
+          "page": "10",
+          "id": "P10_IMG1",
+          "caption": null,
+          "bbox": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "xml_node": "/document/body/section[1]/section[2]/figure_wrap/img",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "src": null,
+          "kind": "figure",
+          "page": "11",
+          "id": "P11_IMG1",
+          "caption": null,
+          "bbox": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "xml_node": "/document/body/section[1]/section[2]/section/figure_wrap[1]/img",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "src": null,
+          "kind": "figure",
+          "page": "12",
+          "id": "P12_IMG1",
+          "caption": null,
+          "bbox": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "xml_node": "/document/body/section[1]/section[2]/section/figure_wrap[2]/img",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "src": null,
+          "kind": "figure",
+          "page": "13",
+          "id": "P13_IMG1",
+          "caption": null,
+          "bbox": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "xml_node": "/document/body/section[1]/section[2]/section/figure_wrap[3]/img",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "src": null,
+          "kind": "figure",
+          "page": "17",
+          "id": "P17_IMG1",
+          "caption": null,
+          "bbox": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "xml_node": "/document/body/section[2]/figure_wrap/img",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        }
+      ],
+      "references": [],
+      "files": []
+    },
+    "source_geometry_review": []
+  },
+  "pptx": {
+    "valid": false,
+    "status": "blocked_by_source_review"
+  }
+}

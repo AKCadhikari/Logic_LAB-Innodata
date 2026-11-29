@@ -1,0 +1,339 @@
+{
+  "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+  "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+  "document_id": "0ef4200699b14d0399296dede1c39aef",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "c4f347c22bed4701b3dac6e0edae43b5",
+      "started_at": "2026-11-29T11:19:57.347019+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 8
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "1e515dce7042e054e279e2484ecaf0819921fea0bd84d51db3a26027a120a55d",
+      "completed_at": "2026-11-29T11:19:59.016514+00:00",
+      "duration_ms": 1672.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "b6d73f5fbe8f4260b46b2e36c694d656",
+      "started_at": "2026-11-29T11:19:59.031447+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 4
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "630c9613e781f055f2770645aecfa6b6534b419ab8aeaad943fbb7d77b9f111f",
+      "completed_at": "2026-11-29T11:19:59.709753+00:00",
+      "duration_ms": 672.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "f322a7b0a8e2464490b74a8945d2f030",
+      "started_at": "2026-11-29T11:19:59.714078+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/3",
+          "matched_regions": 2
+        }
+      ],
+      "page": 3,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/3",
+      "response_sha256": "17867703bb0be8f1b5602c653c7d59fbd65b3dec8640e30715b8faa7b5ade498",
+      "completed_at": "2026-11-29T11:20:00.403083+00:00",
+      "duration_ms": 687.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "82527346718b4d3da85759feb7a1ab84",
+      "started_at": "2026-11-29T11:20:00.403083+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/4",
+          "matched_regions": 2
+        }
+      ],
+      "page": 4,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/4",
+      "response_sha256": "bc64fa5af42865fde8f1d32270db93a9a85a833a077e017bc69f209bee350560",
+      "completed_at": "2026-11-29T11:20:01.113388+00:00",
+      "duration_ms": 703.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "24075eb3c5ff4f429160fa5e717854f1",
+      "started_at": "2026-11-29T11:20:01.113388+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/5",
+          "matched_regions": 2
+        }
+      ],
+      "page": 5,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/5",
+      "response_sha256": "676aa294ba675a16d77f8e14155e55987503dbf4e02a4996e47c62959987a1b6",
+      "completed_at": "2026-11-29T11:20:01.932921+00:00",
+      "duration_ms": 829.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "563d926e9a214d3b9133f96552be687b",
+      "started_at": "2026-11-29T11:20:03.105649+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_layout",
+          "reference": "pdf/page/1",
+          "matched_regions": 12
+        }
+      ],
+      "page": 1,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/1",
+      "input_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "response_sha256": "5b473b4368f58bf4192528b8da2846315645e6fdd77118b85c221ef0bda41037",
+      "completed_at": "2026-11-29T11:20:12.903767+00:00",
+      "duration_ms": 9797.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "41439e78468b4f73898a32ea9a688292",
+      "started_at": "2026-11-29T11:20:12.917310+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 2,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/2",
+      "input_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "response_sha256": "0cfda722ca4d8befdcae997260afabbad9aaefad26f40b975442175157a81d6b",
+      "completed_at": "2026-11-29T11:20:15.442555+00:00",
+      "duration_ms": 2516.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "86b691dc04f846ae8b82eb11d2020f6b",
+      "started_at": "2026-11-29T11:20:15.456607+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 3,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/3",
+      "input_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "response_sha256": "420923ea1693fb1a77f5eac04996c3dd0ef87aad673d8eead37bc252552f2ad4",
+      "completed_at": "2026-11-29T11:20:17.798846+00:00",
+      "duration_ms": 2344.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "064c6c50f0bb41ca8bfaa063171c5249",
+      "started_at": "2026-11-29T11:20:17.815891+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 4,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/4",
+      "input_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "response_sha256": "97c9781300037c26a5973ac20aae94def034a958de3fd94392fbd1f806c40cab",
+      "completed_at": "2026-11-29T11:20:20.654083+00:00",
+      "duration_ms": 2843.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    },
+    {
+      "trace_id": "a47a3a1fe6c141e39bbd5eb8f0f7e233",
+      "document_id": "0ef4200699b14d0399296dede1c39aef",
+      "document_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "fc3e44eae8fc4b28878f050c7f406e30",
+      "started_at": "2026-11-29T11:20:20.667108+00:00",
+      "task": "page_layout",
+      "provider": "docling",
+      "model": "Docling PDF layout pipeline",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [],
+      "page": 5,
+      "input_type": "pdf_page",
+      "input_reference": "pdf/page/5",
+      "input_sha256": "f62b3aef4e4a5c6484c6b898bac2e5c0ef87f48bcfb51083a180287e5de0aeda",
+      "response_sha256": "09dd9173cdf3cd814bfad676fdddc7c8b3aacb12a3071547e2b8e83ddb38c5aa",
+      "completed_at": "2026-11-29T11:20:23.239523+00:00",
+      "duration_ms": 2562.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "EXECUTED_BUT_NOT_USED"
+      ]
+    }
+  ]
+}

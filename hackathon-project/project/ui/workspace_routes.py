@@ -108,6 +108,7 @@ def health():
                    ollama="connected" if glm_info["connected"] or qwen["connected"] else "unavailable",
                    ocr_backend=ws.settings.ocr_backend, qwen={**qwen, "enabled": ws.settings.ollama_enabled},
                    glm_ocr=glm_info, paddle_ocr=paddle.readiness(ws.settings),
+                   doclayout=ws.layout_health(),
                    docling=layout_readiness(ws.settings))
 
 

@@ -4,9 +4,10 @@ import pymupdf
 import pytest
 
 from config.settings import Settings
+from layout.model import Block
 from ocr import glm, paddle
-from ocr.recognition import RecognitionError
-from ocr.router import OCRRouter
+from ocr.recognition import Recognition, RecognitionError
+from ocr.router import OCRRouter, should_open_glm_circuit
 from ocr.summary import observed_runs
 
 
@@ -74,6 +75,69 @@ def test_automatic_conflict_preserves_one_result_and_requires_review(tmp_path, m
         output, debug = router.recognise(pdf.new_page(), "en", 180, {}, lambda _: None)
     assert output.text() == text and debug["requires_review"]
     assert "disagree" in debug["review_reason"]
+
+
+def test_arabic_local_conflict_skips_slow_glm_and_requires_review(tmp_path, monkeypatch):
+    tesseract_text = "الضغط المسجل ٤٢ كيلوباسكال"
+    paddle_text = "الضغط المسجل ١٢ كيلوباسكال"
+    local = Recognition(1, "tesseract", blocks=[Block("p", tesseract_text)], confidence=70,
+                        raw={"model": "ara+eng"})
+    router = OCRRouter(Settings(ocr_automatic_primary="paddleocr", ocr_automatic_secondary="glm-ocr",
+                               ocr_automatic_tertiary=""), tmp_path)
+    monkeypatch.setattr(router, "recognise_arabic_tesseract", lambda *args: local)
+    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda *args: paddle_result(paddle_text))
+    monkeypatch.setattr(glm, "model_info", lambda _: pytest.fail("Conflicting local Arabic results need review."))
+    events = []
+
+    with pymupdf.open() as pdf:
+        output, debug = router.recognise(pdf.new_page(), "ar", 180, {}, lambda _: None, event=events.append)
+
+    assert output.engine == "tesseract" and output.text() == tesseract_text
+    assert debug["requires_review"]
+    assert debug["review_reason"] == "Local recognizers disagree on text, order, or numerical values."
+    assert [attempt["status"] for attempt in debug["attempts"]] == ["accepted", "accepted", "skipped"]
+    assert events[-1]["engine"] == "glm-ocr" and events[-1]["status"] == "skipped"
+
+
+def test_slow_failed_glm_attempt_meets_document_circuit_threshold():
+    failed = {"document_inference_attempted": True, "status": "rejected", "seconds": 196}
+    assert should_open_glm_circuit("glm-ocr", failed, timeout_s=300)
+    assert not should_open_glm_circuit("glm-ocr", {**failed, "seconds": 149}, timeout_s=300)
+    assert not should_open_glm_circuit("glm-ocr", {**failed, "status": "accepted"}, timeout_s=300)
+    assert not should_open_glm_circuit("glm-ocr", {**failed, "document_inference_attempted": False}, timeout_s=300)
+
+
+def test_document_circuit_skips_later_glm_fallbacks(tmp_path, monkeypatch):
+    settings = Settings(ocr_automatic_primary="paddleocr", ocr_automatic_secondary="glm-ocr",
+                        ocr_automatic_tertiary="")
+    router = OCRRouter(settings, tmp_path)
+    monkeypatch.setattr("ocr.router.should_open_glm_circuit", lambda engine, *_: engine == "glm-ocr")
+    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
+    glm_calls = []
+    def timeout(*args):
+        glm_calls.append(1)
+        raise RecognitionError("Ollama inference timed out.", status="timeout")
+    monkeypatch.setattr(glm, "recognise", timeout)
+    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda self, page, language, dpi:
+                        paddle.parse(page.number + 1, [["A measured pressure reading."], [.70],
+                                    [[[10, 12], [240, 12], [240, 28], [10, 28]]]], 144, "latin-fixture"))
+
+    source = tmp_path / "two-pages.pdf"
+    with pymupdf.open() as created:
+        created.new_page()
+        created.new_page()
+        created.save(source)
+    with pymupdf.open(source) as pdf:
+        first = pdf.load_page(0)
+        second = pdf.load_page(1)
+        result1, info1 = router.recognise(first, "en", 180, {}, lambda _: None)
+        result2, info2 = router.recognise(second, "en", 180, {}, lambda _: None)
+
+    assert result1.engine == result2.engine == "paddleocr"
+    assert info1["attempts"][-1]["status"] == "timeout"
+    assert info2["attempts"][-1]["status"] == "skipped"
+    assert info2["requires_review"] and "earlier page" in info2["fallback_reason"]
+    assert len(glm_calls) == 1
 
 
 def test_metrics_exclude_test_and_replayed_executions():

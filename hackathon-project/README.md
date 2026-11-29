@@ -5,7 +5,7 @@ against the source document. CPU-first and local. Qwen3 4B provides advisory rev
 
 ```
 PDF -> PyMuPDF diagnostics and rendering -> DocLayout-YOLO -> native text or selected OCR
-    -> layout association -> Docling and local reconstruction -> validated XML and PowerPoint exports
+    -> layout association and local reconstruction -> validated XML and PowerPoint exports
 PDF versions -> deterministic changes -> Qwen3 review -> verified PowerPoint version sync
 PPTX + source PDF -> evidence alignment -> targeted, formatting-preserving fixes -> corrected deck + change report
 ```
@@ -24,7 +24,7 @@ python project\main.py --phase 1
 # For an advanced team, use the same workflow with --phase 2.
 ```
 
-See [local OCR setup](docs/LOCAL_OCR.md) for PaddleOCR, Docling, Tesseract verification, and runtime controls.
+See [local OCR setup](docs/LOCAL_OCR.md) for OCR engines, DocLayout-YOLO, optional Docling, and runtime controls.
 See the [AI Catalyst compliance checklist](COMPLIANCE_CHECKLIST.md) for official requirements and current evidence.
 See [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md) for measured DocLayout inference, XML comparison and PPTX reference results.
 
@@ -163,9 +163,10 @@ Qwen3 review is enabled by default. Set `DOCUSYNC_OLLAMA_ENABLED=false` to disab
 
 The default checkpoint is `models/layout/universal/DocLayout-YOLO-universal.pt`. DocuSync starts the local
 `.venv-doclayout` interpreter and loads the vendored repository from `third_party/DocLayout-YOLO-release-v2`.
-The worker loads the checkpoint once per document and runs inference on CPU. Docling continues to use its
-separate runtime. **Ready** means the layout model passed initialization. A failed detection is listed for the
-affected page and the extraction retains its native or OCR content for review.
+The worker loads the checkpoint once per document and runs inference on CPU. DocLayout-YOLO is the default
+layout model; optional Docling enrichment is disabled unless `DOCUSYNC_DOCLING_ENABLED=true` is set.
+**Ready** means the layout model passed initialization. A failed detection is listed for the affected page and
+the extraction retains its native or OCR content for review.
 
 From the repository root, install Git LFS and retrieve the checkpoint and pinned model code. Then create the
 local DocLayout environment from the `hackathon-project` directory.
@@ -208,7 +209,7 @@ published sample paths are unavailable, use equivalent local files.
 Open **AI startup** with a processed document selected to see which model requests were recorded and which
 responses reached a downstream consumer. Model availability and startup warm-ups are reported separately.
 The audit distinguishes native PyMuPDF extraction, Ollama inference, local PaddleOCR/Tesseract recognition,
-Docling layout, and deterministic processing of the IR, XML, and presentation.
+DocLayout-YOLO layout detection, optional Docling enrichment, and deterministic processing of the IR, XML, and presentation.
 
 Download the three JSON reports from the audit panel. They are also included in dual exports. The execution
 report records observed requests, responses, timing and validation. The usage report counts real executions,

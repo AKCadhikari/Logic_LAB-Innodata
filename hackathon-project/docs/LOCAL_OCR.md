@@ -71,11 +71,12 @@ and recognizer and set `DOCUSYNC_PADDLE_DET_MODEL_DIR` and `DOCUSYNC_PADDLE_REC_
 `DOCUSYNC_PADDLE_OCR_LANG` can override the PDF language hint. The fallback records recognition scores
 and polygon bounds mapped to PDF points. [PaddleOCR models](https://www.paddleocr.ai/main/en/version3.x/module_usage/text_recognition.html)
 
-### Docling layout
+### Optional Docling layout enrichment
 
-Use a separate environment for Docling and its OpenCV dependencies. The app discovers `.venv-docling`
-automatically. Set `DOCUSYNC_DOCLING_PYTHON` for a different interpreter or `DOCUSYNC_DOCLING_ARTIFACTS`
-for a different weights directory.
+DocLayout-YOLO is the default layout detector. Docling enrichment is disabled by default; enable it with
+`DOCUSYNC_DOCLING_ENABLED=true` when you specifically want to compare its layout evidence. Use a separate
+environment for Docling and its OpenCV dependencies. The app discovers `.venv-docling` automatically. Set
+`DOCUSYNC_DOCLING_PYTHON` for a different interpreter or `DOCUSYNC_DOCLING_ARTIFACTS` for a different weights directory.
 
 ```powershell
 python -m venv .venv-docling

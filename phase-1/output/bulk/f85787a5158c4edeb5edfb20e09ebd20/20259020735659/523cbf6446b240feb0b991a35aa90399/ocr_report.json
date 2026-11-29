@@ -1,0 +1,906 @@
+{
+  "summary": {
+    "required": 0,
+    "glm_ocr": 11,
+    "paddle_ocr": 0,
+    "failed": 0,
+    "review": 11
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3800,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 95.09,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "24974f64b2a54b239954e663cd985416"
+            ],
+            "inference_ms": 92969.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "kana": 552,
+            "han": 503,
+            "latin": 2031
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 95.13,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 15,
+        "execution_ids": [
+          "7a0e0ef0aebd497e95bca685e8309df6"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "kana": 553,
+          "han": 505,
+          "latin": 1987
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 2233,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 105.0,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "f6245c4b80ce415089c416a3c9e62eda"
+            ],
+            "inference_ms": 104938.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "kana": 929,
+            "han": 684,
+            "latin": 485
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "f6245c4b80ce415089c416a3c9e62eda"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 105.06,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 23,
+        "execution_ids": [
+          "566e33a9e3d3453ba5711344e237c5b2"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 7,
+          "recovered_headers": 0,
+          "region_fragments": 0
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "kana": 929,
+          "han": 684,
+          "latin": 69
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 1650,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 89.67,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "be8e24a1e6e94be79ed7dbf87e44465a"
+            ],
+            "inference_ms": 89625.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "kana": 680,
+            "han": 403,
+            "latin": 282
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "be8e24a1e6e94be79ed7dbf87e44465a"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 89.71,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 27,
+        "execution_ids": [
+          "40ee2b6252044140b305d3b4591e7c9c"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 7,
+          "recovered_headers": 0,
+          "region_fragments": 0
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "kana": 680,
+          "han": 403,
+          "latin": 107
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 1269,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 79.84,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "723f4e1b7e6d4afcbbc2a4354c3c9afb"
+            ],
+            "inference_ms": 79782.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "han": 376,
+            "kana": 458,
+            "latin": 39,
+            "other": 2
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": true
+        },
+        "selected_execution_ids": [
+          "723f4e1b7e6d4afcbbc2a4354c3c9afb"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 79.9,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 18,
+        "execution_ids": [
+          "be5275761e6f4881a8b955bd0482ad36"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 2,
+          "recovered_headers": 0,
+          "region_fragments": 2
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "han": 376,
+          "kana": 458,
+          "latin": 39,
+          "other": 2
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": true,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 1013,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 72.41,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "89288df69c2c4377970dec33fcdb1dbf"
+            ],
+            "inference_ms": 72328.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "kana": 252,
+            "han": 212,
+            "latin": 150
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "89288df69c2c4377970dec33fcdb1dbf"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 72.48,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 22,
+        "execution_ids": [
+          "9e65aa375a8645e9a32eee506b407f96"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 2,
+          "recovered_headers": 0,
+          "region_fragments": 0
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "kana": 252,
+          "han": 212,
+          "latin": 44
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 941,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 75.56,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "50c678d02d9b4a97b66a2435de21b9e1"
+            ],
+            "inference_ms": 75500.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "han": 251,
+            "kana": 319,
+            "latin": 134
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "50c678d02d9b4a97b66a2435de21b9e1"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 75.62,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 16,
+        "execution_ids": [
+          "f63f0ae870a74051a5b4da04f5320230"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 2,
+          "recovered_headers": 0,
+          "region_fragments": 1
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "han": 251,
+          "kana": 319,
+          "latin": 27
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 1588,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 83.74,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "668959c05ae3438c9d5260b5aa6d270a"
+            ],
+            "inference_ms": 83672.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "kana": 573,
+            "han": 408,
+            "latin": 193
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "668959c05ae3438c9d5260b5aa6d270a"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 83.84,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 24,
+        "execution_ids": [
+          "f6bd941cf5dc4990bde23df59f8fab18"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 9,
+          "recovered_headers": 0,
+          "region_fragments": 0
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "kana": 544,
+          "han": 391,
+          "latin": 63
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 244,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 63.88,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "fc1243ddf5bd41deaea1e10acc720431"
+            ],
+            "inference_ms": 63813.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 78
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.685,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 64.65,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 18,
+        "execution_ids": [
+          "ef21e15fe5a448cdbc906bdc793e496b"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 104
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.6,
+        "method": "compatible-metadata-hint",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "source": "ocr",
+      "health": "healthy",
+      "native_chars": 1711,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 87.06,
+            "input_language": "ja",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "58e1f1bd863b45a7871a560a1a681f8a"
+            ],
+            "inference_ms": 86984.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "ja",
+          "script": "kana",
+          "scripts": {
+            "han": 431,
+            "kana": 694,
+            "latin": 71
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.95,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "58e1f1bd863b45a7871a560a1a681f8a"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 87.14,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 22,
+        "execution_ids": [
+          "ddc786aa8b10446398aee3b01ee3a495"
+        ],
+        "coordinate_alignment": {
+          "status": "checked",
+          "aligned": 7,
+          "recovered_headers": 0,
+          "region_fragments": 0
+        }
+      },
+      "review_required": true,
+      "confidence": null,
+      "language": {
+        "language": "ja",
+        "script": "kana",
+        "scripts": {
+          "han": 315,
+          "kana": 518,
+          "latin": 22
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.95,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 2546,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 93.48,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "3efe8ffbdd7143bc861ef5fcbb23e4b3"
+            ],
+            "inference_ms": 93437.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "kana": 432,
+            "han": 412,
+            "latin": 1049
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 93.55,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 24,
+        "execution_ids": [
+          "26a8c70d427c40f4b76e8bf47b837fe3"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "kana": 435,
+          "han": 412,
+          "latin": 967
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en",
+          "ja"
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "source": "native",
+      "health": "healthy",
+      "native_chars": 3204,
+      "ocr_required": false,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 88.03,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "bffac329d93b4c78b7321669256aa643"
+            ],
+            "inference_ms": 88016.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 2249
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.913,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 88.08,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 22,
+        "execution_ids": [
+          "75d4934559e145a69000a86e45a40fa2"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.97,
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 2153
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.919,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      }
+    }
+  ]
+}

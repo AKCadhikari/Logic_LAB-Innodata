@@ -65,14 +65,14 @@ class Settings:
     header_band: float = 0.075             # top/bottom fraction of page considered header/footer band
     heading_ratio: float = 1.12
     figure_min_pt: float = 48.0
-    doclayout_enabled: bool = True
+    doclayout_enabled: bool = True           # DocLayout-YOLO layout detector
     doclayout_python: str = ".venv-doclayout/Scripts/python.exe" if os.name == "nt" else ".venv-doclayout/bin/python"
     doclayout_repo: str = "third_party/DocLayout-YOLO-release-v2"
     doclayout_checkpoint: str = "models/layout/universal/DocLayout-YOLO-universal.pt"
     doclayout_timeout_s: int = 120
     doclayout_image_size: int = 1024
     doclayout_confidence: float = 0.25
-    docling_enabled: bool = True
+    docling_enabled: bool = False            # optional layout enrichment; off for YOLO-only layout
     docling_artifacts: str = ""
     docling_python: str = ""
     docling_timeout_s: int = 40

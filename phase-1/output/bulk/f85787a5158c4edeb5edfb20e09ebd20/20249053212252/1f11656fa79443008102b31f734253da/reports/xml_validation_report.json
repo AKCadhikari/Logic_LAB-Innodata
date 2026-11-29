@@ -1,0 +1,972 @@
+{
+  "valid": true,
+  "well_formed": true,
+  "declaration_utf8": true,
+  "xsd": {
+    "profile": "sample",
+    "file": "sample.xsd",
+    "authority": "DocuSync local schema",
+    "valid": true,
+    "errors": []
+  },
+  "issues": [],
+  "pages": 5,
+  "empty_pages": [],
+  "tables": 0,
+  "figures": 35,
+  "formulas": 60,
+  "formula_transcriptions": 32,
+  "formulas_for_review": 28,
+  "headings": 9,
+  "chars": 14442,
+  "assets": {
+    "valid": true,
+    "total_references": 35,
+    "resolved_references": 35,
+    "missing_references": [],
+    "invalid_paths": [],
+    "duplicate_references": {},
+    "missing_figure_assets": [],
+    "missing_equation_assets": [],
+    "manual_review": [
+      {
+        "kind": "equation",
+        "page": "2",
+        "xml_node": "/document/body/section[2]/section/p[9]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "2",
+        "xml_node": "/document/body/section[2]/section/p[10]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "2",
+        "xml_node": "/document/body/section[2]/section/p[12]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "2",
+        "xml_node": "/document/body/section[2]/section/p[14]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "2",
+        "xml_node": "/document/body/section[2]/section/p[15]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[20]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[21]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[22]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[23]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[25]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[26]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[28]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[29]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[30]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[31]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[32]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[34]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[35]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[37]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[38]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[39]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[42]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[43]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[45]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[48]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[49]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "kind": "equation",
+        "page": "3",
+        "xml_node": "/document/body/section[2]/section/p[51]",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      }
+    ],
+    "references": [
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_IMG1.png",
+        "kind": "figure",
+        "page": "2",
+        "id": "P2_IMG1",
+        "caption": "Fig. 1. (Color online) (a) Schematic diagram for polarization spectroscopy. (b) Elliptic polarization for probe beam. (c) Energy level diagram for the Fg = 0 →Fe = 1 transition.",
+        "bbox": [
+          "311.53",
+          "106.01",
+          "552.47",
+          "302.27"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[1]/img",
+        "format": "png",
+        "width": 604,
+        "height": 491
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_FORMULA1.png",
+        "kind": "equation",
+        "page": "2",
+        "id": "P2_FORMULA1",
+        "caption": null,
+        "bbox": [
+          "326.85",
+          "579.43",
+          "558.31",
+          "614.31"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[2]/img",
+        "format": "png",
+        "width": 579,
+        "height": 88
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_FORMULA2.png",
+        "kind": "equation",
+        "page": "2",
+        "id": "P2_FORMULA2",
+        "caption": null,
+        "bbox": [
+          "67.54",
+          "679.68",
+          "260.67",
+          "701.66"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[3]/img",
+        "format": "png",
+        "width": 484,
+        "height": 56
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_FORMULA3.png",
+        "kind": "equation",
+        "page": "2",
+        "id": "P2_FORMULA3",
+        "caption": null,
+        "bbox": [
+          "74.12",
+          "698.41",
+          "290.77",
+          "725.14"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[4]/img",
+        "format": "png",
+        "width": 542,
+        "height": 67
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_FORMULA4.png",
+        "kind": "equation",
+        "page": "2",
+        "id": "P2_FORMULA4",
+        "caption": null,
+        "bbox": [
+          "337.32",
+          "689.71",
+          "462.58",
+          "708.06"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[5]/img",
+        "format": "png",
+        "width": 314,
+        "height": 47
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P2_FORMULA5.png",
+        "kind": "equation",
+        "page": "2",
+        "id": "P2_FORMULA5",
+        "caption": null,
+        "bbox": [
+          "345.71",
+          "705.93",
+          "524.81",
+          "727.88"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[6]/img",
+        "format": "png",
+        "width": 449,
+        "height": 56
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA1.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA1",
+        "caption": null,
+        "bbox": [
+          "317.29",
+          "165.85",
+          "557.52",
+          "202.22"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[7]/img",
+        "format": "png",
+        "width": 601,
+        "height": 92
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA2.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA2",
+        "caption": null,
+        "bbox": [
+          "321.41",
+          "195.02",
+          "556.76",
+          "228.26"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[8]/img",
+        "format": "png",
+        "width": 589,
+        "height": 84
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA3.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA3",
+        "caption": null,
+        "bbox": [
+          "73.62",
+          "316.63",
+          "252.47",
+          "353.57"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[9]/img",
+        "format": "png",
+        "width": 448,
+        "height": 93
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA4.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA4",
+        "caption": null,
+        "bbox": [
+          "317.55",
+          "221.27",
+          "557.57",
+          "256.63"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[10]/img",
+        "format": "png",
+        "width": 601,
+        "height": 89
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA5.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA5",
+        "caption": null,
+        "bbox": [
+          "108.42",
+          "346.73",
+          "292.14",
+          "377.89"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[11]/img",
+        "format": "png",
+        "width": 460,
+        "height": 79
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA6.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA6",
+        "caption": null,
+        "bbox": [
+          "74.41",
+          "371.30",
+          "251.61",
+          "407.00"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[12]/img",
+        "format": "png",
+        "width": 444,
+        "height": 90
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA7.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA7",
+        "caption": null,
+        "bbox": [
+          "342.46",
+          "334.08",
+          "489.50",
+          "364.85"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[13]/img",
+        "format": "png",
+        "width": 368,
+        "height": 78
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA8.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA8",
+        "caption": null,
+        "bbox": [
+          "108.00",
+          "399.68",
+          "292.48",
+          "433.29"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[14]/img",
+        "format": "png",
+        "width": 462,
+        "height": 85
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA9.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA9",
+        "caption": null,
+        "bbox": [
+          "375.26",
+          "358.76",
+          "557.53",
+          "391.36"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[15]/img",
+        "format": "png",
+        "width": 456,
+        "height": 83
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA10.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA10",
+        "caption": null,
+        "bbox": [
+          "311.04",
+          "421.24",
+          "536.85",
+          "460.29"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[16]/img",
+        "format": "png",
+        "width": 566,
+        "height": 98
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA11.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA11",
+        "caption": null,
+        "bbox": [
+          "328.90",
+          "506.24",
+          "470.06",
+          "538.41"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[17]/img",
+        "format": "png",
+        "width": 354,
+        "height": 82
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA12.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA12",
+        "caption": null,
+        "bbox": [
+          "328.83",
+          "533.91",
+          "555.87",
+          "564.71"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[18]/img",
+        "format": "png",
+        "width": 568,
+        "height": 78
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA13.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA13",
+        "caption": null,
+        "bbox": [
+          "108.39",
+          "445.07",
+          "198.25",
+          "479.50"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[19]/img",
+        "format": "png",
+        "width": 226,
+        "height": 87
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA14.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA14",
+        "caption": null,
+        "bbox": [
+          "108.54",
+          "471.30",
+          "232.84",
+          "505.87"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[20]/img",
+        "format": "png",
+        "width": 312,
+        "height": 87
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA15.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA15",
+        "caption": null,
+        "bbox": [
+          "49.06",
+          "567.99",
+          "209.39",
+          "586.27"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[21]/img",
+        "format": "png",
+        "width": 402,
+        "height": 47
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA16.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA16",
+        "caption": null,
+        "bbox": [
+          "62.36",
+          "579.61",
+          "190.88",
+          "614.23"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[22]/img",
+        "format": "png",
+        "width": 323,
+        "height": 87
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA17.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA17",
+        "caption": null,
+        "bbox": [
+          "46.96",
+          "609.00",
+          "278.33",
+          "643.79"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[23]/img",
+        "format": "png",
+        "width": 579,
+        "height": 88
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA18.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA18",
+        "caption": null,
+        "bbox": [
+          "48.77",
+          "637.05",
+          "231.44",
+          "655.37"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[24]/img",
+        "format": "png",
+        "width": 458,
+        "height": 47
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA19.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA19",
+        "caption": null,
+        "bbox": [
+          "63.80",
+          "653.50",
+          "173.26",
+          "671.99"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[25]/img",
+        "format": "png",
+        "width": 275,
+        "height": 47
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA20.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA20",
+        "caption": null,
+        "bbox": [
+          "65.51",
+          "718.04",
+          "182.10",
+          "748.87"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[26]/img",
+        "format": "png",
+        "width": 293,
+        "height": 78
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA21.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA21",
+        "caption": null,
+        "bbox": [
+          "85.26",
+          "743.88",
+          "291.59",
+          "778.58"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[27]/img",
+        "format": "png",
+        "width": 516,
+        "height": 88
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P3_FORMULA22.png",
+        "kind": "equation",
+        "page": "3",
+        "id": "P3_FORMULA22",
+        "caption": null,
+        "bbox": [
+          "350.59",
+          "587.54",
+          "497.02",
+          "609.48"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[28]/img",
+        "format": "png",
+        "width": 367,
+        "height": 56
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_IMG1.png",
+        "kind": "figure",
+        "page": "4",
+        "id": "P4_IMG1",
+        "caption": "Fig. 2. (Color online) Polarization rotation angle (black curve) and ellipticity (red curve) as a function of laser detuning.",
+        "bbox": [
+          "43.65",
+          "106.01",
+          "290.27",
+          "294.74"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[29]/img",
+        "format": "png",
+        "width": 617,
+        "height": 472
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA1.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA1",
+        "caption": null,
+        "bbox": [
+          "84.19",
+          "761.41",
+          "287.44",
+          "772.99"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[30]/img",
+        "format": "png",
+        "width": 509,
+        "height": 30
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA2.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA2",
+        "caption": null,
+        "bbox": [
+          "329.84",
+          "180.30",
+          "553.89",
+          "191.89"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[31]/img",
+        "format": "png",
+        "width": 561,
+        "height": 30
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA3.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA3",
+        "caption": null,
+        "bbox": [
+          "349.29",
+          "198.78",
+          "553.89",
+          "210.24"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[32]/img",
+        "format": "png",
+        "width": 512,
+        "height": 30
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA4.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA4",
+        "caption": null,
+        "bbox": [
+          "344.91",
+          "373.84",
+          "553.89",
+          "385.43"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[33]/img",
+        "format": "png",
+        "width": 523,
+        "height": 30
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA5.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA5",
+        "caption": null,
+        "bbox": [
+          "447.53",
+          "441.64",
+          "553.89",
+          "453.10"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[34]/img",
+        "format": "png",
+        "width": 267,
+        "height": 29
+      },
+      {
+        "src": "output_images/20249053212252/20249053212252_P4_FORMULA6.png",
+        "kind": "equation",
+        "page": "4",
+        "id": "P4_FORMULA6",
+        "caption": null,
+        "bbox": [
+          "446.42",
+          "459.99",
+          "553.89",
+          "471.45"
+        ],
+        "xml_node": "/document/body/section[2]/section/figure_wrap[35]/img",
+        "format": "png",
+        "width": 269,
+        "height": 30
+      }
+    ],
+    "files": [
+      "output_images/20249053212252/20249053212252_P2_FORMULA1.png",
+      "output_images/20249053212252/20249053212252_P2_FORMULA2.png",
+      "output_images/20249053212252/20249053212252_P2_FORMULA3.png",
+      "output_images/20249053212252/20249053212252_P2_FORMULA4.png",
+      "output_images/20249053212252/20249053212252_P2_FORMULA5.png",
+      "output_images/20249053212252/20249053212252_P2_IMG1.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA1.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA10.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA11.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA12.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA13.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA14.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA15.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA16.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA17.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA18.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA19.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA2.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA20.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA21.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA22.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA3.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA4.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA5.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA6.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA7.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA8.png",
+      "output_images/20249053212252/20249053212252_P3_FORMULA9.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA1.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA2.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA3.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA4.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA5.png",
+      "output_images/20249053212252/20249053212252_P4_FORMULA6.png",
+      "output_images/20249053212252/20249053212252_P4_IMG1.png"
+    ]
+  },
+  "source_geometry_review": [
+    {
+      "page": 2,
+      "reason": "Equation 1 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 2,
+      "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 2,
+      "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 2,
+      "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 2,
+      "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 1 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 6 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 7 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 8 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 9 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 10 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 11 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 12 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 13 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 14 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 15 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 16 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 17 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 18 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 19 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 20 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 21 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 22 requires text review. No corroborated equation text is available.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    },
+    {
+      "page": 3,
+      "reason": "Equation 41 requires text review. The two rendered crops produced different mathematical tokens.",
+      "status": "MANUAL_REVIEW_REQUIRED"
+    }
+  ]
+}

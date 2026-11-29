@@ -1,0 +1,142 @@
+{
+  "status": "validation_partial",
+  "blocking_pages": [
+    1,
+    4,
+    5
+  ],
+  "review_pages": [
+    2,
+    3,
+    6
+  ],
+  "ground_truth_verified": false,
+  "xml": {
+    "status": "text_preserved",
+    "nodes_checked": 54,
+    "unconfirmed_nodes": []
+  },
+  "source_order_recovery": {
+    "status": "recoverable_error",
+    "text_pages": [
+      1,
+      4,
+      5
+    ],
+    "scanned_pages": [
+      2,
+      3,
+      6
+    ],
+    "pages_reordered": [],
+    "unresolved_pages": [
+      1,
+      4,
+      5
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "status": "recoverable_error",
+        "source_tokens": 169,
+        "extracted_tokens": 166,
+        "missing_source_tokens": [
+          "t",
+          "he",
+          "pro",
+          "gram",
+          "renais",
+          "sance"
+        ],
+        "added_extracted_tokens": [
+          "the",
+          "program",
+          "renaissance"
+        ]
+      },
+      {
+        "page": 2,
+        "status": "non_critical_warning",
+        "reason": "The PDF page has no native text layer; OCR was not independently compared."
+      },
+      {
+        "page": 3,
+        "status": "non_critical_warning",
+        "reason": "The PDF page has no native text layer; OCR was not independently compared."
+      },
+      {
+        "page": 4,
+        "status": "recoverable_error",
+        "source_tokens": 675,
+        "extracted_tokens": 675,
+        "missing_source_tokens": [
+          "innova",
+          "tion",
+          "tion",
+          "educa",
+          "com",
+          "munity",
+          "demo",
+          "cratic"
+        ],
+        "added_extracted_tokens": [
+          "education",
+          "community",
+          "innovation",
+          "14",
+          "spring",
+          "2021",
+          "academe",
+          "democratic"
+        ]
+      },
+      {
+        "page": 5,
+        "status": "recoverable_error",
+        "source_tokens": 841,
+        "extracted_tokens": 832,
+        "missing_source_tokens": [
+          "high",
+          "est",
+          "educa",
+          "tion",
+          "for",
+          "pandemic",
+          "fami",
+          "lies",
+          "espe",
+          "cially",
+          "gradu",
+          "ate",
+          "giving",
+          "ravaged",
+          "twenty",
+          "first",
+          "com",
+          "mon"
+        ],
+        "added_extracted_tokens": [
+          "highest",
+          "education",
+          "families",
+          "especially",
+          "graduate",
+          "forgiving",
+          "pandemicravaged",
+          "twentyfirst",
+          "common"
+        ]
+      },
+      {
+        "page": 6,
+        "status": "non_critical_warning",
+        "reason": "The PDF page has no native text layer; OCR was not independently compared."
+      }
+    ]
+  },
+  "completeness": {
+    "status": "review_required",
+    "issues": 0,
+    "source_review": 3
+  }
+}

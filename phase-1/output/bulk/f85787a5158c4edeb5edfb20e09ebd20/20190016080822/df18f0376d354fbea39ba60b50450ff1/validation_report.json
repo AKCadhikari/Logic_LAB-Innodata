@@ -1,0 +1,145 @@
+{
+  "xml": {
+    "valid": true,
+    "well_formed": true,
+    "declaration_utf8": true,
+    "xsd": {
+      "profile": "sample",
+      "file": "sample.xsd",
+      "authority": "DocuSync local schema",
+      "valid": true,
+      "errors": []
+    },
+    "issues": [],
+    "pages": 8,
+    "empty_pages": [],
+    "tables": 0,
+    "figures": 5,
+    "formulas": 2,
+    "formula_transcriptions": 0,
+    "formulas_for_review": 2,
+    "headings": 12,
+    "chars": 21471,
+    "assets": {
+      "valid": true,
+      "total_references": 5,
+      "resolved_references": 5,
+      "missing_references": [],
+      "invalid_paths": [],
+      "duplicate_references": {},
+      "missing_figure_assets": [],
+      "missing_equation_assets": [],
+      "manual_review": [],
+      "references": [
+        {
+          "src": "output_images/20190016080822/20190016080822_P2_IMG1.png",
+          "kind": "figure",
+          "page": "2",
+          "id": "P2_IMG1",
+          "caption": null,
+          "bbox": [
+            "86.25",
+            "91.50",
+            "543.45",
+            "421.91"
+          ],
+          "xml_node": "/document/body/section[2]/section/figure_wrap/img",
+          "format": "png",
+          "width": 1144,
+          "height": 827
+        },
+        {
+          "src": "output_images/20190016080822/20190016080822_P3_IMG1.png",
+          "kind": "figure",
+          "page": "3",
+          "id": "P3_IMG1",
+          "caption": null,
+          "bbox": [
+            "50.77",
+            "128.01",
+            "310.55",
+            "754.51"
+          ],
+          "xml_node": "/document/body/section[4]/figure_wrap[1]/img",
+          "format": "png",
+          "width": 651,
+          "height": 1567
+        },
+        {
+          "src": "output_images/20190016080822/20190016080822_P3_FORMULA1.png",
+          "kind": "equation",
+          "page": "3",
+          "id": "P3_FORMULA1",
+          "caption": null,
+          "bbox": [
+            "286.58",
+            "610.22",
+            "304.90",
+            "625.66"
+          ],
+          "xml_node": "/document/body/section[4]/figure_wrap[2]/img",
+          "format": "png",
+          "width": 47,
+          "height": 40
+        },
+        {
+          "src": "output_images/20190016080822/20190016080822_P5_FORMULA1.png",
+          "kind": "equation",
+          "page": "5",
+          "id": "P5_FORMULA1",
+          "caption": null,
+          "bbox": [
+            "480.62",
+            "372.26",
+            "572.74",
+            "389.86"
+          ],
+          "xml_node": "/document/body/section[9]/figure_wrap[1]/img",
+          "format": "png",
+          "width": 231,
+          "height": 45
+        },
+        {
+          "src": "output_images/20190016080822/20190016080822_P6_IMG1.png",
+          "kind": "figure",
+          "page": "6",
+          "id": "P6_IMG1",
+          "caption": null,
+          "bbox": [
+            "82.09",
+            "77.36",
+            "164.87",
+            "161.35"
+          ],
+          "xml_node": "/document/body/section[9]/figure_wrap[2]/img",
+          "format": "png",
+          "width": 208,
+          "height": 211
+        }
+      ],
+      "files": [
+        "output_images/20190016080822/20190016080822_P2_IMG1.png",
+        "output_images/20190016080822/20190016080822_P3_FORMULA1.png",
+        "output_images/20190016080822/20190016080822_P3_IMG1.png",
+        "output_images/20190016080822/20190016080822_P5_FORMULA1.png",
+        "output_images/20190016080822/20190016080822_P6_IMG1.png"
+      ]
+    },
+    "source_geometry_review": [
+      {
+        "page": 3,
+        "reason": "Equation 1 requires text review. The two rendered crops produced different mathematical tokens.",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      },
+      {
+        "page": 5,
+        "reason": "Equation 1.1 requires text review. Ollama inference timed out.",
+        "status": "MANUAL_REVIEW_REQUIRED"
+      }
+    ]
+  },
+  "pptx": {
+    "valid": false,
+    "status": "blocked_by_source_review"
+  }
+}

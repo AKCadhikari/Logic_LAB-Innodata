@@ -47,6 +47,8 @@ def main() -> int:
         raise RuntimeError(f"Saved PDF/PPTX pairs incomplete: rows={len(rows)}, pairs={pairs}")
 
     ws = Workspace(STORAGE, Settings.load(default_schema_profile="sample"), OUTPUT)
+    ws.settings.doclayout_enabled = True
+    ws.settings.docling_enabled = False
     try:
         for job_id, folder, status in rows:
             if status not in {"review", "failed", "completed"}:
@@ -71,7 +73,7 @@ def main() -> int:
                 print("BATCH STATE", flush=True)
                 for row in live:
                     result = json.loads(row["result"] or "{}")
-                    process = result.get("processing") or {}
+                    process = result.get("processing") or result
                     print(
                         f"  {row['folder']}: pending={row['pending']} active={row['active']} "
                         f"status={row['status']} progress={row['done']}/{row['total']} "

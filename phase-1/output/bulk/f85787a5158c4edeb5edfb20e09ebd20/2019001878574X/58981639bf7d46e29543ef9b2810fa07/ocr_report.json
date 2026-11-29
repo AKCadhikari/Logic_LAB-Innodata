@@ -1,0 +1,681 @@
+{
+  "summary": {
+    "required": 7,
+    "glm_ocr": 1,
+    "paddle_ocr": 4,
+    "failed": 2,
+    "review": 7
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 3326,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "glm-ocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 67.09,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "faf9fab517704c20aa7460756e74acf7"
+            ],
+            "inference_ms": 64969.0,
+            "document_inference_attempted": true
+          }
+        ],
+        "confidence": null,
+        "requires_review": true,
+        "model": "glm-ocr:q8_0",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 1206
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": null
+      },
+      "seconds": 67.11,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 15,
+        "execution_ids": [
+          "3d63ca58989d4295847bf8d01dc17276"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.15,
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 1273
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 4670,
+      "ocr_required": true,
+      "ocr": {
+        "engine": null,
+        "status": "review_required",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 170.92,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "137acb6e5a0a41bca9571ed6793960b4"
+            ],
+            "inference_ms": 170860.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 4.16,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "timeout",
+            "issues": [
+              "PaddleOCR timed out."
+            ],
+            "seconds": 90.12,
+            "input_language": "ar",
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "b0f283e1831f4833b1297b1358d43010"
+            ],
+            "inference_ms": 3953.0
+          }
+        ],
+        "requires_review": true,
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+      },
+      "seconds": 265.26,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 15,
+        "execution_ids": [
+          "0a4cdc168b9d48ddad1ee56176ba1f5e"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.15,
+      "language": {
+        "language": "und",
+        "script": "latin",
+        "scripts": {
+          "latin": 225
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.0,
+        "method": "local-stopwords",
+        "review_required": true,
+        "languages": []
+      }
+    },
+    {
+      "page": 3,
+      "source": "ocr",
+      "health": "corrupt",
+      "native_chars": 4923,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "paddleocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 272.64,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "19d6f407a1774c2b80ac973845c1f163"
+            ],
+            "inference_ms": 272578.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.02,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 31.45,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "eb0e2a2ca6f24ac68da4420876ebcc4c"
+            ],
+            "inference_ms": 26734.0
+          }
+        ],
+        "confidence": 93.43445138497786,
+        "requires_review": true,
+        "model": "arabic_PP-OCRv5_mobile_rec",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 3408,
+            "latin": 12
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "eb0e2a2ca6f24ac68da4420876ebcc4c"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+        "review_reason": "OCR and embedded PDF text disagree on numeric values."
+      },
+      "seconds": 304.15,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 13,
+        "execution_ids": [
+          "ba85f4979e6a4919aa648f7006cf0f8e"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.906,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 3369,
+          "latin": 12
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "source": "ocr",
+      "health": "corrupt",
+      "native_chars": 1890,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "paddleocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 173.44,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "abaaabb22b3c4cd5b681e939dcb519d5"
+            ],
+            "inference_ms": 173359.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 27.75,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "bdeec343199f4ce695ce53c61df3885a"
+            ],
+            "inference_ms": 27688.0
+          }
+        ],
+        "confidence": 91.44233550344195,
+        "requires_review": true,
+        "model": "arabic_PP-OCRv5_mobile_rec",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 1196
+          },
+          "direction": "rtl",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "bdeec343199f4ce695ce53c61df3885a"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+        "review_reason": "OCR and embedded PDF text disagree on numeric values."
+      },
+      "seconds": 201.29,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 15,
+        "execution_ids": [
+          "f49ef98c252b417e9abeefdc3764dbbe"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.887,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 974
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 2322,
+      "ocr_required": true,
+      "ocr": {
+        "engine": null,
+        "status": "review_required",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "timeout",
+            "issues": [
+              "Ollama inference timed out."
+            ],
+            "seconds": 302.2,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "2c3688cd86f648ad8de1d2fb806a6bd0"
+            ],
+            "inference_ms": 302063.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr timeout: Ollama inference timed out.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "latin_PP-OCRv5_mobile_rec",
+            "status": "rejected",
+            "issues": [
+              "Recognised text may be incomplete compared with the visible text layer."
+            ],
+            "seconds": 17.23,
+            "input_language": "en",
+            "dpi": 153,
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "7e221f80d98e4ee7b1d9313aae6a7e20"
+            ],
+            "inference_ms": 14234.0
+          }
+        ],
+        "requires_review": true,
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+      },
+      "seconds": 319.5,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 13,
+        "execution_ids": [
+          "6f7e6208ccba457a846782c9bfdb247a"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.15,
+      "language": {
+        "language": "und",
+        "script": "latin",
+        "scripts": {
+          "latin": 80
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.0,
+        "method": "local-stopwords",
+        "review_required": true,
+        "languages": []
+      }
+    },
+    {
+      "page": 6,
+      "source": "ocr",
+      "health": "corrupt",
+      "native_chars": 2906,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "paddleocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 171.03,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "ff6aec70ab1b4009b57d8696092cd9f1"
+            ],
+            "inference_ms": 170953.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "und",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "arabic_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 19.17,
+            "input_language": "ar",
+            "dpi": 300,
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "fb35c144b53746d2be11e9d94f1d08db"
+            ],
+            "inference_ms": 16219.0
+          }
+        ],
+        "confidence": 93.10485603762608,
+        "requires_review": true,
+        "model": "arabic_PP-OCRv5_mobile_rec",
+        "language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 2057
+          },
+          "direction": "rtl",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "selected_execution_ids": [
+          "fb35c144b53746d2be11e9d94f1d08db"
+        ],
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+        "review_reason": "OCR and embedded PDF text disagree on numeric values.",
+        "low_confidence_regions": 1
+      },
+      "seconds": 190.26,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 12,
+        "execution_ids": [
+          "3db7587f08ec4d14a92a60965e8654cb"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.903,
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 2018
+        },
+        "direction": "rtl",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "source": "native",
+      "health": "corrupt",
+      "native_chars": 5142,
+      "ocr_required": true,
+      "ocr": {
+        "engine": "paddleocr",
+        "status": "accepted",
+        "attempts": [
+          {
+            "engine": "glm-ocr",
+            "model": "glm-ocr:q8_0",
+            "status": "rejected",
+            "issues": [
+              "The model did not finish the page cleanly.",
+              "Recognised text contains excessive duplicated sequences."
+            ],
+            "seconds": 176.8,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "execution_ids": [
+              "56827b05d3cc42969f014948987cf092"
+            ],
+            "inference_ms": 176765.0,
+            "document_inference_attempted": true
+          },
+          {
+            "engine": "paddleocr-vl",
+            "model": "MedAIBase/PaddleOCR-VL:0.9b",
+            "status": "unavailable",
+            "issues": [
+              "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+            ],
+            "seconds": 0.0,
+            "input_language": "en",
+            "language_configuration": "model-default",
+            "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+            "document_inference_attempted": false
+          },
+          {
+            "engine": "paddleocr",
+            "model": "latin_PP-OCRv5_mobile_rec",
+            "status": "accepted",
+            "issues": [],
+            "seconds": 38.45,
+            "input_language": "en",
+            "dpi": 153,
+            "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+            "execution_ids": [
+              "1a95d69ac57f430ba5ab8e77c9ddc104"
+            ],
+            "inference_ms": 35735.0
+          }
+        ],
+        "confidence": 94.6687687560916,
+        "requires_review": true,
+        "model": "latin_PP-OCRv5_mobile_rec",
+        "language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 2337,
+            "other": 2
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.843,
+          "method": "local-stopwords",
+          "review_required": true
+        },
+        "selected_engine": "automatic",
+        "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+      },
+      "seconds": 215.29,
+      "unread_scan": false,
+      "layout": {
+        "engine": "DocLayout-YOLO",
+        "status": "completed",
+        "docling_status": "disabled",
+        "regions": 46,
+        "execution_ids": [
+          "b661a28351ed46ae8eff67f2f49ac426"
+        ]
+      },
+      "review_required": true,
+      "confidence": 0.15,
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 2211
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.867,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      }
+    }
+  ]
+}

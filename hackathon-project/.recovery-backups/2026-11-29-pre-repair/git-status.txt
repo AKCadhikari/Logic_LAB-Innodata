@@ -1,0 +1,19 @@
+﻿## main...origin/main [ahead 1]
+ M hackathon-project/.resume_f857_batch.py
+ M hackathon-project/README.md
+ M hackathon-project/docs/LOCAL_OCR.md
+ M hackathon-project/project/config/default.example.json
+ M hackathon-project/project/config/settings.py
+ M hackathon-project/project/ocr/router.py
+ M hackathon-project/project/tests/test_ocr_selector.py
+ M hackathon-project/project/ui/static/workspace.js
+ M hackathon-project/project/ui/workspace_routes.py
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/20190016080822/df18f0376d354fbea39ba60b50450ff1/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/2019001878574X/58981639bf7d46e29543ef9b2810fa07/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/2021000599786X/6f5e38da196848fda522065ffaaa6254/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/20249053212252/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/20259008801743/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/20259020735659/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/20269026648208/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/PL202611161/
+?? phase-1/output/bulk/f85787a5158c4edeb5edfb20e09ebd20/PL202611162/

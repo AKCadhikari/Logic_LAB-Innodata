@@ -1,0 +1,1226 @@
+{
+  "trace_id": "3e13e2785390491389e621a638ec6706",
+  "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+  "document_id": "4f0843bb68de4970a47822710255ccd4",
+  "mode": "DOCUMENT_PROCESSING",
+  "executions": [
+    {
+      "trace_id": "3e13e2785390491389e621a638ec6706",
+      "document_id": "4f0843bb68de4970a47822710255ccd4",
+      "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "197091f44dd04fde935da67ff0c79609",
+      "started_at": "2026-11-29T15:05:40.693978+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/1",
+          "matched_regions": 44
+        }
+      ],
+      "page": 1,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/1",
+      "response_sha256": "aa1c0409a6bcbaf8cd3c9d6683061dcd96ba7e9015b1a88fe6d69057b4c640b1",
+      "completed_at": "2026-11-29T15:05:43.478030+00:00",
+      "duration_ms": 2781.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "3e13e2785390491389e621a638ec6706",
+      "document_id": "4f0843bb68de4970a47822710255ccd4",
+      "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "7188e7ac2c3c48289239353ae62109a2",
+      "started_at": "2026-11-29T15:05:43.478030+00:00",
+      "task": "page_layout",
+      "provider": "doclayout-yolo",
+      "model": "DocLayout-YOLO-universal.pt",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "layout_regions",
+          "reference": "pdf/page/2",
+          "matched_regions": 43
+        }
+      ],
+      "page": 2,
+      "input_type": "page_image",
+      "input_reference": "pdf/page/2",
+      "response_sha256": "7455d5a4bffef265746dde9f8024ad670154de598a7f89c6100d121669bc453e",
+      "completed_at": "2026-11-29T15:05:45.230063+00:00",
+      "duration_ms": 1750.0,
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "3e13e2785390491389e621a638ec6706",
+      "document_id": "4f0843bb68de4970a47822710255ccd4",
+      "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "292ccf87c79a4741b237e52643cd27f3",
+      "started_at": "2026-11-29T15:05:45.348649+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/3"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/3"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/4"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/4"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/7"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[1]/section/h4",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/7"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/h2",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/h1",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[4]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[6]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[7]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[8]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[9]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[10]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[11]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/20"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[2]/p[12]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/21"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/22"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/h2",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/22"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/23"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/23"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/24"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/24"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/25"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/25"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/26"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[4]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/26"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/27"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/27"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/28"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[6]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/28"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/29"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[7]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/29"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/30"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[8]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/30"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/31"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[9]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/31"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/32"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[10]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/32"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/33"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[11]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/33"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/34"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[12]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/34"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/35"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[13]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/35"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/36"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[14]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/36"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/37"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[15]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/37"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/38"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[16]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/38"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/39"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[17]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/39"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/40"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[18]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/40"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/41"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/ul",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/41"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/42"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/ul/li",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/42"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/43"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[19]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/43"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/44"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[20]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/44"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/45"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[21]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/45"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/46"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[22]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/46"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/47"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[23]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/47"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/48"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[24]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/48"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/49"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[25]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/49"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/50"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[26]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/50"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/51"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[27]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/51"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/52"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[28]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/52"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/53"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[29]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/53"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/54"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[30]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/54"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/55"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[31]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/55"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/56"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[32]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/56"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/57"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[33]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/57"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/58"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[34]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/58"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/59"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[35]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/59"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/60"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[36]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/60"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/61"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[37]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/61"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/62"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[38]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/62"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/1/block/63"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/p[39]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/1/block/63"
+        }
+      ],
+      "page": 1,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "235c3d9eddc590232a481114f441cd0055dbb56a010c8ccb7c203b7dcff7e68e",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "1bc38395bfaa478cbc648d8a99c4bf35b1d80b59e6d4652e2d36214f4696ff41",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:05:47.756536+00:00",
+      "duration_ms": 2407.0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    },
+    {
+      "trace_id": "3e13e2785390491389e621a638ec6706",
+      "document_id": "4f0843bb68de4970a47822710255ccd4",
+      "document_sha256": "c15db72b5420f04dbbb8c1afdbcec268488918db1717363617e991ec9f8f22aa",
+      "mode": "DOCUMENT_PROCESSING",
+      "execution_id": "07f9ef1f42954ece9acbf5f117a149c9",
+      "started_at": "2026-11-29T15:05:47.914528+00:00",
+      "task": "ocr",
+      "provider": "tesseract",
+      "model": "ara",
+      "request_status": "sent",
+      "response_status": "received",
+      "executed": true,
+      "validation": "passed",
+      "downstream": [
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/1"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/page_header[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/1"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/2"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/page_header[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/2"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/5"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/page_header[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/5"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/8"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/h3",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/8"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/9"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/9"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/10"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/10"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/11"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/ul",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/11"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/12"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/ul/li",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/12"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/13"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/13"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/14"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[4]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/14"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/15"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/15"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/16"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[6]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/16"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/17"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[7]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/17"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/18"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[8]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/18"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/19"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[9]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/19"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/20"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[10]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/20"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/21"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[11]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/21"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/22"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[3]/section/p[12]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/22"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/23"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/h2",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/23"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/24"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/h6",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/24"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/25"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/25"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/26"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/26"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/27"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/27"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/28"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[4]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/28"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/29"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/29"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/30"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[6]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/30"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/31"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[7]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/31"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/32"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[8]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/32"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/33"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[9]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/33"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/34"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[10]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/34"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/35"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[11]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/35"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/36"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[12]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/36"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/37"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[13]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/37"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/38"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[14]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/38"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/39"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[15]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/39"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/40"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[16]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/40"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/41"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[17]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/41"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/42"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[18]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/42"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/43"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[19]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/43"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/44"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[20]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/44"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/45"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[21]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/45"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/46"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[22]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/46"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/47"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[23]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/47"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/48"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[4]/section/p[24]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/48"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/49"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/h2",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/49"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/50"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[1]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/50"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/51"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[2]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/51"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/52"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[3]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/52"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/53"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[4]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/53"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/54"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[5]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/54"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/55"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[6]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/55"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/56"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[7]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/56"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/57"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[8]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/57"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/58"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[9]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/58"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/59"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[10]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/59"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/60"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[11]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/60"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/61"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[12]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/61"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/62"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[13]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/62"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/63"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[14]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/63"
+        },
+        {
+          "consumer": "pydantic_ir",
+          "reference": "3e13e2785390491389e621a638ec6706/page/2/block/64"
+        },
+        {
+          "consumer": "xml",
+          "reference": "/document/body/section[5]/p[15]",
+          "block_id": "3e13e2785390491389e621a638ec6706/page/2/block/64"
+        }
+      ],
+      "page": 2,
+      "language": "ar",
+      "input_type": "rendered_png",
+      "input_sha256": "8f7ae2f355998d8415fb03267fed4b924347131affa25b96679257a7ec991872",
+      "input_reference": "pdf/page/render",
+      "response_sha256": "70273724c364772b701e02a4c87ad8d35e414f98b1b6ffa0adaab47be6874412",
+      "return_code": 0,
+      "completed_at": "2026-11-29T15:05:50.025315+00:00",
+      "duration_ms": 2109.0,
+      "detected_language": "ar",
+      "statuses": [
+        "REQUEST_SENT",
+        "EXECUTED",
+        "RESPONSE_RECEIVED",
+        "OUTPUT_VALIDATED",
+        "USED_DOWNSTREAM"
+      ]
+    }
+  ]
+}

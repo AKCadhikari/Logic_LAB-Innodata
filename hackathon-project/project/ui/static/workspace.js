@@ -1350,7 +1350,7 @@ $("#settings").onclick = () => {
             "Qwen " + health.qwen.model + " · " + readiness(health.qwen) + (health.qwen.enabled ? "" : " · review disabled"),
             !health.ocr_enabled ? "OCR disabled" : health.ocr_backend === "tesseract" ?
                 "Tesseract languages " + health.ocr_languages.join(", ") : "Default OCR " + ocrModeName(health.ocr_backend),
-            "Docling " + (health.docling?.ready ? "configured" : "unavailable"),
+            "DocLayout-YOLO " + (health.doclayout?.status || "unavailable"),
         ].join(" · ");
     }).catch(error => { $("#settings-info").textContent = error.message; });
 };

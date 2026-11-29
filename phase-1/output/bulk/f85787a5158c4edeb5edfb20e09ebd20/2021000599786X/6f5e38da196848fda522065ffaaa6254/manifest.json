@@ -1,0 +1,24 @@
+{
+  "document_id": "fa678282beb54ba58625dafaa993f23e",
+  "xml_profile": "sample",
+  "status": "manual_review_required",
+  "outputs": {
+    "xml": "2021000599786X.xml",
+    "pptx": null
+  },
+  "images": [
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA1.png",
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA2.png",
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA3.png",
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA4.png",
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA5.png",
+    "output_images/2021000599786X/2021000599786X_P4_FORMULA6.png",
+    "output_images/2021000599786X/2021000599786X_P6_FORMULA1.png",
+    "output_images/2021000599786X/2021000599786X_P6_FORMULA2.png",
+    "output_images/2021000599786X/2021000599786X_P6_FORMULA3.png",
+    "output_images/2021000599786X/2021000599786X_P6_FORMULA4.png",
+    "output_images/2021000599786X/2021000599786X_P6_IMG1.png",
+    "output_images/2021000599786X/2021000599786X_P6_IMG2.png"
+  ],
+  "image_originals": []
+}

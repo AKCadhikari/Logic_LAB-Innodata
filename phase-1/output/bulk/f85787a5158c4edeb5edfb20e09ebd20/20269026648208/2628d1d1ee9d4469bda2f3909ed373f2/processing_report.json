@@ -1,0 +1,6009 @@
+{
+  "id": "2628d1d1-ee9d-4469-bda2-f3909ed373f2",
+  "document_id": "1626134a2c4a490196efc80bdd203555",
+  "filename": "20269026648208.pdf",
+  "phase": "1",
+  "mode": "unified",
+  "created": "2026-11-29T15:05:37.648440+00:00",
+  "job_id": 135,
+  "output_folder": "D:\\Logic_LAB\\Logic_LAB\\phase-1\\output\\bulk\\f85787a5158c4edeb5edfb20e09ebd20\\20269026648208\\2628d1d1ee9d4469bda2f3909ed373f2",
+  "outputs": {
+    "xml": {
+      "filename": "20269026648208.xml",
+      "path": "D:\\Logic_LAB\\Logic_LAB\\phase-1\\output\\bulk\\f85787a5158c4edeb5edfb20e09ebd20\\20269026648208\\2628d1d1ee9d4469bda2f3909ed373f2\\20269026648208.xml",
+      "size_bytes": 81259,
+      "valid": true,
+      "draft": true
+    },
+    "pptx": null
+  },
+  "applied": [],
+  "review": [],
+  "status": "manual_review_required",
+  "xml_profile": "sample",
+  "export_phases": {
+    "xml_generation": {
+      "status": "completed",
+      "seconds": 0.05
+    },
+    "assets": {
+      "status": "completed",
+      "seconds": 0.19
+    },
+    "validation": {
+      "status": "completed",
+      "seconds": 0.17
+    }
+  },
+  "source_order_recovery": {
+    "status": "recoverable_error",
+    "text_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "scanned_pages": [],
+    "pages_reordered": [],
+    "unresolved_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "status": "recoverable_error",
+        "source_tokens": 324,
+        "extracted_tokens": 323,
+        "missing_source_tokens": [
+          "pontrya",
+          "gin"
+        ],
+        "added_extracted_tokens": [
+          "pontryagin"
+        ]
+      },
+      {
+        "page": 2,
+        "status": "recoverable_error",
+        "source_tokens": 464,
+        "extracted_tokens": 474,
+        "missing_source_tokens": [
+          "meth",
+          "ods",
+          "b",
+          "4",
+          "6",
+          "ill",
+          "posed",
+          "sin",
+          "gularities",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "x",
+          "x",
+          "x",
+          "x",
+          "x",
+          "t",
+          "t",
+          "t",
+          "u",
+          "u",
+          "u",
+          "lp",
+          "lp",
+          "lp",
+          "lp",
+          "lp"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "d",
+          "d",
+          "d",
+          "akbarov",
+          "akbarov",
+          "j",
+          "j",
+          "nuritdinov",
+          "nuritdinov",
+          "journal",
+          "journal",
+          "of",
+          "of",
+          "prime",
+          "prime",
+          "research",
+          "research",
+          "in",
+          "in",
+          "mathematics",
+          "mathematics",
+          "22",
+          "22",
+          "1",
+          "2026",
+          "2026",
+          "157",
+          "157",
+          "165"
+        ]
+      },
+      {
+        "page": 3,
+        "status": "recoverable_error",
+        "source_tokens": 686,
+        "extracted_tokens": 934,
+        "missing_source_tokens": [
+          "3",
+          "3",
+          "3",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "akbarov",
+          "j",
+          "nuritdinov",
+          "journal",
+          "of",
+          "prime",
+          "research",
+          "in",
+          "in",
+          "in",
+          "in",
+          "in",
+          "in",
+          "in",
+          "in"
+        ]
+      },
+      {
+        "page": 4,
+        "status": "recoverable_error",
+        "source_tokens": 537,
+        "extracted_tokens": 440,
+        "missing_source_tokens": [
+          "2",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "b",
+          "b",
+          "b",
+          "b",
+          "b"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "1",
+          "1",
+          "α",
+          "cb",
+          "cb",
+          "la",
+          "nt",
+          "t",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "ja",
+          "phi",
+          "int",
+          "varepsilon",
+          "frac",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "0",
+          "m"
+        ]
+      },
+      {
+        "page": 5,
+        "status": "recoverable_error",
+        "source_tokens": 498,
+        "extracted_tokens": 412,
+        "missing_source_tokens": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "α",
+          "α",
+          "α",
+          "ja",
+          "ja",
+          "ja",
+          "leq",
+          "leq",
+          "int",
+          "varepsilon",
+          "varepsilon",
+          "left",
+          "left",
+          "left",
+          "frac",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "tau"
+        ]
+      },
+      {
+        "page": 6,
+        "status": "recoverable_error",
+        "source_tokens": 496,
+        "extracted_tokens": 981,
+        "missing_source_tokens": [
+          "bα",
+          "bα",
+          "bα",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "xm",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "akbarov",
+          "j",
+          "nuritdinov",
+          "journal",
+          "of",
+          "prime",
+          "research",
+          "in",
+          "in",
+          "in",
+          "in",
+          "mathematics",
+          "22",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "page": 7,
+        "status": "recoverable_error",
+        "source_tokens": 452,
+        "extracted_tokens": 648,
+        "missing_source_tokens": [
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "x0",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ",
+          "τ"
+        ],
+        "added_extracted_tokens": [
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "d",
+          "akbarov",
+          "j",
+          "nuritdinov",
+          "journal",
+          "of",
+          "prime",
+          "research",
+          "in",
+          "in",
+          "mathematics",
+          "22",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "page": 8,
+        "status": "recoverable_error",
+        "source_tokens": 555,
+        "extracted_tokens": 551,
+        "missing_source_tokens": [
+          "opti",
+          "mization",
+          "un",
+          "stable",
+          "inte",
+          "gral",
+          "singu",
+          "larities"
+        ],
+        "added_extracted_tokens": [
+          "optimization",
+          "integral",
+          "singularities",
+          "unstable"
+        ]
+      },
+      {
+        "page": 9,
+        "status": "passed",
+        "source_tokens": 306,
+        "extracted_tokens": 306,
+        "order": "matches native PDF text layer"
+      }
+    ]
+  },
+  "source_warnings": [
+    {
+      "page": 2,
+      "node": "/document/body/section[3]/figure_wrap[6]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[1]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 4,
+      "node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[2]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/section[2]/figure_wrap[3]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/section[2]/figure_wrap[6]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/section[2]/figure_wrap[10]",
+      "kind": "unverified_formula_transcription"
+    },
+    {
+      "page": 6,
+      "node": "/document/body/section[4]/section[2]/figure_wrap[13]",
+      "kind": "unverified_formula_transcription"
+    }
+  ],
+  "source_review": {
+    "issues": [],
+    "items": [
+      {
+        "page": 2,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 3,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 3,
+        "node": "/document/body/section[3]/p[25]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 4,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one block has an uncertain language or unsupported script.",
+          "At least one equation has no corroborated text transcription.",
+          "The page language or script could not be confidently identified.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 5,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one block has an uncertain language or unsupported script.",
+          "The page language or script could not be confidently identified.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 6,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[16]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[17]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[18]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[19]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[21]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[22]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[23]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[24]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[25]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[29]",
+        "kind": "unverified_formula_transcription"
+      },
+      {
+        "page": 7,
+        "kind": "source_extraction_requires_review",
+        "source": "ocr",
+        "reasons": [
+          "At least one equation has no verified source coordinates.",
+          "At least one equation has no corroborated text transcription.",
+          "The original PDF source text could not be verified."
+        ]
+      },
+      {
+        "page": 7,
+        "node": "/document/body/section[4]/section[2]/p[36]",
+        "kind": "unverified_formula_transcription"
+      }
+    ],
+    "blocking_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "checks": [
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 2,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": "/document/body/section[3]/p[25]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 3,
+          "node": "/document/body/section[3]/p[25]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 4,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one block has an uncertain language or unsupported script.",
+            "At least one equation has no corroborated text transcription.",
+            "The page language or script could not be confidently identified.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 5,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 5,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one block has an uncertain language or unsupported script.",
+            "The page language or script could not be confidently identified.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[16]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[16]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[17]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[17]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[18]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[18]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[19]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[19]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[21]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[21]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[22]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[22]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[23]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[23]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[24]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[24]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[25]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[25]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": "/document/body/section[4]/section[2]/p[29]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 6,
+          "node": "/document/body/section[4]/section[2]/p[29]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "source_extraction_requires_review",
+        "status": "recoverable_error",
+        "page": 7,
+        "node": null,
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 7,
+          "kind": "source_extraction_requires_review",
+          "source": "ocr",
+          "reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ]
+        }
+      },
+      {
+        "category": "unverified_formula_transcription",
+        "status": "recoverable_error",
+        "page": 7,
+        "node": "/document/body/section[4]/section[2]/p[36]",
+        "reason": "Source evidence needs review.",
+        "evidence": {
+          "page": 7,
+          "node": "/document/body/section[4]/section[2]/p[36]",
+          "kind": "unverified_formula_transcription"
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 1,
+        "node": null,
+        "reason": "The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 1,
+          "source": "native",
+          "health": "healthy",
+          "review_reasons": [
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 324,
+            "extracted_tokens": 323,
+            "missing_source_tokens": [
+              "pontrya",
+              "gin"
+            ],
+            "added_extracted_tokens": [
+              "pontryagin"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 2,
+        "node": null,
+        "reason": "At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 2,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 464,
+            "extracted_tokens": 474,
+            "missing_source_tokens": [
+              "meth",
+              "ods",
+              "b",
+              "4",
+              "6",
+              "ill",
+              "posed",
+              "sin",
+              "gularities",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "x",
+              "x",
+              "x",
+              "x",
+              "x",
+              "t",
+              "t",
+              "t",
+              "u",
+              "u",
+              "u",
+              "lp",
+              "lp",
+              "lp",
+              "lp",
+              "lp"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "akbarov",
+              "j",
+              "j",
+              "nuritdinov",
+              "nuritdinov",
+              "journal",
+              "journal",
+              "of",
+              "of",
+              "prime",
+              "prime",
+              "research",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "mathematics",
+              "22",
+              "22",
+              "1",
+              "2026",
+              "2026",
+              "157",
+              "157",
+              "165"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 3,
+        "node": null,
+        "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 3,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 686,
+            "extracted_tokens": 934,
+            "missing_source_tokens": [
+              "3",
+              "3",
+              "3",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 4,
+        "node": null,
+        "reason": "At least one block has an uncertain language or unsupported script. At least one equation has no corroborated text transcription. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 4,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one block has an uncertain language or unsupported script.",
+            "At least one equation has no corroborated text transcription.",
+            "The page language or script could not be confidently identified.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 537,
+            "extracted_tokens": 440,
+            "missing_source_tokens": [
+              "2",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "b",
+              "b"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "1",
+              "1",
+              "α",
+              "cb",
+              "cb",
+              "la",
+              "nt",
+              "t",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "phi",
+              "int",
+              "varepsilon",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "0",
+              "m"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 5,
+        "node": null,
+        "reason": "At least one block has an uncertain language or unsupported script. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 5,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one block has an uncertain language or unsupported script.",
+            "The page language or script could not be confidently identified.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 498,
+            "extracted_tokens": 412,
+            "missing_source_tokens": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "α",
+              "α",
+              "α",
+              "ja",
+              "ja",
+              "ja",
+              "leq",
+              "leq",
+              "int",
+              "varepsilon",
+              "varepsilon",
+              "left",
+              "left",
+              "left",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 6,
+        "node": null,
+        "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 6,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 6,
+            "status": "recoverable_error",
+            "source_tokens": 496,
+            "extracted_tokens": 981,
+            "missing_source_tokens": [
+              "bα",
+              "bα",
+              "bα",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 7,
+        "node": null,
+        "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 7,
+          "source": "ocr",
+          "health": "corrupt",
+          "review_reasons": [
+            "At least one equation has no verified source coordinates.",
+            "At least one equation has no corroborated text transcription.",
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 7,
+            "status": "recoverable_error",
+            "source_tokens": 452,
+            "extracted_tokens": 648,
+            "missing_source_tokens": [
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        }
+      },
+      {
+        "category": "page_quality_gate",
+        "status": "recoverable_error",
+        "page": 8,
+        "node": null,
+        "reason": "The original PDF source text could not be verified.",
+        "evidence": {
+          "page": 8,
+          "source": "native",
+          "health": "healthy",
+          "review_reasons": [
+            "The original PDF source text could not be verified."
+          ],
+          "native_decoding_risk": false,
+          "native_order_corroborated": null,
+          "native_text_check": {
+            "page": 8,
+            "status": "recoverable_error",
+            "source_tokens": 555,
+            "extracted_tokens": 551,
+            "missing_source_tokens": [
+              "opti",
+              "mization",
+              "un",
+              "stable",
+              "inte",
+              "gral",
+              "singu",
+              "larities"
+            ],
+            "added_extracted_tokens": [
+              "optimization",
+              "integral",
+              "singularities",
+              "unstable"
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "total": 26,
+      "passed": 0,
+      "warnings": 0,
+      "recoverable_errors": 26,
+      "critical_errors": 0,
+      "not_executed": 0,
+      "not_applicable": 0
+    }
+  },
+  "error": "The XML passed structural validation but remains a draft because source evidence needs review. Resolve the listed source review items before exporting the PowerPoint.",
+  "source_validation": {
+    "status": "needs_source_review",
+    "checks": [
+      {
+        "category": "xml_structure",
+        "status": "passed",
+        "applicable": true,
+        "expected": 1,
+        "checked": 1,
+        "evidence": [
+          "Generated XML parsed and passed schema checks."
+        ]
+      },
+      {
+        "category": "xml_assets",
+        "status": "passed",
+        "applicable": true,
+        "expected": 47,
+        "checked": 47,
+        "evidence": [
+          "Every XML image reference resolves to a saved asset."
+        ]
+      },
+      {
+        "category": "xml_vs_extracted_content",
+        "status": "passed",
+        "applicable": true,
+        "expected": 192,
+        "checked": 192,
+        "evidence": [
+          {
+            "scope": "Final XML compared with source-linked IR. Independent PDF coverage requires separate evidence."
+          }
+        ]
+      },
+      {
+        "category": "headings_and_paragraphs",
+        "status": "passed",
+        "applicable": true,
+        "expected": 192,
+        "checked": 192,
+        "evidence": [
+          {
+            "represented": 192,
+            "expected": 192
+          }
+        ]
+      },
+      {
+        "category": "reading_order",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 9,
+        "checked": 9,
+        "evidence": [
+          {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 324,
+            "extracted_tokens": 323,
+            "missing_source_tokens": [
+              "pontrya",
+              "gin"
+            ],
+            "added_extracted_tokens": [
+              "pontryagin"
+            ]
+          },
+          {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 464,
+            "extracted_tokens": 474,
+            "missing_source_tokens": [
+              "meth",
+              "ods",
+              "b",
+              "4",
+              "6",
+              "ill",
+              "posed",
+              "sin",
+              "gularities",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "x",
+              "x",
+              "x",
+              "x",
+              "x",
+              "t",
+              "t",
+              "t",
+              "u",
+              "u",
+              "u",
+              "lp",
+              "lp",
+              "lp",
+              "lp",
+              "lp"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "akbarov",
+              "j",
+              "j",
+              "nuritdinov",
+              "nuritdinov",
+              "journal",
+              "journal",
+              "of",
+              "of",
+              "prime",
+              "prime",
+              "research",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "mathematics",
+              "22",
+              "22",
+              "1",
+              "2026",
+              "2026",
+              "157",
+              "157",
+              "165"
+            ]
+          },
+          {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 686,
+            "extracted_tokens": 934,
+            "missing_source_tokens": [
+              "3",
+              "3",
+              "3",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in"
+            ]
+          },
+          {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 537,
+            "extracted_tokens": 440,
+            "missing_source_tokens": [
+              "2",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "b",
+              "b"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "1",
+              "1",
+              "α",
+              "cb",
+              "cb",
+              "la",
+              "nt",
+              "t",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "phi",
+              "int",
+              "varepsilon",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "0",
+              "m"
+            ]
+          },
+          {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 498,
+            "extracted_tokens": 412,
+            "missing_source_tokens": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "α",
+              "α",
+              "α",
+              "ja",
+              "ja",
+              "ja",
+              "leq",
+              "leq",
+              "int",
+              "varepsilon",
+              "varepsilon",
+              "left",
+              "left",
+              "left",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau"
+            ]
+          },
+          {
+            "page": 6,
+            "status": "recoverable_error",
+            "source_tokens": 496,
+            "extracted_tokens": 981,
+            "missing_source_tokens": [
+              "bα",
+              "bα",
+              "bα",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "page": 7,
+            "status": "recoverable_error",
+            "source_tokens": 452,
+            "extracted_tokens": 648,
+            "missing_source_tokens": [
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "page": 8,
+            "status": "recoverable_error",
+            "source_tokens": 555,
+            "extracted_tokens": 551,
+            "missing_source_tokens": [
+              "opti",
+              "mization",
+              "un",
+              "stable",
+              "inte",
+              "gral",
+              "singu",
+              "larities"
+            ],
+            "added_extracted_tokens": [
+              "optimization",
+              "integral",
+              "singularities",
+              "unstable"
+            ]
+          }
+        ]
+      },
+      {
+        "category": "pdf_source_evidence",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 9,
+        "checked": 9,
+        "evidence": [
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 2,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[3]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[3]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 4,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "At least one equation has no corroborated text transcription.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 5,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 5,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[16]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[16]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[17]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[17]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[18]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[18]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[19]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[19]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[21]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[21]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[22]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[22]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[23]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[23]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[24]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[24]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[29]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[29]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "source_extraction_requires_review",
+            "status": "recoverable_error",
+            "page": 7,
+            "node": null,
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 7,
+              "kind": "source_extraction_requires_review",
+              "source": "ocr",
+              "reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ]
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 7,
+            "node": "/document/body/section[4]/section[2]/p[36]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 7,
+              "node": "/document/body/section[4]/section[2]/p[36]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 1,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 1,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 1,
+                "status": "recoverable_error",
+                "source_tokens": 324,
+                "extracted_tokens": 323,
+                "missing_source_tokens": [
+                  "pontrya",
+                  "gin"
+                ],
+                "added_extracted_tokens": [
+                  "pontryagin"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 2,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 2,
+                "status": "recoverable_error",
+                "source_tokens": 464,
+                "extracted_tokens": 474,
+                "missing_source_tokens": [
+                  "meth",
+                  "ods",
+                  "b",
+                  "4",
+                  "6",
+                  "ill",
+                  "posed",
+                  "sin",
+                  "gularities",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "x",
+                  "x",
+                  "x",
+                  "x",
+                  "x",
+                  "t",
+                  "t",
+                  "t",
+                  "u",
+                  "u",
+                  "u",
+                  "lp",
+                  "lp",
+                  "lp",
+                  "lp",
+                  "lp"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "akbarov",
+                  "j",
+                  "j",
+                  "nuritdinov",
+                  "nuritdinov",
+                  "journal",
+                  "journal",
+                  "of",
+                  "of",
+                  "prime",
+                  "prime",
+                  "research",
+                  "research",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "mathematics",
+                  "22",
+                  "22",
+                  "1",
+                  "2026",
+                  "2026",
+                  "157",
+                  "157",
+                  "165"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 3,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 3,
+                "status": "recoverable_error",
+                "source_tokens": 686,
+                "extracted_tokens": 934,
+                "missing_source_tokens": [
+                  "3",
+                  "3",
+                  "3",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "At least one block has an uncertain language or unsupported script. At least one equation has no corroborated text transcription. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 4,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "At least one equation has no corroborated text transcription.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 4,
+                "status": "recoverable_error",
+                "source_tokens": 537,
+                "extracted_tokens": 440,
+                "missing_source_tokens": [
+                  "2",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "1",
+                  "1",
+                  "α",
+                  "cb",
+                  "cb",
+                  "la",
+                  "nt",
+                  "t",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "phi",
+                  "int",
+                  "varepsilon",
+                  "frac",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "0",
+                  "m"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 5,
+            "node": null,
+            "reason": "At least one block has an uncertain language or unsupported script. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 5,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 5,
+                "status": "recoverable_error",
+                "source_tokens": 498,
+                "extracted_tokens": 412,
+                "missing_source_tokens": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "α",
+                  "α",
+                  "α",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "leq",
+                  "leq",
+                  "int",
+                  "varepsilon",
+                  "varepsilon",
+                  "left",
+                  "left",
+                  "left",
+                  "frac",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 6,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 6,
+                "status": "recoverable_error",
+                "source_tokens": 496,
+                "extracted_tokens": 981,
+                "missing_source_tokens": [
+                  "bα",
+                  "bα",
+                  "bα",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "22",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 7,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 7,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 7,
+                "status": "recoverable_error",
+                "source_tokens": 452,
+                "extracted_tokens": 648,
+                "missing_source_tokens": [
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "22",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 8,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 8,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 8,
+                "status": "recoverable_error",
+                "source_tokens": 555,
+                "extracted_tokens": 551,
+                "missing_source_tokens": [
+                  "opti",
+                  "mization",
+                  "un",
+                  "stable",
+                  "inte",
+                  "gral",
+                  "singu",
+                  "larities"
+                ],
+                "added_extracted_tokens": [
+                  "optimization",
+                  "integral",
+                  "singularities",
+                  "unstable"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "category": "pdf_native_text_content",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 9,
+        "checked": 9,
+        "evidence": [
+          {
+            "page": 1,
+            "status": "recoverable_error",
+            "source_tokens": 324,
+            "extracted_tokens": 323,
+            "missing_source_tokens": [
+              "pontrya",
+              "gin"
+            ],
+            "added_extracted_tokens": [
+              "pontryagin"
+            ]
+          },
+          {
+            "page": 2,
+            "status": "recoverable_error",
+            "source_tokens": 464,
+            "extracted_tokens": 474,
+            "missing_source_tokens": [
+              "meth",
+              "ods",
+              "b",
+              "4",
+              "6",
+              "ill",
+              "posed",
+              "sin",
+              "gularities",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "x",
+              "x",
+              "x",
+              "x",
+              "x",
+              "t",
+              "t",
+              "t",
+              "u",
+              "u",
+              "u",
+              "lp",
+              "lp",
+              "lp",
+              "lp",
+              "lp"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "akbarov",
+              "j",
+              "j",
+              "nuritdinov",
+              "nuritdinov",
+              "journal",
+              "journal",
+              "of",
+              "of",
+              "prime",
+              "prime",
+              "research",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "mathematics",
+              "22",
+              "22",
+              "1",
+              "2026",
+              "2026",
+              "157",
+              "157",
+              "165"
+            ]
+          },
+          {
+            "page": 3,
+            "status": "recoverable_error",
+            "source_tokens": 686,
+            "extracted_tokens": 934,
+            "missing_source_tokens": [
+              "3",
+              "3",
+              "3",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in",
+              "in"
+            ]
+          },
+          {
+            "page": 4,
+            "status": "recoverable_error",
+            "source_tokens": 537,
+            "extracted_tokens": 440,
+            "missing_source_tokens": [
+              "2",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "f",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "b",
+              "b"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "1",
+              "1",
+              "α",
+              "cb",
+              "cb",
+              "la",
+              "nt",
+              "t",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "ja",
+              "phi",
+              "int",
+              "varepsilon",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "0",
+              "m"
+            ]
+          },
+          {
+            "page": 5,
+            "status": "recoverable_error",
+            "source_tokens": 498,
+            "extracted_tokens": 412,
+            "missing_source_tokens": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "α",
+              "α",
+              "α",
+              "ja",
+              "ja",
+              "ja",
+              "leq",
+              "leq",
+              "int",
+              "varepsilon",
+              "varepsilon",
+              "left",
+              "left",
+              "left",
+              "frac",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau",
+              "tau"
+            ]
+          },
+          {
+            "page": 6,
+            "status": "recoverable_error",
+            "source_tokens": 496,
+            "extracted_tokens": 981,
+            "missing_source_tokens": [
+              "bα",
+              "bα",
+              "bα",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "xm",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "page": 7,
+            "status": "recoverable_error",
+            "source_tokens": 452,
+            "extracted_tokens": 648,
+            "missing_source_tokens": [
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "x0",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ",
+              "τ"
+            ],
+            "added_extracted_tokens": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "akbarov",
+              "j",
+              "nuritdinov",
+              "journal",
+              "of",
+              "prime",
+              "research",
+              "in",
+              "in",
+              "mathematics",
+              "22",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "page": 8,
+            "status": "recoverable_error",
+            "source_tokens": 555,
+            "extracted_tokens": 551,
+            "missing_source_tokens": [
+              "opti",
+              "mization",
+              "un",
+              "stable",
+              "inte",
+              "gral",
+              "singu",
+              "larities"
+            ],
+            "added_extracted_tokens": [
+              "optimization",
+              "integral",
+              "singularities",
+              "unstable"
+            ]
+          },
+          {
+            "page": 9,
+            "status": "passed",
+            "source_tokens": 306,
+            "extracted_tokens": 306,
+            "order": "matches native PDF text layer"
+          }
+        ]
+      },
+      {
+        "category": "numerical_values",
+        "status": "passed",
+        "applicable": true,
+        "expected": 545,
+        "checked": 545,
+        "evidence": []
+      },
+      {
+        "category": "mathematical_equations",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 58,
+        "checked": 58,
+        "evidence": [
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": "/document/body/section[3]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 3,
+              "node": "/document/body/section[3]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[16]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[16]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[17]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[17]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[18]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[18]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[19]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[19]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[21]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[21]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[22]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[22]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[23]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[23]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[24]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[24]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[25]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[25]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": "/document/body/section[4]/section[2]/p[29]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 6,
+              "node": "/document/body/section[4]/section[2]/p[29]",
+              "kind": "unverified_formula_transcription"
+            }
+          },
+          {
+            "category": "unverified_formula_transcription",
+            "status": "recoverable_error",
+            "page": 7,
+            "node": "/document/body/section[4]/section[2]/p[36]",
+            "reason": "Source evidence needs review.",
+            "evidence": {
+              "page": 7,
+              "node": "/document/body/section[4]/section[2]/p[36]",
+              "kind": "unverified_formula_transcription"
+            }
+          }
+        ]
+      },
+      {
+        "category": "figures",
+        "status": "passed",
+        "applicable": true,
+        "expected": 1,
+        "checked": 1,
+        "evidence": [
+          {
+            "represented": 1,
+            "expected": 1
+          }
+        ]
+      },
+      {
+        "category": "tables",
+        "status": "not_applicable",
+        "applicable": false,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          {
+            "represented": 0,
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "category": "figure_and_table_captions",
+        "status": "not_applicable",
+        "applicable": false,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          {
+            "represented": 0,
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "category": "author_and_affiliation_content",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 2,
+        "checked": 0,
+        "evidence": [
+          "Akbarov Davlatalia, Nuritdinov Jalolxona,∗",
+          "aDepartment of Mathematics, Kokand State University, 150700 Kokand, Uzbekistan."
+        ]
+      },
+      {
+        "category": "citations_and_references",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 6,
+        "checked": 1,
+        "evidence": [
+          "equations with a singular kernel. Fractal and Fractional, 7(10):730, 2023. 1, 4 [2] D. Akbarov. Regularization of objects described by a system of nonlinear noncoercive operator equations and their stability.",
+          "Cybernetics and Systems Analysis, 33:516–523, 1997. 1 [3] D. Akbarov and V. Ivanenko. On extremal problems for hammerstein-type equations. Reports of the USSR Academy of",
+          "Sciences, 320:1033–1036, 1991. 1",
+          "[4] C. Chniti and S. Alhazmi. On the numerical solution of volterra–fredholm integral equations with logarithmic kernel using smoothing transformation. International Journal of Applied Mathematical Research, 4(1):183–192, 2015. 1, 4 [5] R. Dehbozorgi and K. Nedaiasl. Numerical solution of nonlinear weakly singular volterra integral equations of the first kind: An hp-version collocation approach. Applied Numerical Mathematics, 161:111–136, 2021. 1, 4 [6] N. Ebrahimi and J. Rashidinia. Collocation method for linear and nonlinear fredholm and volterra integral equations. Applied Mathematics and Computation, 270:156–164, 2015. 1, 4 [7] A. Egorov. Optimal Control of Thermal and Diffusion Processes. Nauka, Moscow, 1978. 1 [8] F. Hamani and A. Rahmoune. Solving nonlinear volterra–fredholm integral equations using an accurate spectral collocation method. Tatra Mountains Mathematical Publications, 80:35–55, 2021. 1, 4 [9] F. Hamasalih and R. Qadir. On the numerical solution of volterra and fredholm integral equations using the fractional spline function method. Journal of Numerical Analysis and Approximation Theory, 51(2):167–180, 2022. 1, 4 [10] V. Ivanenko and V. Melnik. Variational Methods in Control Problems for Systems with Distributed Parameters. Naukova",
+          "Dumka, Kyiv, 1988. 1, 2 [11] A. Kolmogorov and S. Fomin. Elements of the Theory of Functions and Functional Analysis. Nauka, Moscow, 1991. 3 [12] A. Krylov. Lectures on Approximate Calculations. State Publishing House of Technical Literature, Moscow, 1959. 4 [13] A. Krylov. Approximate Calculations of Integrals. Nauka, Moscow, 1967. 4 [14] I. Lifanov. The Method of Singular Integral Equations and Numerical Experiment. TOO Yanus, Moscow, 1995. 4 [15] J. Lions. Control of Singular Distributed Systems. Nauka, Moscow, 1987. 1, 2 [16] L. Pontryagin, V. Boltyansky, R. Gamkrelidze, and E. Mishchenko. The Mathematical Theory of Optimal Processes. Nauka,"
+        ]
+      },
+      {
+        "category": "page_count_and_order",
+        "status": "recoverable_error",
+        "applicable": true,
+        "expected": 9,
+        "checked": 9,
+        "evidence": [
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 1,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 1,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 1,
+                "status": "recoverable_error",
+                "source_tokens": 324,
+                "extracted_tokens": 323,
+                "missing_source_tokens": [
+                  "pontrya",
+                  "gin"
+                ],
+                "added_extracted_tokens": [
+                  "pontryagin"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 2,
+            "node": null,
+            "reason": "At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 2,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 2,
+                "status": "recoverable_error",
+                "source_tokens": 464,
+                "extracted_tokens": 474,
+                "missing_source_tokens": [
+                  "meth",
+                  "ods",
+                  "b",
+                  "4",
+                  "6",
+                  "ill",
+                  "posed",
+                  "sin",
+                  "gularities",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "2",
+                  "x",
+                  "x",
+                  "x",
+                  "x",
+                  "x",
+                  "t",
+                  "t",
+                  "t",
+                  "u",
+                  "u",
+                  "u",
+                  "lp",
+                  "lp",
+                  "lp",
+                  "lp",
+                  "lp"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "akbarov",
+                  "j",
+                  "j",
+                  "nuritdinov",
+                  "nuritdinov",
+                  "journal",
+                  "journal",
+                  "of",
+                  "of",
+                  "prime",
+                  "prime",
+                  "research",
+                  "research",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "mathematics",
+                  "22",
+                  "22",
+                  "1",
+                  "2026",
+                  "2026",
+                  "157",
+                  "157",
+                  "165"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 3,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 3,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 3,
+                "status": "recoverable_error",
+                "source_tokens": 686,
+                "extracted_tokens": 934,
+                "missing_source_tokens": [
+                  "3",
+                  "3",
+                  "3",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "in"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 4,
+            "node": null,
+            "reason": "At least one block has an uncertain language or unsupported script. At least one equation has no corroborated text transcription. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 4,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "At least one equation has no corroborated text transcription.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 4,
+                "status": "recoverable_error",
+                "source_tokens": 537,
+                "extracted_tokens": 440,
+                "missing_source_tokens": [
+                  "2",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "f",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "1",
+                  "1",
+                  "α",
+                  "cb",
+                  "cb",
+                  "la",
+                  "nt",
+                  "t",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "phi",
+                  "int",
+                  "varepsilon",
+                  "frac",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "0",
+                  "m"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 5,
+            "node": null,
+            "reason": "At least one block has an uncertain language or unsupported script. The page language or script could not be confidently identified. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 5,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one block has an uncertain language or unsupported script.",
+                "The page language or script could not be confidently identified.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 5,
+                "status": "recoverable_error",
+                "source_tokens": 498,
+                "extracted_tokens": 412,
+                "missing_source_tokens": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "α",
+                  "α",
+                  "α",
+                  "ja",
+                  "ja",
+                  "ja",
+                  "leq",
+                  "leq",
+                  "int",
+                  "varepsilon",
+                  "varepsilon",
+                  "left",
+                  "left",
+                  "left",
+                  "frac",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau",
+                  "tau"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 6,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 6,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 6,
+                "status": "recoverable_error",
+                "source_tokens": 496,
+                "extracted_tokens": 981,
+                "missing_source_tokens": [
+                  "bα",
+                  "bα",
+                  "bα",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "xm",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "22",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 7,
+            "node": null,
+            "reason": "At least one equation has no verified source coordinates. At least one equation has no corroborated text transcription. The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 7,
+              "source": "ocr",
+              "health": "corrupt",
+              "review_reasons": [
+                "At least one equation has no verified source coordinates.",
+                "At least one equation has no corroborated text transcription.",
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 7,
+                "status": "recoverable_error",
+                "source_tokens": 452,
+                "extracted_tokens": 648,
+                "missing_source_tokens": [
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "x0",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ",
+                  "τ"
+                ],
+                "added_extracted_tokens": [
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "d",
+                  "akbarov",
+                  "j",
+                  "nuritdinov",
+                  "journal",
+                  "of",
+                  "prime",
+                  "research",
+                  "in",
+                  "in",
+                  "mathematics",
+                  "22",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "category": "page_quality_gate",
+            "status": "recoverable_error",
+            "page": 8,
+            "node": null,
+            "reason": "The original PDF source text could not be verified.",
+            "evidence": {
+              "page": 8,
+              "source": "native",
+              "health": "healthy",
+              "review_reasons": [
+                "The original PDF source text could not be verified."
+              ],
+              "native_decoding_risk": false,
+              "native_order_corroborated": null,
+              "native_text_check": {
+                "page": 8,
+                "status": "recoverable_error",
+                "source_tokens": 555,
+                "extracted_tokens": 551,
+                "missing_source_tokens": [
+                  "opti",
+                  "mization",
+                  "un",
+                  "stable",
+                  "inte",
+                  "gral",
+                  "singu",
+                  "larities"
+                ],
+                "added_extracted_tokens": [
+                  "optimization",
+                  "integral",
+                  "singularities",
+                  "unstable"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "category": "page_metadata",
+        "status": "passed",
+        "applicable": true,
+        "expected": 9,
+        "checked": 9,
+        "evidence": [
+          {
+            "pages": 9,
+            "document_language": "english",
+            "page_languages": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "category": "bounding_boxes",
+        "status": "passed",
+        "applicable": true,
+        "expected": 222,
+        "checked": 222,
+        "evidence": [
+          {
+            "valid_bounding_boxes": 222
+          }
+        ]
+      },
+      {
+        "category": "powerpoint_package",
+        "status": "validation_not_executed",
+        "applicable": true,
+        "expected": 0,
+        "checked": 0,
+        "evidence": [
+          "PowerPoint correction was blocked before it ran."
+        ]
+      }
+    ],
+    "summary": {
+      "total": 18,
+      "passed": 8,
+      "warnings": 0,
+      "recoverable_errors": 7,
+      "critical_errors": 0,
+      "not_executed": 1,
+      "not_applicable": 2
+    },
+    "automatic_recovery": {
+      "targeted_retry_pages": [],
+      "native_reading_order_pages": [],
+      "ocr_fallback_pages": [
+        {
+          "page": 4,
+          "selected_engine": "paddleocr",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "status": "rejected"
+            },
+            {
+              "engine": "paddleocr-vl",
+              "status": "unavailable"
+            },
+            {
+              "engine": "paddleocr",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "selected_engine": "paddleocr",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "status": "rejected"
+            },
+            {
+              "engine": "paddleocr-vl",
+              "status": "unavailable"
+            },
+            {
+              "engine": "paddleocr",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "verified_equations": 39,
+      "powerpoint_corrections_applied": 0,
+      "remaining_unresolved_checks": 8,
+      "bounded_attempts": {
+        "ocr_engines_per_page": 4,
+        "glm_retries_per_engine": "configured, capped at 2"
+      }
+    },
+    "accuracy_claim": "Not measured; native PDF text is cross-checked when available, and XML is compared with extracted PDF evidence. Scanned-page accuracy and visual fidelity still require independent labelled or human verification."
+  },
+  "validation": {
+    "xml": {
+      "valid": true,
+      "well_formed": true,
+      "declaration_utf8": true,
+      "xsd": {
+        "profile": "sample",
+        "file": "sample.xsd",
+        "authority": "DocuSync local schema",
+        "valid": true,
+        "errors": []
+      },
+      "issues": [],
+      "pages": 9,
+      "empty_pages": [],
+      "tables": 0,
+      "figures": 47,
+      "formulas": 58,
+      "formula_transcriptions": 39,
+      "formulas_for_review": 19,
+      "headings": 11,
+      "chars": 24825,
+      "assets": {
+        "valid": true,
+        "total_references": 47,
+        "resolved_references": 47,
+        "missing_references": [],
+        "invalid_paths": [],
+        "duplicate_references": {},
+        "missing_figure_assets": [],
+        "missing_equation_assets": [],
+        "manual_review": [
+          {
+            "kind": "equation",
+            "page": "3",
+            "xml_node": "/document/body/section[3]/p[25]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[16]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[17]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[18]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[19]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[21]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[22]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[23]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[24]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[25]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "6",
+            "xml_node": "/document/body/section[4]/section[2]/p[29]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          },
+          {
+            "kind": "equation",
+            "page": "7",
+            "xml_node": "/document/body/section[4]/section[2]/p[36]",
+            "status": "MANUAL_REVIEW_REQUIRED"
+          }
+        ],
+        "references": [
+          {
+            "src": "output_images/20269026648208/20269026648208_P1_IMG1.png",
+            "kind": "figure",
+            "page": "1",
+            "id": "P1_IMG1",
+            "caption": null,
+            "bbox": [
+              "42.52",
+              "108.79",
+              "563.02",
+              "196.79"
+            ],
+            "xml_node": "/document/body/section[1]/figure_wrap/img",
+            "format": "png",
+            "width": 1302,
+            "height": 221
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA1.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "177.30",
+              "280.04",
+              "554.33",
+              "302.33"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[1]/img",
+            "format": "png",
+            "width": 943,
+            "height": 56
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA2.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "190.09",
+              "306.12",
+              "555.66",
+              "339.39"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[2]/img",
+            "format": "png",
+            "width": 915,
+            "height": 84
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA3.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "88.18",
+              "475.04",
+              "555.66",
+              "508.31"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[3]/img",
+            "format": "png",
+            "width": 1170,
+            "height": 84
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA4.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "186.28",
+              "509.45",
+              "556.15",
+              "546.73"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[4]/img",
+            "format": "png",
+            "width": 926,
+            "height": 94
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA5.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "364.42",
+              "582.08",
+              "554.13",
+              "599.55"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[5]/img",
+            "format": "png",
+            "width": 475,
+            "height": 44
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P2_FORMULA6.png",
+            "kind": "equation",
+            "page": "2",
+            "id": "P2_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "39.15",
+              "608.78",
+              "555.96",
+              "637.65"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[6]/img",
+            "format": "png",
+            "width": 1293,
+            "height": 74
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA1.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "189.01",
+              "112.45",
+              "404.61",
+              "162.12"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[7]/img",
+            "format": "png",
+            "width": 540,
+            "height": 125
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA2.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "154.53",
+              "230.01",
+              "439.52",
+              "251.67"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[8]/img",
+            "format": "png",
+            "width": 713,
+            "height": 55
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA3.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "137.49",
+              "282.33",
+              "455.74",
+              "305.24"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[9]/img",
+            "format": "png",
+            "width": 797,
+            "height": 59
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA4.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "127.67",
+              "499.84",
+              "465.59",
+              "539.26"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[10]/img",
+            "format": "png",
+            "width": 845,
+            "height": 100
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA5.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "100.22",
+              "702.65",
+              "553.38",
+              "724.59"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[11]/img",
+            "format": "png",
+            "width": 1134,
+            "height": 56
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA6.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "103.69",
+              "428.44",
+              "490.76",
+              "470.32"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[12]/img",
+            "format": "png",
+            "width": 968,
+            "height": 105
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P3_FORMULA7.png",
+            "kind": "equation",
+            "page": "3",
+            "id": "P3_FORMULA7",
+            "caption": null,
+            "bbox": [
+              "145.21",
+              "463.88",
+              "556.88",
+              "504.15"
+            ],
+            "xml_node": "/document/body/section[3]/figure_wrap[13]/img",
+            "format": "png",
+            "width": 1030,
+            "height": 102
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P4_FORMULA1.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "35.94",
+              "323.94",
+              "413.47",
+              "381.00"
+            ],
+            "xml_node": "/document/body/section[4]/figure_wrap/img",
+            "format": "png",
+            "width": 945,
+            "height": 144
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P4_FORMULA2.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "526.44",
+              "417.74",
+              "556.38",
+              "437.79"
+            ],
+            "xml_node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[1]/img",
+            "format": "png",
+            "width": 75,
+            "height": 51
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P4_FORMULA3.png",
+            "kind": "equation",
+            "page": "4",
+            "id": "P4_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "526.31",
+              "461.36",
+              "557.46",
+              "483.11"
+            ],
+            "xml_node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[2]/img",
+            "format": "png",
+            "width": 79,
+            "height": 55
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P5_FORMULA1.png",
+            "kind": "equation",
+            "page": "5",
+            "id": "P5_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "145.30",
+              "207.42",
+              "559.17",
+              "247.17"
+            ],
+            "xml_node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[3]/img",
+            "format": "png",
+            "width": 1035,
+            "height": 100
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P5_FORMULA2.png",
+            "kind": "equation",
+            "page": "5",
+            "id": "P5_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "132.69",
+              "679.98",
+              "557.67",
+              "707.31"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[1]/img",
+            "format": "png",
+            "width": 1064,
+            "height": 70
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA1.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "209.28",
+              "79.48",
+              "384.07",
+              "100.64"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[2]/img",
+            "format": "png",
+            "width": 438,
+            "height": 54
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA2.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "139.37",
+              "101.21",
+              "452.85",
+              "121.78"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[3]/img",
+            "format": "png",
+            "width": 785,
+            "height": 52
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA3.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "187.09",
+              "121.68",
+              "408.75",
+              "142.65"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[4]/img",
+            "format": "png",
+            "width": 555,
+            "height": 53
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA4.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "107.13",
+              "142.56",
+              "486.59",
+              "170.63"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[5]/img",
+            "format": "png",
+            "width": 950,
+            "height": 71
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA5.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "210.88",
+              "169.67",
+              "383.60",
+              "197.35"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[6]/img",
+            "format": "png",
+            "width": 433,
+            "height": 70
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA6.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "132.79",
+              "348.40",
+              "462.37",
+              "381.25"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[7]/img",
+            "format": "png",
+            "width": 825,
+            "height": 83
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA7.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA7",
+            "caption": null,
+            "bbox": [
+              "204.03",
+              "377.61",
+              "557.15",
+              "420.30"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[8]/img",
+            "format": "png",
+            "width": 883,
+            "height": 107
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA8.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA8",
+            "caption": null,
+            "bbox": [
+              "115.26",
+              "219.98",
+              "477.61",
+              "241.58"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[9]/img",
+            "format": "png",
+            "width": 907,
+            "height": 55
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA9.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA9",
+            "caption": null,
+            "bbox": [
+              "229.30",
+              "244.99",
+              "364.89",
+              "264.97"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[10]/img",
+            "format": "png",
+            "width": 340,
+            "height": 51
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA10.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA10",
+            "caption": null,
+            "bbox": [
+              "110.62",
+              "265.74",
+              "485.84",
+              "285.89"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[11]/img",
+            "format": "png",
+            "width": 939,
+            "height": 51
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA11.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA11",
+            "caption": null,
+            "bbox": [
+              "110.32",
+              "285.35",
+              "473.92",
+              "307.35"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[12]/img",
+            "format": "png",
+            "width": 910,
+            "height": 56
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA12.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA12",
+            "caption": null,
+            "bbox": [
+              "198.15",
+              "305.71",
+              "397.20",
+              "329.22"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[13]/img",
+            "format": "png",
+            "width": 498,
+            "height": 60
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA13.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA13",
+            "caption": null,
+            "bbox": [
+              "168.92",
+              "327.15",
+              "427.00",
+              "350.54"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[14]/img",
+            "format": "png",
+            "width": 646,
+            "height": 60
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA14.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA14",
+            "caption": null,
+            "bbox": [
+              "208.68",
+              "610.60",
+              "384.61",
+              "632.45"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[15]/img",
+            "format": "png",
+            "width": 441,
+            "height": 56
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA15.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA15",
+            "caption": null,
+            "bbox": [
+              "137.36",
+              "655.59",
+              "455.52",
+              "685.90"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[16]/img",
+            "format": "png",
+            "width": 796,
+            "height": 77
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA16.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA16",
+            "caption": null,
+            "bbox": [
+              "193.48",
+              "712.35",
+              "554.50",
+              "735.42"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[17]/img",
+            "format": "png",
+            "width": 904,
+            "height": 59
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P6_FORMULA17.png",
+            "kind": "equation",
+            "page": "6",
+            "id": "P6_FORMULA17",
+            "caption": null,
+            "bbox": [
+              "168.00",
+              "532.95",
+              "425.71",
+              "572.16"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[18]/img",
+            "format": "png",
+            "width": 645,
+            "height": 99
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA1.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA1",
+            "caption": null,
+            "bbox": [
+              "200.71",
+              "114.55",
+              "391.36",
+              "136.75"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[19]/img",
+            "format": "png",
+            "width": 478,
+            "height": 56
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA2.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA2",
+            "caption": null,
+            "bbox": [
+              "179.77",
+              "186.33",
+              "412.70",
+              "226.55"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[20]/img",
+            "format": "png",
+            "width": 583,
+            "height": 102
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA3.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA3",
+            "caption": null,
+            "bbox": [
+              "111.84",
+              "259.92",
+              "553.59",
+              "283.73"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[21]/img",
+            "format": "png",
+            "width": 1105,
+            "height": 61
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA4.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA4",
+            "caption": null,
+            "bbox": [
+              "172.71",
+              "308.70",
+              "422.63",
+              "332.61"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[22]/img",
+            "format": "png",
+            "width": 626,
+            "height": 61
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA5.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA5",
+            "caption": null,
+            "bbox": [
+              "138.56",
+              "335.16",
+              "555.83",
+              "358.65"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[23]/img",
+            "format": "png",
+            "width": 1044,
+            "height": 60
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA6.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA6",
+            "caption": null,
+            "bbox": [
+              "179.01",
+              "151.30",
+              "412.89",
+              "190.74"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[24]/img",
+            "format": "png",
+            "width": 586,
+            "height": 99
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA7.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA7",
+            "caption": null,
+            "bbox": [
+              "89.53",
+              "379.56",
+              "503.11",
+              "412.91"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[25]/img",
+            "format": "png",
+            "width": 1035,
+            "height": 85
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA8.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA8",
+            "caption": null,
+            "bbox": [
+              "115.89",
+              "412.81",
+              "480.77",
+              "439.00"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[26]/img",
+            "format": "png",
+            "width": 913,
+            "height": 66
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA9.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA9",
+            "caption": null,
+            "bbox": [
+              "157.78",
+              "458.91",
+              "435.00",
+              "484.86"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[27]/img",
+            "format": "png",
+            "width": 694,
+            "height": 66
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA10.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA10",
+            "caption": null,
+            "bbox": [
+              "197.13",
+              "485.26",
+              "396.53",
+              "511.35"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[28]/img",
+            "format": "png",
+            "width": 500,
+            "height": 66
+          },
+          {
+            "src": "output_images/20269026648208/20269026648208_P7_FORMULA11.png",
+            "kind": "equation",
+            "page": "7",
+            "id": "P7_FORMULA11",
+            "caption": null,
+            "bbox": [
+              "128.95",
+              "598.50",
+              "464.93",
+              "637.83"
+            ],
+            "xml_node": "/document/body/section[4]/section[2]/figure_wrap[29]/img",
+            "format": "png",
+            "width": 841,
+            "height": 99
+          }
+        ],
+        "files": [
+          "output_images/20269026648208/20269026648208_P1_IMG1.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA3.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA4.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA5.png",
+          "output_images/20269026648208/20269026648208_P2_FORMULA6.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA3.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA4.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA5.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA6.png",
+          "output_images/20269026648208/20269026648208_P3_FORMULA7.png",
+          "output_images/20269026648208/20269026648208_P4_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P4_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P4_FORMULA3.png",
+          "output_images/20269026648208/20269026648208_P5_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P5_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA10.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA11.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA12.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA13.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA14.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA15.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA16.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA17.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA3.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA4.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA5.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA6.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA7.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA8.png",
+          "output_images/20269026648208/20269026648208_P6_FORMULA9.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA1.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA10.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA11.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA2.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA3.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA4.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA5.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA6.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA7.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA8.png",
+          "output_images/20269026648208/20269026648208_P7_FORMULA9.png"
+        ]
+      },
+      "source_geometry_review": [
+        {
+          "page": 2,
+          "reason": "Equation 6 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 3,
+          "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 3.3 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 4,
+          "reason": "Equation 3.4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 3 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 4 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 5 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 6 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 9 requires text review. The two rendered crops produced different mathematical tokens.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 10 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 11 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 12 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 13 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 14 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 18 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 21 requires text review. The two rendered crops produced different mathematical tokens.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 6,
+          "reason": "Equation 23 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        },
+        {
+          "page": 7,
+          "reason": "Equation 2 requires text review. No corroborated equation text is available.",
+          "status": "MANUAL_REVIEW_REQUIRED"
+        }
+      ]
+    },
+    "pptx": {
+      "valid": false,
+      "status": "blocked_by_source_review"
+    }
+  },
+  "content_validation": {
+    "status": "validation_partial",
+    "blocking_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "review_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ground_truth_verified": false,
+    "xml": {
+      "status": "validation_partial",
+      "nodes_checked": 246,
+      "unconfirmed_nodes": [
+        {
+          "page": 2,
+          "node": "/document/body/section[3]/figure_wrap[6]",
+          "kind": "equation"
+        },
+        {
+          "page": 4,
+          "node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[1]",
+          "kind": "equation"
+        },
+        {
+          "page": 4,
+          "node": "/document/body/section[4]/section[1]/section[1]/figure_wrap[2]",
+          "kind": "equation"
+        }
+      ]
+    },
+    "source_order_recovery": {
+      "status": "recoverable_error",
+      "text_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "scanned_pages": [],
+      "pages_reordered": [],
+      "unresolved_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "status": "recoverable_error",
+          "source_tokens": 324,
+          "extracted_tokens": 323,
+          "missing_source_tokens": [
+            "pontrya",
+            "gin"
+          ],
+          "added_extracted_tokens": [
+            "pontryagin"
+          ]
+        },
+        {
+          "page": 2,
+          "status": "recoverable_error",
+          "source_tokens": 464,
+          "extracted_tokens": 474,
+          "missing_source_tokens": [
+            "meth",
+            "ods",
+            "b",
+            "4",
+            "6",
+            "ill",
+            "posed",
+            "sin",
+            "gularities",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "t",
+            "t",
+            "t",
+            "u",
+            "u",
+            "u",
+            "lp",
+            "lp",
+            "lp",
+            "lp",
+            "lp"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "d",
+            "d",
+            "d",
+            "akbarov",
+            "akbarov",
+            "j",
+            "j",
+            "nuritdinov",
+            "nuritdinov",
+            "journal",
+            "journal",
+            "of",
+            "of",
+            "prime",
+            "prime",
+            "research",
+            "research",
+            "in",
+            "in",
+            "mathematics",
+            "mathematics",
+            "22",
+            "22",
+            "1",
+            "2026",
+            "2026",
+            "157",
+            "157",
+            "165"
+          ]
+        },
+        {
+          "page": 3,
+          "status": "recoverable_error",
+          "source_tokens": 686,
+          "extracted_tokens": 934,
+          "missing_source_tokens": [
+            "3",
+            "3",
+            "3",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "akbarov",
+            "j",
+            "nuritdinov",
+            "journal",
+            "of",
+            "prime",
+            "research",
+            "in",
+            "in",
+            "in",
+            "in",
+            "in",
+            "in",
+            "in",
+            "in"
+          ]
+        },
+        {
+          "page": 4,
+          "status": "recoverable_error",
+          "source_tokens": 537,
+          "extracted_tokens": 440,
+          "missing_source_tokens": [
+            "2",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "b",
+            "b"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "1",
+            "1",
+            "α",
+            "cb",
+            "cb",
+            "la",
+            "nt",
+            "t",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "ja",
+            "phi",
+            "int",
+            "varepsilon",
+            "frac",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "0",
+            "m"
+          ]
+        },
+        {
+          "page": 5,
+          "status": "recoverable_error",
+          "source_tokens": 498,
+          "extracted_tokens": 412,
+          "missing_source_tokens": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "α",
+            "α",
+            "α",
+            "ja",
+            "ja",
+            "ja",
+            "leq",
+            "leq",
+            "int",
+            "varepsilon",
+            "varepsilon",
+            "left",
+            "left",
+            "left",
+            "frac",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau",
+            "tau"
+          ]
+        },
+        {
+          "page": 6,
+          "status": "recoverable_error",
+          "source_tokens": 496,
+          "extracted_tokens": 981,
+          "missing_source_tokens": [
+            "bα",
+            "bα",
+            "bα",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "xm",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "akbarov",
+            "j",
+            "nuritdinov",
+            "journal",
+            "of",
+            "prime",
+            "research",
+            "in",
+            "in",
+            "in",
+            "in",
+            "mathematics",
+            "22",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "page": 7,
+          "status": "recoverable_error",
+          "source_tokens": 452,
+          "extracted_tokens": 648,
+          "missing_source_tokens": [
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "x0",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ",
+            "τ"
+          ],
+          "added_extracted_tokens": [
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "d",
+            "akbarov",
+            "j",
+            "nuritdinov",
+            "journal",
+            "of",
+            "prime",
+            "research",
+            "in",
+            "in",
+            "mathematics",
+            "22",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "page": 8,
+          "status": "recoverable_error",
+          "source_tokens": 555,
+          "extracted_tokens": 551,
+          "missing_source_tokens": [
+            "opti",
+            "mization",
+            "un",
+            "stable",
+            "inte",
+            "gral",
+            "singu",
+            "larities"
+          ],
+          "added_extracted_tokens": [
+            "optimization",
+            "integral",
+            "singularities",
+            "unstable"
+          ]
+        },
+        {
+          "page": 9,
+          "status": "passed",
+          "source_tokens": 306,
+          "extracted_tokens": 306,
+          "order": "matches native PDF text layer"
+        }
+      ]
+    },
+    "completeness": {
+      "status": "review_required",
+      "issues": 0,
+      "source_review": 25
+    }
+  },
+  "xml_assets": [
+    "output_images/20269026648208/20269026648208_P1_IMG1.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA3.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA4.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA5.png",
+    "output_images/20269026648208/20269026648208_P2_FORMULA6.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA3.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA4.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA5.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA6.png",
+    "output_images/20269026648208/20269026648208_P3_FORMULA7.png",
+    "output_images/20269026648208/20269026648208_P4_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P4_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P4_FORMULA3.png",
+    "output_images/20269026648208/20269026648208_P5_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P5_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA10.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA11.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA12.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA13.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA14.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA15.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA16.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA17.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA3.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA4.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA5.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA6.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA7.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA8.png",
+    "output_images/20269026648208/20269026648208_P6_FORMULA9.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA1.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA10.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA11.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA2.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA3.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA4.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA5.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA6.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA7.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA8.png",
+    "output_images/20269026648208/20269026648208_P7_FORMULA9.png"
+  ],
+  "archive": null,
+  "metadata": {
+    "settings": "sample",
+    "pdf_metadata": {
+      "format": "PDF 1.5",
+      "creator": "LaTeX with hyperref",
+      "producer": "MiKTeX pdfTeX-1.40.25",
+      "creationDate": "D:20260510221715+05'00'",
+      "modDate": "D:20260510221715+05'00'"
+    },
+    "source_sha256": "f23825ca2c678eb8c751f582b4b3c071138f8dfb610ba84255f6d5b80a346b04",
+    "selected_ocr_engine": "automatic",
+    "ocr_metadata_version": 2,
+    "execution_trace_id": "7bec15572c644c258bd07d3904afe956",
+    "asset_stem": "20269026648208"
+  },
+  "extraction_seconds": 1116.49
+}

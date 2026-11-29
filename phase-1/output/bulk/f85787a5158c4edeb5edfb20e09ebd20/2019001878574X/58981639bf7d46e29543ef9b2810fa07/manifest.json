@@ -1,0 +1,23 @@
+{
+  "document_id": "836c2698af4742888ef7f17cdacf8158",
+  "xml_profile": "sample",
+  "status": "manual_review_required",
+  "outputs": {
+    "xml": "2019001878574X.xml",
+    "pptx": null
+  },
+  "images": [
+    "output_images/2019001878574X/2019001878574X_P4_IMG1.png",
+    "output_images/2019001878574X/2019001878574X_P4_IMG2.png",
+    "output_images/2019001878574X/2019001878574X_P4_IMG3.png",
+    "output_images/2019001878574X/2019001878574X_P4_IMG4.png",
+    "output_images/2019001878574X/2019001878574X_P5_IMG1.png",
+    "output_images/2019001878574X/2019001878574X_P5_IMG2.png",
+    "output_images/2019001878574X/2019001878574X_P5_IMG3.png",
+    "output_images/2019001878574X/2019001878574X_P5_IMG4.png",
+    "output_images/2019001878574X/2019001878574X_P6_IMG1.png",
+    "output_images/2019001878574X/2019001878574X_P6_IMG2.png",
+    "output_images/2019001878574X/2019001878574X_P6_IMG3.png"
+  ],
+  "image_originals": []
+}

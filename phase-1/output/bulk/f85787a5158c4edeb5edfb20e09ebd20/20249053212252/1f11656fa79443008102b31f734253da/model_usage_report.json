@@ -1,0 +1,19 @@
+{
+  "trace_id": "143c5d67a57c4dee9d6e67a54c8633f2",
+  "document_sha256": "ad399270be051cf29eaa1d6dcb250b80a7673e036fe00575cad70398e14a4d90",
+  "document_id": "b063c32a2074458e8b327c5eecd55b58",
+  "mode": "DOCUMENT_PROCESSING",
+  "executed_models": {
+    "DocLayout-YOLO-universal.pt": 5,
+    "kor+eng": 3,
+    "glm-ocr:q8_0": 56
+  },
+  "requests": 64,
+  "responses": 64,
+  "failures": 2,
+  "fallback_executions": 0,
+  "used_responses": 7,
+  "native_pages": 3,
+  "ocr_pages": 2,
+  "paddleocr": "NOT_REQUIRED"
+}

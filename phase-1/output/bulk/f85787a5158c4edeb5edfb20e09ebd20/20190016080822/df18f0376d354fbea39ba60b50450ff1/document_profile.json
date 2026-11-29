@@ -1,0 +1,5467 @@
+{
+  "page_count": 8,
+  "page_types": {
+    "digital": 6,
+    "scanned": 2
+  },
+  "language": {
+    "language": "mul",
+    "script": "arab",
+    "scripts": {
+      "latin": 2333,
+      "arab": 3885
+    },
+    "direction": "mixed",
+    "base_direction": "ltr",
+    "confidence": 0.78,
+    "method": "page-and-block-evidence",
+    "review_required": false,
+    "languages": [
+      "ar",
+      "en"
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "mul",
+        "script": "latin",
+        "scripts": {
+          "latin": 1298,
+          "arab": 1039
+        },
+        "direction": "mixed",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "ar",
+          "en"
+        ]
+      },
+      "diagnostics": {
+        "page": 1,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 3011,
+        "text_density": 58.54,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 0.996,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 1343,
+          "arab": 1038
+        },
+        "health": "suspicious",
+        "decision": "compare",
+        "reasons": [
+          "Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 1343,
+            "arab": 1038
+          },
+          "direction": "mixed",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": true,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "paddleocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 193.81,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "04f7170423e74f4199555112821b8a91"
+              ],
+              "inference_ms": 191640.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 4.17,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "fallback_reason": "glm-ocr rejected: The model did not finish the page cleanly. Recognised text contains excessive duplicated sequences.",
+              "document_inference_attempted": false
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 52.95,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+              "execution_ids": [
+                "c2025f13d33f4362b3615791de6d70a6"
+              ],
+              "inference_ms": 50141.0
+            }
+          ],
+          "confidence": 96.80638754809344,
+          "requires_review": true,
+          "model": "arabic_PP-OCRv5_mobile_rec",
+          "language": {
+            "language": "en",
+            "script": "latin",
+            "scripts": {
+              "latin": 1327,
+              "arab": 1039
+            },
+            "direction": "mixed",
+            "base_direction": "ltr",
+            "confidence": 0.92,
+            "method": "local-stopwords",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "c2025f13d33f4362b3615791de6d70a6"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": "paddleocr-vl unavailable: MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable).",
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.957,
+        "compare_order_similarity": 0.775,
+        "native_order_corroborated": false,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 10,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "ltr",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values.",
+          "At least one block has an uncertain language or unsupported script."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 28,
+          "detections": [
+            {
+              "id": "p1-r1",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.948495090007782,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                60.87762644565177,
+                544.066478501365,
+                406.57602235082476,
+                692.3391751247109
+              ],
+              "bbox": [
+                60.877628326416016,
+                544.0664672851562,
+                406.5760192871094,
+                692.3391723632812
+              ],
+              "ocr_lines": [
+                "تعتبر منطقة الخليج العربي واحدة من أكثر المناطق عرضة للتأثيرات السلبية للتذبذبات",
+                "المناخية وأمواج التسونامي في المجالات الحضرية والبيئية والاقتصادية، وتعمل التضاريس",
+                "الشاطئية على الحد من هذه التأثيرات فالتضاريس الساحلية للبحرين تتميز بسواحل ضيقة",
+                "قليلة الارتفاع، وتنتشر المناطق العمرانية والصناعية والبترولية ومحطات تحلية المياه والبنى",
+                "التحتية على طول هذه السواحل الخالية من المظاهر الطبيعية المقاومة لتدفق أمواج المد",
+                "والتسونامي، الأمر الذي قد يؤدي إلى أحداث كارثية على البنى التحتية والعمرانية والبترولية",
+                "في حال تدفق أمواج مدية عالية أو أمواج تسونامي متوسطة الارتفاع، مما يؤدي إلى عدم",
+                "الآستقرار بالمنطقة على نطاق واسع وقد تبين أن حوالي ربع مساحة البحرين ستتأثر بأمواج",
+                "المد والتسونامي متوسطة الارتفاع كم خاصة في الأجزاء الشمالية الغربية لجزيرة البحرين",
+                "وجزيرتي المحرق وسترة وقد قمنا بإنجاز العديد من الخرائط التي توضح نقاط الضعف",
+                "والقوة للتضاريس الساحلية البحرينية في مواجهة تدفق أمواج المد والتسونامي"
+              ]
+            },
+            {
+              "id": "p1-r2",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9351792335510254,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                227.9707707385891,
+                193.7791956082001,
+                572.5009785656069,
+                405.5234220267521
+              ],
+              "bbox": [
+                227.97076416015625,
+                193.77919006347656,
+                572.5009765625,
+                405.5234069824219
+              ],
+              "ocr_lines": [
+                "Arabian Gulf region considered one of the most areas vulnerable to the",
+                "negative effects of fluctuations climatic and tsunami in urban, environmental",
+                "and economic areas, costal relief operate to reduce these impacts, costal relief",
+                "for Bahrain characterized by existence coastal plains, low-rise and along to",
+                "the coast find some of Dohat, bays and meandering which are considered as",
+                "factors helping the flow of tidal waves and tsunamis. The urban, industrial",
+                "and petroleum areas and water desalination stations, these areas spread along",
+                "the coast plain lacking of the physical manifestations of the resistance to the",
+                "flow of tidal waves and tsunamis, which could lead to catastrophic events on",
+                "infrastructure, construction and petroleum in case the flow of the waves high",
+                "or tsunami tidal mid-rise, leading to instability in the region on a large scale.",
+                "It was found that about a quarter of Bahrain will be affected by tidal waves",
+                "and tsunami medium height (5 m), especially in the north-western parts of the",
+                "island of Bahrain and the islands of Muharraq and Sitra. We have accomplished",
+                "morphological maps that illustrate the strengths and weaknesses of the coastal",
+                "relief of Bahrain in the face of the flow of tidal waves and tsunamis."
+              ]
+            },
+            {
+              "id": "p1-r3",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8853929042816162,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                63.729781761742,
+                71.57491485421997,
+                566.5923181825223,
+                112.21205064375681
+              ],
+              "bbox": [
+                63.72978210449219,
+                71.57491302490234,
+                566.5923461914062,
+                112.21205139160156
+              ],
+              "ocr_lines": [
+                "Impact of Tsunamis and Climate Fluctuations on the Coastal Landscape of Bahrain",
+                "Badreddin Manla Al Dakhil"
+              ]
+            },
+            {
+              "id": "p1-r4",
+              "page": 1,
+              "class_name": "header",
+              "class_id": 2,
+              "confidence": 0.814912736415863,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                325.3114973958793,
+                45.27432910529296,
+                571.1183155171883,
+                57.68669128611873
+              ],
+              "bbox": [
+                325.3114929199219,
+                45.274330139160156,
+                571.1182861328125,
+                57.68669128417969
+              ]
+            },
+            {
+              "id": "p1-r5",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7886883616447449,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.89536587479625,
+                133.37699346852605,
+                360.1154942176015,
+                147.4532828081865
+              ],
+              "bbox": [
+                58.89536666870117,
+                133.3769989013672,
+                360.1155090332031,
+                147.45327758789062
+              ],
+              "ocr_lines": [
+                "Lab. IMAGES, Faculty of Science, University of Perpignan, France"
+              ]
+            },
+            {
+              "id": "p1-r6",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7811238169670105,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.774761643244275,
+                280.7680816797365,
+                132.4292737084381,
+                292.69486744047026
+              ],
+              "bbox": [
+                58.77476119995117,
+                280.7680969238281,
+                132.4292755126953,
+                292.6948547363281
+              ],
+              "ocr_lines": [
+                "KEYWORDS"
+              ]
+            },
+            {
+              "id": "p1-r7",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7616287469863892,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                228.83831021697046,
+                171.21348954989662,
+                296.3594888661522,
+                184.12722582139395
+              ],
+              "bbox": [
+                228.8383026123047,
+                171.21348571777344,
+                296.3594970703125,
+                184.12722778320312
+              ],
+              "ocr_lines": [
+                "ABSTRACT"
+              ]
+            },
+            {
+              "id": "p1-r8",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7519209980964661,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                117.81423585592273,
+                421.9653654645954,
+                511.2148954291625,
+                444.24191523648915
+              ],
+              "bbox": [
+                117.81423950195312,
+                421.9653625488281,
+                511.21490478515625,
+                444.2419128417969
+              ],
+              "ocr_lines": [
+                "تأثير أمواج التسونامي والتذبذبات المناخية على التضاريس الساحلية للبحرين"
+              ]
+            },
+            {
+              "id": "p1-r9",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.741185188293457,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.34408774450515,
+                299.83126013771107,
+                189.84851857483116,
+                323.70378157544474
+              ],
+              "bbox": [
+                58.34408950805664,
+                299.8312683105469,
+                189.84852600097656,
+                323.70379638671875
+              ],
+              "ocr_lines": [
+                "Coastal relief, tidal waves,",
+                "tsunami, Arabian Gulf, Bahrain"
+              ]
+            },
+            {
+              "id": "p1-r10",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7162171006202698,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.84918928986491,
+                232.65915182243043,
+                152.66514376589905,
+                242.99599101890635
+              ],
+              "bbox": [
+                58.84918975830078,
+                232.65914916992188,
+                152.66514587402344,
+                242.99598693847656
+              ],
+              "ocr_lines": [
+                "Correspondent Author:"
+              ]
+            },
+            {
+              "id": "p1-r11",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7109540700912476,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                350.6292320464962,
+                491.9646069286682,
+                572.1981446666908,
+                508.0483240647882
+              ],
+              "bbox": [
+                350.6292419433594,
+                491.964599609375,
+                572.1981201171875,
+                508.0483093261719
+              ],
+              "ocr_lines": [
+                "مختبر الصور ،كلية العلوم، جامعة بربينيان ، فرنسا"
+              ]
+            },
+            {
+              "id": "p1-r12",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7093390226364136,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.92158946450354,
+                220.4329087951628,
+                154.39762464479261,
+                230.96867352290428
+              ],
+              "bbox": [
+                58.92158889770508,
+                220.4329071044922,
+                154.3976287841797,
+                230.9686737060547
+              ],
+              "ocr_lines": [
+                "In-revised: 25/04/2019"
+              ]
+            },
+            {
+              "id": "p1-r13",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7075072526931763,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                451.6421839446675,
+                552.4152285338787,
+                572.2417535251301,
+                563.5515598386701
+              ],
+              "bbox": [
+                451.6421813964844,
+                552.4152221679688,
+                572.2417602539062,
+                563.5515747070312
+              ],
+              "ocr_lines": [
+                "تاريخ استلام المسودة"
+              ]
+            },
+            {
+              "id": "p1-r14",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7061485648155212,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.88482787671017,
+                208.5175901632465,
+                151.65699242826312,
+                218.94694382272428
+              ],
+              "bbox": [
+                58.88482666015625,
+                208.51759338378906,
+                151.65699768066406,
+                218.9469451904297
+              ],
+              "ocr_lines": [
+                "Received: 02/01/2018"
+              ]
+            },
+            {
+              "id": "p1-r15",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.70142662525177,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.861238786524396,
+                255.830745011197,
+                179.4264991704532,
+                268.2023679088961
+              ],
+              "bbox": [
+                58.86124038696289,
+                255.83074951171875,
+                179.42649841308594,
+                268.2023620605469
+              ],
+              "ocr_lines": [
+                "E-mail: aldakhil75@yahoo.fr"
+              ]
+            },
+            {
+              "id": "p1-r16",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6861361265182495,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.88201126892679,
+                244.29699994963448,
+                172.53062989984605,
+                254.54530902447732
+              ],
+              "bbox": [
+                58.88201141357422,
+                244.2969970703125,
+                172.53062438964844,
+                254.54530334472656
+              ],
+              "ocr_lines": [
+                "Badreddin Manla Al Dakhil"
+              ]
+            },
+            {
+              "id": "p1-r17",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6476690769195557,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.8315915614942,
+                195.6748674882183,
+                108.35437938278662,
+                207.74909817436128
+              ],
+              "bbox": [
+                58.83159255981445,
+                195.67486572265625,
+                108.35437774658203,
+                207.7490997314453
+              ],
+              "ocr_lines": [
+                "ID # (2864)"
+              ]
+            },
+            {
+              "id": "p1-r18",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6153392791748047,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                498.89097375961074,
+                539.6401667778264,
+                572.083149369604,
+                552.5420472042751
+              ],
+              "bbox": [
+                498.8909606933594,
+                539.64013671875,
+                572.0831298828125,
+                552.5420532226562
+              ],
+              "ocr_lines": [
+                "رقم المسودة"
+              ]
+            },
+            {
+              "id": "p1-r19",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6055557727813721,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                438.27315510087385,
+                587.4344308460568,
+                572.0486216431561,
+                600.3646875573759
+              ],
+              "bbox": [
+                438.2731628417969,
+                587.4344482421875,
+                572.0486450195312,
+                600.3646850585938
+              ],
+              "ocr_lines": [
+                "بريدالكتروني@"
+              ]
+            },
+            {
+              "id": "p1-r20",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5861654281616211,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                448.05960453082287,
+                574.7713679540902,
+                572.1786712232231,
+                587.6128030066029
+              ],
+              "bbox": [
+                448.0596008300781,
+                574.7713623046875,
+                572.1786499023438,
+                587.61279296875
+              ],
+              "ocr_lines": [
+                "الباحث المُرَاسِل بدر الدين منلا الدخيل"
+              ]
+            },
+            {
+              "id": "p1-r21",
+              "page": 1,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5751065015792847,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                305.6325386842762,
+                762.5340380320849,
+                317.99103664247906,
+                772.2653545195644
+              ],
+              "bbox": [
+                305.6325378417969,
+                762.5340576171875,
+                317.99102783203125,
+                772.265380859375
+              ]
+            },
+            {
+              "id": "p1-r22",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.56900954246521,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                269.6644087283629,
+                463.2374084807234,
+                361.2504900298957,
+                476.1453140087542
+              ],
+              "bbox": [
+                269.6643981933594,
+                463.2373962402344,
+                361.25048828125,
+                476.14532470703125
+              ],
+              "ocr_lines": [
+                "بدر الدين منلا الدخيل"
+              ]
+            },
+            {
+              "id": "p1-r23",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5500733852386475,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                451.12922139267096,
+                565.1393684636569,
+                572.1851785584468,
+                574.8102395772003
+              ],
+              "bbox": [
+                451.12921142578125,
+                565.1393432617188,
+                572.1851806640625,
+                574.8102416992188
+              ],
+              "ocr_lines": [
+                "تاريخ المسودة المُعَدَلة"
+              ]
+            },
+            {
+              "id": "p1-r24",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.5035871863365173,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                352.0667461033859,
+                520.550118310377,
+                403.3366805889267,
+                533.4106976372714
+              ],
+              "bbox": [
+                352.0667419433594,
+                520.5501098632812,
+                403.336669921875,
+                533.4107055664062
+              ]
+            },
+            {
+              "id": "p1-r25",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.48700034618377686,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                457.10353787443023,
+                628.820853613186,
+                572.2512231547465,
+                641.7354644962033
+              ],
+              "bbox": [
+                457.1035461425781,
+                628.8208618164062,
+                572.251220703125,
+                641.7354736328125
+              ],
+              "ocr_lines": [
+                "التضاريس الساحلية، أمواج المد،"
+              ]
+            },
+            {
+              "id": "p1-r26",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4422359764575958,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                451.85731450467364,
+                644.542967475325,
+                572.3994835609991,
+                657.5988767083472
+              ],
+              "bbox": [
+                451.8572998046875,
+                644.54296875,
+                572.3994750976562,
+                657.598876953125
+              ]
+            },
+            {
+              "id": "p1-r27",
+              "page": 1,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.4387671649456024,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                508.3831362384002,
+                609.7113207446528,
+                568.5876419860283,
+                622.5712198181427
+              ],
+              "bbox": [
+                508.3831481933594,
+                609.7113037109375,
+                568.587646484375,
+                622.5712280273438
+              ],
+              "ocr_lines": [
+                "الكلمات الدالة"
+              ]
+            },
+            {
+              "id": "p1-r28",
+              "page": 1,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.3889637589454651,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                451.9007291143002,
+                628.8795983536111,
+                573.1323843311147,
+                657.5420755490777
+              ],
+              "bbox": [
+                451.9007263183594,
+                628.8795776367188,
+                573.1323852539062,
+                657.5420532226562
+              ],
+              "ocr_lines": [
+                "تسونامي، الخليج العربي، البحرين"
+              ]
+            }
+          ],
+          "execution_ids": [
+            "330cc12f38a04fdbac0eb11d55fd83ea"
+          ]
+        },
+        "confidence": 0.939,
+        "running_matter": {
+          "header": 1,
+          "footer": 2
+        }
+      },
+      "counts": {
+        "publication_metadata": 3,
+        "section_heading": 2,
+        "title": 1,
+        "body": 9,
+        "affiliation": 1,
+        "abstract": 4,
+        "keywords": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 2,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "en",
+        "script": "latin",
+        "scripts": {
+          "latin": 255
+        },
+        "direction": "ltr",
+        "base_direction": "ltr",
+        "confidence": 0.92,
+        "method": "local-stopwords",
+        "review_required": false,
+        "languages": [
+          "en"
+        ]
+      },
+      "diagnostics": {
+        "page": 2,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 601,
+        "text_density": 11.68,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.4276,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 4,
+        "image_coverage": 1.0,
+        "scripts": {
+          "latin": 260
+        },
+        "health": "corrupt",
+        "decision": "compare",
+        "reasons": [
+          "private-use glyph ratio 43% (legacy symbol-font encoding)",
+          "Targeted OCR recovery was requested by source validation.",
+          "OCR and native text disagree on numeric values. Review the source before relying on either.",
+          "OCR requires manual review. The source page and any native text were retained."
+        ],
+        "native_language": {
+          "language": "en",
+          "script": "latin",
+          "scripts": {
+            "latin": 260
+          },
+          "direction": "ltr",
+          "base_direction": "ltr",
+          "confidence": 0.92,
+          "method": "local-stopwords",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "und",
+        "ocr": {
+          "engine": "glm-ocr",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 198.26,
+              "input_language": "und",
+              "language_configuration": "model-default",
+              "execution_ids": [
+                "f55a236c28794bdb956f9345e819c039"
+              ],
+              "inference_ms": 197578.0,
+              "document_inference_attempted": true
+            }
+          ],
+          "confidence": null,
+          "requires_review": true,
+          "model": "glm-ocr:q8_0",
+          "language": {
+            "language": "en",
+            "script": "latin",
+            "scripts": {
+              "latin": 260
+            },
+            "direction": "ltr",
+            "base_direction": "ltr",
+            "confidence": 0.92,
+            "method": "local-stopwords",
+            "review_required": false
+          },
+          "selected_engine": "automatic",
+          "fallback_reason": null
+        },
+        "compare_similarity": 1.0,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 1,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "ltr",
+        "review_reasons": [
+          "OCR needs a visual check against the PDF."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 3,
+          "detections": [
+            {
+              "id": "p2-r1",
+              "page": 2,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.9449886083602905,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                86.24550157103307,
+                91.50224593607709,
+                543.4469894092404,
+                421.91011917025025
+              ],
+              "bbox": [
+                86.24549865722656,
+                91.50224304199219,
+                543.4469604492188,
+                421.9101257324219
+              ]
+            },
+            {
+              "id": "p2-r2",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9370360374450684,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                77.4766731083365,
+                581.2300824919366,
+                552.6379691040212,
+                702.4427845825267
+              ],
+              "bbox": [
+                77.47666931152344,
+                581.2301025390625,
+                552.637939453125,
+                702.4428100585938
+              ]
+            },
+            {
+              "id": "p2-r3",
+              "page": 2,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8544164896011353,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                76.65281533169905,
+                456.508681930849,
+                554.0143190660287,
+                565.3274585299805
+              ],
+              "bbox": [
+                76.65281677246094,
+                456.5086669921875,
+                554.0143432617188,
+                565.3274536132812
+              ]
+            }
+          ],
+          "execution_ids": [
+            "4bcf7f7dac324c9f8ed6afa9883a97a1"
+          ]
+        },
+        "confidence": 0.15
+      },
+      "counts": {
+        "figure": 1,
+        "section_heading": 2,
+        "body": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 3,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "mul",
+        "script": "arab",
+        "scripts": {
+          "arab": 1640,
+          "latin": 602
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar",
+          "en"
+        ]
+      },
+      "diagnostics": {
+        "page": 3,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 4050,
+        "text_density": 78.74,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 0.888,
+        "n_images": 1,
+        "image_coverage": 0.997,
+        "scripts": {
+          "latin": 769,
+          "arab": 2025
+        },
+        "health": "suspicious",
+        "decision": "compare",
+        "reasons": [
+          "Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.",
+          "Targeted OCR recovery was requested by source validation.",
+          "Mixed-direction OCR contains unmatched parentheses. Verify punctuation against the source.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "latin": 769,
+            "arab": 2025
+          },
+          "direction": "mixed",
+          "base_direction": "ltr",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": true,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 2.16,
+              "input_language": "ar",
+              "execution_ids": [
+                "e444ce4da53f458bbc105aa9ffa6dfe8"
+              ],
+              "inference_ms": 2000.0
+            }
+          ],
+          "confidence": 86.43682843707073,
+          "requires_review": true,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 1640,
+              "latin": 808
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "e444ce4da53f458bbc105aa9ffa6dfe8"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": null,
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": 0.0,
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.828,
+        "compare_order_similarity": 0.83,
+        "native_order_corroborated": false,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 48,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values.",
+          "At least one block has an uncertain language or unsupported script.",
+          "At least one equation has no corroborated text transcription."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 52,
+          "detections": [
+            {
+              "id": "p3-r1",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9109181761741638,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.96446988989528,
+                479.47821556373674,
+                304.6563898385238,
+                551.1943194415217
+              ],
+              "bbox": [
+                58.96446990966797,
+                479.47821044921875,
+                304.6564025878906,
+                551.1943359375
+              ]
+            },
+            {
+              "id": "p3-r2",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9093760251998901,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.16614360932124,
+                72.80141781609018,
+                573.4549830467176,
+                145.36264544350706
+              ],
+              "bbox": [
+                326.1661376953125,
+                72.8014144897461,
+                573.4549560546875,
+                145.36264038085938
+              ],
+              "ocr_lines": [
+                "(4.9) نظام تسجيل المراجع من قواعد البيانات الإلكترونيةج",
+                "لتسجيل المراجع المسترجعة من مصادر قواعد البيانات الإلكترونية",
+                "يجب تسجيل الرمز أو المختصر التعريفي لقاعدة البيانات المعينة",
+                "متبوعة بالعنوان الإلكتروني» وفيما يلى قائمة رموز أو مختصرات",
+                "قواعد البيانات:"
+              ]
+            },
+            {
+              "id": "p3-r3",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9012372493743896,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.880190186308226,
+                609.6972297812754,
+                304.40002996803344,
+                679.8086158780206
+              ],
+              "bbox": [
+                58.880191802978516,
+                609.6972045898438,
+                304.4000244140625,
+                679.80859375
+              ]
+            },
+            {
+              "id": "p3-r4",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8968987464904785,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.621086551339225,
+                73.5049638259261,
+                305.5431842304588,
+                118.25579845752145
+              ],
+              "bbox": [
+                58.62108612060547,
+                73.50496673583984,
+                305.5431823730469,
+                118.25579833984375
+              ],
+              "ocr_lines": [
+                "كمرفق مع النسخة المُحكمة والمُعَدَلة للنشر من مسودة البحث"
+              ]
+            },
+            {
+              "id": "p3-r5",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8907753825187683,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.666880708920665,
+                682.8629050743621,
+                304.9532991486542,
+                753.1937214835634
+              ],
+              "bbox": [
+                58.6668815612793,
+                682.8629150390625,
+                304.95330810546875,
+                753.1937255859375
+              ]
+            },
+            {
+              "id": "p3-r6",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8905189037322998,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.05013361627243,
+                552.2555147524254,
+                304.54678494598795,
+                609.4743496122683
+              ],
+              "bbox": [
+                59.050132751464844,
+                552.2554931640625,
+                304.5467834472656,
+                609.474365234375
+              ],
+              "ocr_lines": [
+                "بمُجَرد الإعلام بمبدأ قبول مكتب ”مجلة الخليج العربي للبحوث"
+              ]
+            },
+            {
+              "id": "p3-r7",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7872207760810852,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.262229038580955,
+                450.3968480397307,
+                304.8511485543036,
+                479.2421190428722
+              ],
+              "bbox": [
+                59.262229919433594,
+                450.3968505859375,
+                304.85113525390625,
+                479.24212646484375
+              ],
+              "ocr_lines": [
+                "(يُعتَمَد توقيع الباحث المُرَاسِل Ales‏ عن الباحثين المُشاركين لمسودة",
+                "البحث)"
+              ]
+            },
+            {
+              "id": "p3-r8",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7467464804649353,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                90.08433159041098,
+                351.0677764956854,
+                304.97481220465477,
+                365.47602949670545
+              ],
+              "bbox": [
+                90.08433532714844,
+                351.0677795410156,
+                304.9748229980469,
+                365.4760437011719
+              ]
+            },
+            {
+              "id": "p3-r9",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.744034469127655,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.925911500584924,
+                289.7105957552558,
+                304.55392358985273,
+                320.55979610877694
+              ],
+              "bbox": [
+                58.92591094970703,
+                289.7106018066406,
+                304.5539245605469,
+                320.5597839355469
+              ],
+              "ocr_lines": [
+                "بهذا أنا af gall‏ أدناه Gea‏ الإقرار الكامل VL‏ والمتعلقة بإنتقال",
+                "حقوق النشر لمسودة البحث المرفق"
+              ]
+            },
+            {
+              "id": "p3-r10",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7352596521377563,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                201.98977351719034,
+                234.8684934061821,
+                304.24186287233596,
+                249.3922923068967
+              ],
+              "bbox": [
+                201.98977661132812,
+                234.86849975585938,
+                304.2418518066406,
+                249.3922882080078
+              ],
+              "ocr_lines": [
+                "إستمارة إنتقال حقوق النشر"
+              ]
+            },
+            {
+              "id": "p3-r11",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7346237897872925,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.595487157777804,
+                378.01905195755535,
+                304.5027875899235,
+                392.9304981197347
+              ],
+              "bbox": [
+                59.59548568725586,
+                378.01904296875,
+                304.5027770996094,
+                392.9305114746094
+              ]
+            },
+            {
+              "id": "p3-r12",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7340853810310364,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                144.94874322957102,
+                263.37538693015085,
+                304.66284861154435,
+                279.22480535797513
+              ],
+              "bbox": [
+                144.94874572753906,
+                263.3753967285156,
+                304.662841796875,
+                279.22479248046875
+              ],
+              "ocr_lines": [
+                "إلى ”مجلة الخليج العربي للبحوث العلمية»"
+              ]
+            },
+            {
+              "id": "p3-r13",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7263307571411133,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.10910018921265,
+                280.94708550415817,
+                540.5700673695377,
+                303.425378999993
+              ],
+              "bbox": [
+                327.1091003417969,
+                280.94708251953125,
+                540.570068359375,
+                303.4253845214844
+              ],
+              "ocr_lines": [
+                "MINT: Molecular INTeractions database (MINT ID:",
+                "(6166710"
+              ]
+            },
+            {
+              "id": "p3-r14",
+              "page": 3,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.7065200209617615,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                57.40103404020743,
+                478.48937006134656,
+                306.1565005752889,
+                755.4078977254394
+              ],
+              "bbox": [
+                57.40103530883789,
+                478.4893798828125,
+                306.156494140625,
+                755.4078979492188
+              ],
+              "ocr_lines": [
+                "(2) إنتقال كامل حقوق النشر لمسودة البحث بالعنوان أعلاه مباشرة"
+              ]
+            },
+            {
+              "id": "p3-r15",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7062932252883911,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                156.30097163551045,
+                394.19027883520175,
+                304.16093396076707,
+                409.1142610958341
+              ],
+              "bbox": [
+                156.30096435546875,
+                394.1902770996094,
+                304.1609191894531,
+                409.1142578125
+              ]
+            },
+            {
+              "id": "p3-r16",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6942080855369568,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                157.38072794170824,
+                424.6349227712053,
+                303.95301488793046,
+                437.8788734810223
+              ],
+              "bbox": [
+                157.38072204589844,
+                424.6349182128906,
+                303.9530029296875,
+                437.8788757324219
+              ]
+            },
+            {
+              "id": "p3-r17",
+              "page": 3,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6835596561431885,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                101.38384572481843,
+                131.40372411087446,
+                262.7671432944149,
+                149.0900696782919
+              ],
+              "bbox": [
+                101.38384246826172,
+                131.40371704101562,
+                262.76715087890625,
+                149.09007263183594
+              ],
+              "ocr_lines": [
+                "مجلة الخليج العربي للبحوث العلمية"
+              ]
+            },
+            {
+              "id": "p3-r18",
+              "page": 3,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6697238087654114,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.16682348016553,
+                542.8923611253267,
+                572.6565233023338,
+                571.7211116886465
+              ],
+              "bbox": [
+                326.16680908203125,
+                542.892333984375,
+                572.656494140625,
+                571.7211303710938
+              ],
+              "ocr_lines": [
+                ")10( قائمة مراجعة المسودة قبل إرسالها إلى المجلة",
+                "(Submission Check-list)‏"
+              ]
+            },
+            {
+              "id": "p3-r19",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6638235449790955,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.181142217603,
+                304.6317841179771,
+                539.1130070258754,
+                327.2397630664127
+              ],
+              "bbox": [
+                327.18115234375,
+                304.63177490234375,
+                539.113037109375,
+                327.2397766113281
+              ],
+              "ocr_lines": [
+                "NCBI Taxonomy: NCBI Taxonomy Browser (NCBI",
+                ".(Taxonomy ID: 48184"
+              ]
+            },
+            {
+              "id": "p3-r20",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6605481505393982,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.5949893129466,
+                400.16066860772844,
+                541.1367882804342,
+                423.27198648591
+              ],
+              "bbox": [
+                327.5950012207031,
+                400.1606750488281,
+                541.1367797851562,
+                423.27197265625
+              ],
+              "ocr_lines": [
+                "UniProt: Universal Protein Resource Knowledgebase",
+                ".((UniProt ID: QOHOHS"
+              ]
+            },
+            {
+              "id": "p3-r21",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6589703559875488,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.6316123266257,
+                255.81862192373956,
+                561.6755893612175,
+                279.2039847448468
+              ],
+              "bbox": [
+                326.6316223144531,
+                255.81861877441406,
+                561.6755981445312,
+                279.2039794921875
+              ],
+              "ocr_lines": [
+                "MI: EMBL-EBI OLS Molecular Interaction Ontology (MI",
+                "«1D:0218"
+              ]
+            },
+            {
+              "id": "p3-r22",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6425321698188782,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                106.59238482492155,
+                163.81821184274304,
+                257.20757230875773,
+                176.49361647504702
+              ],
+              "bbox": [
+                106.5923843383789,
+                163.81820678710938,
+                257.20758056640625,
+                176.49362182617188
+              ],
+              "ocr_lines": [
+                "ص.ب: 26460 المنامة» مملكة البحرين"
+              ]
+            },
+            {
+              "id": "p3-r23",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6237973570823669,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.395265194142304,
+                409.1208206822339,
+                303.79727590239105,
+                421.9929643170035
+              ],
+              "bbox": [
+                59.395263671875,
+                409.1208190917969,
+                303.7972717285156,
+                421.9929504394531
+              ]
+            },
+            {
+              "id": "p3-r24",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6201379299163818,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                60.15239850363564,
+                322.4584319500573,
+                304.13128673573686,
+                335.3687669545325
+              ],
+              "bbox": [
+                60.15239715576172,
+                322.45843505859375,
+                304.13128662109375,
+                335.3687744140625
+              ],
+              "ocr_lines": [
+                "بعنوان:"
+              ]
+            },
+            {
+              "id": "p3-r25",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6166781783103943,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                67.6722071010145,
+                177.7373140564523,
+                297.06359224979303,
+                191.50041958766815
+              ],
+              "bbox": [
+                67.67221069335938,
+                177.73731994628906,
+                297.0635986328125,
+                191.5004119873047
+              ],
+              "ocr_lines": [
+                "هاتف: 17239889 )+973( فاكس: 17239778 )+973("
+              ]
+            },
+            {
+              "id": "p3-r26",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6036990880966187,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.7732197110451,
+                644.9039390854305,
+                572.687845923373,
+                673.2296908457065
+              ],
+              "bbox": [
+                326.7732238769531,
+                644.9039306640625,
+                572.6878662109375,
+                673.2296752929688
+              ],
+              "ocr_lines": [
+                "مرفق ملف منفصل يحتوي على الأشكال التوضيحية في مسودة"
+              ]
+            },
+            {
+              "id": "p3-r27",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5959498286247253,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.96363210964194,
+                231.64547707077872,
+                553.7167784472573,
+                255.2065396283433
+              ],
+              "bbox": [
+                326.963623046875,
+                231.64547729492188,
+                553.716796875,
+                255.20654296875
+              ],
+              "ocr_lines": [
+                "GEO: Gene Expression Omnibus (GEO ID: GSE27196;",
+                "«(GEO ID: GPL5366;>> GEO ID: GSM9853"
+              ]
+            },
+            {
+              "id": "p3-r28",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5910038948059082,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.225455227988,
+                340.7626419668086,
+                561.8913997920679,
+                363.4715413667436
+              ],
+              "bbox": [
+                327.2254638671875,
+                340.76263427734375,
+                561.8914184570312,
+                363.4715270996094
+              ],
+              "ocr_lines": [
+                "OMIM: Online Mendelian Inheritance in Man (OMIM ID:",
+                "(601240"
+              ]
+            },
+            {
+              "id": "p3-r29",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.58420330286026,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                141.59551096070808,
+                149.44584220880643,
+                222.20847683583364,
+                163.1350187718199
+              ],
+              "bbox": [
+                141.5955047607422,
+                149.4458465576172,
+                222.20848083496094,
+                163.13502502441406
+              ],
+              "ocr_lines": [
+                "جامعة الخليج العربي"
+              ]
+            },
+            {
+              "id": "p3-r30",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.579964816570282,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.2665874140659,
+                159.7470166910789,
+                559.4446417479711,
+                195.1206553217271
+              ],
+              "bbox": [
+                327.2666015625,
+                159.74700927734375,
+                559.4446411132812,
+                195.1206512451172
+              ],
+              "ocr_lines": [
+                "«ID: AI631510"
+              ]
+            },
+            {
+              "id": "p3-r31",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5797507762908936,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.3212927359275,
+                196.28461748622794,
+                567.3041429564657,
+                231.12481597398437
+              ],
+              "bbox": [
+                327.3212890625,
+                196.2846221923828,
+                567.3041381835938,
+                231.12481689453125
+              ],
+              "ocr_lines": [
+                "GenBank: Genetic sequence database at the National Center",
+                "for Biotechnology Information (NCBI) (GenBank ID:",
+                "(BA123456"
+              ]
+            },
+            {
+              "id": "p3-r32",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5735596418380737,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.4544017347936,
+                507.82860221515875,
+                550.7263179765627,
+                533.094185446098
+              ],
+              "bbox": [
+                327.45440673828125,
+                507.82861328125,
+                550.726318359375,
+                533.0941772460938
+              ],
+              "ocr_lines": [
+                "Chemical Abstracts Service, CAS): {www.cas.org/sent.",
+                "-{html"
+              ]
+            },
+            {
+              "id": "p3-r33",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5655077695846558,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.5009243254225,
+                485.63164209158276,
+                566.8906357965443,
+                507.8980852414679
+              ],
+              "bbox": [
+                327.50091552734375,
+                485.63165283203125,
+                566.890625,
+                507.8980712890625
+              ],
+              "ocr_lines": [
+                "List of Title Word Abbreviations, LTWA: {www.issn.org/2-",
+                "{22661-LTWA-online.php"
+              ]
+            },
+            {
+              "id": "p3-r34",
+              "page": 3,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.563635528087616,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                309.4716722174239,
+                762.5395286488492,
+                321.1632168774046,
+                772.3253625877405
+              ],
+              "bbox": [
+                309.4716796875,
+                762.53955078125,
+                321.1632080078125,
+                772.3253784179688
+              ],
+              "ocr_lines": [
+                "iii"
+              ]
+            },
+            {
+              "id": "p3-r35",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5526857972145081,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                63.9127641432551,
+                192.421251896998,
+                299.9267226237978,
+                220.79315156233497
+              ],
+              "bbox": [
+                63.91276550292969,
+                192.42124938964844,
+                299.9267272949219,
+                220.79315185546875
+              ],
+              "ocr_lines": [
+                "البريد الإلكتروني: cagjsr@agu.edu.bh‏ الموقع الإلكتروني:",
+                "wwwagu.edu.bh‏"
+              ]
+            },
+            {
+              "id": "p3-r36",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5294439792633057,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.23931973699064,
+                328.7198244110914,
+                535.5093030536555,
+                340.0200967863493
+              ],
+              "bbox": [
+                327.23931884765625,
+                328.7198181152344,
+                535.50927734375,
+                340.0201110839844
+              ],
+              "ocr_lines": [
+                "«(NCT: Clinical Trials.gov (NCT ID: NCT00222573"
+              ]
+            },
+            {
+              "id": "p3-r37",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.48951563239097595,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.35591758678174,
+                425.06809842123766,
+                485.9728935343762,
+                435.1496482329385
+              ],
+              "bbox": [
+                327.3559265136719,
+                425.0680847167969,
+                485.972900390625,
+                435.149658203125
+              ]
+            },
+            {
+              "id": "p3-r38",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4889504611492157,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.4531876797146,
+                603.3768010426429,
+                572.7265014370896,
+                631.1855602155556
+              ],
+              "bbox": [
+                327.45318603515625,
+                603.3768310546875,
+                572.7265014648438,
+                631.185546875
+              ],
+              "ocr_lines": [
+                "مرفق خطاب معنون إلى رئيس هيئة التحرير يوضح عنوان",
+                "المراسلة البريدي والإلكتروني وأارقام الهاتف والفاكس."
+              ]
+            },
+            {
+              "id": "p3-r39",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4604305028915405,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.20265527360357,
+                574.6519348920847,
+                573.0640573112663,
+                603.1852611197683
+              ],
+              "bbox": [
+                327.2026672363281,
+                574.6519165039062,
+                573.0640869140625,
+                603.1852416992188
+              ],
+              "ocr_lines": [
+                "كخطوة نهائية قبل إرسال المسودة إلى مكتب المجلة يجب على",
+                "الباحث التأكد من إتباع الموجهات أعلاه وفق القائمة الآتية:"
+              ]
+            },
+            {
+              "id": "p3-r40",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.452138751745224,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.47856143086653,
+                376.78412478611426,
+                551.8417432209827,
+                398.9874987275034
+              ],
+              "bbox": [
+                327.47857666015625,
+                376.78411865234375,
+                551.8417358398438,
+                398.98748779296875
+              ],
+              "ocr_lines": [
+                "TAIR: The Arabidopsis Information Resource Database",
+                "«((TAIR ID: AT1G01020"
+              ]
+            },
+            {
+              "id": "p3-r41",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.44192808866500854,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.6572046076919,
+                673.3920284617197,
+                573.0668739190497,
+                718.3050792355061
+              ],
+              "bbox": [
+                326.6571960449219,
+                673.3920288085938,
+                573.06689453125,
+                718.3050537109375
+              ]
+            },
+            {
+              "id": "p3-r42",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4361438751220703,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.11330081978616,
+                437.3184904443624,
+                560.0687146208015,
+                484.65188283109455
+              ],
+              "bbox": [
+                327.1133117675781,
+                437.3184814453125,
+                560.0687255859375,
+                484.6518859863281
+              ],
+              "ocr_lines": [
+                "عند تسجيل مُختصر Gl pie‏ الدورية العلمية في بيان المراجع المنشورة في",
+                "الدوريات العلمية (أنظر (1(/1.9)) يجب تسجيلها من أي من المواقع الآتية:",
+                "Index Medicus Journal Abbreviations, IMJA: {www.nlm.‏",
+                "{nih.gov/tsd/serials/lji.html‏"
+              ]
+            },
+            {
+              "id": "p3-r43",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.42776042222976685,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                178.74241555506578,
+                340.425041920098,
+                304.6925201176761,
+                349.5027320649824
+              ],
+              "bbox": [
+                178.74241638183594,
+                340.425048828125,
+                304.6925048828125,
+                349.50274658203125
+              ]
+            },
+            {
+              "id": "p3-r44",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.42460352182388306,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.54409612403316,
+                363.9545212838857,
+                552.0303588180626,
+                398.92158703156747
+              ],
+              "bbox": [
+                327.5440979003906,
+                363.95452880859375,
+                552.0303344726562,
+                398.9216003417969
+              ]
+            },
+            {
+              "id": "p3-r45",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.42388516664505005,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.76777363179576,
+                363.85923721773725,
+                547.7158984403686,
+                375.3502720834076
+              ],
+              "bbox": [
+                327.76776123046875,
+                363.8592224121094,
+                547.7158813476562,
+                375.35028076171875
+              ],
+              "ocr_lines": [
+                ".(PDB: Worldwide Protein Data Bank (PDB ID: 1TUP"
+              ]
+            },
+            {
+              "id": "p3-r46",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.3451358377933502,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                368.0679920451507,
+                632.0610463470512,
+                571.0773290177199,
+                644.8865440340887
+              ],
+              "bbox": [
+                368.0679931640625,
+                632.06103515625,
+                571.0773315429688,
+                644.8865356445312
+              ],
+              "ocr_lines": [
+                "التأكد من المراجعات اللغوية والإملائية لمسودة البحث."
+              ]
+            },
+            {
+              "id": "p3-r47",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.3419490456581116,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                325.5598687839496,
+                574.5331820834836,
+                573.1868711230621,
+                717.7686994261167
+              ],
+              "bbox": [
+                325.55987548828125,
+                574.533203125,
+                573.1868896484375,
+                717.7686767578125
+              ]
+            },
+            {
+              "id": "p3-r48",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.33359456062316895,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                353.38853643014136,
+                673.3981993318885,
+                571.4712656097672,
+                689.4752111130219
+              ],
+              "bbox": [
+                353.3885498046875,
+                673.398193359375,
+                571.4712524414062,
+                689.4752197265625
+              ],
+              "ocr_lines": [
+                "التأكد من نظام توثيق المراجع في متن وببليوغرافيا البحث."
+              ]
+            },
+            {
+              "id": "p3-r49",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.302298903465271,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.7872299066572,
+                689.2290079701488,
+                572.4344483472755,
+                718.069225662286
+              ],
+              "bbox": [
+                326.7872314453125,
+                689.22900390625,
+                572.4344482421875,
+                718.0692138671875
+              ],
+              "ocr_lines": [
+                "والتوقيع."
+              ]
+            },
+            {
+              "id": "p3-r50",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.29821541905403137,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.55225457416435,
+                172.88557671273884,
+                561.9357856457576,
+                194.98492047277978
+              ],
+              "bbox": [
+                327.55224609375,
+                172.8855743408203,
+                561.935791015625,
+                194.98492431640625
+              ],
+              "ocr_lines": [
+                "CCDC: Cambridge Crystallographic Data Centre (CCDC"
+              ]
+            },
+            {
+              "id": "p3-r51",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.2804633677005768,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.3551405915312,
+                328.70160333775857,
+                561.4906159293748,
+                363.5043392987427
+              ],
+              "bbox": [
+                327.3551330566406,
+                328.70159912109375,
+                561.4906005859375,
+                363.50433349609375
+              ]
+            },
+            {
+              "id": "p3-r52",
+              "page": 3,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.25451818108558655,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.162372926081,
+                159.86593956303113,
+                547.1285871553316,
+                171.8395170400836
+              ],
+              "bbox": [
+                327.1623840332031,
+                159.86593627929688,
+                547.1286010742188,
+                171.8395233154297
+              ],
+              "ocr_lines": [
+                "(ASTM: ASTM Standards Database (ASTM ID: G63"
+              ]
+            }
+          ],
+          "execution_ids": [
+            "a76a1644a0ac4d74a54f8a06a1107d9d"
+          ]
+        },
+        "formula_validation": [
+          {
+            "status": "review_required",
+            "number": "",
+            "bbox": [
+              286.5799865722656,
+              610.219970703125,
+              304.8999938964844,
+              625.6599731445312
+            ],
+            "source_bbox": [
+              289.08,
+              612.72,
+              302.4,
+              623.16
+            ],
+            "reason": "The two rendered crops produced different mathematical tokens.",
+            "execution_ids": [
+              "6ce05e27e18b4054993aae316bdd776a",
+              "7294e0d03b2e4cfe91510cababaf8a76"
+            ]
+          }
+        ],
+        "equation_review": [
+          "Equation 1 requires text review. The two rendered crops produced different mathematical tokens."
+        ],
+        "confidence": 0.838,
+        "running_matter": {
+          "header": 0,
+          "footer": 1
+        }
+      },
+      "counts": {
+        "body": 68,
+        "figure": 1,
+        "equation": 1,
+        "publication_metadata": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 4,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "ar",
+        "script": "arab",
+        "scripts": {
+          "arab": 1206,
+          "latin": 178
+        },
+        "direction": "mixed",
+        "base_direction": "rtl",
+        "confidence": 0.78,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": [
+          "ar"
+        ]
+      },
+      "diagnostics": {
+        "page": 4,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 4075,
+        "text_density": 79.23,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 0.958,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "latin": 175,
+          "arab": 2979
+        },
+        "health": "suspicious",
+        "decision": "compare",
+        "reasons": [
+          "Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.",
+          "Targeted OCR recovery was requested by source validation.",
+          "Mixed-direction OCR contains unmatched parentheses. Verify punctuation against the source.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "latin": 175,
+            "arab": 2979
+          },
+          "direction": "mixed",
+          "base_direction": "ltr",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": true,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 2.51,
+              "input_language": "ar",
+              "execution_ids": [
+                "6c11ab24a70841cd8ca9ae44e5f9f3d5"
+              ],
+              "inference_ms": 2500.0
+            }
+          ],
+          "confidence": 88.17339829781815,
+          "requires_review": true,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 2787,
+              "latin": 241
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "6c11ab24a70841cd8ca9ae44e5f9f3d5"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": null,
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": 0.0,
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.843,
+        "compare_order_similarity": 0.844,
+        "native_order_corroborated": false,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 12,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values.",
+          "At least one block has an uncertain language or unsupported script."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 33,
+          "detections": [
+            {
+              "id": "p4-r1",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9504339694976807,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                325.9390181851342,
+                260.5248579231993,
+                572.7831249659762,
+                447.75892251642654
+              ],
+              "bbox": [
+                325.93902587890625,
+                260.5248718261719,
+                572.7831420898438,
+                447.7589111328125
+              ],
+              "ocr_lines": [
+                "يجب أن تكون نتائج البحث واضحة ومحددة وجل بشكل مُرتب",
+                "كما يجب إعداد الاأشكال التوضيحية (Illustrations)‏ من صور",
+                "وجداول وأشكال ورسومات بيانية باستخدام قياس المتر الطولي",
+                "على أن تكون مرئية ومقروءة ومُرقمة وفق توالي مواضعها في",
+                "متن البحث 13x5cm, 1328x531 pixels, resolution of)‏",
+                "dpi‏ 96( يجب إعداد الجداول التوضيحية GAY!‏ يتم إعدادها",
+                "على (Pdf, Tiff, Eps, or jpg files)‏ كما يجب تحاشي تكرار",
+                "البيانات المحمولة في هكذا أشكال توضيحية في متن البحث . ينبغي",
+                "تجميع صفحات الأشكال التوضيحية على توالي أرقامها وعنونتها",
+                "(توضع العناوين أعلى الجداول وأسفل الأشكال الأخرى) وذلك في",
+                "نهاية أوراق البحث مع العلم بأن تكلفة أي من الأشكال التوضيحية",
+                "المُلونة فقط في كل صفحة مبلغ 208 يستوجب توريدها إلى حساب"
+              ]
+            },
+            {
+              "id": "p4-r2",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9493361711502075,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.97986410829752,
+                73.6684432958682,
+                305.0589705027339,
+                203.11760501771278
+              ],
+              "bbox": [
+                58.979862213134766,
+                73.66844177246094,
+                305.0589599609375,
+                203.1175994873047
+              ],
+              "ocr_lines": [
+                "على نظام (جمعية ale‏ النفس الأمريكية (APA Style)‏ وترتيبها",
+                "هجائيا تبعاً لتوالي حرف أسم المؤلف الأول والذي يليها من أسماء",
+                "وكلمات المرجع. يستوجب مراعاة تطابق نص المرجع في متن",
+                "المسودة مع ذات المرجع في صفحة الببليوغرافياء كما يستوجب",
+                "توضيح كافة البيانات الببليوغرافية انتهاء بأرقام الصفحات الحاوية",
+                "للعنوان المعني في مصدر المرجع والتأكد من حتمية نشر المراجع",
+                "المشار إليها بمصطلح Je”‏ للنشر أو تحت النشر»»» نسبة لإمكانية",
+                "استبدال المصطلح بأرقام الصفحات حالة نشرة ة إبان تجهيز البحث",
+                "للنشر في المجلة."
+              ]
+            },
+            {
+              "id": "p4-r3",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9286583662033081,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.20450774981896,
+                88.10377281186084,
+                572.2313126514503,
+                147.3468231503939
+              ],
+              "bbox": [
+                326.2044982910156,
+                88.10377502441406,
+                572.2313232421875,
+                147.34681701660156
+              ],
+              "ocr_lines": [
+                "يتم إعداد مقدمة البحث على أساس توفير موجز معارف خلفية",
+                "بالمحتوى الموضوعي للبحث Sued‏ عن تلخيص المنهج وأهم",
+                "نتائج البحث مما يفترض تجنب الإطالة فيها والتفصيلات المطولة",
+                "ومسح الأدبيات أو المراجع المتعلقة بموضوع البحث في إعدادها."
+              ]
+            },
+            {
+              "id": "p4-r4",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9205808639526367,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.379962989842,
+                175.24936011405953,
+                572.7889524303555,
+                231.24118789567
+              ],
+              "bbox": [
+                326.3799743652344,
+                175.24935913085938,
+                572.7889404296875,
+                231.24118041992188
+              ],
+              "ocr_lines": [
+                "يستوجب الوصف المُفَّصّل لمنهجية وطريقة إعداد البحث وتفاصيل",
+                "وسائل البيانات المتعلقة بالبحث من ذكر مراجع نتائج البحوث",
+                "البحث"
+              ]
+            },
+            {
+              "id": "p4-r5",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9149520397186279,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.72670934321582,
+                651.3711082013033,
+                304.99161472694874,
+                736.55895050033
+              ],
+              "bbox": [
+                58.726707458496094,
+                651.37109375,
+                304.9916076660156,
+                736.5589599609375
+              ],
+              "ocr_lines": [
+                "يجب تسجيل عنوان الموقع الإلكتروني المحتوي للمرجع المعني",
+                "كاملاً وتأريخ إسترجاع أو قراءة المرجع منها بعد البيانات",
+                "الببليوغرافية cea pall‏ كما يجوز توثيق مجموعة المراجع من",
+                "المواقع الإلكترونية منفصلة بعد قائمة الببليوغرافيا من المهم",
+                "الحرص على تسجيل كامل العنوان الإلكتروني بمختصراته ليتسنى",
+                "للمطلعين على البحث استدعائها."
+              ]
+            },
+            {
+              "id": "p4-r6",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9027324914932251,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.46652511697766,
+                622.4811834211141,
+                572.4494055058493,
+                679.5576509613165
+              ],
+              "bbox": [
+                326.4665222167969,
+                622.481201171875,
+                572.4494018554688,
+                679.5576782226562
+              ],
+              "ocr_lines": [
+                "تأتي فقرة الشكر والتقدير في نهاية متن البحث سابقة لصفحة",
+                "ببليوغرافيا المراجع ويُعرب فيها عن الشكر بإيجاز للأسماء",
+                "والجهات المُساعدة في إعداد المسودة مع التنويه إلى طبيعة",
+                "المُساعدات المُقَدَمة منهم,."
+              ]
+            },
+            {
+              "id": "p4-r7",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8869361877441406,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.388757858918645,
+                333.3955461864098,
+                305.09743176763794,
+                375.06670359282
+              ],
+              "bbox": [
+                59.38875961303711,
+                333.3955383300781,
+                305.0974426269531,
+                375.06671142578125
+              ],
+              "ocr_lines": [
+                "لعيسويء؛ داود محمد (2002). أزهار ونباتات OIA‏ حوار في",
+                "مملكة البحرين» المجلد الثاني. المؤسسة العربية للطباعة والنشر»"
+              ]
+            },
+            {
+              "id": "p4-r8",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8840358257293701,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.2753600042318,
+                476.1894333009841,
+                572.4950539768212,
+                520.6319430770236
+              ],
+              "bbox": [
+                326.2753601074219,
+                476.1894226074219,
+                572.4950561523438,
+                520.6319580078125
+              ],
+              "ocr_lines": [
+                "مُناقشة البحث في تفسير أهمية البيانات والمَعَارف الناتجة‎ uaa",
+                "من البحث من تجنب تكرار النتائج المرصودة أعلاه؛ ولتيسير ذلك‎",
+                "يجوز الجمع بين النتائج والمُناقشة تحت عنوان واحد مُشترك."
+              ]
+            },
+            {
+              "id": "p4-r9",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8798722624778748,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.3930262224925,
+                549.367984819226,
+                572.5314270669893,
+                593.7724004046177
+              ],
+              "bbox": [
+                326.3930358886719,
+                549.3679809570312,
+                572.5314331054688,
+                593.7723999023438
+              ],
+              "ocr_lines": [
+                "GUL jase عبارة عن عرض‎ Gall أو استنتاجات‎ Gaal",
+                "البحث يجوز إتباعها بالتوقعات المنظورة والمستقبلية في ذات‎",
+                "المحور البحثي.‎"
+              ]
+            },
+            {
+              "id": "p4-r10",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8605558276176453,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.789111774278545,
+                391.16125619388185,
+                305.1568719043078,
+                447.53278684898396
+              ],
+              "bbox": [
+                58.78911209106445,
+                391.1612548828125,
+                305.1568603515625,
+                447.53277587890625
+              ],
+              "ocr_lines": [
+                "لطهطاوي» إبراهيم أحمد (1979). دراسة عن السمات الشخصية",
+                "لتلاميذ واحة سيوة بجمهورية مصر العربية» في: سمية فهمي",
+                "(محرر) موسوعة الجمعية المصرية للدراسات النفسية. الهيئة",
+                "لمصرية العامة «US‏ القاهرة؛ مصرء ص 354-367."
+              ]
+            },
+            {
+              "id": "p4-r11",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8577166795730591,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.7780273691581,
+                721.2886706673162,
+                572.5437618665924,
+                751.7044524231605
+              ],
+              "bbox": [
+                326.77801513671875,
+                721.2886962890625,
+                572.5437622070312,
+                751.7044677734375
+              ],
+              "ocr_lines": [
+                "يجب إعداد ببليوغرافيا أو مراجع البحث بكامل البيانات",
+                "الببليوغرافية مع إضافة موقع استرجاع المرجع في الإنترنيت»"
+              ]
+            },
+            {
+              "id": "p4-r12",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8369449377059937,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.91396519860716,
+                276.05769127555686,
+                305.36962291635905,
+                318.76448590067594
+              ],
+              "bbox": [
+                58.913963317871094,
+                276.05767822265625,
+                305.36962890625,
+                318.7644958496094
+              ],
+              "ocr_lines": [
+                "«st‏ إيمان مصطفى وعصام ch:‏ )2004( المياه المستخدمة",
+                "في مدينة جازان وبعض القرى المحيطة بها. مجلة الخليج العربي",
+                "للبحوث العلمية» 22 (1): 40-55"
+              ]
+            },
+            {
+              "id": "p4-r13",
+              "page": 4,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.823937177658081,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.35539562534659,
+                549.5919825473975,
+                305.6447035161682,
+                622.832048409211
+              ],
+              "bbox": [
+                59.35539627075195,
+                549.5919799804688,
+                305.64471435546875,
+                622.83203125
+              ],
+              "ocr_lines": [
+                "2004( ْ"
+              ]
+            },
+            {
+              "id": "p4-r14",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8233215808868408,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                379.6475522646406,
+                157.6477911271686,
+                572.4621288030776,
+                174.67139981532455
+              ],
+              "bbox": [
+                379.6475524902344,
+                157.64779663085938,
+                572.462158203125,
+                174.67140197753906
+              ],
+              "ocr_lines": [
+                "منهج 3345 البحث (Material & Methods)‏"
+              ]
+            },
+            {
+              "id": "p4-r15",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8220885396003723,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                464.2555363450627,
+                73.06176658556069,
+                572.5183638343389,
+                87.52925022229465
+              ],
+              "bbox": [
+                464.2555236816406,
+                73.061767578125,
+                572.5183715820312,
+                87.52925109863281
+              ],
+              "ocr_lines": [
+                "المقدمة (Introduction)‏"
+              ]
+            },
+            {
+              "id": "p4-r16",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8100899457931519,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                60.139845174118356,
+                593.8397454916558,
+                304.48098316070394,
+                622.1169077230443
+              ],
+              "bbox": [
+                60.13984680175781,
+                593.8397216796875,
+                304.4809875488281,
+                622.1168823242188
+              ],
+              "ocr_lines": [
+                "(iii)‏ مرجع إعداد مشترك لأكثر من مؤلفين: (الساعوري وآخرون»"
+              ]
+            },
+            {
+              "id": "p4-r17",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8075615167617798,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                60.27895160507491,
+                565.1489891903766,
+                304.89104240420096,
+                590.7657775361149
+              ],
+              "bbox": [
+                60.27894973754883,
+                565.1489868164062,
+                304.89105224609375,
+                590.7657470703125
+              ],
+              "ocr_lines": [
+                "(ii)‏ مرجع alae)‏ مشترك لمؤلفين: (البكري» إيمان و بريك»"
+              ]
+            },
+            {
+              "id": "p4-r18",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7924339771270752,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                476.63860677806537,
+                246.05637820112315,
+                572.1822162640539,
+                260.37682992344344
+              ],
+              "bbox": [
+                476.63861083984375,
+                246.05638122558594,
+                572.1821899414062,
+                260.3768310546875
+              ],
+              "ocr_lines": [
+                "تتائج (Results) Ga)‏"
+              ]
+            },
+            {
+              "id": "p4-r19",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7484312057495117,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.1191282841655,
+                692.4715330014005,
+                572.9840268004559,
+                721.365199175314
+              ],
+              "bbox": [
+                327.119140625,
+                692.4715576171875,
+                572.9840087890625,
+                721.3651733398438
+              ],
+              "ocr_lines": [
+                "ببليوغرافيا أو مراجع البحث Bibliography or)‏",
+                "(References‏"
+              ]
+            },
+            {
+              "id": "p4-r20",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7212382555007935,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                451.3419724047222,
+                461.3253133399412,
+                572.1912488338419,
+                476.11635464953724
+              ],
+              "bbox": [
+                451.34197998046875,
+                461.3253173828125,
+                572.1912231445312,
+                476.1163635253906
+              ],
+              "ocr_lines": [
+                "(Discussion) البحث‎ 48a"
+              ]
+            },
+            {
+              "id": "p4-r21",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7200499773025513,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.07567733513547,
+                233.41804737936036,
+                304.76424649174584,
+                261.6690198546785
+              ],
+              "bbox": [
+                59.07567596435547,
+                233.4180450439453,
+                304.7642517089844,
+                261.66900634765625
+              ],
+              "ocr_lines": [
+                "يتم إعداد بيانات الببليوغرافيا أو المراجع على نظام (جمعية ale‏",
+                "لنفس الأمريكية (APA Style‏ كالآتي:"
+              ]
+            },
+            {
+              "id": "p4-r22",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7113771438598633,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                148.37472167877013,
+                376.46321524257655,
+                304.74579285454445,
+                390.686828033824
+              ],
+              "bbox": [
+                148.37472534179688,
+                376.4632263183594,
+                304.74578857421875,
+                390.68682861328125
+              ]
+            },
+            {
+              "id": "p4-r23",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7080058455467224,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                389.89454134827315,
+                533.3375218067667,
+                572.2376743000644,
+                549.3689566098037
+              ],
+              "bbox": [
+                389.89453125,
+                533.3375244140625,
+                572.2376708984375,
+                549.3689575195312
+              ],
+              "ocr_lines": [
+                "مُلّخص أو استنتاجات (Conclusions) Gas)‏"
+              ]
+            },
+            {
+              "id": "p4-r24",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.7070323824882507,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                383.2776255131773,
+                606.5136438485642,
+                572.4809223757012,
+                622.4902696630161
+              ],
+              "bbox": [
+                383.2776184082031,
+                606.513671875,
+                572.4808959960938,
+                622.4902954101562
+              ],
+              "ocr_lines": [
+                "فقرة الشكر والتقدير (Acknowledgements)‏"
+              ]
+            },
+            {
+              "id": "p4-r25",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.7055032849311829,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                155.34480613635907,
+                549.3862544820877,
+                304.0782082476812,
+                565.2344095821609
+              ],
+              "bbox": [
+                155.3448028564453,
+                549.38623046875,
+                304.0782165527344,
+                565.2344360351562
+              ],
+              "ocr_lines": [
+                "(i)‏ مرجع مؤلف واح: (عيدان» 2008("
+              ]
+            },
+            {
+              "id": "p4-r26",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6581272482872009,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                145.26261288915558,
+                218.28564033456496,
+                304.4345576944814,
+                233.16492022862076
+              ],
+              "bbox": [
+                145.2626190185547,
+                218.28564453125,
+                304.4345703125,
+                233.1649169921875
+              ],
+              "ocr_lines": [
+                "(1.9) نظام بيان الببليوغرافيا أو المراجع"
+              ]
+            },
+            {
+              "id": "p4-r27",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6368991136550903,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                213.09223437171858,
+                319.2898115922435,
+                304.32687100897044,
+                332.1904286909412
+              ],
+              "bbox": [
+                213.0922393798828,
+                319.2898254394531,
+                304.3268737792969,
+                332.1904296875
+              ],
+              "ocr_lines": [
+                "لمرجع المباشرء الكتاب"
+              ]
+            },
+            {
+              "id": "p4-r28",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.5913630723953247,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                117.35699843205418,
+                635.1265597245656,
+                304.15394100351176,
+                651.2198004083475
+              ],
+              "bbox": [
+                117.35699462890625,
+                635.1265869140625,
+                304.1539306640625,
+                651.2197875976562
+              ],
+              "ocr_lines": [
+                ")3.9( نظام oly‏ المراجع من المواقع الإلكترونية"
+              ]
+            },
+            {
+              "id": "p4-r29",
+              "page": 4,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.573723554611206,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                149.1002652751068,
+                533.2502064233558,
+                304.4241896641064,
+                549.4322687659442
+              ],
+              "bbox": [
+                149.1002655029297,
+                533.2501831054688,
+                304.4241943359375,
+                549.4322509765625
+              ],
+              "ocr_lines": [
+                "(2.9) نظام بيان المراجع في متن البحث"
+              ]
+            },
+            {
+              "id": "p4-r30",
+              "page": 4,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.5604230165481567,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                309.7164742835618,
+                762.5241257681919,
+                318.1189009234037,
+                772.2865395541594
+              ],
+              "bbox": [
+                309.7164611816406,
+                762.5241088867188,
+                318.118896484375,
+                772.2865600585938
+              ]
+            },
+            {
+              "id": "p4-r31",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.518972635269165,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                156.3201537057593,
+                261.97287447357667,
+                304.46891545321824,
+                275.9576697303419
+              ],
+              "bbox": [
+                156.32015991210938,
+                261.9728698730469,
+                304.4689025878906,
+                275.9576721191406
+              ],
+              "ocr_lines": [
+                "لمرجع المنشور في مجلة دورية علمية"
+              ]
+            },
+            {
+              "id": "p4-r32",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.44154179096221924,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.98316633811251,
+                463.4310863428691,
+                305.26249469618443,
+                520.2666469988471
+              ],
+              "bbox": [
+                58.9831657409668,
+                463.43109130859375,
+                305.2624816894531,
+                520.2666625976562
+              ],
+              "ocr_lines": [
+                "عيدان» حامد عباس عيدان (2008). دراسة الخيارات الاستراتيجية",
+                "لإدارة المياه في القطاع البلدي في دولة cy SI)‏ رسالة ماجستير",
+                "(غير منشورة)» برنامج الإدارة البيئية» كلية الدراسات العلياء",
+                "جامعة الخليج العربي» البحرين. ص 21-43."
+              ]
+            },
+            {
+              "id": "p4-r33",
+              "page": 4,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.33753496408462524,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                87.32743103582234,
+                450.12916832508927,
+                304.75322287162817,
+                463.36106883174216
+              ],
+              "bbox": [
+                87.32743072509766,
+                450.1291809082031,
+                304.75323486328125,
+                463.361083984375
+              ],
+              "ocr_lines": [
+                "لمرجع إطروحة جامعية غير منشورة (ماجستير/دكتوراه)"
+              ]
+            }
+          ],
+          "execution_ids": [
+            "c89782a8e8d747f5b2d037a81b4cd058"
+          ]
+        },
+        "confidence": 0.855
+      },
+      "counts": {
+        "body": 19,
+        "section_heading": 6,
+        "reference_entry": 23
+      },
+      "requires_review": true
+    },
+    {
+      "page": 5,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": []
+      },
+      "diagnostics": {
+        "page": 5,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 4261,
+        "text_density": 82.84,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": false,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 0.963,
+        "n_images": 0,
+        "image_coverage": 0.0,
+        "scripts": {
+          "arab": 2956,
+          "latin": 213
+        },
+        "health": "suspicious",
+        "decision": "compare",
+        "reasons": [
+          "Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.",
+          "Targeted OCR recovery was requested by source validation.",
+          "Mixed-direction OCR contains unmatched parentheses. Verify punctuation against the source.",
+          "OCR and embedded PDF text disagree on numeric values."
+        ],
+        "native_language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 2956,
+            "latin": 213
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": true,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 2.59,
+              "input_language": "ar",
+              "execution_ids": [
+                "2c234cb4fbc64da3bf20e8535b904669"
+              ],
+              "inference_ms": 2563.0
+            }
+          ],
+          "confidence": 85.99824806003059,
+          "requires_review": true,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 2719,
+              "latin": 270
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "2c234cb4fbc64da3bf20e8535b904669"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": null,
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": 0.0,
+          "review_reason": "OCR and embedded PDF text disagree on numeric values."
+        },
+        "compare_similarity": 0.818,
+        "compare_order_similarity": 0.818,
+        "native_order_corroborated": false,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 8,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR and embedded PDF text disagree on numeric values.",
+          "At least one block has an uncertain language or unsupported script.",
+          "At least one equation has no corroborated text transcription."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 25,
+          "detections": [
+            {
+              "id": "p5-r1",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9518222808837891,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.15074939091903,
+                126.56547036142729,
+                572.6197617145403,
+                343.36548585025594
+              ],
+              "bbox": [
+                326.1507568359375,
+                126.56546783447266,
+                572.6197509765625,
+                343.365478515625
+              ],
+              "ocr_lines": [
+                "تنشر (مجلة الخَليج العربي للبحوث العلمية) أوراق البحوث",
+                "الأصلية المُبتكرة (Original articles)‏ وأوراق المُرَاجَّعات",
+                "(Review papers)‏ في تخصصات العلوم البحتة والعلوم",
+                "التطبيقية باللغة الإنجليزية بعد تَحكيمّها Refereed original)‏",
+                "<(articles & review papers‏ كما تنشر مسودات الأوراق",
+                "المرسلة إليها باللغة العربية في إصدارة Gals‏ سنوي مُخٌقصص",
+                "(Annual issue in Arabic language)‏ وللمحافظة على",
+                "ترشيح رسالتها في الارتقاء بالبحوث العلمية تشتر ط نشر مسودات",
+                "البحوث بعد عرضها لتحكيم الأساتذة الأجلاء على أرفع درجات",
+                "التخصص في مجالات المسودات المّعنية. تُعَد وترسل مسودات",
+                "أوراق البحوث المرسلة إلى المجلة إلكترونياً وتعنون مباشرة على",
+                "عنوان البريد الإلكتروني لرئيس هيئة التحرير وعلى عنوان مكتب",
+                "المجلة (agjsr@agu.edu.bh)‏ عند إعداد أوراق البحوث للنشر",
+                "في (مُجَلَّة a yall eds‏ للبحوث العلمية) يجب الالتزام الكامِل",
+                "بكافة تفاصيل الموجهات أدناه."
+              ]
+            },
+            {
+              "id": "p5-r2",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9460849761962891,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.51327846032036,
+                606.8080478040938,
+                304.96437133097504,
+                736.737808556165
+              ],
+              "bbox": [
+                58.51327896118164,
+                606.8080444335938,
+                304.9643859863281,
+                736.73779296875
+              ],
+              "ocr_lines": [
+                "Scientific) المستخلقص على المنهج العلمي‎ El)",
+                "وفي فقرة واحدة‎ (Methodology of Abstracting",
+                "لا تتعدى عدد كلماتها 300 كلمة تبين وبأسلوب موجز‎",
+                "إضافة‎ S$ وواضح أهداف وأهم نتائج البحث يستحسن‎",
+                "المراجع في متن المستخلص وعند الضرورة فقط يجوز‎",
+                "للمنهج المتبع في مراجع متن البحث مع‎ Ls إضافتها‎",
+                "الالتزام بتوضيح بياناتها الببليوغرافية وترتيبها ضمن‎",
+                "صفحة المراجع في نهاية البحث؛ (راجع الموجهات رقم‎",
+                "أدنامم.‎ 9"
+              ]
+            },
+            {
+              "id": "p5-r3",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9395220279693604,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.92384760695055,
+                174.32833344661412,
+                304.4235826365669,
+                274.9820405798091
+              ],
+              "bbox": [
+                58.92384719848633,
+                174.32833862304688,
+                304.423583984375,
+                274.9820556640625
+              ]
+            },
+            {
+              "id": "p5-r4",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9329438805580139,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.5076815841572,
+                546.001119183551,
+                571.84762268427,
+                660.0024549338268
+              ],
+              "bbox": [
+                326.5076904296875,
+                546.0010986328125,
+                571.8475952148438,
+                660.00244140625
+              ]
+            },
+            {
+              "id": "p5-r5",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9257278442382812,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.76252396804754,
+                476.16887993026467,
+                304.22010700531956,
+                577.8730805306259
+              ],
+              "bbox": [
+                58.76252365112305,
+                476.16888427734375,
+                304.2200927734375,
+                577.8731079101562
+              ],
+              "ocr_lines": [
+                "مرةٍ في مقن المسودة يجب الالتزام بتسجيل كامل الكلمات"
+              ]
+            },
+            {
+              "id": "p5-r6",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9216287732124329,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.06246841587549,
+                405.97897315483715,
+                304.0959334518352,
+                475.94177247224434
+              ],
+              "bbox": [
+                59.062469482421875,
+                405.9789733886719,
+                304.095947265625,
+                475.9417724609375
+              ],
+              "ocr_lines": [
+                ")5.2.1( يجب تضمين عدد 5-6 كلمات دالة على المحتوي"
+              ]
+            },
+            {
+              "id": "p5-r7",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.9182743430137634,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.1421538809594,
+                660.849564780452,
+                571.7847346311758,
+                747.4714784350654
+              ],
+              "bbox": [
+                326.14215087890625,
+                660.8495483398438,
+                571.7847290039062,
+                747.4714965820312
+              ]
+            },
+            {
+              "id": "p5-r8",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.917279064655304,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.0102883285783,
+                304.6264635645639,
+                304.14311163220674,
+                361.0733079894417
+              ],
+              "bbox": [
+                59.01028823852539,
+                304.62646484375,
+                304.1430969238281,
+                361.07330322265625
+              ],
+              "ocr_lines": [
+                "(3.2.1) يُسَجَل اسم الباحث الأول والمشاركين معه على التوالي",
+                "(اسم العائلة ثم الاسمين الأو ل والثاني) وعناوينهم البريدية",
+                "والإلكترونية وتأريخ إعداد المسودة. يُعتَبّر المُسَجَل بداية"
+              ]
+            },
+            {
+              "id": "p5-r9",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.903965175151825,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.1742828886552,
+                362.0086564205267,
+                303.99380713858625,
+                405.0426529331744
+              ],
+              "bbox": [
+                59.17428207397461,
+                362.0086669921875,
+                303.9938049316406,
+                405.04266357421875
+              ],
+              "ocr_lines": [
+                ")4.2.1( يُوضّح اسم الباحث المُرّاسِل وعنوانه البريدي والإلكتروني",
+                "ورقمي الهاتف والفاكس مما يُسّهل SL pall‏ والمُتابعة",
+                "معه حول شئون المسودة ومراحل إعدادها للنشر."
+              ]
+            },
+            {
+              "id": "p5-r10",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8936491012573242,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.4433123838664,
+                416.0094553716772,
+                571.8189709844047,
+                473.03432083220105
+              ],
+              "bbox": [
+                326.44329833984375,
+                416.00946044921875,
+                571.8189697265625,
+                473.0343322753906
+              ],
+              "ocr_lines": [
+                "(2.1.1) على الباحث تصنيف مجال التخصص على أي من نظم",
+                "التصنيف العالمية (ديوي العشري» الكونجرس الأمريكي",
+                "أو المكتبة الوطنية الطبية) مما يُساعد مكتب المجلة في"
+              ]
+            },
+            {
+              "id": "p5-r11",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8826074004173279,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.17396723433465,
+                72.78128353005741,
+                273.07658337131335,
+                102.77807777830458
+              ],
+              "bbox": [
+                59.17396545410156,
+                72.78128051757812,
+                273.0765686035156,
+                102.778076171875
+              ],
+              "ocr_lines": [
+                "تستغرق مراحل تحكيم المسودة من 12 إلى 15 أسبوعاً إذ",
+                "تعتمد أساساً على تجاوب المُحَكمين لها."
+              ]
+            },
+            {
+              "id": "p5-r12",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8783124685287476,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.48466309985855,
+                501.5408742294676,
+                572.4236675381736,
+                545.9311988514819
+              ],
+              "bbox": [
+                326.4846496582031,
+                501.5408630371094,
+                572.4236450195312,
+                545.9312133789062
+              ],
+              "ocr_lines": [
+                "(4.1.1) يستوجب ترقيم صفحات المسودة بالأرقام العربية المتتالية",
+                "على أن توضع صفحات الأشكال التوضيحية بعد نهاية"
+              ]
+            },
+            {
+              "id": "p5-r13",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8728561997413635,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                59.58854276272569,
+                276.19383913549973,
+                304.29979758070783,
+                304.0630922718774
+              ],
+              "bbox": [
+                59.58854293823242,
+                276.19384765625,
+                304.2998046875,
+                304.0630798339844
+              ],
+              "ocr_lines": [
+                "(2.2.1) عنوان المسودة: يجب صياغة العنوان مختصرا وواضحاً",
+                "GaSe‏ دلالة مَبَاشِرَة على المحتوى الموضوع المسودة."
+              ]
+            },
+            {
+              "id": "p5-r14",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8562290668487549,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.53426227789294,
+                386.48048110755917,
+                572.251077468137,
+                415.6628176725935
+              ],
+              "bbox": [
+                327.5342712402344,
+                386.48046875,
+                572.2510986328125,
+                415.6628112792969
+              ],
+              "ocr_lines": [
+                "(1.1.1) أن يكون البحث أصلياً ومبتكرا لم يُنشر أو يُرسَل للتتشر"
+              ]
+            },
+            {
+              "id": "p5-r15",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8375511765480042,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                58.964129954473144,
+                132.13144948502304,
+                273.2730174831022,
+                173.45154754522082
+              ],
+              "bbox": [
+                58.96413040161133,
+                132.13145446777344,
+                273.27301025390625,
+                173.45155334472656
+              ],
+              "ocr_lines": [
+                "يجب s‏ إعداد vee‏ مسودات أوراق البحوث المرسلة إلى"
+              ]
+            },
+            {
+              "id": "p5-r16",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.8272243142127991,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.06728813229046,
+                473.4449023513007,
+                571.990589810378,
+                501.4929163644556
+              ],
+              "bbox": [
+                327.0672912597656,
+                473.4449157714844,
+                571.9906005859375,
+                501.492919921875
+              ],
+              "ocr_lines": [
+                ")3.1.1( ألاتجاوز المسودةعدد عشرينصفحةمقاس4ربما",
+                "فيها صفحات الأشكال التوضيحية."
+              ]
+            },
+            {
+              "id": "p5-r17",
+              "page": 5,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6384904980659485,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                170.6834329565339,
+                590.646490242696,
+                304.63740201708765,
+                606.651589521076
+              ],
+              "bbox": [
+                170.6834259033203,
+                590.646484375,
+                304.63739013671875,
+                606.651611328125
+              ],
+              "ocr_lines": [
+                "(Abstract) المستخلص‎ )2("
+              ]
+            },
+            {
+              "id": "p5-r18",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.610261082649231,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                480.52047504999524,
+                374.21405453990155,
+                572.1424923818677,
+                387.64502634640667
+              ],
+              "bbox": [
+                480.5204772949219,
+                374.21405029296875,
+                572.1425170898438,
+                387.64501953125
+              ],
+              "ocr_lines": [
+                "Fale إرشادات‎ (1.1)"
+              ]
+            },
+            {
+              "id": "p5-r19",
+              "page": 5,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.6039697527885437,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.55677085905836,
+                73.33859327901519,
+                573.392337804639,
+                116.90491237539027
+              ],
+              "bbox": [
+                327.5567626953125,
+                73.33859252929688,
+                573.392333984375,
+                116.90491485595703
+              ]
+            },
+            {
+              "id": "p5-r20",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5216176509857178,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                326.8111953539175,
+                358.7350826803158,
+                572.2874991205083,
+                373.59672457538545
+              ],
+              "bbox": [
+                326.8111877441406,
+                358.7350769042969,
+                572.2874755859375,
+                373.5967102050781
+              ],
+              "ocr_lines": [
+                "(1) إرشادات غَامة ومُوجهات إعداد مُسودَات أوراق البحوث"
+              ]
+            },
+            {
+              "id": "p5-r21",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5187468528747559,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                327.03664538209546,
+                358.5164783898508,
+                572.7965281340488,
+                386.15400806296384
+              ],
+              "bbox": [
+                327.0366516113281,
+                358.5164794921875,
+                572.7965087890625,
+                386.1540222167969
+              ]
+            },
+            {
+              "id": "p5-r22",
+              "page": 5,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.4868517816066742,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                323.4913374591774,
+                367.4647746193077,
+                573.8190053216174,
+                748.4258253719454
+              ],
+              "bbox": [
+                323.4913330078125,
+                367.46478271484375,
+                573.8190307617188,
+                748.4258422851562
+              ],
+              "ocr_lines": [
+                "في مُجلة أخرى.",
+                "ترشيح المُحَكمين في ذات المجال."
+              ]
+            },
+            {
+              "id": "p5-r23",
+              "page": 5,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4378611147403717,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                120.45941906213798,
+                116.89970114841708,
+                304.45233146083854,
+                131.3419668196584
+              ],
+              "bbox": [
+                120.45941925048828,
+                116.89970397949219,
+                304.45233154296875,
+                131.3419647216797
+              ],
+              "ocr_lines": [
+                ")1.2( موجهات إعداد HA gawd‏ أوراق البحوث"
+              ]
+            },
+            {
+              "id": "p5-r24",
+              "page": 5,
+              "class_name": "page_number",
+              "class_id": 4,
+              "confidence": 0.2927277684211731,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                311.69956041187106,
+                762.5475945106446,
+                318.2497760609243,
+                772.30485780655
+              ],
+              "bbox": [
+                311.6995544433594,
+                762.547607421875,
+                318.2497863769531,
+                772.3048706054688
+              ]
+            },
+            {
+              "id": "p5-r25",
+              "page": 5,
+              "class_name": "list",
+              "class_id": 14,
+              "confidence": 0.28100889921188354,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                54.89017388793731,
+                142.30118929165474,
+                306.2684850157797,
+                578.6219423498405
+              ],
+              "bbox": [
+                54.890174865722656,
+                142.3011932373047,
+                306.26849365234375,
+                578.6219482421875
+              ],
+              "ocr_lines": [
+                "باحثاً أولاً مل لم GL‏ إلى غير ذلك."
+              ]
+            }
+          ],
+          "execution_ids": [
+            "82992a5a71b94382b5b8566817659c36"
+          ]
+        },
+        "formula_validation": [
+          {
+            "status": "review_required",
+            "number": "1.1",
+            "bbox": [
+              480.6199951171875,
+              372.260009765625,
+              572.739990234375,
+              389.8599853515625
+            ],
+            "source_bbox": [
+              483.12,
+              374.76,
+              570.24,
+              387.36
+            ],
+            "reason": "Ollama inference timed out.",
+            "execution_ids": [
+              "68bf05bafbbf49d19bb0779dbe1aead9"
+            ]
+          }
+        ],
+        "equation_review": [
+          "Equation 1.1 requires text review. Ollama inference timed out."
+        ],
+        "confidence": 0.834
+      },
+      "counts": {
+        "reference_entry": 44,
+        "equation": 1
+      },
+      "requires_review": true
+    },
+    {
+      "page": 6,
+      "width": 630.9450073242188,
+      "height": 815.197021484375,
+      "orientation": "portrait",
+      "type": "digital",
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": []
+      },
+      "diagnostics": {
+        "page": 6,
+        "width": 630.9450073242188,
+        "height": 815.197021484375,
+        "rotation": 0,
+        "native_chars": 2201,
+        "text_density": 42.79,
+        "has_native_text": true,
+        "short_native_text": false,
+        "has_images": true,
+        "appears_scanned": false,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 0.909,
+        "n_images": 1,
+        "image_coverage": 0.014,
+        "scripts": {
+          "arab": 1615,
+          "latin": 46
+        },
+        "health": "suspicious",
+        "decision": "compare",
+        "reasons": [
+          "Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.",
+          "Targeted OCR recovery was requested by source validation.",
+          "Local recognizers disagree on text, order, or numerical values.",
+          "OCR requires manual review. The source page and any native text were retained."
+        ],
+        "native_language": {
+          "language": "ar",
+          "script": "arab",
+          "scripts": {
+            "arab": 1615,
+            "latin": 46
+          },
+          "direction": "mixed",
+          "base_direction": "rtl",
+          "confidence": 0.78,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": true,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 1.34,
+              "input_language": "ar",
+              "execution_ids": [
+                "93662861dbfa4a588262ed302099f147"
+              ],
+              "inference_ms": 1297.0
+            },
+            {
+              "engine": "paddleocr",
+              "model": "arabic_PP-OCRv5_mobile_rec",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 12.27,
+              "input_language": "ar",
+              "dpi": 300,
+              "fallback_reason": "OCR confidence requires corroboration.",
+              "execution_ids": [
+                "49cade6efaf543718a18aeadd35b5d60"
+              ],
+              "inference_ms": 12172.0
+            },
+            {
+              "engine": "glm-ocr",
+              "model": "glm-ocr:q8_0",
+              "status": "rejected",
+              "issues": [
+                "The model did not finish the page cleanly.",
+                "Recognised text contains excessive duplicated sequences."
+              ],
+              "seconds": 195.25,
+              "input_language": "ar",
+              "language_configuration": "model-default",
+              "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+              "execution_ids": [
+                "a0fae4a24d2d4ed3a62749da44e1ea01"
+              ],
+              "inference_ms": 195204.0,
+              "document_inference_attempted": true
+            },
+            {
+              "engine": "paddleocr-vl",
+              "model": "MedAIBase/PaddleOCR-VL:0.9b",
+              "status": "unavailable",
+              "issues": [
+                "MedAIBase/PaddleOCR-VL:0.9b is installed, but Ollama does not advertise image input (vision projector unavailable)."
+              ],
+              "seconds": 0.0,
+              "input_language": "ar",
+              "language_configuration": "model-default",
+              "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+              "document_inference_attempted": false
+            }
+          ],
+          "confidence": 71.04506342992188,
+          "requires_review": true,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 952,
+              "latin": 167
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_engine": "automatic",
+          "fallback_reason": "Local recognizers disagree on text, order, or numerical values.",
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": 0.0,
+          "review_reason": "Local recognizers disagree on text, order, or numerical values.",
+          "fallback_similarity": 0.701
+        },
+        "compare_similarity": 0.74,
+        "compare_order_similarity": 0.628,
+        "native_order_corroborated": false,
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 1,
+        "source_width": 630.9450073242188,
+        "source_height": 815.197021484375,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "Local recognizers disagree on text, order, or numerical values."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 6,
+          "detections": [
+            {
+              "id": "p6-r1",
+              "page": 6,
+              "class_name": "table",
+              "class_id": 9,
+              "confidence": 0.8950703144073486,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                78.65430653500658,
+                84.76385006995406,
+                558.4301773239242,
+                715.8539804507745
+              ],
+              "bbox": [
+                78.65430450439453,
+                84.76384735107422,
+                558.43017578125,
+                715.85400390625
+              ]
+            },
+            {
+              "id": "p6-r2",
+              "page": 6,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.7903103232383728,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                82.54050898356869,
+                76.91599126966867,
+                166.9763886159859,
+                160.280311065384
+              ],
+              "bbox": [
+                82.54051208496094,
+                76.9159927368164,
+                166.9763946533203,
+                160.28030395507812
+              ]
+            },
+            {
+              "id": "p6-r3",
+              "page": 6,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.5484627485275269,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                313.0312817091731,
+                134.97811562442803,
+                409.33085901177907,
+                157.7667990307964
+              ],
+              "bbox": [
+                313.0312805175781,
+                134.97811889648438,
+                409.33087158203125,
+                157.7667999267578
+              ]
+            },
+            {
+              "id": "p6-r4",
+              "page": 6,
+              "class_name": "footer",
+              "class_id": 3,
+              "confidence": 0.4779454469680786,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                72.07637400849879,
+                721.0870727119618,
+                138.1444015713728,
+                730.8452106193872
+              ],
+              "bbox": [
+                72.07637023925781,
+                721.0870971679688,
+                138.1444091796875,
+                730.84521484375
+              ]
+            },
+            {
+              "id": "p6-r5",
+              "page": 6,
+              "class_name": "footer",
+              "class_id": 3,
+              "confidence": 0.4296805262565613,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                422.40030762426846,
+                717.9278787227522,
+                556.1848067363388,
+                730.8777656037419
+              ],
+              "bbox": [
+                422.4002990722656,
+                717.9278564453125,
+                556.184814453125,
+                730.8777465820312
+              ]
+            },
+            {
+              "id": "p6-r6",
+              "page": 6,
+              "class_name": "table_footnote",
+              "class_id": 11,
+              "confidence": 0.3266242742538452,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                422.6682252991113,
+                717.9738444170798,
+                556.0227546643885,
+                730.9058503514389
+              ],
+              "bbox": [
+                422.668212890625,
+                717.9738159179688,
+                556.0227661132812,
+                730.9058227539062
+              ]
+            }
+          ],
+          "execution_ids": [
+            "9299c2f36a8f4f1eb4bc35a7696a1928"
+          ]
+        },
+        "confidence": 0.8
+      },
+      "counts": {
+        "figure": 1,
+        "reference_entry": 42
+      },
+      "requires_review": true
+    },
+    {
+      "page": 7,
+      "width": 605.0399780273438,
+      "height": 798.0,
+      "orientation": "portrait",
+      "type": "scanned",
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": []
+      },
+      "diagnostics": {
+        "page": 7,
+        "width": 605.0399780273438,
+        "height": 798.0,
+        "rotation": 0,
+        "native_chars": 0,
+        "text_density": 0.0,
+        "has_native_text": false,
+        "short_native_text": true,
+        "has_images": true,
+        "appears_scanned": true,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 1,
+        "image_coverage": 1.0,
+        "scripts": {},
+        "health": "absent",
+        "decision": "ocr",
+        "reasons": [
+          "only 0 native chars, image coverage 100%"
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "und",
+          "scripts": {},
+          "direction": "und",
+          "base_direction": "und",
+          "confidence": 0.0,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 2.41,
+              "input_language": "ar",
+              "execution_ids": [
+                "1eb29335bc4a4c899666597f3c7d6d06",
+                "f9f17475fbdc4d67952b4576cdef08df"
+              ],
+              "inference_ms": 2031.0
+            }
+          ],
+          "confidence": 88.72782307790816,
+          "requires_review": false,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 1173,
+              "latin": 634
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "f9f17475fbdc4d67952b4576cdef08df"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": null,
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": 0.0,
+          "osd_script": "Arabic"
+        },
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 12,
+        "source_width": 605.0399780273438,
+        "source_height": 798.0,
+        "reading_direction": "rtl",
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 5,
+          "detections": [
+            {
+              "id": "p7-r1",
+              "page": 7,
+              "class_name": "table",
+              "class_id": 9,
+              "confidence": 0.7560396790504456,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                42.358750780562524,
+                143.8244370818138,
+                557.5863010321949,
+                736.135605096817
+              ],
+              "bbox": [
+                42.35874938964844,
+                143.82443237304688,
+                557.5863037109375,
+                736.1356201171875
+              ],
+              "ocr_lines": [
+                "رئيس هيئة التحرير",
+                "مدير التحرير",
+                "أ.د. عبدالرحمن سلطان الشرهان",
+                "أ.د. إبراهيم صالح النعيمي",
+                "أ.د. مرزوق يوسف الغنيم",
+                "أ.د. وهيب عيسى الناصر",
+                "أ.د. وليد أحمد عبدالرحمن",
+                "ال خراج : ساجد شاهد",
+                "تنشر المجلة البحوث المبتكرة في المحاور التالية:",
+                "٠‏ العلوم الطبية والصيدلية/ التغذية وصناعة الغذاء",
+                "٠‏ التقنية الحيوية (البيئية والطبية والزراعية والصناعية)",
+                "٠»‏ الدراسات البيئية",
+                "» الهيدرولوجيا وإدارة الموارد ASLAN‏ علوم الأرض",
+                "» الاستزراع الصحراوي",
+                "٠»‏ التخطيط الاستراتيجي/ إدارة التقنية ونقلها",
+                "» علوم الحاسوب ونظم المعلومات",
+                "© الطاقة المتجددة",
+                "« النانو تكنولوجيا",
+                "» علوم الأرض (الجيولوجيا)",
+                "» علوم البحار المحيطات",
+                "توالي الإصدارات في كل مجلد من المجلة",
+                "ربع سنوية (مارسء يونيوء سبتمبرء ديسمبر)",
+                "الاشتراك السنوي (تحويل مصرفي)",
+                "مملكة البحرين ودول مجلس التعاون",
+                "الأفراد: ٠٠١‏ دينار متضمنا أجرة البريد.",
+                "المؤسسات: 2.6٠‏ دينار متضمناً أجرة البريد.",
+                "أقطار العالم الأخرى",
+                "980.٠ sal a‏ دولاراً أمريكياً متضمناً أجرة البريد.",
+                "المؤسسات: 8١5٠١‏ دولاراً أمريكياً متضمناً أجرة البريد.",
+                "تقوم المجلة بنشر الإعلانات عن +",
+                "© المؤتمرات واللقاءات العلمية.",
+                "* ورش العمل المهنية.",
+                "٠‏ أجهزة الحاسب الآلي وملحقاتها.",
+                "أ.د. محمد الدهماني فتح اللّه",
+                "يسرى مطيمط",
+                "هيئة التحرير",
+                "As‏ العلوم» جامعة الإمارات Ay yall‏ المتحدة» الإمارات العربية",
+                "كلية ca shall‏ جامعة قطرء قطر",
+                "المركز العبي للبحوث التربوية لدول الخليج؛ الكويت",
+                "كلية العلوم» جامعة البحرين» مملكة البحرين",
+                "جامعة الملك فهد للبترول والمعادن؛ المملكة العربية السعودية",
+                "موظف فني : أحمد تقوي",
+                "فهرسة وتكشيف المجلة في المصادر والمراجع الآتية:",
+                "Cambridge Scientific Abstracts (CSA)‏",
+                "Chemical Abstracts‏",
+                "Current Awareness in Biological Sciences (CABS)‏",
+                "Current Contents (CC) and the SCI‏",
+                "EBSCO‏",
+                "Energy Data Base, Dept. of Energy, USA‏",
+                "Fachinformationszentrum (Energie, Physik, Mathematik)‏",
+                "Field Crop Abstracts‏",
+                "Geo Abstracts‏",
+                "Geo Ref. Bibliography and Index of Geology‏",
+                "Herbage Abstracts‏",
+                "INSPEC Information services for Physics and Computing‏",
+                "Elsevier Bibliographic Databases‏",
+                "Engineering Communities‏",
+                "National Inquiry Services Centre (Pty) Ltd., NICS‏",
+                "Weed Abstracts‏",
+                "Zentralblatt fiir Mathematik‏",
+                "Agrindex‏",
+                "Thomson Scientific Products and Services (Science Citation Index‏",
+                "Expanded (SciSearch®), Journal Citation‏",
+                "Reports/Science Edition and Zoological Record)‏",
+                "الإعلان في المجلة",
+                "ويتم ذلك بالتنسيق مع مكتب المجلة",
+                "ص.ب: 26460 المنامة؛ البحرين",
+                "تلفون: 17239889 973+ « فاكس: 17239778 973+",
+                "البريد الإلكتروني: agjsr@agu.edu.bh‏",
+                "الموقع الإلكتروني:512/46158 www.agu.edu.‏"
+              ]
+            },
+            {
+              "id": "p7-r2",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.48406633734703064,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                235.9721254834251,
+                116.33871620893478,
+                379.2429715110902,
+                130.86146807670593
+              ],
+              "bbox": [
+                235.9721221923828,
+                116.33871459960938,
+                379.24298095703125,
+                130.86146545410156
+              ]
+            },
+            {
+              "id": "p7-r3",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.38541480898857117,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                239.54261365386165,
+                71.44790571928024,
+                376.3049290788766,
+                86.73777794837952
+              ],
+              "bbox": [
+                239.54261779785156,
+                71.44790649414062,
+                376.304931640625,
+                86.73777770996094
+              ]
+            },
+            {
+              "id": "p7-r4",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.35920587182044983,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                264.7806300797848,
+                101.72573447227478,
+                350.42210981756824,
+                115.56752908229828
+              ],
+              "bbox": [
+                264.7806396484375,
+                101.7257308959961,
+                350.422119140625,
+                115.5675277709961
+              ]
+            },
+            {
+              "id": "p7-r5",
+              "page": 7,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.29098567366600037,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                269.5119724740206,
+                87.21400567889214,
+                345.2949600957665,
+                99.96200689673424
+              ],
+              "bbox": [
+                269.511962890625,
+                87.21400451660156,
+                345.2949523925781,
+                99.96200561523438
+              ]
+            }
+          ],
+          "execution_ids": [
+            "b02f1830ce004d90bc48c9b53e1c76b0"
+          ]
+        },
+        "confidence": 0.861,
+        "review_reasons": [
+          "At least one block has an uncertain language or unsupported script."
+        ]
+      },
+      "counts": {
+        "reference_entry": 39
+      },
+      "requires_review": true
+    },
+    {
+      "page": 8,
+      "width": 605.280029296875,
+      "height": 797.760009765625,
+      "orientation": "portrait",
+      "type": "scanned",
+      "language": {
+        "language": "und",
+        "script": "und",
+        "scripts": {},
+        "direction": "und",
+        "base_direction": "und",
+        "confidence": 0.0,
+        "method": "unicode-script",
+        "review_required": false,
+        "languages": []
+      },
+      "diagnostics": {
+        "page": 8,
+        "width": 605.280029296875,
+        "height": 797.760009765625,
+        "rotation": 0,
+        "native_chars": 0,
+        "text_density": 0.0,
+        "has_native_text": false,
+        "short_native_text": true,
+        "has_images": true,
+        "appears_scanned": true,
+        "mixed_content": false,
+        "ocr_required": true,
+        "ctrl_ratio": 0.0,
+        "pua_ratio": 0.0,
+        "mojibake": 0,
+        "wordlike": 1.0,
+        "n_images": 1,
+        "image_coverage": 1.0,
+        "scripts": {},
+        "health": "absent",
+        "decision": "ocr",
+        "reasons": [
+          "only 0 native chars, image coverage 100%",
+          "Targeted OCR recovery was requested by source validation.",
+          "Mixed-direction OCR contains unmatched parentheses. Verify punctuation against the source."
+        ],
+        "native_language": {
+          "language": "und",
+          "script": "und",
+          "scripts": {},
+          "direction": "und",
+          "base_direction": "und",
+          "confidence": 0.0,
+          "method": "unicode-script",
+          "review_required": false
+        },
+        "native_unmapped_characters": 0,
+        "native_decoding_risk": false,
+        "lang_hint": "und",
+        "source_recovery": {
+          "targeted": true,
+          "attempt": "automatic_ocr_fallback",
+          "reason": "A prior source validation check identified this page."
+        },
+        "ocr_language_requested": "auto",
+        "ocr_language_hint": "ar",
+        "ocr": {
+          "engine": "tesseract",
+          "status": "accepted",
+          "attempts": [
+            {
+              "engine": "tesseract",
+              "model": "ara+eng",
+              "status": "accepted",
+              "issues": [],
+              "seconds": 1.72,
+              "input_language": "ar",
+              "execution_ids": [
+                "a0247e4c6fab4274a2419049c1e49286",
+                "fc9923464d3b47908dce768b4add593e"
+              ],
+              "inference_ms": 1344.0
+            }
+          ],
+          "confidence": 86.71357706729734,
+          "requires_review": true,
+          "model": "ara+eng",
+          "language": {
+            "language": "ar",
+            "script": "arab",
+            "scripts": {
+              "arab": 809,
+              "latin": 46
+            },
+            "direction": "mixed",
+            "base_direction": "rtl",
+            "confidence": 0.78,
+            "method": "unicode-script",
+            "review_required": false
+          },
+          "selected_execution_ids": [
+            "fc9923464d3b47908dce768b4add593e"
+          ],
+          "selected_engine": "automatic",
+          "fallback_reason": null,
+          "langs": "ara+eng",
+          "rotate": 0,
+          "skew": -4.03,
+          "osd_script": "Arabic"
+        },
+        "selected_ocr_engine": "automatic",
+        "reading_regions": 2,
+        "source_width": 605.280029296875,
+        "source_height": 797.760009765625,
+        "reading_direction": "rtl",
+        "review_reasons": [
+          "OCR needs a visual check against the PDF."
+        ],
+        "layout": {
+          "engine": "DocLayout-YOLO",
+          "status": "completed",
+          "docling_status": "disabled",
+          "regions": 29,
+          "detections": [
+            {
+              "id": "p8-r1",
+              "page": 8,
+              "class_name": "title",
+              "class_id": 1,
+              "confidence": 0.8596274852752686,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                194.42791745549926,
+                38.09391710183263,
+                560.9905972545212,
+                159.2625543635222
+              ],
+              "bbox": [
+                194.42791748046875,
+                38.09391784667969,
+                560.9906005859375,
+                159.26255798339844
+              ]
+            },
+            {
+              "id": "p8-r2",
+              "page": 8,
+              "class_name": "image",
+              "class_id": 5,
+              "confidence": 0.8439303040504456,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                25.951902932498218,
+                22.3174376692441,
+                176.9939554441562,
+                173.8461537661351
+              ],
+              "bbox": [
+                25.951902389526367,
+                22.31743812561035,
+                176.99395751953125,
+                173.84616088867188
+              ]
+            },
+            {
+              "id": "p8-r3",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6899247169494629,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                70.11502861844298,
+                341.9292230501014,
+                561.7170073856029,
+                371.4132013010385
+              ],
+              "bbox": [
+                70.11502838134766,
+                341.9292297363281,
+                561.7169799804688,
+                371.4132080078125
+              ]
+            },
+            {
+              "id": "p8-r4",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6731345057487488,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                457.0524237873932,
+                565.4963881861477,
+                562.9919099418813,
+                583.7978903327894
+              ],
+              "bbox": [
+                457.05242919921875,
+                565.4963989257812,
+                562.9918823242188,
+                583.7979125976562
+              ]
+            },
+            {
+              "id": "p8-r5",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6506905555725098,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                398.29598102278464,
+                301.47579359982046,
+                562.8703344277319,
+                315.6493676106038
+              ],
+              "bbox": [
+                398.2959899902344,
+                301.4757995605469,
+                562.870361328125,
+                315.64935302734375
+              ]
+            },
+            {
+              "id": "p8-r6",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6343318819999695,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                506.91369445006364,
+                201.34942835284164,
+                566.1900544016978,
+                219.26995828107465
+              ],
+              "bbox": [
+                506.9136962890625,
+                201.34942626953125,
+                566.1900634765625,
+                219.26995849609375
+              ]
+            },
+            {
+              "id": "p8-r7",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.6294825673103333,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                300.5602508080282,
+                612.321734904981,
+                562.9388484347281,
+                627.7915274222323
+              ],
+              "bbox": [
+                300.56024169921875,
+                612.3217163085938,
+                562.9388427734375,
+                627.79150390625
+              ]
+            },
+            {
+              "id": "p8-r8",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.628261387348175,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                485.47204339866704,
+                316.99884234330966,
+                563.036650872196,
+                329.602546435126
+              ],
+              "bbox": [
+                485.4720458984375,
+                316.99884033203125,
+                563.03662109375,
+                329.6025390625
+              ]
+            },
+            {
+              "id": "p8-r9",
+              "page": 8,
+              "class_name": "footer",
+              "class_id": 3,
+              "confidence": 0.6274697780609131,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                52.84072659009327,
+                768.0192128736962,
+                127.03412160556404,
+                780.6946702203277
+              ],
+              "bbox": [
+                52.84072494506836,
+                768.0192260742188,
+                127.03411865234375,
+                780.6946411132812
+              ]
+            },
+            {
+              "id": "p8-r10",
+              "page": 8,
+              "class_name": "footer",
+              "class_id": 3,
+              "confidence": 0.6118856072425842,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                410.44254927630595,
+                765.1519832434133,
+                563.8684708252837,
+                780.7190634739527
+              ],
+              "bbox": [
+                410.4425354003906,
+                765.1519775390625,
+                563.8684692382812,
+                780.7190551757812
+              ]
+            },
+            {
+              "id": "p8-r11",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5903909206390381,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                443.71667869210705,
+                283.0736039004478,
+                563.0610420488713,
+                301.24477094341273
+              ],
+              "bbox": [
+                443.7166748046875,
+                283.0736083984375,
+                563.06103515625,
+                301.2447814941406
+              ]
+            },
+            {
+              "id": "p8-r12",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5871109962463379,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                263.76435403954457,
+                201.39826241029368,
+                349.00619135046213,
+                222.2298157048499
+              ],
+              "bbox": [
+                263.76434326171875,
+                201.3982696533203,
+                349.0061950683594,
+                222.2298126220703
+              ]
+            },
+            {
+              "id": "p8-r13",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5808569192886353,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                88.03888242096285,
+                371.8570824366907,
+                562.8595414509184,
+                400.16286178251903
+              ],
+              "bbox": [
+                88.03887939453125,
+                371.8570861816406,
+                562.8595581054688,
+                400.1628723144531
+              ]
+            },
+            {
+              "id": "p8-r14",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5787498950958252,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                479.03015771795884,
+                440.8777697935875,
+                563.009406926319,
+                453.5639734858705
+              ],
+              "bbox": [
+                479.0301513671875,
+                440.8777770996094,
+                563.0093994140625,
+                453.56396484375
+              ]
+            },
+            {
+              "id": "p8-r15",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5661769509315491,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                71.59414190341607,
+                583.3955205234815,
+                561.4391476653487,
+                612.5152642271132
+              ],
+              "bbox": [
+                71.5941390991211,
+                583.3955078125,
+                561.4391479492188,
+                612.5152587890625
+              ]
+            },
+            {
+              "id": "p8-r16",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5577653050422668,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                33.27075363891235,
+                203.15571787614317,
+                68.48226993887697,
+                218.91585192679486
+              ],
+              "bbox": [
+                33.270751953125,
+                203.1557159423828,
+                68.48226928710938,
+                218.9158477783203
+              ]
+            },
+            {
+              "id": "p8-r17",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5570817589759827,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                354.7329591115124,
+                428.02086087613134,
+                562.5189683543784,
+                440.9779105189955
+              ],
+              "bbox": [
+                354.73297119140625,
+                428.0208740234375,
+                562.5189819335938,
+                440.9779052734375
+              ]
+            },
+            {
+              "id": "p8-r18",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.5334315299987793,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                221.80213979277832,
+                409.71108499434195,
+                562.8474647279642,
+                425.4599971973221
+              ],
+              "bbox": [
+                221.80213928222656,
+                409.7110900878906,
+                562.8474731445312,
+                425.4599914550781
+              ]
+            },
+            {
+              "id": "p8-r19",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4946681261062622,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                488.2259166014586,
+                655.8272216207115,
+                562.9052333043004,
+                668.3497575177171
+              ],
+              "bbox": [
+                488.2259216308594,
+                655.8272094726562,
+                562.9052124023438,
+                668.3497314453125
+              ]
+            },
+            {
+              "id": "p8-r20",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4587951600551605,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                267.6456178578056,
+                637.4487356970349,
+                563.3122283770887,
+                668.4380582428275
+              ],
+              "bbox": [
+                267.6456298828125,
+                637.44873046875,
+                563.312255859375,
+                668.4380493164062
+              ]
+            },
+            {
+              "id": "p8-r21",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.44233494997024536,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                278.55256280084376,
+                525.211476651748,
+                561.3785738659642,
+                553.2181652270083
+              ],
+              "bbox": [
+                278.55255126953125,
+                525.2114868164062,
+                561.3786010742188,
+                553.2181396484375
+              ]
+            },
+            {
+              "id": "p8-r22",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4393661618232727,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                114.2054800089722,
+                468.53496438416187,
+                563.797531964466,
+                496.94716108206194
+              ],
+              "bbox": [
+                114.20548248291016,
+                468.53497314453125,
+                563.7975463867188,
+                496.9471740722656
+              ]
+            },
+            {
+              "id": "p8-r23",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.4088866710662842,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                115.07790437703198,
+                468.59516293989145,
+                562.6159149610859,
+                481.85805548200733
+              ],
+              "bbox": [
+                115.0779037475586,
+                468.59515380859375,
+                562.6159057617188,
+                481.8580627441406
+              ]
+            },
+            {
+              "id": "p8-r24",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.380962610244751,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                300.01817711353533,
+                537.9503659678448,
+                562.0742216358199,
+                553.099479922821
+              ],
+              "bbox": [
+                300.0181884765625,
+                537.9503784179688,
+                562.07421875,
+                553.0994873046875
+              ]
+            },
+            {
+              "id": "p8-r25",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.37738633155822754,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                297.5793447229278,
+                484.44459626989556,
+                562.7457635059205,
+                497.0307543371746
+              ],
+              "bbox": [
+                297.579345703125,
+                484.4446105957031,
+                562.7457885742188,
+                497.03076171875
+              ]
+            },
+            {
+              "id": "p8-r26",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.35209208726882935,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                280.3627399516842,
+                524.9984517467965,
+                562.6796268065924,
+                537.6363444338494
+              ],
+              "bbox": [
+                280.36273193359375,
+                524.9984741210938,
+                562.6796264648438,
+                537.6363525390625
+              ]
+            },
+            {
+              "id": "p8-r27",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.3492397665977478,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                267.29971959208893,
+                637.4061782662466,
+                562.5813013614375,
+                655.6688794480579
+              ],
+              "bbox": [
+                267.2997131347656,
+                637.4061889648438,
+                562.581298828125,
+                655.6688842773438
+              ]
+            },
+            {
+              "id": "p8-r28",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.2911396026611328,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                485.4935818061405,
+                385.6871537882398,
+                562.9746031420572,
+                400.19253310856584
+              ],
+              "bbox": [
+                485.49359130859375,
+                385.6871643066406,
+                562.974609375,
+                400.1925354003906
+              ]
+            },
+            {
+              "id": "p8-r29",
+              "page": 8,
+              "class_name": "text",
+              "class_id": 0,
+              "confidence": 0.25333237648010254,
+              "source": "DocLayout-YOLO",
+              "display_bbox": [
+                220.06069060662423,
+                409.6249240283214,
+                563.7768018415996,
+                456.01566190089216
+              ],
+              "bbox": [
+                220.06068420410156,
+                409.62493896484375,
+                563.7767944335938,
+                456.0156555175781
+              ]
+            }
+          ],
+          "execution_ids": [
+            "94df71f27ab448d0aafa1e4f66947785"
+          ]
+        },
+        "confidence": 0.841
+      },
+      "counts": {
+        "reference_entry": 7
+      },
+      "requires_review": true
+    }
+  ]
+}

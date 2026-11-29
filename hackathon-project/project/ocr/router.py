@@ -17,12 +17,34 @@ from utils.textutil import ISO_TO_TESS, LANGUAGE_SCRIPTS, language_profile, norm
 from utils import execution_audit as audit
 
 
+ARABIC_LOCAL_CONFLICT = "Local recognizers disagree on text, order, or numerical values."
+
+
+def skip_unreliable_arabic_fallback(engine, language, attempts, provisional) -> bool:
+    """Avoid a slow GLM retry when two accepted local Arabic readings already conflict."""
+    if (engine != "glm-ocr" or language != "ar" or not provisional
+            or provisional[1].get("review_reason") != ARABIC_LOCAL_CONFLICT):
+        return False
+    accepted_local = {attempt.get("engine") for attempt in attempts
+                      if attempt.get("status") == "accepted"}
+    return {"tesseract", "paddleocr"}.issubset(accepted_local)
+
+
+def should_open_glm_circuit(engine, attempt, timeout_s) -> bool:
+    """Open the document-local circuit after a slow, unsuccessful GLM inference."""
+    return (engine == "glm-ocr" and attempt.get("document_inference_attempted")
+            and attempt.get("status") in {"timeout", "rejected"}
+            and attempt.get("seconds", 0) >= max(60, timeout_s * 0.5))
+
+
 class OCRRouter:
     def __init__(self, settings: Settings, evidence: Path):
         self.settings = settings
         self.evidence = evidence
         self.paddle = paddle.PaddleOCR(settings)
         self.model_status = {}
+        self.glm_circuit_open = False
+        self.glm_circuit_reason = ""
         self.arabic_packs = None
         mode = settings.ocr_backend
         order = (settings.ocr_automatic_primary, settings.ocr_automatic_secondary, settings.ocr_automatic_tertiary)
@@ -127,6 +149,32 @@ class OCRRouter:
                 engines = ("tesseract", "arabic-paddle", *engines)
         arabic_paddle_tried = False
         for engine_index, engine in enumerate(engines):
+            if engine == "glm-ocr" and self.glm_circuit_open:
+                fallback_reason = self.glm_circuit_reason
+                attempt = {"engine": engine, "model": self.models.get(engine), "status": "skipped",
+                           "issues": [fallback_reason], "fallback_reason": fallback_reason}
+                attempts.append(attempt)
+                if event:
+                    event(attempt)
+                break
+            if skip_unreliable_arabic_fallback(engine, language, attempts, provisional):
+                fallback_reason = provisional[1]["review_reason"]
+                self.glm_circuit_open = True
+                self.glm_circuit_reason = (
+                    "GLM-OCR was skipped after a slow, rejected Arabic conflict fallback; "
+                    "later pages in this document require manual review."
+                )
+                attempt = {
+                    "engine": engine,
+                    "model": self.models.get(engine),
+                    "status": "skipped",
+                    "issues": ["Accepted local Arabic recognizers disagree; manual review is required."],
+                    "fallback_reason": fallback_reason,
+                }
+                attempts.append(attempt)
+                if event:
+                    event(attempt)
+                break
             if engine == "arabic-paddle":
                 if language_profile(observed)["scripts"].get("arab", 0) < 8:
                     continue
@@ -226,6 +274,12 @@ class OCRRouter:
                 attempts.append(attempt)
                 if event:
                     event(attempt)
+                if should_open_glm_circuit(engine, attempt, self.settings.glm_ocr_timeout_s):
+                    self.glm_circuit_open = True
+                    self.glm_circuit_reason = (
+                        f"GLM-OCR took {attempt['seconds']:.0f}s and failed on an earlier page; "
+                        "later pages in this document require manual review."
+                    )
                 if result is not None and (self.settings.audit_private_responses or input_language == "ar"):
                     try:
                         self._save(result, len(attempts))

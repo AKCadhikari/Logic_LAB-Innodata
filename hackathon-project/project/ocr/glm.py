@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import base64
 import re
-from typing import Literal
+from typing import Callable, Literal
 
 from lxml import etree, html
 
@@ -14,10 +14,12 @@ from utils import ollama
 from utils import execution_audit as audit
 
 
-def request_json(settings: Settings, path: str, payload: dict | None = None) -> dict:
+def request_json(settings: Settings, path: str, payload: dict | None = None, *,
+                 progress: Callable[[str], None] | None = None) -> dict:
     try:
         return ollama.request_json(settings.glm_ocr_url, path, payload,
-                                   max(1, settings.glm_ocr_timeout_s) if payload is not None else 3)
+                                   max(1, settings.glm_ocr_timeout_s) if payload is not None else 3,
+                                   progress=progress)
     except ollama.OllamaError as error:
         raise RecognitionError(str(error), status=error.status) from error
 
@@ -203,8 +205,8 @@ PROMPTS = {"text": "Text Recognition:", "table": "Table Recognition:", "formula"
 
 
 def recognise_image(image: bytes, page: int, settings: Settings, mode: RecognitionMode = "text", *,
-                    input_reference: str | None = None) -> Recognition:
-    payload = {"model": settings.glm_ocr_model, "prompt": PROMPTS[mode], "stream": False,
+                    input_reference: str | None = None, progress: Callable[[str], None] | None = None) -> Recognition:
+    payload = {"model": settings.glm_ocr_model, "prompt": PROMPTS[mode], "stream": progress is not None,
                "images": [base64.b64encode(image).decode("ascii")], "keep_alive": settings.glm_ocr_keep_alive,
                "options": {"temperature": 0, "num_gpu": 0,
                            "num_ctx": max(8192, settings.glm_ocr_tokens + 4096),
@@ -212,7 +214,10 @@ def recognise_image(image: bytes, page: int, settings: Settings, mode: Recogniti
     with audit.execution("page_ocr", "ollama", settings.glm_ocr_model, page=page, input_type="rendered_png",
                          input_sha256=audit.digest(image), input_reference=input_reference or f"pdf/page/{page}/render",
                          prompt_template=f"glm-ocr/{mode}/v1") as event:
-        data = request_json(settings, "/api/generate", payload)
+        if progress is None:
+            data = request_json(settings, "/api/generate", payload)
+        else:
+            data = request_json(settings, "/api/generate", payload, progress=progress)
         result = parse(page, data)
         if isinstance(data.get("model"), str) and ollama.tagged_model(data["model"]) != ollama.tagged_model(settings.glm_ocr_model):
             result.issues.append("Ollama returned a different model identity.")
@@ -225,9 +230,9 @@ def recognise_image(image: bytes, page: int, settings: Settings, mode: Recogniti
     return result
 
 
-def recognise(page, dpi: int, settings: Settings) -> Recognition:
+def recognise(page, dpi: int, settings: Settings, *, progress: Callable[[str], None] | None = None) -> Recognition:
     import pymupdf
 
     scale = min(dpi / 72, max(256, settings.glm_ocr_max_edge) / max(page.rect.width, page.rect.height))
     raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csGRAY, alpha=False)
-    return recognise_image(raster.tobytes("png"), page.number + 1, settings)
+    return recognise_image(raster.tobytes("png"), page.number + 1, settings, progress=progress)

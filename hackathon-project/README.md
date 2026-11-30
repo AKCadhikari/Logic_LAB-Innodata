@@ -20,8 +20,11 @@ pip install -r project\requirements.txt
 ollama pull glm-ocr:q8_0
 ollama pull qwen3:4b
 
+# Start the one-document-at-a-time review workspace
+python project\main.py
+# Or run the explicit folder batch workflow
 python project\main.py --phase 1
-# For an advanced team, use the same workflow with --phase 2.
+# For phase 2, pass --phase 2.
 ```
 
 See [local OCR setup](docs/LOCAL_OCR.md) for OCR engines, DocLayout-YOLO, optional Docling, and runtime controls.
@@ -36,7 +39,8 @@ See [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md) for measured 
   Complete exports also contain an extracted-and-verified ZIP with linked assets, correction evidence, and AI execution details.
 * **Run folder** (`<output>/../docsync_run`): audit log (`audit.jsonl`), manifest, per-document IR, change reports
   (`changes/*.json`), `run_report.json`, `report.html`, OCR cache. It is separate so the output folder stays clean.
-* `--phase 1|2` selects the matching input, output and run folders by default. Explicit `--input`, `--output` and `--work-dir` override them.
+* Running `project\main.py` with no arguments starts the local review workspace for one-document-at-a-time uploads.
+* `--phase 1|2` explicitly runs the folder batch workflow and selects matching input, output and run folders. Explicit `--input`, `--output` and `--work-dir` override them.
 * Useful flags: `--workers N`, `--profile brief|sample|example`, `--no-ocr`, `--skip-pptx`, `--time-budget SECONDS`, `--config file.json`
   (see `project/config/default.example.json`).
 
@@ -105,7 +109,7 @@ The workspace archives the source PDF in the selected `phase-N/input/` folder an
 `phase-N/output/` folder. The document details show the output location, DocLayout page status, detection count and
 measured detection time. **Zoning** overlays DocLayout-YOLO detections on the original page. Select a region to inspect its page,
 confidence, coordinates and associated text. **Reading order** shows the reconstructed block sequence.
-Choose **OCR engine** before upload or reprocessing. **GLM-OCR**, **PaddleOCR-VL (Ollama)** and
+Choose **OCR engine** before upload or reprocessing. **GLM-OCR**, **PaddleOCR-VL (PaddleX)** and
 **PaddleOCR (Python)** are strict choices. **Automatic** defaults to GLM-OCR, then PaddleOCR-VL, then
 PaddleOCR Python. It advances after an unavailable engine, a timeout, rejected output, or a result
 requiring corroboration. A disagreement leaves one result flagged for review.
@@ -117,10 +121,12 @@ that applies only to the next submission. Each attempt retains its own engine an
 
 Use **PaddleOCR language** for an image-only page with a known language. When there is no language evidence,
 PaddleOCR uses the configured default (`DOCUSYNC_PADDLE_OCR_UNKNOWN_LANG`, initially `en`).
-`GLM_OCR_MODEL` accepts `glm-ocr:q8_0` or `glm-ocr:latest`. `PADDLE_VL_MODEL` defaults to
-`MedAIBase/PaddleOCR-VL:0.9b`. The installed MedAIBase artifact exposes completion only and rejects document images.
-DocuSync records this as an unavailable OCR engine. Its **Test Engine** still submits a synthetic image to verify
-the server's response. A vision-capable tag can be configured separately after it is installed.
+`GLM_OCR_MODEL` accepts `glm-ocr:q8_0` or `glm-ocr:latest`. PaddleOCR-VL uses the native PaddleX v1
+pipeline with `PaddleOCR-VL-0.9B`; install its runtime dependencies with
+`project\requirements-ocr.txt`. The first PaddleOCR-VL request downloads the supported local model assets
+through the configured PaddleX model source and runs on CPU by default. `DOCUSYNC_PADDLE_VL_MODEL_SOURCE`
+and `DOCUSYNC_PADDLE_VL_DEVICE` select the source and execution device. Automatic OCR still falls back
+through the configured GLM-OCR, PaddleOCR-VL, and PaddleOCR order when an engine is unavailable or rejects a page.
 Configure Automatic with `DOCUSYNC_OCR_AUTOMATIC_PRIMARY`, `DOCUSYNC_OCR_AUTOMATIC_SECONDARY`, and
 `DOCUSYNC_OCR_AUTOMATIC_TERTIARY`. An empty tertiary value disables the third attempt.
 The workspace queues jobs by default and can run more concurrently through `DOCUSYNC_WORKSPACE_WORKERS`.

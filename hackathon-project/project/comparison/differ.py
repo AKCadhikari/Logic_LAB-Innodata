@@ -37,7 +37,8 @@ def _fold(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c))
 
 
-def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, ocr: bool = False, nonlatin_auto: bool = False) -> Alignment:
+def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, ocr: bool = False,
+                  nonlatin_auto: bool = False, trusted_native: bool = False) -> Alignment:
     """Align `slide_text` against the evidence unit and return a conservatively corrected text."""
     tS = TOK.findall(slide_text)
     tE = TOK.findall(ev_text)
@@ -88,7 +89,7 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
         apply, ctype = False, "word_error"
         nonlat = has_nonlatin(a_txt + b_txt)
         pure_num = bool(re.fullmatch(r"[\d\s.,]+", a_txt.strip() or "x")) and bool(re.fullmatch(r"[\d\s.,]+", b_txt.strip() or "x"))
-        if nonlat and not nonlatin_auto and not pure_num:
+        if nonlat and not nonlatin_auto and not trusted_native and not pure_num:
             ctype = "script_review"                       # Arabic/CJK/Hangul: evidence is less reliable -> flag, never auto-apply
         elif BAD.search(b_txt):
             apply = False
@@ -109,6 +110,12 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
                 apply = (high or mid) and sim >= 0.3 and not (ocr and strict)
             elif ed <= max_ed:
                 apply = (a_oov or high) and not strict and (freq_ok or ed <= 1 or not ocr)
+            elif (trusted_native and high and not strict and len(a_words) == len(b_words) == 1
+                  and a_words[0].lower() not in STOPWORDS and b_words[0].lower() not in STOPWORDS):
+                # A wrong entity, street, or domain term can be many characters away
+                # from the correct word. Exact neighboring words in a healthy native
+                # PDF passage make that single-token replacement source-grounded.
+                apply = True
         elif tag == "delete":
             ctype = "extra_text"
             inner = 0 < k < len(ops) - 1

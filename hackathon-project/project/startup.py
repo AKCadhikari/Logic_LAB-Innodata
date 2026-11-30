@@ -171,8 +171,9 @@ def configured_models(settings):
                        "url": settings.glm_ocr_url, "capability": "vision"})
     if settings.ocr_enabled and "paddleocr-vl" in enabled:
         models.append({"role": "ocr", "label": "PaddleOCR-VL", "name": settings.paddle_vl_model,
-                       "url": settings.paddle_vl_url, "capability": "vision", "is_paddle_vl": True,
-                       "on_demand": settings.ocr_backend == "automatic" and settings.ocr_automatic_primary != "paddleocr-vl"})
+                       "runtime": "paddlex", "capability": "vision", "pipeline_version": settings.paddle_vl_pipeline_version,
+                       "model_source": settings.paddle_vl_model_source, "device": settings.paddle_vl_device,
+                       "on_demand": True})
     if settings.ollama_enabled:
         models.append({"role": "review", "label": "Qwen", "name": settings.ollama_model,
                        "url": settings.ollama_url, "capability": "completion"})
@@ -319,6 +320,16 @@ class StartupManager:
                 r"(?:[1-9]\d*(?:ms|s|m|h)?|-1)", s.ollama_startup_keep_alive):
             raise StartupError("The startup keep-alive must be positive (for example 30m) or -1.")
         for model in configured_models(s):
+            if model.get("runtime") == "paddlex":
+                from ocr.paddle_vl import MODEL_NAME as PADDLE_VL_MODEL_NAME, PIPELINE_VERSION as PADDLE_VL_PIPELINE_VERSION
+
+                if model["name"] != PADDLE_VL_MODEL_NAME:
+                    raise StartupError(f"PaddleOCR-VL must use the native {PADDLE_VL_MODEL_NAME} model.")
+                if model.get("pipeline_version") != PADDLE_VL_PIPELINE_VERSION:
+                    raise StartupError(f"PaddleOCR-VL supports the native pipeline {PADDLE_VL_PIPELINE_VERSION} only.")
+                if model.get("model_source", "").casefold() not in {"huggingface", "aistudio", "bos", "modelscope"}:
+                    raise StartupError("PaddleOCR-VL requires a supported PaddleX model source.")
+                continue
             if (not isinstance(model["name"], str) or not MODEL_NAME.fullmatch(model["name"])
                     or model["name"].casefold().endswith((":cloud", "-cloud"))):
                 raise StartupError(f"{model['label']} must have an exact local model name and tag.")
@@ -344,7 +355,7 @@ class StartupManager:
         if not s.ollama_startup_enabled or not models:
             self.publish(status="startup_disabled" if not s.ollama_startup_enabled else "no_models_required")
             return
-        for url in dict.fromkeys(model["url"] for model in models):
+        for url in dict.fromkeys(model["url"] for model in models if model.get("url")):
             try:
                 services[url], inventory = self.service(url, exe)
                 tags[url] = {item["name"]: item for item in inventory
@@ -356,11 +367,22 @@ class StartupManager:
                 self.event("startup_service", "failed", url=url, error=str(error))
         self.publish(services=list(services.values()))
         for model in models:
+            if model.get("runtime") == "paddlex":
+                info = paddle_vl.model_info(s)
+                model.update(installed=info["installed"], ready=info["ready"], loaded=info["loaded"],
+                             digest=info["digest"], versions=info["versions"], warmup="on_demand")
+                if not info["ready"]:
+                    model["error"] = info["reason"]
+                else:
+                    model.pop("error", None)
+                self.event("startup_model", "installation_checked", model=model["name"],
+                           runtime="paddlex", installed=info["installed"], ready=info["ready"],
+                           error=info["reason"])
+                self.publish(models=models)
+                continue
             inventory = tags.get(model["url"])
             if inventory is not None:
                 info = ollama.model_info(model["name"], list(inventory.values()), capability=model["capability"])
-                if info["ready"] and model.get("is_paddle_vl"):
-                    info = paddle_vl.model_info(s)
                 model["installed"] = info["ready"] or bool(info["digest"])
                 if not info["ready"]:
                     model["error"] = info["reason"]
@@ -394,7 +416,7 @@ class StartupManager:
         self.publish(models=models, status="degraded" if any(model.get("error") for model in models) else "ready")
 
     def refresh_residency(self, models, services=None, *, live=False):
-        for url in dict.fromkeys(model["url"] for model in models):
+        for url in dict.fromkeys(model["url"] for model in models if model.get("url")):
             if not live and services is not None and not services[url]["healthy"]:
                 continue
             try:
@@ -405,7 +427,7 @@ class StartupManager:
                     services[url].update(running=port_open(endpoint.hostname, endpoint.port or 80),
                                          healthy=False, error=str(error))
                 for model in models:
-                    if model["url"] == url:
+                    if model.get("url") == url:
                         model.update(loaded=None, runtime_error=str(error))
                 continue
             if live and services is not None and url in services:
@@ -414,7 +436,7 @@ class StartupManager:
             elif services is not None:
                 self.event("startup_model", "final_residency", url=url, loaded_models=resident)
             for model in models:
-                if model["url"] == url:
+                if model.get("url") == url:
                     model.pop("runtime_error", None)
                     model.update(loaded=model["name"] in resident, residency=resident.get(model["name"], {}))
 

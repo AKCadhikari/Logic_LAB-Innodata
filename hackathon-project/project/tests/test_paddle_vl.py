@@ -1,4 +1,5 @@
-import base64
+import json
+from types import SimpleNamespace
 
 import pymupdf
 
@@ -7,49 +8,62 @@ from ocr import glm, paddle, paddle_vl
 from ocr.router import OCRRouter
 
 
-def test_text_only_paddle_tag_is_detected_and_strict_mode_stops(tmp_path, monkeypatch):
+def test_native_pipeline_is_not_ready_without_model_assets(tmp_path, monkeypatch):
+    monkeypatch.setattr(paddle_vl, "cache_root", lambda: tmp_path)
+    info = paddle_vl.model_info(Settings())
+    assert info["runtime_installed"]
+    assert not info["installed"] and not info["ready"]
+    assert "model weights are missing" in info["reason"]
+
+
+def test_native_document_blocks_are_consumed_with_model_provenance(monkeypatch):
+    settings = Settings()
+    data = {"parsing_res_list": [
+        {"block_label": "text", "block_content": "Known inspection number 42.", "block_bbox": [10, 20, 300, 55]},
+        {"block_label": "paragraph_title", "block_content": "Invoice total", "block_bbox": [10, 70, 300, 110]},
+    ]}
+    class Pipeline:
+        def predict(self, image):
+            assert image.ndim == 3 and image.shape[2] == 3
+            return [SimpleNamespace(json=json.dumps(data))]
+    monkeypatch.setattr(paddle_vl, "_pipeline", lambda _: Pipeline())
+    with pymupdf.open() as pdf:
+        result = paddle_vl.recognise(pdf.new_page(), 175, settings)
+    assert result.text() == "Known inspection number 42.\nInvoice total"
+    assert result.engine == result.blocks[0].ocr_engine == "paddleocr-vl"
+    assert result.blocks[1].tag == "h2"
+    assert result.blocks[0].bbox is not None
+    assert result.raw["model"] == "PaddleOCR-VL-0.9B"
+    assert result.raw["pipeline_version"] == "v1"
+
+
+def test_strict_native_mode_stops_when_runtime_is_not_ready(tmp_path, monkeypatch):
     settings = Settings(ocr_backend="paddleocr-vl")
-    def request(url, path, data, timeout):
-        if path == "/api/tags":
-            return {"models": [{"name": settings.paddle_vl_model, "digest": "fixture"}]}
-        assert path == "/api/show"
-        return {"capabilities": ["completion"]}
-    monkeypatch.setattr(paddle_vl.ollama, "request_json", request)
+    reason = "PaddleOCR-VL v1 model weights are missing."
+    monkeypatch.setattr(paddle_vl, "model_info", lambda _: {"ready": False, "installed": False, "reason": reason})
+    monkeypatch.setattr(paddle_vl, "recognise", lambda *_: (_ for _ in ()).throw(AssertionError("unready adapter was called")))
     router = OCRRouter(settings, tmp_path)
     with pymupdf.open() as pdf:
         result, info = router.recognise(pdf.new_page(), "en", 175, {}, lambda _: None)
     assert result is None and info["requires_review"]
     assert [attempt["engine"] for attempt in info["attempts"]] == ["paddleocr-vl"]
-    assert "vision projector" in info["attempts"][0]["issues"][0]
+    assert reason in info["attempts"][0]["issues"][0]
 
 
-def test_vision_adapter_encodes_a_png_and_keeps_model_provenance(monkeypatch):
-    settings = Settings()
-    def request(url, path, data, timeout, **kwargs):
-        assert path == "/api/generate" and data["prompt"] == "OCR:"
-        assert data["model"] == "MedAIBase/PaddleOCR-VL:0.9b"
-        assert base64.b64decode(data["images"][0]).startswith(b"\x89PNG")
-        return {"model": data["model"], "done": True, "response": "Known inspection number 42."}
-    monkeypatch.setattr(paddle_vl.ollama, "request_json", request)
-    with pymupdf.open() as pdf:
-        result = paddle_vl.recognise(pdf.new_page(), 175, settings)
-    assert result.text() == "Known inspection number 42."
-    assert result.engine == result.blocks[0].ocr_engine == "paddleocr-vl"
-    assert result.confidence is None
-
-
-def test_automatic_preserves_two_unavailable_reasons_before_python(tmp_path, monkeypatch):
+def test_automatic_fallback_preserves_native_unavailable_reason(tmp_path, monkeypatch):
     settings = Settings()
     monkeypatch.setattr(glm, "model_info", lambda _: {"ready": False, "reason": "Ollama is unavailable."})
-    monkeypatch.setattr(paddle_vl, "model_info", lambda _: {"ready": False, "reason": "No vision projector."})
+    monkeypatch.setattr(paddle_vl, "model_info", lambda _: {"ready": False, "reason": "PaddleX v1 assets are missing."})
+
     def recognise(*_):
         return paddle.parse(1, [["The pressure remained stable."], [.97],
                                 [[[5, 10], [200, 10], [200, 25], [5, 25]]]], 144, "local-rec")
+
     monkeypatch.setattr(paddle.PaddleOCR, "recognise", recognise)
     router, events = OCRRouter(settings, tmp_path), []
     with pymupdf.open() as pdf:
         result, info = router.recognise(pdf.new_page(), "en", 175, {}, lambda _: None, event=events.append)
     assert result.engine == "paddleocr" and info["selected_engine"] == "automatic"
     assert [attempt["engine"] for attempt in info["attempts"]] == ["glm-ocr", "paddleocr-vl", "paddleocr"]
-    assert "No vision projector" in info["fallback_reason"]
+    assert "PaddleX v1 assets are missing" in info["fallback_reason"]
     assert [item["engine"] for item in events if item["status"] == "switching"] == ["paddleocr-vl", "paddleocr"]

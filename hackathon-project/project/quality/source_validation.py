@@ -19,6 +19,8 @@ CRITICAL = "critical_error"
 NOT_EXECUTED = "validation_not_executed"
 FAILURE_STATUSES = {RECOVERABLE, CRITICAL, NOT_EXECUTED}
 _WORD = re.compile(r"[^\W_]+(?:['’][^\W_]*)*", re.UNICODE)
+_LINE_HYPHEN = re.compile(r"(?<=\w)[\-\u2010\u2011]\s*\r?\n\s*(?=\w)", re.UNICODE)
+_BLOCK_END_HYPHEN = re.compile(r"(?<=\w)[\-\u2010\u2011]\s*$", re.UNICODE)
 
 
 def _row(category, status, *, applicable=True, expected=0, checked=0, evidence=None):
@@ -29,6 +31,11 @@ def _row(category, status, *, applicable=True, expected=0, checked=0, evidence=N
 def _tokens(text):
     normalized = unicodedata.normalize("NFKC", text or "").casefold()
     return _WORD.findall(normalized)
+
+
+def _reflow_tokens(text):
+    """Join words split by a printed hyphen at a PDF line boundary."""
+    return _tokens(_LINE_HYPHEN.sub("", text or ""))
 
 
 def _block_text(block):
@@ -44,16 +51,28 @@ def _block_text(block):
     return " ".join(part for part in parts if part)
 
 
+def _block_sequences(blocks):
+    texts = [_block_text(block) for block in blocks]
+    sequences = [[] if block.source == "reviewed" else _reflow_tokens(text)
+                 for block, text in zip(blocks, texts)]
+    for index in range(len(texts) - 1):
+        if (_BLOCK_END_HYPHEN.search(texts[index].rstrip()) and sequences[index] and sequences[index + 1]
+                and re.match(r"\s*\w", texts[index + 1], re.UNICODE)):
+            sequences[index][-1] += sequences[index + 1].pop(0)
+    return list(zip(texts, sequences))
+
+
 def reconcile_native_reading_order(document):
     """Cross-check each IR page against the PDF text layer and safely repair ordering."""
     pages = []
     unresolved = []
     text_pages = []
     scanned_pages = []
+    ocr_pages = []
     reordered = []
     source_path = Path(document.path) if document.path else None
     if not source_path or not source_path.is_file():
-        return {"status": NOT_EXECUTED, "text_pages": [], "scanned_pages": [],
+        return {"status": NOT_EXECUTED, "text_pages": [], "scanned_pages": [], "ocr_pages": [],
                 "pages_reordered": [], "unresolved_pages": [page.n for page in document.pages],
                 "pages": [{"page": page.n, "status": NOT_EXECUTED,
                            "reason": "The original PDF was unavailable for an independent text-layer check."}
@@ -64,17 +83,27 @@ def reconcile_native_reading_order(document):
 
         with pymupdf.open(source_path) as pdf:
             if len(pdf) != len(document.pages):
-                return {"status": CRITICAL, "text_pages": [], "scanned_pages": [],
+                return {"status": CRITICAL, "text_pages": [], "scanned_pages": [], "ocr_pages": [],
                         "pages_reordered": [], "unresolved_pages": [page.n for page in document.pages],
                         "pages": [{"page": None, "status": CRITICAL,
                                    "reason": "The PDF and extracted document have different page counts.",
                                    "pdf_pages": len(pdf), "extracted_pages": len(document.pages)}]}
             for page_ir in document.pages:
+                if page_ir.source == "ocr":
+                    ocr = page_ir.diag.get("ocr", {})
+                    if ocr.get("status") == "accepted" and not ocr.get("requires_review"):
+                        ocr_pages.append(page_ir.n)
+                        pages.append({"page": page_ir.n, "status": WARNING, "source": "accepted_ocr",
+                                      "reason": "Accepted OCR was used because the native PDF text layer did not pass source checks."})
+                    else:
+                        pages.append({"page": page_ir.n, "status": RECOVERABLE, "source": "ocr",
+                                      "reason": "OCR output still requires review against the source page."})
+                        unresolved.append(page_ir.n)
+                    continue
+
                 raw = pdf[page_ir.n - 1].get_text("text")
-                source_tokens = _tokens(raw)
-                block_sequences = [(_block_text(block), [] if block.source == "reviewed"
-                                    else _tokens(_block_text(block)))
-                                   for block in page_ir.blocks]
+                source_tokens = _reflow_tokens(raw)
+                block_sequences = _block_sequences(page_ir.blocks)
                 extracted_tokens = [token for _, sequence in block_sequences for token in sequence]
                 if not source_tokens:
                     scanned_pages.append(page_ir.n)
@@ -123,8 +152,8 @@ def reconcile_native_reading_order(document):
                                               if position is not None), key=lambda item: item[1]))
                     page_ir.blocks = [next(sorted_blocks) if position is not None else page_ir.blocks[block_index]
                                       for block_index, position in positions]
-                    corrected_tokens = [token for block in page_ir.blocks
-                                        for token in _tokens(_block_text(block))]
+                    corrected_tokens = [token for _, sequence in _block_sequences(page_ir.blocks)
+                                        for token in sequence]
                     if corrected_tokens == source_tokens:
                         reordered.append(page_ir.n)
                         pages.append({"page": page_ir.n, "status": PASSED,
@@ -132,18 +161,26 @@ def reconcile_native_reading_order(document):
                                       "order": "automatically reconciled to native PDF text layer"})
                         continue
 
+                if source_counts == extracted_counts:
+                    pages.append({"page": page_ir.n, "status": WARNING,
+                                  "source_tokens": len(source_tokens), "extracted_tokens": len(extracted_tokens),
+                                  "reason": "All source words are present, but native text order differs and could not be safely reconciled."})
+                    continue
+
                 pages.append({"page": page_ir.n, "status": RECOVERABLE,
                               "source_tokens": len(source_tokens), "extracted_tokens": len(extracted_tokens),
                               "reason": "Native PDF text order differs and could not be safely reconciled."})
                 unresolved.append(page_ir.n)
     except (OSError, RuntimeError, ValueError) as error:
         return {"status": NOT_EXECUTED, "text_pages": text_pages, "scanned_pages": scanned_pages,
+                "ocr_pages": ocr_pages,
                 "pages_reordered": reordered, "unresolved_pages": [page.n for page in document.pages],
                 "pages": [{"page": None, "status": NOT_EXECUTED,
                            "reason": f"The PDF text-layer check failed: {error}"}]}
 
-    status = (RECOVERABLE if unresolved else WARNING if scanned_pages else PASSED)
-    return {"status": status, "text_pages": text_pages, "scanned_pages": scanned_pages,
+    status = (RECOVERABLE if unresolved else WARNING if scanned_pages or ocr_pages or
+              any(page.get("status") == WARNING for page in pages) else PASSED)
+    return {"status": status, "text_pages": text_pages, "scanned_pages": scanned_pages, "ocr_pages": ocr_pages,
             "pages_reordered": reordered, "unresolved_pages": unresolved, "pages": pages}
 
 

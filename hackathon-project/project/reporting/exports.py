@@ -8,6 +8,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path, PureWindowsPath
+from tempfile import TemporaryDirectory
 from time import monotonic
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -39,17 +40,21 @@ def requires_manual_review(extraction: dict, completeness: dict) -> bool:
     return bool(quality.get("blocking_pages") or completeness.get("issues") or unresolved_source)
 
 
+def _accepted_ocr_language_warning(page) -> bool:
+    if not page.requires_review or page.source != "ocr":
+        return False
+    ocr = page.diag.get("ocr", {})
+    reasons = set(page.diag.get("review_reasons", ()))
+    return (ocr.get("status") == "accepted" and not ocr.get("requires_review") and reasons
+            and reasons <= {BLOCK_LANGUAGE_WARNING, PAGE_LANGUAGE_WARNING})
+
+
 def classify_source_review(document, completeness):
     review_pages = set()
     for page in document.pages:
         if not page.requires_review:
             continue
-        ocr = page.diag.get("ocr", {})
-        reasons = set(page.diag.get("review_reasons", ()))
-        only_language_metadata = (page.source == "ocr" and ocr.get("status") == "accepted"
-                                  and not ocr.get("requires_review") and reasons
-                                  and reasons <= {BLOCK_LANGUAGE_WARNING, PAGE_LANGUAGE_WARNING})
-        if not only_language_metadata:
+        if not _accepted_ocr_language_warning(page):
             review_pages.add(page.n)
     visual_formulas = {item["node"] for item in completeness.get("mathematics", []) if item["has_source_crop"]}
     review, warnings = [], []
@@ -158,7 +163,8 @@ def save_original_images(data, ir, locations, folder, asset_report):
 
 
 def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, report: dict,
-                     transform, *, xml_only: bool = False, progress=None, final_package: bool = False) -> dict:
+                     transform, *, analyze=None, xml_only: bool = False, progress=None,
+                     final_package: bool = False) -> dict:
     """Write validated XML first, then publish the deck and the final status."""
     folder.mkdir(parents=True, exist_ok=False)
     xml_path = folder / f"{stem}.xml"
@@ -186,6 +192,17 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
     quality = extraction.get("multilingual_validation", {})
     if extraction.get("source_review_approved"):
         quality = {**quality, "source_review_approved": True}
+    elif final_package:
+        # Language metadata alone must not hold an otherwise accepted OCR page
+        # in review. Any other source warning stays blocking below.
+        accepted_warning_pages = {page.n for page in ir.pages if _accepted_ocr_language_warning(page)}
+        quality = {**quality, "blocking_pages": sorted(
+            set(quality.get("blocking_pages", [])) - accepted_warning_pages)}
+    from layout.native import suppress_page_background_images
+
+    suppressed_page_images = suppress_page_background_images(ir)
+    if suppressed_page_images:
+        result["source_page_scans_excluded_from_figure_xml"] = suppressed_page_images
     source_order_recovery = reconcile_native_reading_order(ir)
     if (extraction.get("source_review_approved") and
             source_order_recovery.get("status") in {NOT_EXECUTED, RECOVERABLE}):
@@ -295,6 +312,12 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         "not_applicable": review_counts["not_applicable"],
     }
     if extraction.get("source_review_approved"):
+        if review_report["items"]:
+            review_report["reviewed_items"] = [
+                {**item, "status": "passed", "reviewed_by_user": True}
+                for item in review_report["items"]
+            ]
+            review_report["items"] = []
         for check in review_report["checks"]:
             if check["status"] == RECOVERABLE:
                 check["status"] = "passed"
@@ -320,16 +343,49 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
                                     "recoverable_errors": 0, "critical_errors": 0,
                                     "not_executed": 1, "not_applicable": 0}
     result["source_review"] = review_report
+    # A non-critical warning may accompany a downloadable ZIP. A source-review
+    # item, content issue, or blocked page still requires recovery or approval;
+    # otherwise numeric/name/location disagreements could escape as "final".
+    # A final export may contain only source-supported edits and ship as a draft
+    # when the remaining checks are recoverable. Critical and unexecuted checks
+    # are still blocked after presentation validation below.
+    recoverable_source_review = bool(final_package)
     if manual_review_required:
         outputs["xml"]["draft"] = True
-        result.update(status="manual_review_required",
-                      error=("The XML passed structural validation but remains a draft because source evidence needs review. "
-                             "Resolve the listed source review items before exporting the PowerPoint."))
-        validation["pptx"]["status"] = "blocked_by_source_review"
-    elif outputs["xml"] and xml_only:
+        result.update(
+            status="completed_with_warnings" if recoverable_source_review else "manual_review_required",
+            error=("Draft outputs include unresolved source-review warnings; verify the listed pages before final use."
+                   if recoverable_source_review else
+                   "The source evidence could not be validated safely, so PowerPoint export remains blocked.")
+        )
+        validation["pptx"]["status"] = ("draft_with_source_warnings" if recoverable_source_review
+                                          else "blocked_by_source_review")
+        if final_package and analyze:
+            analysis_started = monotonic()
+            stage("pptx_analysis", "running", analysis_started)
+            try:
+                with TemporaryDirectory(prefix="pptx-analysis-", dir=folder) as scratch:
+                    analysis = analyze(Path(scratch) / deck_path.name)
+                result["slide_analysis"] = {
+                    "status": "completed_with_source_review",
+                    "slides": analysis.get("slides"),
+                    "candidate_corrections": analysis.get("candidate_corrections", 0),
+                    "object_inventory": analysis.get("object_inventory", {}),
+                    "slide_source_alignment": analysis.get("slide_source_alignment", []),
+                }
+                result["slides"] = analysis.get("slides")
+                stage("pptx_analysis", "completed", analysis_started)
+            except Exception:
+                logging.getLogger(__name__).exception("PowerPoint slide analysis failed while source review was pending")
+                stage("pptx_analysis", "failed", analysis_started)
+        if not recoverable_source_review:
+            blocked_at = monotonic()
+            for name in ("pptx_correction", "final_validation", "zip"):
+                stage(name, "blocked", blocked_at)
+    if outputs["xml"] and xml_only and not manual_review_required:
         result["status"] = "xml_only"
         validation["pptx"]["status"] = "skipped"
-    elif outputs["xml"]:
+    elif outputs["xml"] and not xml_only and (not manual_review_required or recoverable_source_review):
         pptx_started = monotonic()
         stage("pptx", "running", pptx_started)
         try:
@@ -375,7 +431,9 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
     )
     unresolved_checks = [check for check in result["source_validation"]["checks"]
                          if check["status"] in {"recoverable_error", "critical_error", "validation_not_executed"}]
-    if final_package and result["status"] == "completed" and unresolved_checks:
+    hard_checks = [check for check in unresolved_checks
+                   if check["status"] in {"critical_error", "validation_not_executed"}]
+    if final_package and result["status"] == "completed" and hard_checks:
         for check in unresolved_checks:
             issue = {"kind": check["category"], "status": check["status"],
                      "page": check.get("page"), "node": check.get("node"),
@@ -403,6 +461,11 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         deck_path.unlink(missing_ok=True)
         presentation = None
         result["source_review"] = review_report
+    elif final_package and manual_review_required and outputs["pptx"] and outputs["xml"]:
+        result.update(status="completed_with_warnings",
+                      error="A draft PowerPoint and ZIP were generated. Review the source warnings before final use.")
+        outputs["xml"]["draft"] = True
+        validation["pptx"]["status"] = "completed_with_warnings"
     if result["status"] == "completed" and result["source_validation"]["status"] == "completed_with_warnings":
         result["status"] = "completed_with_warnings"
     result["validation"] = validation
@@ -437,6 +500,7 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
                                      edits=audited_edits, analysis=result.get("analysis"),
                                      pptx=deck_path if outputs["pptx"] else None))
     complete = result["status"] in {"completed", "completed_with_warnings"}
+    manual_correction_reviews = [item for item in corrections if item.get("status") == "MANUAL_REVIEW_REQUIRED"]
     if complete or (not final_package and outputs["xml"] and result["xml_assets"] and not outputs["pptx"]):
         archive = folder / (f"{stem}_Final_Output.zip" if final_package else f"{stem}.zip")
         temp_zip = archive.with_suffix(".tmp")
@@ -448,9 +512,55 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         if final_package:
             files = [xml_path.name, deck_path.name, *result["xml_assets"]]
             stage("zip", "running", zip_started)
+            package_reports = {
+                "manifest.json": {
+                    "document_id": report["document_id"],
+                    "status": result["status"],
+                    "draft": bool(outputs["xml"].get("draft") or manual_correction_reviews),
+                    "outputs": {key: item["filename"] if item else None for key, item in outputs.items()},
+                    "images": result["xml_assets"],
+                    "correction_count": len(corrections),
+                    "applied_corrections": sum(item["status"] == "CORRECT" for item in corrections),
+                    "manual_review_required": bool(manual_review_required or manual_correction_reviews),
+                    "source_review_required": manual_review_required,
+                    "manual_correction_review_count": len(manual_correction_reviews),
+                    "review_required": bool(manual_review_required or manual_correction_reviews),
+                },
+                "source_review_report.json": {
+                    "status": "review_required" if manual_review_required or manual_correction_reviews else "clear",
+                    "source_review_status": "review_required" if manual_review_required else "clear",
+                    "source_review_required": manual_review_required,
+                    "manual_correction_review_count": len(manual_correction_reviews),
+                    "manual_correction_reviews": manual_correction_reviews,
+                    "blocking_pages": review_report.get("blocking_pages", []),
+                    "summary": review_report.get("summary", {}),
+                    "items": review_report.get("items", []),
+                    "issues": review_report.get("issues", []),
+                    "checks": review_report.get("checks", []),
+                },
+                "correction_report.json": {
+                    "document_id": report["document_id"],
+                    "corrections": corrections,
+                    "applied": [item for item in corrections if item["status"] == "CORRECT"],
+                    "manual_review_required": [item for item in corrections
+                                               if item["status"] == "MANUAL_REVIEW_REQUIRED"],
+                },
+            }
+            if manual_review_required or manual_correction_reviews or result["status"] == "completed_with_warnings":
+                pages = ", ".join(map(str, review_report.get("blocking_pages", []))) or "none"
+                package_reports["SOURCE_REVIEW_WARNING.txt"] = (
+                    "DocuSync AI draft package\n"
+                    f"Status: {result['status']}\n"
+                    f"Human review required: {'yes' if manual_review_required or manual_correction_reviews else 'no'}\n"
+                    f"Pages requiring source review: {pages}\n"
+                    f"PowerPoint corrections requiring review: {len(manual_correction_reviews)}\n"
+                    "See source_review_report.json and correction_report.json for details.\n"
+                )
+        else:
+            package_reports = None
         try:
             directories = (f"output_images/{stem}",) if final_package and not result["xml_assets"] else ()
-            write_zip(temp_zip, folder, files, directories=directories)
+            write_zip(temp_zip, folder, files, package_reports, directories=directories)
             validation["zip"] = validate_archive(temp_zip, xml_path.name, deck_name, allow_directories=final_package)
             if not validation["zip"]["valid"]:
                 raise ValueError("Image references are missing after extracting the ZIP.")
@@ -487,7 +597,10 @@ def write_zip(target, folder: Path, files: list[str], reports: dict | None = Non
                 raise ValueError("An archive member is outside its output folder.")
             archive.write(folder / relative, relative)
         for name, data in (reports or {}).items():
-            archive.writestr(name, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+            if isinstance(data, str):
+                archive.writestr(name, data.encode("utf-8"))
+            else:
+                archive.writestr(name, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         for name in directories:
             if not relative_path(name):
                 raise ValueError("An archive directory is outside its output folder.")

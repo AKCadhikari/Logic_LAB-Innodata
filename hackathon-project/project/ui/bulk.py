@@ -233,11 +233,19 @@ class BulkQueue:
             """, (now(), batch_id, job_id, job_id)).fetchall()
             db.executemany("UPDATE bulk_jobs SET canceled=1,finished=? WHERE id=?",
                            [(now(), row["document_id"]) for row in held])
+            active = db.execute("""
+                UPDATE bulk_jobs SET canceled=1,auto_retries=1,retry_pages='[]'
+                WHERE batch_id=? AND (? IS NULL OR id=?) AND active=1
+                RETURNING id
+            """, (batch_id, job_id, job_id)).fetchall()
             pending = db.execute("""
                 UPDATE bulk_jobs SET pending=NULL,canceled=1,finished=?
                 WHERE batch_id=? AND (? IS NULL OR id=?) AND pending IS NOT NULL
-            """, (now(), batch_id, job_id, job_id)).rowcount
-            return len(held) + pending
+                RETURNING id
+            """, (now(), batch_id, job_id, job_id)).fetchall()
+            return len({row["document_id"] for row in held}
+                       | {row["id"] for row in active}
+                       | {row["id"] for row in pending})
 
     def retry(self, document_id, *, engine=None, language=None, retry_pages=None, missing_outputs=False):
         with self.ws.db() as db:
@@ -376,14 +384,15 @@ class BulkQueue:
         with self.ws.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("""
-                SELECT k.active,k.pending,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
+                SELECT k.active,k.pending,k.canceled,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
                     j.status,j.result
                 FROM bulk_jobs k JOIN bulk_batches b ON b.id=k.batch_id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
                 WHERE k.id=?
             """, (document_id,)).fetchone()
             queued_recovery = False
-            if row and row["active"] and not row["pending"] and row["status"] == "review" and row["auto_retries"] < 1:
+            if (row and row["active"] and not row["pending"] and not row["canceled"]
+                    and row["status"] == "review" and row["auto_retries"] < 1):
                 try:
                     final = (json.loads(row["result"] or "{}").get("final_export") or {})
                     report = final.get("source_validation") or {}
@@ -439,7 +448,11 @@ class BulkQueue:
                     json_extract(j.result,'$.final_export.source_warnings') AS source_warnings,
                     json_extract(j.result,'$.final_export.applied') AS applied_corrections,
                     json_extract(j.result,'$.submission_export.status') AS submission_status,
-                    json_extract(j.result,'$.final_export.error') AS export_error
+                    json_extract(j.result,'$.final_export.error') AS export_error,
+                    json_extract(j.result,'$.final_export.status') AS final_status,
+                    json_extract(j.result,'$.final_export.archive_ready') AS archive_ready,
+                    json_extract(j.result,'$.final_export.deck_ready') AS deck_ready,
+                    json_extract(j.result,'$.final_export.xml_ready') AS xml_ready
                 FROM bulk_jobs k LEFT JOIN documents d ON d.id=k.id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
                 WHERE k.batch_id=? ORDER BY k.rowid
@@ -450,12 +463,18 @@ class BulkQueue:
                     json_extract(j.result,'$.submission_export.output_folder') AS folder,
                     json_extract(j.result,'$.submission_export.outputs') AS outputs,
                     json_extract(j.result,'$.submission_export.xml_assets') AS assets,
-                    json_extract(j.result,'$.submission_export.error') AS export_error
+                    json_extract(j.result,'$.submission_export.error') AS export_error,
+                    json_extract(j.result,'$.final_export.status') AS final_status,
+                    json_extract(j.result,'$.final_export.archive_ready') AS archive_ready,
+                    json_extract(j.result,'$.final_export.deck_ready') AS deck_ready,
+                    json_extract(j.result,'$.final_export.xml_ready') AS xml_ready
                 FROM jobs j JOIN bulk_jobs k ON k.id=j.document_id
-                WHERE k.batch_id=? AND j.status IN ('completed','failed')
+                WHERE k.batch_id=? AND j.status IN ('completed','failed','review')
                   AND json_extract(j.result,'$.submission_export.status') IN ('completed','completed_with_warnings','partial')
                 ORDER BY j.id DESC
             """, (batch_id,)):
-                if row["status"] == "completed" or row["error"] == row["export_error"]:
+                draft_ready = (row["status"] == "review" and row["final_status"] == "completed_with_warnings"
+                               and row["archive_ready"] and row["deck_ready"] and row["xml_ready"])
+                if row["status"] == "completed" or draft_ready or row["error"] == row["export_error"]:
                     exports[row["document_id"]].append(row)
         return dict(batch), rows, files, exports

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 from threading import Lock
+from time import monotonic
+from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -38,7 +40,8 @@ def local_endpoint(url: str):
     return endpoint
 
 
-def request_json(url: str, path: str, payload: dict | None, timeout: int, *, detailed: bool = False) -> dict:
+def request_json(url: str, path: str, payload: dict | None, timeout: int, *, detailed: bool = False,
+                 progress: Callable[[str], None] | None = None) -> dict:
     endpoint = local_endpoint(url)
     request = Request(f"http://{endpoint.netloc}{path}",
                       data=json.dumps(payload).encode() if payload is not None else None,
@@ -47,20 +50,93 @@ def request_json(url: str, path: str, payload: dict | None, timeout: int, *, det
     limit = 1024 * 1024
     event = audit.active.get() if payload is not None else None
 
-    def fetch():
+    def fetch(total_timeout):
         if event is not None:
             event.update(request_status="attempted", endpoint=f"http://{endpoint.netloc}{path}")
-        with opener.open(request, timeout=timeout) as response:
+        deadline = monotonic() + max(0.01, total_timeout)
+        streaming = bool(payload and payload.get("stream"))
+        raw_parts = []
+        stream_buffer = bytearray()
+        raw_size = 0
+        response_parts = []
+        last_stream_event = {}
+        last_progress_chars = 0
+        last_progress_at = monotonic()
+
+        def consume_line(line):
+            nonlocal last_stream_event, last_progress_chars, last_progress_at
+            try:
+                item = json.loads(line)
+            except (TypeError, ValueError) as error:
+                raise ValueError("Ollama returned invalid streaming output.") from error
+            if not isinstance(item, dict):
+                raise ValueError("Ollama returned invalid streaming output.")
+            if isinstance(item.get("error"), str):
+                raise OllamaError("Ollama inference failed.", "error")
+            message = item.get("message")
+            piece = item.get("response") or (message.get("content") if isinstance(message, dict) else "")
+            if isinstance(piece, str) and piece:
+                response_parts.append(piece)
+            last_stream_event = item
+            partial = "".join(response_parts)
+            if (progress and partial and
+                    (len(partial) - last_progress_chars >= 48 or monotonic() - last_progress_at >= 0.25)):
+                progress(partial[-1200:])
+                last_progress_chars, last_progress_at = len(partial), monotonic()
+
+        with opener.open(request, timeout=max(0.01, total_timeout)) as response:
             if event is not None:
-                event.update(request_status="sent", http_status=response.status)
-            return response.read(limit + 1)
+                event.update(http_status=response.status)
+            read = getattr(response, "read1", response.read)
+            while True:
+                remaining = deadline - monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Ollama inference exceeded its total time limit.")
+                sock = getattr(getattr(getattr(response, "fp", None), "raw", None), "_sock", None)
+                if sock is not None:
+                    sock.settimeout(remaining)
+                chunk = read(min(65536, limit + 1 - raw_size))
+                if not chunk:
+                    break
+                raw_parts.append(chunk)
+                raw_size += len(chunk)
+                if raw_size > limit:
+                    raise ValueError("Ollama returned an oversized response.")
+                if streaming:
+                    stream_buffer.extend(chunk)
+                    while b"\n" in stream_buffer:
+                        line, _, rest = stream_buffer.partition(b"\n")
+                        stream_buffer[:] = rest
+                        if line.strip():
+                            consume_line(line)
+            if streaming and stream_buffer.strip():
+                consume_line(bytes(stream_buffer))
+        raw = b"".join(raw_parts)
+        if event is not None:
+            event.update(request_status="sent")
+        if not streaming:
+            return raw, None
+        if not last_stream_event.get("done"):
+            raise OllamaError("Ollama ended the streamed inference before completion.", "error")
+        partial = "".join(response_parts)
+        if progress and partial and len(partial) != last_progress_chars:
+            progress(partial[-1200:])
+        return raw, {**last_stream_event, "response": partial}
 
     try:
         if payload is None:
-            raw = fetch()
+            raw, data = fetch(timeout)
         else:
-            with _inference:
-                raw = fetch()
+            started = monotonic()
+            if not _inference.acquire(timeout=max(0, timeout)):
+                raise TimeoutError("Ollama inference queue timed out.")
+            try:
+                remaining = timeout - (monotonic() - started)
+                if remaining <= 0:
+                    raise TimeoutError("Ollama inference queue timed out.")
+                raw, data = fetch(remaining)
+            finally:
+                _inference.release()
     except HTTPError as error:
         if event is not None:
             event.update(request_status="sent", http_status=error.code, response_status="http_error")
@@ -84,18 +160,28 @@ def request_json(url: str, path: str, payload: dict | None, timeout: int, *, det
             raise OllamaError("Ollama inference timed out." if payload is not None
                               else "Ollama connection timed out.", "timeout") from error
         raise OllamaError("Ollama is unreachable. Start the local Ollama server.", "unavailable") from error
+    except ValueError as error:
+        raise OllamaError("Ollama returned invalid or oversized output.") from error
     try:
         if event is not None:
             event.update(response_status="received", response_sha256=audit.digest(raw))
         if len(raw) > limit:
             raise ValueError
-        data = json.loads(raw)
+        if data is None:
+            data = json.loads(raw)
         if not isinstance(data, dict) or data.get("error"):
             raise ValueError
     except ValueError as error:
         if event is not None:
             event["response_status"] = "invalid"
         raise OllamaError("Ollama returned an invalid or oversized response.") from error
+    if (payload is not None and path == "/api/generate"
+            and not isinstance(data.get("response"), str)
+            and not (isinstance(data.get("message"), dict)
+                     and isinstance(data["message"].get("content"), str))):
+        if event is not None:
+            event["response_status"] = "failed"
+        raise OllamaError("Ollama did not return an inference response.", "error")
     if event is not None:
         message = data.get("message")
         returned_text = data.get("response") or (message.get("content") if isinstance(message, dict) else None)

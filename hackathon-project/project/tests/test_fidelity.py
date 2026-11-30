@@ -1,4 +1,5 @@
 from collections import defaultdict
+import json
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -94,6 +95,52 @@ def test_ocr_source_review_keeps_xml_draft_until_approved(tmp_path):
     assert approved["status"] == "completed_with_warnings" and approved["outputs"]["pptx"]["valid"]
     assert not approved["outputs"]["xml"].get("draft")
     assert approved["content_validation"]["source_review_approved"]
+
+
+def test_final_package_keeps_safe_pptx_and_reports_recoverable_source_review(tmp_path):
+    pdf, source_deck = tmp_path / "source.pdf", tmp_path / "source.pptx"
+    create_source(pdf)
+    create_deck(source_deck)
+    with pymupdf.open(pdf) as source:
+        page = source[0]
+        source_text = page.get_text("text")
+        doc = DocIR("review-draft", str(pdf), "en", [PageIR(
+            1, page.rect.width, page.rect.height, [Block("p", source_text, source="native")],
+            source="native", diag={"health": "healthy"})
+        ])
+
+    def transform(output):
+        result = synchronize(source_deck, output, [])
+        result["review"].append({"change_type": "unmatched_slide", "slide": 2,
+                                 "old": "Unmatched content", "new": "",
+                                 "reason": "No source passage supports this slide change."})
+        return result
+
+    result = publish_document(
+        tmp_path / "final", "review-draft", doc, Settings(schema_profile="sample"),
+        {"ok": True, "multilingual_validation": {"status": "manual_review_required", "blocking_pages": [1]}},
+        {"document_id": doc.doc_id},
+        transform,
+        final_package=True,
+    )
+
+    assert result["status"] == "completed_with_warnings"
+    assert result["outputs"]["xml"]["draft"] and result["outputs"]["pptx"]["valid"]
+    assert result["archive"]["valid"] and result["validation"]["zip"]["valid"]
+    with ZipFile(result["archive"]["path"]) as bundle:
+        assert bundle.testzip() is None
+        names = set(bundle.namelist())
+        assert {"review-draft.xml", "review-draft_repaired.pptx", "manifest.json",
+                "source_review_report.json", "correction_report.json", "SOURCE_REVIEW_WARNING.txt"} <= names
+        manifest = json.loads(bundle.read("manifest.json"))
+        review = json.loads(bundle.read("source_review_report.json"))
+        assert manifest["draft"] and manifest["manual_review_required"]
+        assert manifest["review_required"] and manifest["manual_correction_review_count"] == 1
+        assert manifest["outputs"]["pptx"] == "review-draft_repaired.pptx"
+        assert review["blocking_pages"] == [1] and review["status"] == "review_required"
+        assert review["manual_correction_review_count"] == 1
+        assert b"Human review required: yes" in bundle.read("SOURCE_REVIEW_WARNING.txt")
+        assert b"PowerPoint corrections requiring review: 1" in bundle.read("SOURCE_REVIEW_WARNING.txt")
 
 
 def test_asset_validator_reports_missing_duplicate_and_unsafe_paths(tmp_path):

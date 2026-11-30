@@ -6,6 +6,7 @@ SAMPLES = {
     "nl": "De bibliotheek bewaart de kaarten en geeft uitleg over het gebruik van de collectie.",
     "it": "La biblioteca conserva le mappe e pubblica i risultati della verifica.",
     "fr": "Les équipes de la bibliothèque vérifient les cartes et publient le résultat de leur enquête.",
+    "es": "La biblioteca conserva los mapas y publica los resultados de la inspección.",
     "cs": "V knihovně se dnes koná přednáška o tom, jak se měřila hladina řeky.",
     "sk": "V knižnici sa dnes koná prednáška o tom, ako sa merala hladina rieky.",
     "ar": "هذا تقرير عن اللغة العربية في الأرشيف. القراءة (API 42) بتاريخ 2026-03-24: القيمة ١٢٣ + ٤٥.",

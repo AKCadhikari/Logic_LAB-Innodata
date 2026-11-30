@@ -7,14 +7,14 @@ from functools import lru_cache
 
 import regex
 
-ISO_TO_NAME = {"en": "english", "de": "german", "nl": "dutch", "it": "italian", "fr": "french",
+ISO_TO_NAME = {"en": "english", "de": "german", "nl": "dutch", "it": "italian", "fr": "french", "es": "spanish",
                "cs": "czech", "sk": "slovak", "ar": "arabic", "ja": "japanese", "ko": "korean", "und": "unknown"}
-ISO_TO_TESS = {"en": "eng", "de": "deu", "nl": "nld", "it": "ita", "fr": "fra", "cs": "ces", "sk": "slk",
+ISO_TO_TESS = {"en": "eng", "de": "deu", "nl": "nld", "it": "ita", "fr": "fra", "es": "spa", "cs": "ces", "sk": "slk",
                "ar": "ara", "ja": "jpn", "ko": "kor", "fa": "fas", "ur": "urd", "he": "heb",
                "hi": "hin", "si": "sin", "ta": "tam", "zh": "chi_sim"}
 ISO_TO_NAME.update(fa="persian", ur="urdu", he="hebrew", hi="hindi", si="sinhala", ta="tamil", zh="chinese", mul="multiple")
-REQUIRED_LANGUAGES = ("ar", "ja", "ko", "cs", "sk", "de", "nl", "it", "fr", "en")
-LANGUAGE_SCRIPTS = {**{key: "latin" for key in ("en", "de", "nl", "it", "fr", "cs", "sk")},
+REQUIRED_LANGUAGES = ("ar", "ja", "ko", "cs", "sk", "de", "nl", "it", "fr", "es", "en")
+LANGUAGE_SCRIPTS = {**{key: "latin" for key in ("en", "de", "nl", "it", "fr", "es", "cs", "sk")},
                     "ar": "arab", "fa": "arab", "ur": "arab", "he": "hebrew", "hi": "devanagari",
                     "si": "sinhala", "ta": "tamil", "zh": "han", "ja": "kana", "ko": "hangul"}
 _SCRIPTS = regex.compile("|".join(f"(?P<{key}>\\p{{Script={value}}})" for key, value in (
@@ -29,6 +29,7 @@ _STOP = {
     "nl": "de het een en van in is dat op te zijn voor met die niet aan er als ook door om bij naar of".split(),
     "it": "il di che la e in un per è con non una sono del dei le si da come più alla della nel gli anche".split(),
     "fr": "le la les de des du et en un une est que pour dans qui par sur au avec ne pas plus se ce sont ou".split(),
+    "es": "el la los las de del y en un una unos unas es que por para con no se al como más pero su sus lo fue son está entre durante sobre también hay hasta desde este esta estos estas muy sin ha han era eran será".split(),
     "cs": "a se na je že s v o z do pro to jako by ale po od jsou nebo který byl být také při".split(),
     "sk": "a sa na je že s v o z do pre to ako by ale po od sú alebo ktorý bol byť tiež pri".split(),
 }

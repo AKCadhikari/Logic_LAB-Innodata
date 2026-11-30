@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import inspect
 import re
 import time
 from pathlib import Path
@@ -52,7 +53,7 @@ class OCRRouter:
                 any(engine not in OCR_ENGINES for engine in order[:2]) or (order[2] and order[2] not in OCR_ENGINES))):
             raise ValueError("Invalid OCR engine selection or Automatic fallback configuration.")
         self.engines = tuple(dict.fromkeys(filter(None, order))) if mode == "automatic" else (mode,)
-        self.ollama_engines = {"glm-ocr": glm, paddle_vl.ENGINE: paddle_vl}
+        self.vision_engines = {"glm-ocr": glm, paddle_vl.ENGINE: paddle_vl}
         self.models = {"glm-ocr": settings.glm_ocr_model, paddle_vl.ENGINE: settings.paddle_vl_model}
 
     def recognise_arabic_tesseract(self, page, dpi, diagnostics):
@@ -129,8 +130,11 @@ class OCRRouter:
         provisional = None
         engines = self.engines
         probe_arabic = False
-        if self.settings.ocr_backend == "automatic":
-            if language == "und" and diag.get("appears_scanned"):
+        unmapped = int(diag.get("native_unmapped_characters") or 0)
+        native_chars = max(1, int(diag.get("native_chars") or 0))
+        suspect_mapping = unmapped >= 80 and unmapped / native_chars >= .1
+        if self.settings.ocr_backend == "automatic" or suspect_mapping:
+            if suspect_mapping or language == "und" and diag.get("appears_scanned"):
                 if self.arabic_packs is None:
                     self.arabic_packs = tesseract.available_langs(self.settings)
                 if "ara" in self.arabic_packs:
@@ -140,13 +144,13 @@ class OCRRouter:
                         detected = "und"
                     if detected == "ar":
                         language = "ar"
-                    probe_arabic = detected == "und"
-            if language == "ar":
-                primary = (("paddleocr", "tesseract") if self.settings.ocr_language == "ar"
-                           else ("tesseract", "paddleocr"))
-                engines = tuple(dict.fromkeys((*primary, *engines)))
-            elif probe_arabic:
-                engines = ("tesseract", "arabic-paddle", *engines)
+                    probe_arabic = detected == "und" or suspect_mapping and detected != "ar"
+        if language == "ar":
+            primary = (("paddleocr", "tesseract") if self.settings.ocr_language == "ar"
+                       else ("tesseract", "paddleocr"))
+            engines = tuple(dict.fromkeys((*primary, *engines)))
+        elif probe_arabic:
+            engines = tuple(dict.fromkeys(("tesseract", "arabic-paddle", *engines)))
         arabic_paddle_tried = False
         for engine_index, engine in enumerate(engines):
             if engine == "glm-ocr" and self.glm_circuit_open:
@@ -202,20 +206,39 @@ class OCRRouter:
                 try:
                     with audit.details(selected_ocr_engine=self.settings.ocr_backend, ocr_engine=engine,
                                        fallback_reason=fallback_reason):
-                        adapter = self.ollama_engines.get(engine)
+                        adapter = self.vision_engines.get(engine)
                         if adapter:
                             if engine not in self.model_status:
                                 self.model_status[engine] = adapter.model_info(self.settings)
                             state = self.model_status[engine]
                             # The synthetic probe can confirm the server's explicit image rejection.
-                            if not state["ready"] and not (probe and engine == paddle_vl.ENGINE and state.get("installed")):
+                            if not state["ready"]:
                                 raise RecognitionError(state["reason"], unavailable=True)
                             inference_attempted = True
                             if event:
                                 event({"engine": engine, "model": model, "status": "requesting",
                                        "fallback_reason": fallback_reason})
                             with audit.details(model_digest=state.get("digest")):
-                                result = adapter.recognise(page, dpi, self.settings)
+                                if engine == "glm-ocr":
+                                    def on_progress(text):
+                                        if event:
+                                            event({"engine": engine, "model": model, "status": "streaming",
+                                                   "preview_text": text, "preview_source": "ocr"})
+                                    try:
+                                        parameters = inspect.signature(adapter.recognise).parameters.values()
+                                        supports_progress = any(
+                                            parameter.name == "progress"
+                                            or parameter.kind == inspect.Parameter.VAR_KEYWORD
+                                            for parameter in parameters
+                                        )
+                                    except (TypeError, ValueError):
+                                        supports_progress = True
+                                    if event and supports_progress:
+                                        result = adapter.recognise(page, dpi, self.settings, progress=on_progress)
+                                    else:
+                                        result = adapter.recognise(page, dpi, self.settings)
+                                else:
+                                    result = adapter.recognise(page, dpi, self.settings)
                         elif engine == "tesseract":
                             input_language = "ar"
                             result = self.recognise_arabic_tesseract(page, dpi, diag)
@@ -256,8 +279,10 @@ class OCRRouter:
                            "input_language": input_language}
                 if result is not None and engine == "paddleocr":
                     attempt["dpi"] = result.raw.get("dpi")
-                if engine in self.ollama_engines:
+                if engine == "glm-ocr":
                     attempt["language_configuration"] = "model-default"
+                elif engine == paddle_vl.ENGINE:
+                    attempt["pipeline_version"] = self.settings.paddle_vl_pipeline_version
                 if fallback_reason:
                     attempt["fallback_reason"] = fallback_reason
                 ids = audit.ids_since(audit_start)
@@ -269,7 +294,7 @@ class OCRRouter:
                     attempt["inference_ms"] = round(sum(item["duration_ms"] for item in audit.since(audit_start)), 2)
                 if result is not None and not result.execution_ids:
                     result.execution_ids = ids
-                if engine in self.ollama_engines:
+                if engine == "glm-ocr":
                     attempt["document_inference_attempted"] = inference_attempted
                 attempts.append(attempt)
                 if event:
@@ -295,7 +320,7 @@ class OCRRouter:
                         info.update({key: result.raw[key] for key in ("langs", "rotate", "skew", "osd_script")
                                      if key in result.raw})
                     moderate_language = profile["language"] != "und" and profile["confidence"] < .6
-                    if engine in self.ollama_engines and (profile["direction"] in {"mixed", "rtl"} or moderate_language):
+                    if engine in self.vision_engines and (profile["direction"] in {"mixed", "rtl"} or moderate_language):
                         info.update(requires_review=True, review_reason="OCR language or direction requires independent verification.")
                     if result.confidence is not None and result.confidence < 80:
                         info.update(requires_review=True, review_reason="OCR confidence requires corroboration.")

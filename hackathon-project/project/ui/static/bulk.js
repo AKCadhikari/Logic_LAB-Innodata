@@ -157,6 +157,7 @@ function liveProgress(job) {
     if (job.status === "queued") return job.pending === "retry" ?
         "Retry queued · reprocessing affected pages from the saved pair" : "Queued · waiting for a worker";
     if (job.status === "source_review") return "Source review required · processing paused";
+    if (job.draft_output) return "Draft XML and PowerPoint ready · source review required";
     if (job.status === "completed") return "Completed · final ZIP is ready";
     if (job.status === "completed_with_warnings") return "Completed with warnings · final ZIP is ready";
     if (job.status === "failed") return "Failed · retry uses the saved PDF and PowerPoint";
@@ -217,8 +218,8 @@ function jobRow(job) {
     }).join("");
     const blockedPages = sourceReview?.blocking_pages || [];
     const sourceSummary = sourceReview?.summary || {};
-    const sourceReviewMarkup = job.status === "source_review" ?
-        `<details class="bulk-review-details"><summary>Why export is blocked (${sourceReviewItems.length} source checks · ${sourceSummary.recoverable_errors || 0} recoverable · ${sourceSummary.critical_errors || 0} critical)</summary>
+    const sourceReviewMarkup = job.status === "source_review" || job.draft_output ?
+        `<details class="bulk-review-details"><summary>${job.draft_output ? "Draft output source warnings" : "Why export is blocked"} (${sourceReviewItems.length} source checks · ${sourceSummary.recoverable_errors || 0} recoverable · ${sourceSummary.critical_errors || 0} critical)</summary>
             ${blockedPages.length ? `<p>Reprocess pages ${escapeText(blockedPages.join(", "))} to recover missing or inconsistent content.</p>` : ""}
             ${reviewDetails ? `<ul>${reviewDetails}</ul>` : "<p>Open View results for the source review report.</p>"}
         </details>` : "";
@@ -257,8 +258,11 @@ function jobRow(job) {
     const sourceWarningsMarkup = sourceWarnings.length ?
         `<details class="bulk-review-details"><summary>${sourceWarnings.length} non-blocking source warning${sourceWarnings.length === 1 ? "" : "s"}</summary>
             <ul>${sourceWarningDetails}</ul></details>` : "";
-    const statusError = job.status === "source_review" ?
-        "XML structure passed validation; source evidence still needs review before export." : job.error;
+    const statusError = job.draft_output ?
+        "Draft outputs were generated. Verify source warnings before treating them as final." :
+        job.status === "source_review" ?
+            "XML structure passed validation; source evidence still needs review before export." :
+            ["queued", "processing"].includes(job.status) ? "" : job.error;
     return `<tr><th scope="row">${escapeText(job.folder)}
         ${issues.length ? `<details data-folder="${job.id}"><summary>File issues</summary>
             <ul>${issues.map(issue => `<li>${escapeText(issue)}</li>`).join("")}</ul></details>` : ""}
@@ -273,8 +277,10 @@ function jobRow(job) {
         <td>${liveProgress(job)}</td>
         <td><div class="bulk-actions">
         ${job.view ? `<a id="view-${job.id}" href="${job.view}" target="_blank" rel="noopener">View results</a>` : ""}
-        ${Object.entries(job.downloads).map(([kind, url]) =>
-            `<a id="${kind}-${job.id}" href="${url}" aria-label="Download ${kind.toUpperCase()} for ${escapeText(job.folder)}">${kind.toUpperCase()}</a>`).join("")}
+        ${Object.entries(job.downloads).map(([kind, url]) => {
+            const label = `${job.draft_output ? "Draft " : ""}${kind.toUpperCase()}`;
+            return `<a id="${kind}-${job.id}" href="${url}" aria-label="Download ${label} for ${escapeText(job.folder)}">${label}</a>`;
+        }).join("")}
         ${job.can_retry ? `<label class="bulk-retry">Retry OCR with <select aria-label="OCR engine for retry" data-retry-engine="${job.id}"><option value="automatic">Automatic fallback</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr-vl">PaddleOCR-VL</option><option value="paddleocr">PaddleOCR</option></select></label>
             <button id="retry-${job.id}" class="bulk-text-button" data-action="retry" data-job="${job.id}">${job.status === "canceled" ? "Requeue" : "Retry"}</button>` : ""}
         ${job.status === "queued" ? `<button id="cancel-${job.id}" class="bulk-text-button" data-action="cancel" data-job="${job.id}">Cancel</button>` : ""}

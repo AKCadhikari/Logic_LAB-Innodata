@@ -19,7 +19,7 @@ Convert PDFs with native, degraded or scanned text into structured XML, then pro
 ## Main features
 
 1. **PDF processing:** validate input, inspect each page, keep healthy native text or route image pages to OCR, run DocLayout-YOLO, associate regions with text, reconstruct structure and validate XML.
-2. **OCR choices:** Automatic, GLM-OCR, PaddleOCR-VL through the local Ollama adapter, and PaddleOCR Python. The layout detector is separate from OCR. A configured OCR backend is not treated as available unless its runtime responds.
+2. **OCR choices:** Automatic, GLM-OCR, PaddleOCR-VL through its native PaddleX v1 vision pipeline, and PaddleOCR Python. The layout detector is separate from OCR. PaddleOCR-VL is available only when its runtime dependencies and required local model assets are verified.
 3. **XML:** page hierarchy, semantic block kinds, reading order, source geometry, language/direction metadata, and linked image assets where available. The workspace uses the engineering sample profile; CLI supports `brief`, `sample`, and `example` profiles.
 4. **PPTX proofreading:** upload a deck against a processed source PDF, match slide text to PDF evidence, apply supported corrections, report uncertain items, validate the resulting PPTX and save it beside the phase output.
 5. **Document review:** PDF preview, extracted text, reading order, detected regions, metadata, validation and export history.

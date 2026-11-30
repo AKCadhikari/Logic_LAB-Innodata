@@ -13,6 +13,7 @@ from layout.formula_validation import polynomial_equivalence
 from layout.math_structure import equation_catalog, mathml, native_latex, signature
 from layout.model import Block, DocIR, PageIR, Span
 from powerpoint.amend import repair_presentation
+from powerpoint.bullets import missing_bullet, source_lists
 from powerpoint.formulas import latex_tokens, office_tokens
 from powerpoint.package import MC, parse
 from reporting.exports import materialize_assets
@@ -114,6 +115,42 @@ def test_structural_equation_missing_bullet_and_image_replacement(tmp_path, sett
     rows = equation_catalog(ir, xml, locations)["equations"]
     assert len(rows) == 2 and all(item["xml_id"] and (tmp_path / item["image"]).is_file() for item in rows)
     assert rows[0]["latex"] == r"q=\frac{7}{y}+4" and "mfrac" in rows[0]["mathml"]
+
+
+def test_ocr_enumeration_restores_one_missing_trailing_bullet():
+    block = Block(
+        "p",
+        "There are three feeding mechanisms adapted in the WOA: encircling prey, bubble-net attacking method and prey search. The WOA can be widely used because it has few parameters.",
+        bbox=(60, 180, 440, 290), kind="body", source="ocr", ocr_engine="glm-ocr",
+        source_reference={"block_id": "page/2/block/3"},
+    )
+    ir = DocIR("bullet-source", "unused.pdf", pages=[
+        PageIR(1, 595, 842, [block], source="ocr",
+               diag={"health": "corrupt", "ocr": {"status": "accepted", "requires_review": False}})
+    ])
+    candidates = list(source_lists(ir))
+    assert len(candidates) == 1
+    assert [item.text for item in candidates[0][1]] == [
+        "encircling prey", "bubble-net attacking method", "prey search"
+    ]
+
+    deck = Presentation()
+    slide = deck.slides.add_slide(deck.slide_layouts[6])
+    shape = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(8), Inches(3))
+    values = ["The WOA adapts three feeding mechanisms:", "Encircling prey",
+              "Bubble-net attacking method", "The WOA can be widely used because it has few parameters."]
+    for index, value in enumerate(values):
+        paragraph = shape.text_frame.paragraphs[0] if index == 0 else shape.text_frame.add_paragraph()
+        etree.SubElement(paragraph._p.get_or_add_pPr(), qn("a:buChar"), char="•")
+        run = paragraph.add_run()
+        run.text, run.font.size = value, Pt(14)
+
+    restored = missing_bullet(slide, shape, candidates, [])
+
+    assert restored is not None
+    index, proof, patch = restored
+    assert index == 4 and proof["text"] == "Prey search"
+    assert "Prey search" in patch.new
 
 
 def test_mathematical_structure_does_not_equate_rearranged_symbols():

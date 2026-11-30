@@ -17,7 +17,7 @@ REL = "http://schemas.openxmlformats.org/package/2006/relationships"
 TYPES = "http://schemas.openxmlformats.org/package/2006/content-types"
 IMAGE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
 MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
-SUBTREE_TAGS = {qn("m:oMath"), qn("p:txBody")}
+SUBTREE_TAGS = {qn("m:oMath"), qn("p:txBody"), qn("p:spTree")}
 
 
 @dataclass(frozen=True)
@@ -145,7 +145,9 @@ def patch_value(node, edit):
     if edit.position and node.tag == f"{{{MC}}}AlternateContent":
         return canonical_picture_alternative(node)
     if edit.tag in SUBTREE_TAGS or edit.position:
-        return etree.tostring(node, method="c14n", exclusive=True).decode("utf-8")
+        prefixes = ["a14"] if edit.tag == qn("p:spTree") else None
+        return etree.tostring(node, method="c14n", exclusive=True,
+                              inclusive_ns_prefixes=prefixes).decode("utf-8")
     return node.text or ""
 
 
@@ -201,7 +203,7 @@ def write_deck(source: Path, target: Path, edits: dict[str, list[RunEdit]], slid
                 data = patches.pop(entry.filename, None)
                 if data is None:
                     data = original.read(entry)
-                if entry.filename in edits:
+                if edits.get(entry.filename):
                     slide = parse(data)
                     for edit in edits[entry.filename]:
                         node = find_patch(slide, edit)
@@ -227,9 +229,17 @@ def write_deck(source: Path, target: Path, edits: dict[str, list[RunEdit]], slid
                 raise ValueError("The saved equation image does not match its verified source crop.")
             for part, changes in edits.items():
                 tree = parse(saved.read(part))
-                for edit in changes:
+                for index, edit in enumerate(changes):
                     node = find_patch(tree, edit)
                     value = None if node is None else patch_value(node, edit)
+                    if edit.tag == qn("p:spTree") and index + 1 < len(changes):
+                        baseline = parse(saved.read(part))
+                        for descendant in reversed(changes[index + 1:]):
+                            target_node = find_patch(baseline, descendant)
+                            if target_node is not None:
+                                set_patch_value(target_node, descendant, descendant.old)
+                        baseline_node = find_patch(baseline, edit)
+                        value = None if baseline_node is None else patch_value(baseline_node, edit)
                     if value != edit.new:
                         raise ValueError(f"Saved PowerPoint write-back verification failed in {part}.")
         staged.replace(target)

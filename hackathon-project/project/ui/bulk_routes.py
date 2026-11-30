@@ -139,10 +139,12 @@ def validated_exports(root, attempts):
         if folder.parent != root:
             continue
         saved = json.loads(attempt["outputs"])
+        allow_draft = (attempt["final_status"] == "completed_with_warnings"
+                       and attempt["archive_ready"] and attempt["deck_ready"] and attempt["xml_ready"])
         outputs = {}
         for kind in ("xml", "pptx"):
             item = saved.get(kind)
-            if not item or not item["valid"] or item.get("draft"):
+            if not item or not item["valid"] or (item.get("draft") and not allow_draft):
                 continue
             target = export_file(folder, item["filename"])
             try:
@@ -169,6 +171,9 @@ def job_status(batch, row, issues, pending, outputs):
         return "processing"
     if row["canceled"]:
         return "canceled"
+    if (row["attempt_status"] == "review" and row["final_status"] == "completed_with_warnings"
+            and row["archive_ready"] and row["deck_ready"] and row["xml_ready"] and len(outputs) == 2):
+        return "completed_with_warnings"
     if row["attempt_status"] == "review" and not row["error"]:
         return "source_review"
     if not row["error"] and row["attempt_status"] == "completed" and len(outputs) == 2:
@@ -248,12 +253,15 @@ def batch_view(batch_id, owner):
                      "started": row["started"], "finished": row["finished"] or row["attempt_finished"],
                      "error": error, "warnings": row["warnings"] or 0,
                      "source_review": source_review,
+                     "draft_output": bool(status == "completed_with_warnings" and row["attempt_status"] == "review"
+                                          and row["final_status"] == "completed_with_warnings"),
                      "source_validation": source_validation,
                      "source_warnings": source_warnings,
                      "correction_review_count": len(correction_reviews), "visual_check_count": visual_checks,
                      "view": f"/?job={key}" if row["bulk_path"] else None,
                      "downloads": {kind: f"{base}/download/{kind}" for kind in outputs},
-                     "can_retry": status in {"failed", "source_review", "canceled", "partial"}})
+                     "can_retry": status in {"failed", "source_review", "canceled", "partial"} or
+                                  bool(status == "completed_with_warnings" and row["attempt_status"] == "review")})
         if outputs:
             artifacts[key] = outputs
     count_keys = ("queued", "processing", "completed", "completed_with_warnings", "failed", "partial", "canceled", "source_review")
@@ -306,8 +314,16 @@ def download_all(batch_id):
                     saved.append({"kind": kind, "path": target})
                     for relative, asset in assets.items():
                         zip_file.write(asset, f"{job['folder']}/{relative}")
+                if job["draft_output"]:
+                    pages = (job.get("source_review") or {}).get("blocking_pages", [])
+                    warning = ("Best-effort draft outputs. Source evidence needs review"
+                               + (" on pages " + ", ".join(map(str, pages)) if pages else "")
+                               + ". Verify the PDF before treating the corrected presentation as final.\n")
+                    warning_path = f"{job['folder']}/SOURCE_REVIEW_WARNING.txt"
+                    zip_file.writestr(warning_path, warning)
+                    saved.append({"kind": "source_review_warning", "path": warning_path})
                 manifest.append({key: job[key] for key in
-                                 ("id", "folder", "pdf", "pptx", "files", "status", "issues", "error", "warnings",
+                                 ("id", "folder", "pdf", "pptx", "files", "status", "draft_output", "issues", "error", "warnings",
                                   "started", "finished")} | {"outputs": saved})
             zip_file.writestr(report_name, json.dumps({"batch": batch_id, "phase": public["phase"],
                                                       "jobs": manifest}, ensure_ascii=False, indent=2))

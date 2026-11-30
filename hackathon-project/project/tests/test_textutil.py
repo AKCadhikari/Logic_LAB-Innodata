@@ -1,4 +1,4 @@
-from utils.textutil import xml_safe, detect_lang, fix_ligatures, is_rtl, has_nonlatin
+from utils.textutil import ISO_TO_NAME, ISO_TO_TESS, xml_safe, detect_lang, fix_ligatures, is_rtl, has_nonlatin
 from utils.naming import xml_name, pptx_out_name, pair_documents
 from pathlib import Path
 
@@ -15,6 +15,8 @@ def test_language_detection():
     assert detect_lang("これは日本語の文章であり，言語を判定するために十分な長さがあります") == "ja"
     assert detect_lang("한국어 문장은 언어를 판별하기에 충분히 길게 작성되어 있습니다") == "ko"
     assert detect_lang("xx") == "und"
+    assert detect_lang("Resultados de la prueba. La válvula sostuvo presión durante el ensayo. El caudal fue estable y la temperatura quedó dentro del límite.") == "es"
+    assert ISO_TO_NAME["es"] == "spanish" and ISO_TO_TESS["es"] == "spa"
 
 
 def test_ligatures_and_scripts():

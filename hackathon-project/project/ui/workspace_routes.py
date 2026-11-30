@@ -996,7 +996,11 @@ def latest_unified_export(document_id: str, info):
 
 
 def unified_archive(document_id: str, info):
-    if info["jobs"][0]["status"] != "completed":
+    job = info["jobs"][0]
+    final = job.get("final_export") or {}
+    draft_ready = job["status"] == "review" and final.get("status") == "completed_with_warnings" \
+        and final.get("archive_ready")
+    if job["status"] != "completed" and not draft_ready:
         return None
     if found := latest_unified_export(document_id, info):
         folder, report = found

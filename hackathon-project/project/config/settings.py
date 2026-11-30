@@ -20,20 +20,23 @@ class Settings:
     ocr_automatic_primary: str = "glm-ocr"
     ocr_automatic_secondary: str = "paddleocr-vl"
     ocr_automatic_tertiary: str = "paddleocr"  # empty disables the third attempt
-    glm_ocr_url: str = "http://localhost:11434"
+    glm_ocr_url: str = "http://127.0.0.1:11434"
     glm_ocr_model: str = "glm-ocr:q8_0"
     glm_ocr_timeout_s: int = 300
-    glm_ocr_keep_alive: str = "0"
+    glm_ocr_keep_alive: str = "30m"
     glm_ocr_retries: int = 0
     glm_ocr_max_edge: int = 1800
     glm_ocr_tokens: int = 4096
     formula_glm_on_other_engines: bool = False
     formula_pix2tex_checkpoint: str = ""  # pre-provisioned local model weights, optional independent OCR
     formula_pix2tex_python: str = ""      # optional separate environment for pix2tex
-    paddle_vl_url: str = "http://localhost:11434"
-    paddle_vl_model: str = "MedAIBase/PaddleOCR-VL:0.9b"
-    paddle_vl_timeout_s: int = 300
-    paddle_vl_keep_alive: str = "0"
+    paddle_vl_url: str = "http://127.0.0.1:11434"  # legacy setting retained for stored jobs; native PaddleX does not use Ollama
+    paddle_vl_model: str = "PaddleOCR-VL-0.9B"
+    paddle_vl_pipeline_version: str = "v1"
+    paddle_vl_model_source: str = "bos"
+    paddle_vl_device: str = "cpu"
+    paddle_vl_timeout_s: int = 300            # legacy Ollama setting retained for stored jobs
+    paddle_vl_keep_alive: str = "0"          # legacy Ollama setting retained for stored jobs
     paddle_ocr_timeout_s: int = 90
     paddle_det_model_dir: str = ""
     paddle_rec_model_dir: str = ""
@@ -94,10 +97,10 @@ class Settings:
     amend_embedding_model: str = ""     # optional installed Ollama embedding model
     # --- optional version comparison assistance ---------------------------------
     ollama_enabled: bool = True
-    ollama_url: str = "http://localhost:11434"
+    ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:4b"
     ollama_timeout_s: int = 300
-    ollama_keep_alive: str = "0"
+    ollama_keep_alive: str = "30m"
     ollama_startup_enabled: bool = True
     ollama_startup_mode: str = "all"
     ollama_startup_timeout: int = 300
@@ -107,6 +110,11 @@ class Settings:
     ollama_executable: str = ""
     # --- naming ----------------------------------------------------------------------
     pptx_suffix_rule: str = "auto"         # auto | amendment_out | transformed_QA
+
+    def __post_init__(self):
+        if str(self.paddle_vl_model).casefold() == "mediaibase/paddleocr-vl:0.9b":
+            self.paddle_vl_model = "PaddleOCR-VL-0.9B"
+            self.paddle_vl_pipeline_version = "v1"
 
     @classmethod
     def load(cls, path: str | None = None, *, env_file: Path | None = None,
@@ -133,7 +141,7 @@ class Settings:
                     value = value.strip()
                     env_values[key.strip()] = value[1:-1] if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'} else value
         aliases = (
-            ("OLLAMA_BASE_URL", ("glm_ocr_url", "paddle_vl_url", "ollama_url"), str),
+            ("OLLAMA_BASE_URL", ("glm_ocr_url", "ollama_url"), str),
             ("OLLAMA_TIMEOUT", ("glm_ocr_timeout_s", "ollama_timeout_s"), int),
             ("OLLAMA_KEEP_ALIVE", ("glm_ocr_keep_alive", "ollama_keep_alive"), str),
             ("GLM_OCR_MODEL", ("glm_ocr_model",), str),
@@ -163,6 +171,7 @@ class Settings:
         for k, v in overrides.items():
             if v is not None and hasattr(s, k):
                 setattr(s, k, v)
+        s.__post_init__()
         return s
 
     def to_dict(self) -> dict:

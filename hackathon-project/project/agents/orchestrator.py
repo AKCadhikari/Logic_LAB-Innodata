@@ -146,6 +146,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     for i in range(n):
         try:
             diags.append(analyze_page(doc[i], settings, metadata_language))
+            stage("diagnostics", page=i + 1, preview_text=doc[i].get_text("text")[:1200],
+                  preview_source="native")
         except Exception as e:
             diags.append({"page": i + 1, "health": "error", "decision": "native", "reasons": [str(e)], "native_chars": 0, "width": 595, "height": 842})
             audit.event("analysis", "page_error", doc=doc_id, page=i + 1, error=str(e))
@@ -155,7 +157,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
             continue
         diagnostic["source_recovery"] = {"targeted": True, "attempt": "automatic_ocr_fallback",
                                          "reason": "A prior source validation check identified this page."}
-        diagnostic["decision"] = "compare" if diagnostic.get("native_chars", 0) >= settings.ocr_min_chars else "ocr"
+        diagnostic["decision"] = "ocr"
+        diagnostic["ocr_required"] = True
         diagnostic.setdefault("reasons", []).append("Targeted OCR recovery was requested by source validation.")
     counts["required"] = sum(bool(d.get("ocr_required")) for d in diags)
     usable = " ".join(doc[i].get_text()[:3000] for i in range(n) if diags[i]["health"] in ("healthy", "suspicious"))[:24000]
@@ -360,7 +363,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
         if progress:
             progress(i + 1, n)
         stage("extracted", page=i + 1, elapsed_seconds=round(time.time() - tp, 3),
-              ocr_required=bool(d.get("ocr_required")))
+              ocr_required=bool(d.get("ocr_required")), preview_text=_text_of(rec["lines"])[:1200],
+              preview_source=rec["source"])
     metadata = {key: value for key, value in (doc.metadata or {}).items() if value}
     if router:
         router.close()
@@ -433,7 +437,10 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                     reason = "OCR could not recover reliable text. Reprocess using Automatic OCR."
                 pg.diag.setdefault("review_reasons", []).append(reason)
             detection = layout_pages[pg.n - 1]
-            layout_status, regions = layout.enrich(pdf, pg)
+            if detection["status"] == "completed" and detection["detections"]:
+                layout_status, regions = "skipped (DocLayout regions available)", []
+            else:
+                layout_status, regions = layout.enrich(pdf, pg)
             pg.diag["layout"] = {
                 "engine": doclayout.MODEL if detection["status"] == "completed" else
                           ("Docling" if layout_status == "applied" else "reconstruction"),
@@ -499,7 +506,9 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     finally:
         layout.close()
     layout_failed = any("Layout reconstruction failed." in page.diag.get("review_reasons", [])
-                        or page.diag["layout"]["docling_status"] not in {"applied", "no safe matches", "disabled"}
+                        or page.diag["layout"]["docling_status"] not in {
+                            "applied", "no safe matches", "disabled", "skipped (DocLayout regions available)"
+                        }
                         for page in pages)
     stage("layout", state="failed" if layout_failed else "completed")
     dir_ = DocIR(doc_id=doc_id, path=str(pdf), lang=lang, pages=pages,

@@ -4,12 +4,13 @@ const W = {batch: false, documents: [], page: 1, zoom: 100, highlight: null,
 const docUrl = () => "/api/documents/" + encodeURIComponent(S.id);
 const workspaceUpdateMessage = "DocuSync is running an earlier backend. Restart the app and reload this page to open the document workspace.";
 const statusText = message => $("#runchip").textContent = message;
-const engineName = engine => ({"glm-ocr": "GLM-OCR", "paddleocr-vl": "PaddleOCR-VL (Ollama)",
+const engineName = engine => ({"glm-ocr": "GLM-OCR", "paddleocr-vl": "PaddleOCR-VL (PaddleX)",
     paddleocr: "PaddleOCR", tesseract: "Tesseract"}[engine] || "");
 const ocrModeName = mode => engineName(mode) || (mode === "automatic" ? "Automatic" : "");
 const ocrLanguageName = language => ({auto: "Auto Detect", en: "English", ar: "Arabic",
     "ar-en": "Mixed Arabic and English", und: "No language hint"}[language] || language || "");
-const ocrJobOptions = () => ({ocr_engine: $("#retry-engine")?.value || $("#ocr-engine").value,
+const ocrJobOptions = (reprocessing = false) => ({ocr_engine: $("#retry-engine")?.value ||
+    (reprocessing ? "automatic" : $("#ocr-engine").value),
     ocr_language: $("#ocr-language").value});
 let ocrHealth;
 let ocrPreferenceChanged = false;
@@ -126,8 +127,9 @@ async function loadOcrSettings() {
                     '</div>' : '') +
                 '<div>Installed ' + flags(model.installed) + ' · Model available ' + flags(model.available) +
                 ' · Loaded ' + flags(model.loaded) + '</div>' +
-                (key !== "paddleocr" ? '<div>Ollama installed ' + flags(model.runtime_installed) +
-                ' · Server online ' + flags(model.server_online) + '</div>' : '') +
+                (key === "paddleocr-vl" ? '<div>PaddleX runtime installed ' + flags(model.runtime_installed) +
+                ' · Native PaddleX pipeline</div>' : key === "glm-ocr" ? '<div>Ollama installed ' +
+                flags(model.runtime_installed) + ' · Server online ' + flags(model.server_online) + '</div>' : '') +
                 '<div>Last successful inference ' + esc(when(model.last_success?.completed_at)) + '</div>' +
                 '<div>Last error ' + esc(model.last_error?.message || "None recorded") + '</div>' +
                 (model.reason ? '<div class="notice">' + esc(model.reason) + '</div>' : '') +
@@ -194,7 +196,8 @@ const processingStatus = step => {
     if (step.stage === "rendering") return "Rendering PDF pages";
     if (step.stage === "detection") return step.page ? "Detecting layout · page " + step.page : "Initializing layout detection";
     if (step.stage === "ocr" || step.stage === "ocr_attempt") return step.engine ?
-        engineName(step.engine) + " · page " + step.page : "Extracting document text";
+        engineName(step.engine) + " · page " + step.page +
+            (step.status === "streaming" ? " · receiving text" : "") : "Extracting document text";
     if (step.stage === "extracted") return "Extracted page " + step.page;
     if (step.stage === "association") return "Associating layout and OCR";
     if (step.stage === "layout") return "Reconstructing document" + (step.page ? " · page " + step.page : "");
@@ -212,7 +215,13 @@ function showOcrTimeline(job, active) {
     const pane = $("#ocr-timeline"), step = job?.processing;
     pane.hidden = !job || job.status === "uploaded";
     const seconds = job?.started ? (new Date(job.finished || Date.now()) - new Date(job.started)) / 1000 : null;
-    const message = job?.status === "review" ? "Source review required before slide analysis" :
+    const analysisStatus = step?.phases?.pptx_analysis?.status;
+    const draftReady = job?.status === "review" && job.final_export?.archive_ready;
+    const message = job?.status === "review" ?
+        (draftReady ? "Draft ZIP ready; source review warnings remain" :
+            analysisStatus === "completed" ? "Slide analysis complete; source review required before correction" :
+            analysisStatus === "failed" ? "Slide analysis failed; reprocess to retry the analysis" :
+                "Source review required before slide analysis") :
         job?.status === "queued" ? "Waiting in queue" : active ?
         processingStatus(step) || "Starting PDF processing" : "Processing " + job?.status;
     if (!pane.firstElementChild) {
@@ -224,7 +233,7 @@ function showOcrTimeline(job, active) {
     pane.lastElementChild.textContent = seconds == null ? "" : Math.floor(Math.max(0, seconds)) + " s elapsed";
     const stages = $("#processing-stages");
     const phases = {...step?.phases, ...W.exportPhases.get(S.id)};
-    stages.hidden = pane.hidden || !Object.keys(phases).length;
+    stages.hidden = pane.hidden || (!Object.keys(phases).length && !["queued", "running"].includes(job?.status));
     const names = S.data?.source_pptx ? {pdf_extraction: "PDF extraction", xml_generation: "XML generation",
         assets: "Images and formulas", validation: "XML validation", pptx_analysis: "Slide analysis",
         pptx_correction: "Slide correction", final_validation: "Final validation", zip: "ZIP"} :
@@ -241,6 +250,19 @@ function showOcrTimeline(job, active) {
             (duration == null ? "" : " · " + Math.max(0, duration).toFixed(1) + " s") +
             '</span></li>';
     }).join("");
+    const output = $("#processing-output"), outputPages = $("#processing-output-pages");
+    const previews = step?.page_previews || [];
+    if (output.dataset.document !== (S.id || "")) {
+        output.dataset.document = S.id || "";
+        output.open = false;
+    }
+    output.hidden = !previews.length;
+    const previewSummary = output.querySelector("summary");
+    previewSummary.textContent = previews.length ? "Live extracted text · " + previews.length +
+        " page" + (previews.length === 1 ? "" : "s") : "Extracted text arrives page by page";
+    outputPages.innerHTML = previews.map(item => '<article class="processing-output-page"><strong>Page ' +
+        esc(item.page) + ' · ' + esc(item.source === "ocr" ? "OCR" : "PDF text") + '</strong><pre>' +
+        esc(item.text) + '</pre></article>').join("");
 }
 const processingCounts = counts => counts ? '<div class="card" aria-live="polite">' +
     '<div>OCR required on ' + counts.required + ' pages</div>' +
@@ -855,7 +877,9 @@ async function reviewPanel() {
     const reviewItems = review?.checks?.length ? review.checks : [...(review?.items || []), ...(review?.issues || [])];
     const affected = review ? [...new Set([...(review.blocking_pages || []), ...reviewItems.map(row => row.page)].filter(Boolean))] : [];
     const reviewNotice = !review ? "" : '<div class="card"><strong>Source review required</strong><p>' +
-        (blocking ? "Recover missing or inconsistent content by reprocessing the saved files." :
+        (blocking ? job.final_export?.archive_ready ?
+            "A draft PowerPoint and ZIP are ready. Review the flagged pages before treating them as final." :
+            "Recover missing or inconsistent content by reprocessing the saved files." :
             "Check the affected pages against the original PDF. Submit review to resume the same job.") + '</p>' +
         (blocking ? '<label for="retry-engine">OCR for reprocessing</label> ' +
             '<select id="retry-engine"><option value="automatic">Automatic</option><option value="glm-ocr">GLM-OCR</option>' +

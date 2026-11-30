@@ -1,9 +1,7 @@
-"""DocuSync AI - single documented entry point.
+"""DocuSync AI entry point.
 
-    python main.py --input ../phase-1/input --output ../phase-1/output
-
-Reads PDFs and paired decks in --input and publishes versioned XML and PPTX bundles in --output.
-Logs, per-document IR, aggregate reports and caches go to --work-dir (default: <output>/../docsync_run).
+Run without arguments to start the one-document-at-a-time review workspace.
+Pass explicit batch options such as ``--phase 1`` to process an input folder.
 """
 from __future__ import annotations
 import argparse, json, multiprocessing, sys, time
@@ -74,7 +72,14 @@ def publish_batch_document(pdf: Path, extraction: dict, decks: list[Path], out: 
 
 
 def main(argv=None) -> int:
-    args = build_parser().parse_args(argv)
+    cli_args = list(sys.argv[1:] if argv is None else argv)
+    if not cli_args:
+        # A bare launch should open the review workspace. Batch processing stays
+        # explicit so an accidental run cannot queue every file in phase input.
+        from startup import main as start_workspace
+
+        return start_workspace()
+    args = build_parser().parse_args(cli_args)
     settings = Settings.load(args.config, default_schema_profile="sample", workers=args.workers,
                              schema_profile=args.profile, time_budget_s=args.time_budget,
                              ocr_enabled=False if args.no_ocr else None, ocr_backend=args.ocr_backend,

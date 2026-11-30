@@ -10,6 +10,7 @@ from utils.textutil import ISO_TO_TESS
 @pytest.mark.parametrize(("language", "sample", "expected"), [
     ("en", "Optical recognition reads this example document.", "recognition"),
     ("fr", "Le résultat vérifié confirme la qualité du document.", "qualité"),
+    ("es", "La biblioteca conserva los mapas y publica los resultados de la inspección.", "biblioteca"),
     ("de", "Die Überprüfung bestätigt die Qualität des Dokuments.", "Qualität"),
     ("it", "La verifica conferma la qualità del documento.", "qualità"),
     ("nl", "De verificatie bevestigt de kwaliteit van het document.", "kwaliteit"),

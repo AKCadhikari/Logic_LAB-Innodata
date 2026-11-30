@@ -474,11 +474,37 @@ class Workspace:
             if layout_only:
                 return self.bulk.refresh_layout(document_id)
             return self.bulk.retry(document_id, engine=engine, language=language)
+        retry_pages = []
         with self.db() as db:
             previous = None
-            document = db.execute("SELECT phase FROM documents WHERE id=?", (document_id,)).fetchone()
+            document = db.execute("SELECT phase,source_pptx FROM documents WHERE id=?", (document_id,)).fetchone()
             if document is None:
                 return False
+            if not layout_only and document["source_pptx"]:
+                prior_review = db.execute("""
+                    SELECT id,result FROM jobs WHERE document_id=? AND status='review'
+                    ORDER BY id DESC LIMIT 1
+                """, (document_id,)).fetchone()
+                if prior_review is not None:
+                    try:
+                        prior_result = json.loads(prior_review["result"] or "{}")
+                        final = prior_result.get("final_export") or {}
+                        review = final.get("source_review") or {}
+                        if review.get("blocking_pages") or review.get("issues") or review.get("items"):
+                            source_path = self.root / document_id / str(prior_review["id"]) / "ir" / "source.json"
+                            ir = ir_from_dict(json.loads(source_path.read_text(encoding="utf-8")))
+                            from quality.source_validation import reconcile_native_reading_order
+
+                            pages = set(review.get("blocking_pages", []))
+                            for key in ("items", "issues", "checks"):
+                                pages.update(item["page"] for item in review.get(key, [])
+                                             if isinstance(item, dict) and item.get("page")
+                                             and item.get("status", "recoverable_error") in {
+                                                 "recoverable_error", "critical_error", "validation_not_executed"})
+                            pages.update(reconcile_native_reading_order(ir).get("unresolved_pages", []))
+                            retry_pages = sorted({int(page) for page in pages if str(page).isdigit()})
+                    except (OSError, TypeError, ValueError, KeyError):
+                        retry_pages = []
             if layout_only:
                 previous = db.execute("""SELECT id, settings FROM jobs WHERE document_id=? AND status='completed'
                                          ORDER BY id DESC LIMIT 1""", (document_id,)).fetchone()
@@ -494,6 +520,12 @@ class Workspace:
                 return False
             if previous is not None:
                 db.execute("UPDATE jobs SET settings=? WHERE id=?", (previous["settings"], job))
+            elif retry_pages:
+                settings_row = db.execute("SELECT settings FROM jobs WHERE id=?", (job,)).fetchone()
+                settings = json.loads(settings_row["settings"])
+                settings["ocr_retry_pages"] = sorted({int(page) for page in retry_pages
+                                                       if str(page).isdigit() and int(page) > 0})
+                db.execute("UPDATE jobs SET settings=? WHERE id=?", (json.dumps(settings), job))
             db.execute("UPDATE documents SET approved=0 WHERE id=?", (document_id,))
         self._submit(document_id, job, previous["id"] if previous is not None else None,
                      phase=document["phase"])
@@ -586,6 +618,8 @@ class Workspace:
         clocks = {}
         result = json.loads(prior["result"]) if resume else {}
         snapshot = result.get("processing", {})
+        page_previews = {item.get("page"): item for item in snapshot.get("page_previews", [])
+                         if isinstance(item, dict) and isinstance(item.get("page"), int)}
         if resume:
             result.pop("final_export", None)
             phases.update({key: state for key, state in snapshot.get("phases", {}).items()
@@ -597,6 +631,13 @@ class Workspace:
 
         def processing(stage: dict) -> None:
             nonlocal snapshot
+            preview_text = stage.get("preview_text")
+            preview_page = stage.get("page")
+            if isinstance(preview_text, str) and isinstance(preview_page, int):
+                page_previews[preview_page] = {"page": preview_page, "source": stage.get("preview_source", "native"),
+                                               "text": preview_text[:1200]}
+                while len(page_previews) > 12:
+                    page_previews.pop(min(page_previews))
             if state := stage.get("state"):
                 name = stage["stage"]
                 phase = {"status": state, "at": now()}
@@ -608,9 +649,11 @@ class Workspace:
             if stage.get("stage") == "extracted" and stage.get("elapsed_seconds") is not None:
                 page_seconds[stage["page"]] = {"seconds": stage["elapsed_seconds"],
                                                "ocr": stage.get("ocr_required", False)}
-            history.append({**stage, "at": now()})
+            visible_stage = {key: value for key, value in stage.items() if key != "preview_text"}
+            history.append({**visible_stage, "at": now()})
             recent = list(history)
-            snapshot = {**stage, "history": recent, "page_seconds": list(page_seconds.values()),
+            snapshot = {**visible_stage, "history": recent, "page_seconds": list(page_seconds.values()),
+                        "page_previews": [page_previews[number] for number in sorted(page_previews)],
                         "phases": phases, "last_ocr_attempt": next((item for item in reversed(recent)
                                                                    if item["stage"] == "ocr_attempt"), None)}
             with connect(root) as db:
@@ -683,12 +726,23 @@ class Workspace:
                     processing({"stage": "pptx_correction", "state": "completed"})
                     return repaired
 
+                def analyze(target):
+                    from powerpoint.amend import repair_presentation
+
+                    def analysis_progress(stage, slide, total):
+                        if stage == "pptx_analysis":
+                            processing({"stage": stage, "slide": slide, "total_slides": total})
+
+                    return repair_presentation(ir, run.parent / "source.pptx", target, settings,
+                                               progress=analysis_progress, analysis_only=True)
+
                 export = publish_document(
                     Workspace.document_export_path(output, phase, filename, info["bulk_path"]) / export_id.hex,
                     stem, ir, settings, result,
                     {"id": str(export_id), "document_id": document_id, "filename": filename,
                      "phase": phase, "mode": "unified" if paired else "pdf_processing", "created": now(), "job_id": job},
-                    repair if paired else None, xml_only=not paired, progress=export_progress, final_package=paired,
+                    repair if paired else None, analyze=analyze if paired else None,
+                    xml_only=not paired, progress=export_progress, final_package=paired,
                 )
                 result["submission_export"] = {
                     "phase": phase, "output_folder": export["output_folder"], "outputs": export["outputs"],
@@ -698,13 +752,17 @@ class Workspace:
                 if info["bulk_path"]:
                     result["submission_export"]["xml_assets"] = export["xml_assets"]
                 if paired:
-                    needs_review = export["status"] == "manual_review_required"
+                    source_review = export.get("source_review") or {}
+                    needs_review = bool(source_review.get("blocking_pages") or source_review.get("issues") or
+                                        source_review.get("items") or
+                                        export["status"] == "manual_review_required")
                     result["final_export"] = {
                         "id": export["id"], "status": export["status"], "error": export.get("error"),
                         "source_review": export.get("source_review"), "archive_ready": bool(export.get("archive")),
                         "source_validation": export.get("source_validation"),
                         "deck_ready": bool(export["outputs"]["pptx"]), "xml_ready": bool(export["outputs"]["xml"]),
                         "applied": export["applied"], "review": export["review"], "slides": export.get("slides"),
+                        "slide_analysis": export.get("slide_analysis"),
                         "source_warnings": export.get("source_warnings", []),
                         "warnings": (export.get("source_validation") or {}).get("summary", {}).get("warnings", 0),
                     }

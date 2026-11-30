@@ -2,7 +2,7 @@
 
 The upload and batch entry points share one pipeline. PyMuPDF inspects each page for native character
 count, image coverage, and signs of a broken text layer. Reliable native text goes directly to layout.
-The workspace offers GLM-OCR, PaddleOCR-VL (Ollama), PaddleOCR (Python), and Automatic. Automatic
+The workspace offers GLM-OCR, PaddleOCR-VL (PaddleX), PaddleOCR (Python), and Automatic. Automatic
 defaults to GLM-OCR, PaddleOCR-VL, then PaddleOCR Python. For PDF pages with missing Unicode mappings,
 Automatic first tries the local Tesseract pack for the detected page language when available. For Arabic
 this is `ara.traineddata`. The layout pipeline orders right-to-left columns from right to left. If recognition attempts fail, the page stays
@@ -37,15 +37,18 @@ from the app. Recognition confidence and region coordinates are nullable because
 provides text without those fields. [Ollama model](https://ollama.com/library/glm-ocr) ·
 [GLM-OCR Ollama guide](https://github.com/zai-org/GLM-OCR/blob/main/examples/ollama-deploy/README.md)
 
-### PaddleOCR-VL through Ollama
+### PaddleOCR-VL through PaddleX
 
-The default tag is `MedAIBase/PaddleOCR-VL:0.9b`. The installed release advertises completion only and
-rejects image requests with a missing-projector error. The adapter verifies image capability before
-submitting a document. The dashboard's synthetic test can verify the actual rejection without document
-content. Configure a separately installed vision-capable build through `PADDLE_VL_MODEL`. DocuSync
-loads secondary vision models on demand. Its PaddleOCR-VL inference defaults to CPU and a zero
-keep-alive so the runner can release memory when the request finishes.
-[Installed Ollama model listing](https://ollama.com/MedAIBase/PaddleOCR-VL:0.9b)
+DocuSync uses PaddleOCR 3.7 with the native PaddleX 3.7 `PaddleOCRVL` pipeline, pipeline version `v1`,
+and the `PaddleOCR-VL-0.9B` vision model. The required OCR extras are declared in
+`project\requirements-ocr.txt`. Startup checks the installed runtime, dependencies, and both the
+PaddleOCR-VL and PP-DocLayoutV2 model assets; it does not treat an Ollama completion model as a vision
+model. The native pipeline is initialized on demand when a page needs PaddleOCR-VL. CPU is the default
+device. Model source and device can be set with `DOCUSYNC_PADDLE_VL_MODEL_SOURCE` and
+`DOCUSYNC_PADDLE_VL_DEVICE`; the default source is PaddleX's BOS mirror. Supported source values are
+`huggingface`, `aistudio`, `bos`, and `modelscope`. Set `DOCUSYNC_PADDLE_VL_PIPELINE_VERSION=v1` to
+select the supported pipeline version. PaddleOCR-VL returns structured page blocks that DocuSync maps
+to its normal OCR recognition blocks, preserving the existing Automatic fallback behavior.
 
 ### PaddleOCR Python
 

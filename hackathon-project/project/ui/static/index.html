@@ -25,7 +25,7 @@
  <div class="home-intro">
   <p class="eyebrow">Intelligent Document Processing</p>
   <h2 id="home-heading">Select a document to get started</h2>
-  <p>Add a PDF and a PowerPoint to open the document workspace.</p>
+  <p>Process one document pair at a time. Select its PDF and matching PowerPoint, then submit the pair.</p>
   <p id="layout-home-status" class="layout-ready" role="status">Layout Detection: Checking...</p>
  </div>
  <div class="upload-grid">
@@ -85,6 +85,10 @@
    </details>
   </article>
  </div>
+ <div class="pair-submit-row">
+  <button type="button" class="btn pri" id="process-pair" disabled>Process this pair</button>
+  <span>Choose one PDF and one matching PowerPoint. Submit the next pair after this one opens.</span>
+ </div>
  <div class="pair-retry" id="pair-retry" hidden>
   <p id="pair-error" role="alert"></p>
   <button type="button" class="btn pri" id="retry-pair">Retry upload</button>
@@ -142,7 +146,7 @@
    <option value="glm-ocr">GLM-OCR</option>
    <option value="paddleocr">PaddleOCR</option>
    <optgroup label="Advanced OCR options">
-    <option value="paddleocr-vl">PaddleOCR-VL (Ollama)</option>
+    <option value="paddleocr-vl">PaddleOCR-VL (PaddleX)</option>
    </optgroup>
   </select>
   <label class="ocr-remember"><input id="ocr-remember" type="checkbox" checked> Remember engine</label>
@@ -168,6 +172,10 @@
   </header>
   <div id="ocr-timeline" class="legend" aria-live="polite" hidden></div>
   <ol id="processing-stages" aria-label="Processing stages" hidden></ol>
+  <details id="processing-output" class="processing-output" hidden>
+   <summary>Extracted text arrives page by page</summary>
+   <div id="processing-output-pages" aria-live="polite"></div>
+  </details>
   <div class="tabs" id="vtabs" role="group" aria-label="Preview mode">
    <button class="tab" data-t="zoning" aria-pressed="false">Zoning</button>
    <button class="tab" data-t="order" aria-pressed="false">Reading Order</button>
@@ -300,6 +308,6 @@ $("#stabs").onclick=e=>{const t=e.target.dataset.t;if(t)setReviewTab(t)};
 $("#rot").onclick=()=>{S.rot=(S.rot+90)%360;W.batch?viewer():workspaceViewer()};
 $("#reproc").onclick=async()=>{if(!S.id)return;const b=$("#reproc");b.disabled=true;try{
  if(W.batch){await J(`/api/reprocess/${encodeURIComponent(S.id)}`,{method:"POST"});await open(S.id)}
- else await startPdfProcessing(ocrJobOptions());
+ else await startPdfProcessing(ocrJobOptions(true));
  }catch(e){showError(e)}finally{b.disabled=false}};
-</script><script src="/static/workspace.js"></script><script src="/static/home.js"></script></body></html>
+</script><script src="/static/workspace.js?v=20261130-draft-completion"></script><script src="/static/home.js?v=20261130-draft-zip"></script></body></html>

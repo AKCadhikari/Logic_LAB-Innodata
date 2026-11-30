@@ -60,23 +60,15 @@ def health(settings, runs, probes=None):
         except ollama.OllamaError:
             pass
     target = ollama.tagged_model(settings.glm_ocr_model)
-    vl_tag = ollama.tagged_model(settings.paddle_vl_model)
-    vl_resident = resident if settings.paddle_vl_url == settings.glm_ocr_url else None
-    if vl["connected"] and settings.paddle_vl_url != settings.glm_ocr_url:
-        try:
-            vl_resident = loaded_models(settings.paddle_vl_url)
-        except ollama.OllamaError:
-            pass
     engines = {
         "glm-ocr": {"installed": model["ready"] if model["connected"] else None,
                     "runtime_installed": bool(find_ollama(settings)), "server_online": model["connected"],
                     "available": model["ready"], "loaded": target in resident if resident is not None else None,
                     "residency": resident.get(target) if resident is not None else None,
                     "model": settings.glm_ocr_model, "digest": model.get("digest"), "reason": model["reason"]},
-        "paddleocr-vl": {"installed": vl["installed"], "available": vl["ready"], "server_online": vl["connected"],
-                         "runtime_installed": bool(find_ollama(settings)),
-                         "loaded": vl_tag in vl_resident if vl_resident is not None else None,
-                         "residency": vl_resident.get(vl_tag) if vl_resident is not None else None,
+        "paddleocr-vl": {"installed": vl["installed"], "available": vl["ready"],
+                         "runtime_installed": vl["runtime_installed"], "runtime_versions": vl["versions"],
+                         "loaded": vl["loaded"], "residency": None,
                          "model": vl["model"], "digest": vl["digest"], "reason": vl["reason"]},
         "paddleocr": {"installed": local.get("installed", False), "available": local.get("model_available", False),
                       "loaded": None, "model": local.get("model"), "reason": local["reason"],

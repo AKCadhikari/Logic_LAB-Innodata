@@ -4,6 +4,8 @@ from io import BytesIO
 from pathlib import Path
 from subprocess import DEVNULL, TimeoutExpired, run
 from tempfile import TemporaryDirectory
+import unicodedata
+import re
 from zipfile import ZipFile
 
 from lxml import etree
@@ -65,6 +67,69 @@ def _rendered_image_matches(page, area, expected):
     return union > 0 and np.count_nonzero(a & b) / union >= .55
 
 
+def _rendered_text_contains(expected: str, actual: str) -> bool:
+    """Match visible text across renderer-inserted line breaks and punctuation."""
+    wanted, shown = norm_cmp(expected), norm_cmp(actual)
+    if wanted and wanted in shown:
+        return True
+    # LibreOffice/PyMuPDF may split words at a line edge (notably hyphenated
+    # references) or insert spacing between CJK glyph runs. Compare the full
+    # paragraph's Unicode letters and digits after removing layout characters.
+    def compact(value):
+        value = unicodedata.normalize("NFKC", value).casefold()
+        return "".join(char for char in value if char.isalnum())
+    compact_wanted = compact(expected)
+    return len(compact_wanted) >= 18 and compact_wanted in compact(actual)
+
+
+def _rendered_edit_visible(row: dict, actual: str) -> bool:
+    """Confirm a visibly extracted replacement token when RTL paragraph order differs."""
+    if _rendered_text_contains(row.get("new", ""), actual):
+        return True
+    proposals = [item for item in row.get("proposals", []) if item.get("applied")]
+    if len(proposals) != 1 or proposals[0].get("type") not in {
+            "word_error", "number_error", "character_error", "missing_words"}:
+        return False
+
+    def compact(value):
+        value = unicodedata.normalize("NFKC", value).casefold()
+        return "".join(char for char in value if char.isalnum())
+
+    old = compact(proposals[0].get("old", ""))
+    new = compact(proposals[0].get("new", ""))
+    shown = compact(actual)
+    return len(new) >= 3 and new in shown and (not old or old not in shown)
+
+
+def _compatibility_render_copy(source, target, choices):
+    """Flatten selected MC Choice shapes in a verifier-only package copy."""
+    from copy import deepcopy
+    from pptx.oxml.ns import qn
+
+    deck = open_deck(source)
+    with ZipFile(source) as original, ZipFile(target, "w") as output:
+        for entry in original.infolist():
+            data = original.read(entry.filename)
+            selected = choices.get(entry.filename)
+            if selected:
+                root = parse(data)
+                tree = root.find(".//" + qn("p:spTree"))
+                if tree is not None:
+                    for alternative in list(tree.findall(f"{{{MC}}}AlternateContent")):
+                        choice = alternative.find(f"{{{MC}}}Choice")
+                        ids = {node.get("id") for node in choice.iter(qn("p:cNvPr"))} if choice is not None else set()
+                        if not (ids & selected):
+                            continue
+                        parent = alternative.getparent()
+                        index = parent.index(alternative)
+                        children = [deepcopy(child) for child in choice]
+                        parent.remove(alternative)
+                        for offset, child in enumerate(children):
+                            parent.insert(index + offset, child)
+                data = etree.tostring(root, encoding="UTF-8", xml_declaration=True)
+            output.writestr(entry, data)
+
+
 def rendered_check(source, target, records, media=None):
     from quality.slide_preview import renderer
 
@@ -75,13 +140,26 @@ def rendered_check(source, target, records, media=None):
         with TemporaryDirectory(prefix="docusync-slides-") as temp:
             root = Path(temp).resolve()
             profile = root / "profile"
-            after_path = render_pdf(executable, target, root / "after", profile)
             changed = defaultdict(list)
             for row in records:
                 if row["action"] == "applied":
                     changed[row["slide"]].append(row)
-            source_path = render_pdf(executable, source, root / "before", profile) if changed else after_path
             deck = open_deck(target)
+            compatibility_rows = [row for rows in changed.values() for row in rows
+                                  if row.get("compatibility_choice")]
+            if compatibility_rows:
+                choices = defaultdict(set)
+                for row in compatibility_rows:
+                    part = str(deck.slides[row["slide"] - 1].part.partname).lstrip("/")
+                    choices[part].add(str(row["shape_id"]))
+                source_projection, target_projection = root / "before-choices.pptx", root / "after-choices.pptx"
+                _compatibility_render_copy(source, source_projection, choices)
+                _compatibility_render_copy(target, target_projection, choices)
+                source_path = render_pdf(executable, source_projection, root / "before", profile)
+                after_path = render_pdf(executable, target_projection, root / "after", profile)
+            else:
+                after_path = render_pdf(executable, target, root / "after", profile)
+                source_path = render_pdf(executable, source, root / "before", profile) if changed else after_path
             with pymupdf.open(after_path) as after, pymupdf.open(source_path) as before:
                 mismatches = []
                 if len(after) != len(deck.slides) or len(after) != len(before):
@@ -144,13 +222,24 @@ def rendered_check(source, target, records, media=None):
                                 for bullet in row["original_bullets"])):
                             row["render_verification"] = "original_bullet_clipped"
                             mismatches.append(row["error_id"])
-                        elif wanted and wanted in new and (not previous or previous not in new or previous in wanted):
+                        elif category == "extra_text":
+                            if previous and previous in old and previous not in new:
+                                row["render_verification"] = "confirmed"
+                            else:
+                                row["render_verification"] = "extra_text_still_visible"
+                                mismatches.append(row["error_id"])
+                        elif wanted and _rendered_edit_visible(row, new) and (
+                                not previous or not _rendered_text_contains(row["old"], new)
+                                or _rendered_text_contains(row["new"], row["old"])):
                             row["render_verification"] = "confirmed"
-                        elif (area is not None and previous and previous in old and wanted and wanted not in new
-                              and wanted in norm_cmp(new_page.get_text())):
+                        elif (area is not None and previous and _rendered_text_contains(row["old"], old)
+                              and wanted and not _rendered_text_contains(row["new"], new)
+                              and _rendered_text_contains(row["new"], new_page.get_text())):
                             row["render_verification"] = "text_outside_original_shape"
                             mismatches.append(row["error_id"])
-                        elif previous and previous in old and previous in new and wanted not in new:
+                        elif (previous and _rendered_text_contains(row["old"], old)
+                              and _rendered_text_contains(row["old"], new)
+                              and not _rendered_text_contains(row["new"], new)):
                             row["render_verification"] = "old_content_still_visible"
                             mismatches.append(row["error_id"])
                         elif category == "missing_bullet":

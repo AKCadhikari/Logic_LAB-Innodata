@@ -23,7 +23,7 @@ window.showAppScreen = function (screen) {
     app.classList.toggle("paired-workspace", Boolean(paired));
     app.classList.toggle("batch-tools-visible", reviewVisible && W.batch);
     const viewerTabs = home$("#vtabs");
-    const timeline = [home$("#ocr-timeline"), home$("#processing-stages")];
+    const timeline = [home$("#ocr-timeline"), home$("#processing-stages"), home$("#processing-output")];
     if (paired) home$("#paired-progress").append(...timeline);
     else viewerTabs.before(...timeline);
     const url = new URL(location.href);
@@ -72,6 +72,12 @@ function syncSelection(kind) {
     home$(prefix + "-replace").disabled = homeState.uploading;
 }
 
+function syncPairAction() {
+    const button = home$("#process-pair");
+    button.disabled = homeState.uploading || !homeState.pdf || !homeState.pptx;
+    button.textContent = homeState.uploading ? "Uploading pair…" : "Process this pair";
+}
+
 async function validateSelectedFile(file, kind) {
     const extension = kind === "pdf" ? ".pdf" : ".pptx";
     const typeLabel = kind === "pdf" ? "PDF" : "PowerPoint";
@@ -98,7 +104,7 @@ async function selectHomeFile(kind, files) {
         return;
     }
     const selection = ++homeState.selecting[kind];
-    setUploadStatus(kind, "Checking file?");
+    setUploadStatus(kind, "Checking file…");
     try {
         await validateSelectedFile(selected[0], kind);
         if (selection !== homeState.selecting[kind] || homeState.uploading) return;
@@ -106,10 +112,13 @@ async function selectHomeFile(kind, files) {
         homeState.uploadKey = null;
         home$("#pair-retry").hidden = true;
         syncSelection(kind);
+        syncPairAction();
         const other = kind === "pdf" ? "pptx" : "pdf";
-        if (homeState[other]) await uploadPair();
-        else setUploadStatus(kind, kind === "pdf" ? "PDF selected. Add a PowerPoint to continue." :
-            "PowerPoint selected. Add a PDF to continue.");
+        if (homeState[other]) {
+            setUploadStatus("pdf", "Both files are selected. Choose Process this pair when ready.");
+            setUploadStatus("pptx", "Both files are selected. Choose Process this pair when ready.");
+        } else setUploadStatus(kind, kind === "pdf" ? "PDF selected. Add its matching PowerPoint." :
+            "PowerPoint selected. Add its matching PDF.");
     } catch (error) {
         if (selection === homeState.selecting[kind]) setUploadStatus(kind, error.message, "error");
     }
@@ -147,6 +156,7 @@ function setupDrop(kind) {
         home$("#pair-retry").hidden = true;
         setUploadStatus(kind, "File removed.");
         syncSelection(kind);
+        syncPairAction();
     };
 }
 
@@ -184,6 +194,7 @@ async function openPdfWorkspace(id, screen = "review", advanced = false) {
 async function uploadPair() {
     if (homeState.uploading || !homeState.pdf || !homeState.pptx) return;
     homeState.uploading = true;
+    syncPairAction();
     home$("#pair-retry").hidden = true;
     const progress = ["pdf", "pptx"].map(kind => {
         syncSelection(kind);
@@ -222,9 +233,11 @@ async function uploadPair() {
         homeState.uploading = false;
         for (const bar of progress) bar.hidden = true;
         for (const kind of ["pdf", "pptx"]) syncSelection(kind);
+        syncPairAction();
     }
 }
 
+home$("#process-pair").onclick = uploadPair;
 home$("#retry-pair").onclick = uploadPair;
 home$("#home-ocr-language").onchange = event => {
     const arabic = ["ar", "ar-en"].includes(event.target.value);
@@ -263,8 +276,11 @@ window.updatePairedWorkspace = function (data) {
     }
     const job = data.jobs[0], final = job.final_export;
     homeState.pair = data;
-    home$("#final-download").disabled = !["completed", "completed_with_warnings"].includes(job.status) || !final?.archive_ready;
-    const status = job.status === "review" ? "Source review required" : final?.error || job.error ||
+    const draftReady = job.status === "review" && final?.archive_ready;
+    home$("#final-download").disabled = !(["completed", "completed_with_warnings"].includes(job.status) || draftReady) || !final?.archive_ready;
+    home$("#final-download").textContent = draftReady ? "Download Draft Output (ZIP)" : "Download Final Output (ZIP)";
+    const status = draftReady ? "Draft ZIP ready · source review warnings" :
+        job.status === "review" ? "Source review required" : final?.error || job.error ||
         (final?.status === "completed_with_warnings" ? "Completed with warnings · final ZIP ready" :
             job.status === "completed" ? (final?.warnings ? "Ready · " + final.warnings + " items remain for review" : "Final output ready") :
                 statusLabel(job.status));

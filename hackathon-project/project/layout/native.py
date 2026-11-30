@@ -230,6 +230,9 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
     except Exception:
         infos = []
     page_rect = page.rect
+    # Image placement boxes are reported in the unrotated PDF coordinate space.
+    # Clip there, and use the rotated display box only for page-coverage checks.
+    source_rect = page.rect * page.derotation_matrix
     captions = [line for line in lines or [] if CAPTION_RE.match(line.text) and not TABLE_WORDS.match(line.text)]
 
     def compact_figure(rect):
@@ -249,7 +252,14 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
                 tot += ir.get_area(); n += 1
         return tot / max(r.get_area(), 1.0), n
     for i in infos:
-        r = pymupdf.Rect(i["bbox"]).intersect(page_rect)         # clip to the visible page
+        raw_box = pymupdf.Rect(i["bbox"])
+        display_box = (raw_box * page.rotation_matrix).intersect(page_rect)
+        if display_box.get_area() > 0.92 * max(page_rect.get_area(), 1.0):
+            # Scanned/rotated page backdrops are not figure objects. Treating
+            # them as figures duplicates the OCR text and creates an invalid
+            # crop because the scan lies in the unrotated page coordinate space.
+            continue
+        r = raw_box.intersect(source_rect)                       # clip in source coordinates
         if r.is_empty:
             continue
         ov, nl = text_overlap(r)
@@ -279,3 +289,41 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
     except Exception:
         pass
     return figs
+
+
+def suppress_page_background_images(ir):
+    """Remove already-cached full-page scan backdrops misclassified as figures."""
+    import pymupdf
+
+    suppressed = []
+    try:
+        with pymupdf.open(ir.path) as pdf:
+            for page_ir in ir.pages:
+                if not 1 <= page_ir.n <= len(pdf):
+                    continue
+                page = pdf[page_ir.n - 1]
+                rect = page.rect
+                dominant = set()
+                try:
+                    for image in page.get_image_info(xrefs=True):
+                        xref = image.get("xref")
+                        if not xref:
+                            continue
+                        display = (pymupdf.Rect(image["bbox"]) * page.rotation_matrix).intersect(rect)
+                        if display.get_area() > 0.92 * max(rect.get_area(), 1.0):
+                            dominant.add(int(xref))
+                except (RuntimeError, ValueError, KeyError, TypeError):
+                    continue
+                retained = []
+                for block in page_ir.blocks:
+                    image = block.source_reference.get("image", {})
+                    xref = image.get("xref")
+                    if block.tag == "figure" and xref and int(xref) in dominant:
+                        suppressed.append({"page": page_ir.n, "xref": int(xref),
+                                           "reason": "The source image covers the rotated page and is a scan backdrop, not a figure."})
+                    else:
+                        retained.append(block)
+                page_ir.blocks[:] = retained
+    except (OSError, RuntimeError, ValueError):
+        return []
+    return suppressed

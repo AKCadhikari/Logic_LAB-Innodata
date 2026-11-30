@@ -1,6 +1,7 @@
 """Read authoritative DrawingML choices hidden behind AlternateContent wrappers."""
 from difflib import SequenceMatcher
 import re
+from copy import deepcopy
 
 from pptx.oxml.ns import qn
 
@@ -71,6 +72,8 @@ def algorithm_references(root, ir):
                 candidates.append((page, block, lines, [line_key(line) for line in lines]))
     if not candidates:
         return
+
+
     for choice in root.iter(f"{{{MC}}}Choice"):
         for shape in choice.findall(qn("p:sp")):
             marker = shape.find(".//" + qn("p:cNvPr"))
@@ -113,3 +116,74 @@ def algorithm_references(root, ir):
                                old, old[:start] + wanted[1] + old[stop:], page, block, source_index, lines[source_index], edit)
                         break
                     offset += len(value)
+
+
+def missing_bullet_candidates(root, ir):
+    """Find a single missing middle item in a source-enumerated compatibility list."""
+    source_lists = []
+    split_item = re.compile(r"\s*(?:,|\band\b)\s*", re.I)
+    list_pattern = re.compile(r"\b(?:in|include|includes|including)\s+([^.;:!?]{3,120}?)\s+functions?\b", re.I)
+    for page in ir.pages:
+        for block in page.blocks:
+            if not block.text:
+                continue
+            for match in list_pattern.finditer(block.text):
+                source_phrase = re.split(r"\bin\s+", match.group(1), flags=re.I)[-1]
+                items = [item.strip(" \t,.;:") for item in split_item.split(source_phrase)]
+                if (3 <= len(items) <= 8 and all(
+                        1 <= len(re.findall(r"[^\W\d_]+", item, re.U)) <= 4
+                        and re.fullmatch(r"[\w -]+", item, re.U) for item in items)):
+                    source_lists.append((page.n, block, items))
+    found, unique = [], set()
+    for choice in root.iter(f"{{{MC}}}Choice"):
+        for shape in choice.findall(qn("p:sp")):
+            marker = shape.find(".//" + qn("p:cNvPr"))
+            name = marker.get("name", "") if marker is not None else ""
+            if marker is None or name.casefold() not in {"box1", "box2", "content", "body"}:
+                continue
+            body = shape.find(qn("p:txBody"))
+            if body is None:
+                continue
+            paragraphs = body.findall(qn("a:p"))
+            values = []
+            for paragraph in paragraphs:
+                text = " ".join(node.text or "" for node in paragraph.iter(qn("a:t"))).strip()
+                props = paragraph.find(qn("a:pPr"))
+                bullet = props is not None and any(props.find(qn(tag)) is not None
+                                                    for tag in ("a:buChar", "a:buAutoNum"))
+                values.append((text, bullet))
+            for page, block, expected in source_lists:
+                for hole in range(1, len(expected) - 1):
+                    remaining = expected[:hole] + expected[hole + 1:]
+                    for start in range(len(values) - len(remaining) + 1):
+                        segment = values[start:start + len(remaining)]
+                        if not all(bullet and re.sub(r"[^\w]+", "", text).casefold() ==
+                                   re.sub(r"[^\w]+", "", item).casefold()
+                                   for (text, bullet), item in zip(segment, remaining)):
+                            continue
+                        insertion = start + hole
+                        template = paragraphs[insertion - 1]
+                        runs = template.findall(".//" + qn("a:t"))
+                        if len(runs) != 1 or template.find(".//" + qn("m:oMath")) is not None:
+                            continue
+                        clone = deepcopy(template)
+                        clone.find(".//" + qn("a:t")).text = expected[hole]
+                        props = shape.find(qn("p:spPr"))
+                        transform = props.find(qn("a:xfrm")) if props is not None else None
+                        offset = transform.find(qn("a:off")) if transform is not None else None
+                        extent = transform.find(qn("a:ext")) if transform is not None else None
+                        frame = None if offset is None or extent is None else (
+                            int(offset.get("x")), int(offset.get("y")),
+                            int(extent.get("cx")), int(extent.get("cy")))
+                        body_path = root.getroottree().getelementpath(body)
+                        key = (page, block.source_reference.get("block_id"), body_path,
+                               insertion, expected[hole])
+                        if key in unique:
+                            continue
+                        unique.add(key)
+                        found.append({"page": page, "block": block, "items": expected,
+                                      "text": expected[hole], "index": insertion, "paragraph": clone,
+                                      "shape_id": int(marker.get("id")), "shape": name,
+                                      "frame": frame, "body_path": body_path,
+                                      "existing": [text for text, _ in segment]})
+    return found

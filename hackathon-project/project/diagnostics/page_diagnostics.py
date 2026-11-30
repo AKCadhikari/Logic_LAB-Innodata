@@ -25,13 +25,19 @@ def _wordlike(tok: str) -> bool:
 def text_health(text: str) -> dict:
     n = len(text)
     if n == 0:
-        return {"chars": 0, "ctrl": 0.0, "pua": 0.0, "moji": 0, "wordlike": 1.0, "latin_tokens": 0}
+        return {"chars": 0, "ctrl": 0.0, "pua": 0.0, "moji": 0, "wordlike": 1.0,
+                "latin_tokens": 0, "embedded_digit_words": 0}
     ctrl = sum(1 for c in text if (ord(c) < 32 and c not in "\t\n\r") or 0x7F <= ord(c) <= 0x9F)
     pua = sum(1 for c in text if 0xE000 <= ord(c) <= 0xF8FF or ord(c) in (0xFFFD, 0xFFFE, 0xFFFF))
     toks = [t for t in re.findall(r"[^\W\d_]+", text) if all(ord(c) < 0x250 for c in t)]
     wl = sum(_wordlike(t) for t in toks) / len(toks) if toks else 1.0
+    embedded_digit_words = sum(
+        1 for token in re.findall(r"[^\W_]+", text, re.UNICODE)
+        if sum(char.isalpha() for char in token) >= 3
+        and re.search(r"(?<=\w)\d+(?=\w)", token, re.UNICODE)
+    )
     return {"chars": n, "ctrl": ctrl / n, "pua": pua / n, "moji": len(_MOJI.findall(text)),
-            "wordlike": wl, "latin_tokens": len(toks)}
+            "wordlike": wl, "latin_tokens": len(toks), "embedded_digit_words": embedded_digit_words}
 
 
 def analyze_page(page, settings, metadata_language: str = "und") -> dict:
@@ -51,6 +57,7 @@ def analyze_page(page, settings, metadata_language: str = "und") -> dict:
         imgs = []
     cov = min(1.0, sum(max(0.0, (i["bbox"][2] - i["bbox"][0]) * (i["bbox"][3] - i["bbox"][1])) for i in imgs) / area)
     language = language_profile(stripped, metadata_language)
+    embedded_digit_words = h["embedded_digit_words"] if language["script"] == "latin" else 0
     shaped_glyphs = sum(0xFB50 <= ord(char) <= 0xFDFF or 0xFE70 <= ord(char) < 0xFEFF for char in stripped)
     bidi_risk = language["direction"] == "mixed" and any(
         language_profile(line)["direction"] == "mixed" for line in stripped.splitlines())
@@ -84,8 +91,14 @@ def analyze_page(page, settings, metadata_language: str = "und") -> dict:
             sus.append("The PDF exposes shaped glyphs. Logical Unicode and mixed-direction order require verification.")
         if bidi_risk:
             sus.append("Opposing text directions share a native line. Verify logical order, punctuation and numbers against the source.")
+        if embedded_digit_words >= 2:
+            health, decision = "suspicious", "ocr"
+            decoding_risk = True
+            reasons.append(f"{embedded_digit_words} words contain digits inside letters; recovering the page with OCR.")
         if sus:
-            health = "suspicious"; decision = "compare" if settings.compare_suspicious else "native"; reasons += sus
+            if decision != "ocr":
+                health = "suspicious"; decision = "compare" if settings.compare_suspicious else "native"
+            reasons += sus
     mixed = bool(stripped) and cov >= settings.native_mixed_min_image_coverage and len(stripped) <= settings.native_mixed_max_chars
     if mixed and decision != "ocr":
         decision = "ocr"
@@ -103,6 +116,7 @@ def analyze_page(page, settings, metadata_language: str = "und") -> dict:
         "native_language": language,
         "native_unmapped_characters": missing_unicode,
         "native_decoding_risk": decoding_risk,
+        "native_embedded_digit_words": embedded_digit_words,
         "lang_hint": language["language"] if health == "healthy" or (
             missing_unicode and language["confidence"] >= .6) else "und",
     }

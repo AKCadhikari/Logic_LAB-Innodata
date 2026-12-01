@@ -11,13 +11,13 @@ from layout.model import DocIR
 
 TOK = re.compile(r"\s+|\d+(?:[.,]\d+)*|[\u3040-\u30ff\u3400-\u9fff]|[^\W\d_\u3040-\u30ff\u3400-\u9fff]+|[^\w\s]|_", re.U)
 WORD = re.compile(r"\w", re.U)
-from utils.textutil import _STOP, has_nonlatin
+from utils.textutil import _STOP, has_nonlatin, match_normalize
 STOPWORDS = {w for ws in _STOP.values() for w in ws} | {"s", "t", "etc", "al", "e", "g", "i"}
 BAD = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd\ue000-\uf8ff]")
 
 
 def ws_lower(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip().lower()
+    return match_normalize(s)
 
 
 def _is_word(t: str) -> bool:
@@ -34,7 +34,8 @@ class Alignment:
 
 def _fold(s: str) -> str:
     import unicodedata
-    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c))
+    return "".join(c for c in unicodedata.normalize("NFD", match_normalize(s))
+                   if not unicodedata.combining(c))
 
 
 def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, ocr: bool = False,
@@ -46,8 +47,8 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
     wE = [i for i, t in enumerate(tE) if _is_word(t)]
     if len(wS) < 2 or not wE:
         return Alignment(slide_text, 0.0)
-    wSl = [tS[i].lower() for i in wS]
-    wEl = [tE[i].lower() for i in wE]
+    wSl = [_fold(tS[i]) for i in wS]
+    wEl = [_fold(tE[i]) for i in wE]
     sm = SequenceMatcher(None, wSl, wEl, autojunk=False)
     blocks = [b for b in sm.get_matching_blocks() if b.size > 0]
     matched = sum(b.size for b in blocks)
@@ -62,7 +63,7 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
     while t1 + 1 < len(tE) and tE[t1 + 1].strip() and not _is_word(tE[t1 + 1]):  # attached trailing punctuation
         t1 += 1
     tW = tE[t0:t1 + 1]
-    norm = lambda toks: [" " if not t.strip() else t.lower() for t in toks]
+    norm = lambda toks: [" " if not t.strip() else _fold(t) for t in toks]
     sm2 = SequenceMatcher(None, norm(tS), norm(tW), autojunk=False)
     nS_words = len(wS)
     m2 = sum(1 for tag, i1, i2, j1, j2 in sm2.get_opcodes() if tag == "equal" for t in tS[i1:i2] if _is_word(t))

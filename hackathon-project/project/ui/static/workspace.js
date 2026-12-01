@@ -216,9 +216,12 @@ function showOcrTimeline(job, active) {
     pane.hidden = !job || job.status === "uploaded";
     const seconds = job?.started ? (new Date(job.finished || Date.now()) - new Date(job.started)) / 1000 : null;
     const analysisStatus = step?.phases?.pptx_analysis?.status;
-    const draftReady = job?.status === "review" && job.final_export?.archive_ready;
-    const message = job?.status === "review" ?
-        (draftReady ? "Draft ZIP ready; source review warnings remain" :
+    const draftReady = !!job?.final_export?.archive_ready &&
+        (job.status === "review" || job.final_export?.draft_output);
+    const message = draftReady ?
+        (job.final_export?.correction_review_required ? "Draft ZIP ready; PowerPoint corrections need review" :
+            "Draft ZIP ready; source review warnings remain") : job?.status === "review" ?
+        (
             analysisStatus === "completed" ? "Slide analysis complete; source review required before correction" :
             analysisStatus === "failed" ? "Slide analysis failed; reprocess to retry the analysis" :
                 "Source review required before slide analysis") :

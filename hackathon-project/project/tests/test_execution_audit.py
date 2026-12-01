@@ -65,6 +65,26 @@ def test_mocked_http_preserves_zero_metrics_and_tracks_used_and_discarded_output
         audit.test_mode.reset(token)
 
 
+def test_retry_reports_new_and_historical_model_runs_separately():
+    with audit.scope("retry-doc", "pdf-hash") as trace:
+        with audit.execution("page_ocr", "ollama", "glm-ocr:q8_0", page=1) as old:
+            old.update(executed=True, request_status="sent", response_status="received", validation="passed")
+        old["historical"] = True
+        with audit.execution("page_ocr", "paddleocr", "paddle-rec", page=2) as current:
+            current.update(executed=True, request_status="sent", response_status="received", validation="passed")
+
+        built = reports(None, trace)
+
+    report = built["ai_execution_report.json"]
+    usage = built["model_usage_report.json"]
+    assert [row["model"] for row in report["executions"]] == ["paddle-rec"]
+    assert [row["model"] for row in report["historical_executions"]] == ["glm-ocr:q8_0"]
+    assert usage["requests"] == usage["responses"] == 1
+    assert usage["executed_models"] == {"paddle-rec": 1}
+    assert usage["historical"]["requests"] == usage["historical"]["responses"] == 1
+    assert usage["historical"]["executed_models"] == {"glm-ocr:q8_0": 1}
+
+
 @pytest.mark.parametrize("code,body,delay,expected", [
     (404, b'{"error":"unknown model"}', 0, "http_error"),
     (200, b'not json', 0, "invalid"),

@@ -2,7 +2,7 @@
 from __future__ import annotations
 import bisect
 from layout.model import Line, Span, Cell, Block
-from utils.textutil import xml_safe, is_rtl
+from utils.textutil import xml_safe, is_rtl, norm_cmp
 
 
 def _is_bold(font: str, flags: int) -> bool:
@@ -36,7 +36,10 @@ def _hsegments(page, limit=4000):
 
 def extract_lines(page) -> list[Line]:
     import pymupdf
-    d = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_LIGATURES | pymupdf.TEXT_PRESERVE_WHITESPACE | pymupdf.TEXT_MEDIABOX_CLIP)
+    # Match page diagnostics: unknown character maps must become replacement
+    # characters instead of private CID glyphs or control codes.
+    flags = pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_USE_CID_FOR_UNKNOWN_UNICODE
+    d = page.get_text("dict", flags=flags)
     links = []
     try:
         links = [(pymupdf.Rect(l["from"]), l["uri"]) for l in page.get_links() if l.get("uri") and l.get("from")]
@@ -131,7 +134,27 @@ def recover_running_text(page, recognized: list[Line], band: float) -> list[Line
     return merged
 
 
-def extract_tables(page, settings, regions=()) -> list[Block]:
+def _fully_struck_cell(cell_bbox, text: str, lines: list[Line]) -> bool:
+    """Mark a cell deleted only when one fully contained, exactly matching line is struck."""
+    import pymupdf
+
+    expected = norm_cmp(text)
+    if not expected:
+        return False
+    cell = pymupdf.Rect(cell_bbox)
+    matching = []
+    for line in lines:
+        styled = [span for span in line.spans if span.text.strip()]
+        if not styled or not all(span.strike for span in styled) or norm_cmp(line.text) != expected:
+            continue
+        box = pymupdf.Rect(line.bbox)
+        intersection = cell & box
+        if not intersection.is_empty and intersection.get_area() >= .9 * max(box.get_area(), 1e-6):
+            matching.append(line)
+    return len(matching) == 1
+
+
+def extract_tables(page, settings, regions=(), lines=None) -> list[Block]:
     """Real tables with row/col spans derived from the cell grid. Conservative to avoid false positives."""
     from layout.region_association import coverage
 
@@ -185,8 +208,9 @@ def extract_tables(page, settings, regions=()) -> list[Block]:
             r0, r1 = idx(ys, c[1]), idx(ys, c[3])
             raw = page.get_text("text", clip=(c[0], c[1], c[2], c[3]))
             txt = " ".join(raw.split())
+            strike = _fully_struck_cell(c, txt, lines or [])
             grid_cells.append(Cell(text=xml_safe(txt), row=r0, col=c0, rowspan=max(1, r1 - r0),
-                                   colspan=max(1, c1 - c0), original_text=raw, bbox=tuple(c)))
+                                   colspan=max(1, c1 - c0), original_text=raw, bbox=tuple(c), strike=strike))
         if inferred:
             grid_cells = _remove_table_spacers(grid_cells)
         if not grid_cells:

@@ -1,5 +1,6 @@
 import json, shutil
 from pathlib import Path
+from zipfile import ZipFile
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from tests.helpers import make_pdf, paragraph
@@ -87,6 +88,41 @@ def test_end_to_end_deck_repair_and_report(tmp_path, settings, audit):
     assert deck.read_bytes() != out.read_bytes() and Presentation(str(deck))                  # input is never overwritten
 
 
+def test_powerpoint_correction_uses_verified_region_on_a_review_page(tmp_path, settings, audit):
+    from agents.orchestrator import process_pdf
+    from layout.model import Block, ir_from_dict
+    from powerpoint.amend import build_evidence
+
+    pdf = make_pdf(tmp_path / "localized-source.pdf", [lambda page: paragraph(page, 100, SRC, size=11)])
+    deck = tmp_path / "localized-source_errors.pptx"
+    _deck(deck, ["Whale Optimization Algorithm Guided"], SRC.replace("150", "200"))
+    settings.doclayout_enabled = False
+    settings.docling_enabled = False
+    settings.ocr_enabled = False
+    work = tmp_path / "localized-work"
+    process_pdf(pdf, settings, tmp_path / "localized-extraction", work, audit)
+    ir = ir_from_dict(json.loads((work / "ir" / "localized-source.json").read_text(encoding="utf-8")))
+    page = ir.pages[0]
+    page.requires_review = True
+    page.diag["review_reasons"] = ["A separate source block has an unsupported script."]
+    uncertain_text = "ë“±ê°€ì—°ë¹ ë²”ìœ„"
+    page.blocks.append(Block("p", uncertain_text, kind="body", source="native", conf=100,
+                             validation_status="manual_review_required"))
+
+    evidence = build_evidence(ir, settings)
+    verified, uncertain = next(unit for unit in evidence if unit.text == SRC), next(
+        unit for unit in evidence if unit.text == uncertain_text)
+    assert verified.reliable and not uncertain.reliable
+
+    output = tmp_path / "localized-source_repaired.pptx"
+    repaired = amend_deck(pdf, deck, output, work, settings, audit, ir=ir)
+    assert repaired["valid"] and any(item["change_type"] == "number_error" for item in repaired["records"]
+                                      if item["action"] == "applied")
+    corrected = Presentation(str(output))
+    assert "150" in next(shape for shape in corrected.slides[0].shapes if shape.name == "box1").text
+    assert "200" not in next(shape for shape in corrected.slides[0].shapes if shape.name == "box1").text
+
+
 def test_compare_documents_reports_added_deleted_modified():
     old = [{"text": "Alpha beta gamma delta epsilon", "page": 1, "idx": 0}, {"text": "To be removed entirely from here", "page": 1, "idx": 1}, {"text": "Stable paragraph about nothing", "page": 2, "idx": 2}]
     new = [{"text": "Alpha beta gamma delta epsilon zeta", "page": 1, "idx": 0}, {"text": "Brand new content appears now", "page": 3, "idx": 1}, {"text": "Stable paragraph about nothing", "page": 3, "idx": 2}]
@@ -127,3 +163,40 @@ def test_batch_reports_invalid_deck_without_publishing_copy(tmp_path):
     assert source.read_bytes() == b"Invalid deck."
     report = json.loads((work / "run_report.json").read_text(encoding="utf-8"))
     assert report["amendments"][0]["status"] == "failed" and report["amendments"][0]["output"] is None
+
+
+def test_cli_paired_input_publishes_complete_final_package(tmp_path, settings, monkeypatch):
+    import main as main_module
+
+    folder = tmp_path / "input"
+    folder.mkdir()
+    text = "A verified source paragraph contains a stable value of 150 units."
+    make_pdf(folder / "paper.pdf", [lambda page: paragraph(page, 100, text, size=12)])
+    deck = Presentation()
+    slide = deck.slides.add_slide(deck.slide_layouts[6])
+    slide.shapes.add_textbox(Inches(1), Inches(1), Inches(8), Inches(1)).text = text
+    deck.save(folder / "paper_errors.pptx")
+
+    settings.doclayout_enabled = False
+    settings.docling_enabled = False
+    settings.ocr_enabled = False
+    monkeypatch.setattr(main_module, "Settings", type("SettingsFactory", (), {
+        "load": staticmethod(lambda *_args, **_kwargs: settings),
+    }))
+    out, work = tmp_path / "out", tmp_path / "work"
+    code = main_module.main(["--input", str(folder), "--output", str(out), "--work-dir", str(work)])
+
+    archives = list(out.rglob("*_Final_Output.zip"))
+    assert code == 1 and len(archives) == 1  # CLI keeps a nonzero status while unresolved review remains.
+    with ZipFile(archives[0]) as archive:
+        assert archive.testzip() is None
+        names = set(archive.namelist())
+        assert any(name.endswith(".xml") for name in names)
+        assert any(name.endswith(".pptx") for name in names)
+        assert {"manifest.json", "correction_report.json", "validation_report.json",
+                "multilingual_validation_report.json", "reports/source_validation_report.json",
+                "reports/xml_validation_report.json", "reports/equations.json",
+                "source_review_report.json", "SOURCE_REVIEW_WARNING.txt"} <= names
+        assert "source_review_report.json" in names and "SOURCE_REVIEW_WARNING.txt" in names
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["status"] == "completed_with_warnings" and manifest["draft"]

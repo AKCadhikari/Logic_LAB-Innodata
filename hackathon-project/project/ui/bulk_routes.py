@@ -191,6 +191,70 @@ def json_array(value):
     return parsed if isinstance(parsed, list) else []
 
 
+def has_unresolved_source_warnings(source_review, source_warnings):
+    if source_warnings:
+        return True
+    if not isinstance(source_review, dict):
+        return False
+    if source_review.get("blocking_pages"):
+        return True
+    resolved = {"passed", "resolved", "approved", "cleared", "dismissed", "not_applicable"}
+
+    def unresolved(entry):
+        if isinstance(entry, dict):
+            if entry.get("applicable") is False:
+                return False
+            state = str(entry.get("status") or "").strip().casefold().replace(" ", "_")
+            return state not in resolved
+        return bool(entry)
+
+    status = str(source_review.get("status") or "").strip().casefold().replace(" ", "_")
+    if status in {"needs_source_review", "manual_review_required", "review_required", "unresolved"}:
+        return True
+    if status in resolved or status in {"", "completed", "valid", "success"}:
+        pass
+    elif status:
+        return True
+    for key in ("items", "issues", "checks"):
+        if any(unresolved(entry) for entry in (source_review.get(key) or [])):
+            return True
+    summary = source_review.get("summary")
+    if isinstance(summary, dict):
+        for key in ("recoverable_errors", "warnings", "critical_errors"):
+            try:
+                if int(summary.get(key) or 0) > 0:
+                    return True
+            except (TypeError, ValueError):
+                if summary.get(key):
+                    return True
+    return False
+
+
+def source_warning_text(job):
+    review = job.get("source_review") or {}
+    warnings = job.get("source_warnings") or []
+    pages = sorted({int(page) for page in review.get("blocking_pages", [])
+                    if str(page).isdigit() and int(page) > 0})
+    lines = ["Source evidence needs review.",
+             "Verify the original PDF before treating extracted content or PowerPoint corrections as final."]
+    if pages:
+        lines.append("Pages requiring source review: " + ", ".join(map(str, pages)))
+    details = []
+    for item in [*warnings, *(review.get("items") or []), *(review.get("issues") or [])]:
+        if not isinstance(item, dict):
+            continue
+        page = item.get("page")
+        kind = item.get("kind") or item.get("code") or item.get("type") or "source_evidence_review"
+        label = f"Page {page}: {kind}" if isinstance(page, int) else str(kind)
+        if label not in details:
+            details.append(label)
+    if details:
+        lines.extend(["", "Unresolved checks:", *[f"- {item}" for item in details]])
+    if job.get("correction_review_count"):
+        lines.append(f"PowerPoint corrections requiring review: {job['correction_review_count']}")
+    return "\n".join(lines) + "\n"
+
+
 def batch_view(batch_id, owner):
     ws = workspace()
     snapshot = ws.bulk.snapshot(batch_id, owner)
@@ -226,6 +290,7 @@ def batch_view(batch_id, owner):
         source_validation = json.loads(row["source_validation"]) if row["source_validation"] else None
         correction_reviews = json_array(row["correction_reviews"])
         source_warnings = json_array(row["source_warnings"])
+        has_source_warnings = has_unresolved_source_warnings(source_review, source_warnings)
         applied_corrections = json_array(row["applied_corrections"])
         visual_checks = sum(item.get("render_verification") in {
             "unconfirmed", "visual_check_pending", "no_visual_change_in_renderer", "requires_visual_equation_check"
@@ -253,10 +318,12 @@ def batch_view(batch_id, owner):
                      "started": row["started"], "finished": row["finished"] or row["attempt_finished"],
                      "error": error, "warnings": row["warnings"] or 0,
                      "source_review": source_review,
-                     "draft_output": bool(status == "completed_with_warnings" and row["attempt_status"] == "review"
-                                          and row["final_status"] == "completed_with_warnings"),
+                     "draft_output": bool(row["final_draft"] or
+                                          (status == "completed_with_warnings" and row["attempt_status"] == "review"
+                                           and row["final_status"] == "completed_with_warnings")),
                      "source_validation": source_validation,
                      "source_warnings": source_warnings,
+                      "has_source_warnings": has_source_warnings,
                      "correction_review_count": len(correction_reviews), "visual_check_count": visual_checks,
                      "view": f"/?job={key}" if row["bulk_path"] else None,
                      "downloads": {kind: f"{base}/download/{kind}" for kind in outputs},
@@ -314,16 +381,13 @@ def download_all(batch_id):
                     saved.append({"kind": kind, "path": target})
                     for relative, asset in assets.items():
                         zip_file.write(asset, f"{job['folder']}/{relative}")
-                if job["draft_output"]:
-                    pages = (job.get("source_review") or {}).get("blocking_pages", [])
-                    warning = ("Best-effort draft outputs. Source evidence needs review"
-                               + (" on pages " + ", ".join(map(str, pages)) if pages else "")
-                               + ". Verify the PDF before treating the corrected presentation as final.\n")
+                if job["draft_output"] or job["has_source_warnings"]:
+                    warning = source_warning_text(job)
                     warning_path = f"{job['folder']}/SOURCE_REVIEW_WARNING.txt"
                     zip_file.writestr(warning_path, warning)
                     saved.append({"kind": "source_review_warning", "path": warning_path})
                 manifest.append({key: job[key] for key in
-                                 ("id", "folder", "pdf", "pptx", "files", "status", "draft_output", "issues", "error", "warnings",
+                                 ("id", "folder", "pdf", "pptx", "files", "status", "draft_output", "has_source_warnings", "issues", "error", "warnings",
                                   "started", "finished")} | {"outputs": saved})
             zip_file.writestr(report_name, json.dumps({"batch": batch_id, "phase": public["phase"],
                                                       "jobs": manifest}, ensure_ascii=False, indent=2))

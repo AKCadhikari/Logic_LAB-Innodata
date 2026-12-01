@@ -1,14 +1,16 @@
 """Document diagnostics, local OCR, layout reconstruction and validated XML."""
 from __future__ import annotations
-import json, os, time, traceback
+import hashlib, json, os, time, traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import ExitStack
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Callable
 
 from config.settings import Settings
 from diagnostics.page_diagnostics import analyze_page
+from diagnostics.page_diagnostics import text_health
 from diagnostics.profile import decorate_document, quality_gate
 from quality.layout_fidelity import layout_fidelity
 from ingestion.discover import describe
@@ -16,14 +18,16 @@ from layout.model import PageIR, DocIR, Line, Block, Span, ir_from_dict
 from layout import native, reconstruct, kinds, figures, ocr_geometry, equations, pseudocode, doclayout, region_association, running
 from layout.docling_adapter import DoclingLayout
 from ocr import engine as ocr
+from ocr.automatic import try_tesseract
 from ocr.paddle import ARABIC_RECOGNIZER
 from ocr.router import OCRRouter
 from ocr.recognition import ENGINE_MODES
 from quality.qa import page_confidence, doc_quality
+from quality.numeric_conflicts import numeric_conflicts
 from utils.cache import Cache, file_key
 from utils.logs import AuditLog
 from utils.naming import xml_name
-from utils.textutil import detect_lang, language_profile, norm_cmp, norm_ws, xml_script_digits
+from utils.textutil import ISO_TO_TESS, detect_lang, language_profile, norm_cmp, norm_ws
 from reporting.exports import write_report
 from reporting import execution as execution_reports
 from utils import execution_audit as model_audit
@@ -31,6 +35,58 @@ from xml_engine.serializer import to_xml
 from xml_engine.validate import validate_xml, verify_unicode
 from xml_engine.completeness import compare_content, numeric_values
 from xml_engine.assets import inspect_assets
+
+
+PAGE_REUSE_IGNORED_SETTINGS = {
+    "ocr_retry_pages", "workers", "workspace_workers", "use_cache", "cache_dir",
+    "audit_private_responses", "resume", "pptx_suffix_rule",
+}
+PAGE_REUSE_TARGETED_OCR_SETTINGS = {
+    # These are inference choices that a targeted retry intentionally applies to
+    # the selected page(s). Keep OCR decision thresholds in the fingerprint.
+    "ocr_backend", "ocr_language", "ocr_dpi", "ocr_arabic_dpi", "ocr_dpi_fast",
+    "ocr_psm", "ocr_timeout_s", "glm_ocr_url", "glm_ocr_model", "glm_ocr_timeout_s",
+    "glm_ocr_keep_alive", "glm_ocr_retries", "glm_ocr_max_edge", "glm_ocr_tokens",
+    "paddle_vl_url", "paddle_vl_model", "paddle_vl_pipeline_version", "paddle_vl_model_source",
+    "paddle_vl_device", "paddle_vl_timeout_s", "paddle_vl_keep_alive", "paddle_ocr_timeout_s",
+    "paddle_det_model_dir", "paddle_rec_model_dir", "paddle_ocr_lang", "paddle_ocr_unknown_lang",
+    "tesseract_cmd", "tessdata_dir", "ocr_automatic_tesseract_enabled",
+    "ocr_automatic_tesseract_min_confidence", "formula_glm_on_other_engines",
+    "formula_pix2tex_checkpoint", "formula_pix2tex_python",
+}
+
+
+def extraction_settings_fingerprint(settings) -> str:
+    """Fingerprint PDF-to-IR behavior, excluding attempt-local OCR routing overrides."""
+    values = settings.to_dict() if hasattr(settings, "to_dict") else dict(settings)
+    compatible = {}
+    for key, value in values.items():
+        if (key in PAGE_REUSE_IGNORED_SETTINGS or key in PAGE_REUSE_TARGETED_OCR_SETTINGS
+                or key.startswith(("amend_", "ollama_"))):
+            continue
+        compatible[key] = value
+    payload = json.dumps(compatible, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def ocr_settings_fingerprint(settings) -> str:
+    values = settings.to_dict() if hasattr(settings, "to_dict") else dict(settings)
+    selected = {key: value for key, value in values.items()
+                if key.startswith(("ocr_", "glm_ocr_", "paddle_ocr_", "paddle_vl_", "tesseract_"))
+                and key != "ocr_retry_pages"}
+    if "native_unmapped_compare_max_ratio" in values:
+        selected["native_unmapped_compare_max_ratio"] = values["native_unmapped_compare_max_ratio"]
+    payload = json.dumps(selected, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def page_reuse_settings_compatible(previous, current) -> bool:
+    """Permit changed OCR choices only for an explicitly targeted retry; invalidate other changes."""
+    previous_values = previous.to_dict() if hasattr(previous, "to_dict") else dict(previous)
+    current_values = current.to_dict() if hasattr(current, "to_dict") else dict(current)
+    if not current_values.get("ocr_retry_pages"):
+        return False
+    return extraction_settings_fingerprint(previous_values) == extraction_settings_fingerprint(current_values)
 
 def ocr_cache_identity(settings, installed):
     if not settings.use_cache or not installed or not settings.tessdata_dir:
@@ -68,19 +124,28 @@ def _text_of(lines) -> str:
     return " ".join(l.text for l in lines)
 
 
-def _arabic_numbers_disagree(native_text, recognized_text):
-    native_numbers = numeric_values(xml_script_digits(native_text))
-    return bool(native_numbers and native_numbers != numeric_values(xml_script_digits(recognized_text)))
+def _numbers_disagree(native_text, recognized_text):
+    return bool(numeric_conflicts(native_text, recognized_text))
+
+
+def _native_numbers_reliable(diag, native_text):
+    health = text_health(native_text)
+    return (health["chars"] > 0 and health["ctrl"] <= .002 and health["pua"] <= .001
+            and not health["moji"] and not diag.get("native_decoding_risk")
+            and not diag.get("appears_scanned") and not diag.get("mixed_content")
+            and not diag.get("native_unmapped_characters")
+            and int(diag.get("native_chars") or 0) > 0)
 
 
 def process_pdf(pdf: Path, settings: Settings, out_dir: Path, work_dir: Path, audit: AuditLog,
                 deadline: float | None = None, progress: Callable[[int, int], None] | None = None,
-                processing: Callable[[dict], None] | None = None, *, document_id=None, bulk_layout_runtime=None) -> dict:
+                processing: Callable[[dict], None] | None = None, *, document_id=None, bulk_layout_runtime=None,
+                previous_ir: DocIR | None = None, previous_execution_evidence: dict | None = None) -> dict:
     private = work_dir / "private-model-responses" if settings.audit_private_responses else None
     with model_audit.scope(document_id or pdf.stem, file_key(pdf), private):
         try:
             result = _process_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing,
-                                  bulk_layout_runtime)
+                                  bulk_layout_runtime, previous_ir, previous_execution_evidence)
         except Exception:
             save_execution_reports(work_dir, pdf.stem, {})
             raise
@@ -89,13 +154,15 @@ def process_pdf(pdf: Path, settings: Settings, out_dir: Path, work_dir: Path, au
         return result
 
 
-def _process_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, bulk_layout_runtime):
+def _process_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, bulk_layout_runtime,
+                 previous_ir, previous_execution_evidence):
     with ExitStack() as resources:
         return _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, resources,
-                            bulk_layout_runtime)
+                            bulk_layout_runtime, previous_ir, previous_execution_evidence)
 
 
-def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, resources, bulk_layout_runtime):
+def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, resources,
+                 bulk_layout_runtime, previous_ir, previous_execution_evidence):
     import pymupdf
     from rapidfuzz import fuzz
     t0 = time.time()
@@ -133,10 +200,32 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     if not n:
         res["error"] = "PDF contains no pages."
         return res
+    retry_pages = {int(number) for number in settings.ocr_retry_pages if str(number).isdigit()}
+    retry_pages = {number for number in retry_pages if 1 <= number <= n}
+    reuse_pages = set()
+    if previous_ir:
+        previous_source = previous_ir.meta.get("source_sha256")
+        previous_page_count = len(previous_ir.pages)
+        current_fingerprint = extraction_settings_fingerprint(settings)
+        previous_fingerprint = previous_ir.meta.get("extraction_settings_sha256")
+        rejection = ("no_valid_target_pages" if not retry_pages else
+                     "source_hash_mismatch" if previous_source != fkey else
+                     "page_count_mismatch" if previous_page_count != n else
+                     "extraction_settings_changed" if previous_fingerprint != current_fingerprint else None)
+        if rejection:
+            audit.event("cache", "page_ir_reuse_rejected", doc=doc_id, reason=rejection,
+                        source_hash_matches=previous_source == fkey, saved_pages=previous_page_count, pages=n)
+            previous_ir = None
+        else:
+            reuse_pages = set(range(1, n + 1)) - retry_pages
+            if previous_execution_evidence:
+                trace = model_audit.current()
+                trace["executions"].extend({**row, "historical": True}
+                                           for row in previous_execution_evidence.get("executions", []))
     if progress:
         progress(0, n)
     res["pages"] = n
-    installed = ocr.available_langs(settings) if settings.ocr_enabled and settings.ocr_backend == "tesseract" else set()
+    installed = ocr.available_langs(settings) if settings.ocr_enabled and settings.ocr_backend in {"tesseract", "automatic"} else set()
     cache_identity = ocr_cache_identity(settings, installed)
     _, metadata_language = doc.xref_get_key(doc.pdf_catalog(), "Lang")
     metadata_language = metadata_language.split("-", 1)[0].lower()
@@ -144,6 +233,14 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     # ---- Document Analysis agent: per-page diagnostics ------------------------------------------
     diags = []
     for i in range(n):
+        if i + 1 in reuse_pages:
+            diagnostic = deepcopy(previous_ir.pages[i].diag)
+            diagnostic["processing_cache"] = {
+                "state": "reused", "kind": "validated_page_ir",
+                "source_extraction_fingerprint": previous_ir.meta.get("extraction_settings_sha256")}
+            diags.append(diagnostic)
+            stage("diagnostics", page=i + 1, reused_cached=True)
+            continue
         try:
             diags.append(analyze_page(doc[i], settings, metadata_language))
             stage("diagnostics", page=i + 1, preview_text=doc[i].get_text("text")[:1200],
@@ -151,7 +248,6 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
         except Exception as e:
             diags.append({"page": i + 1, "health": "error", "decision": "native", "reasons": [str(e)], "native_chars": 0, "width": 595, "height": 842})
             audit.event("analysis", "page_error", doc=doc_id, page=i + 1, error=str(e))
-    retry_pages = {int(number) for number in settings.ocr_retry_pages if str(number).isdigit()}
     for diagnostic in diags:
         if diagnostic["page"] not in retry_pages:
             continue
@@ -170,13 +266,56 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                 decisions={k: sum(d["decision"] == k for d in diags) for k in ("native", "compare", "ocr")})
     stage("diagnostics", state="failed" if any(d["health"] == "error" for d in diags) else "completed")
     layout_options = {"bulk_layout_runtime": bulk_layout_runtime} if bulk_layout_runtime else {}
-    layout_pages = detect_layout(doc, settings, work_dir, stage, audit, **layout_options)
+    layout_pages = detect_layout(doc, settings, work_dir, stage, audit,
+                                 include_pages=retry_pages if previous_ir else None, **layout_options)
+    if previous_ir:
+        for page_number in reuse_pages:
+            old_layout = previous_ir.pages[page_number - 1].diag.get("layout", {})
+            layout_pages[page_number - 1] = {"status": old_layout.get("status", "skipped"),
+                                             "detections": old_layout.get("detections", []),
+                                             "execution_ids": old_layout.get("execution_ids", []),
+                                             "error": old_layout.get("error", "")}
     # ---- OCR & Extraction agent ---------------------------------------------------------------
     stage("ocr", state="running")
     raw = []
     for i in range(n):
         d = diags[i]; tp = time.time()
+        if i + 1 in reuse_pages:
+            prior_page = previous_ir.pages[i]
+            context_lines = [Line(text=block.text, bbox=tuple(block.bbox), size=block.size or 10.0,
+                                  bold=any(span.bold for span in block.spans),
+                                  italic=any(span.italic for span in block.spans), spans=block.spans,
+                                  conf=block.conf, source=block.source,
+                                  rtl=block.language.get("direction") == "rtl")
+                             for block in prior_page.blocks if block.text.strip() and block.bbox]
+            rec = {"n": i + 1, "w": d.get("width", prior_page.width), "h": d.get("height", prior_page.height),
+                   "lines": context_lines, "tables": [], "figs": [], "source": prior_page.source,
+                   "diag": d, "blocks": None, "cached": True}
+            raw.append(rec)
+            ocr_info = d.get("ocr", {})
+            for engine, key in (("glm-ocr", "glm_ocr"), ("paddleocr", "paddle_ocr"),
+                                ("paddleocr-vl", "paddle_vl"), ("tesseract", "tesseract")):
+                if ocr_info.get("engine") == engine and ocr_info.get("status") == "accepted":
+                    counts[key] = counts.get(key, 0) + 1
+            counts["failed"] += bool(d.get("ocr_required") and
+                                     (d.get("error") or ocr_info.get("status") == "review_required"))
+            counts["review"] += bool(ocr_info.get("requires_review") or d.get("error"))
+            res["page_log"].append({"page": i + 1, "source": prior_page.source, "health": d.get("health"),
+                                    "native_chars": d.get("native_chars", 0),
+                                    "ocr_required": d.get("ocr_required", False), "ocr": ocr_info,
+                                    "seconds": 0.0, "reused": True})
+            audit.event("cache", "page_ir_reused", doc=doc_id, page=i + 1,
+                        source_trace_id=previous_ir.meta.get("execution_trace_id"))
+            if progress:
+                progress(i + 1, n)
+            stage("extracted", page=i + 1, elapsed_seconds=0.0,
+                  ocr_required=bool(d.get("ocr_required")), reused_cached=True,
+                  preview_text=_text_of(context_lines)[:1200], preview_source=prior_page.source)
+            continue
         page_language = d.get("lang_hint", "und")
+        unmapped_ratio = int(d.get("native_unmapped_characters") or 0) / max(1, int(d.get("native_chars") or 0))
+        native_language_unreliable = (d.get("health") == "corrupt"
+                                      and (float(d.get("pua_ratio") or 0) >= .10 or unmapped_ratio >= .10))
         if settings.ocr_language == "ar-en":
             native_language = d.get("native_language", {})
             latin_only = (native_language.get("script") == "latin" and native_language.get("confidence", 0) >= .6
@@ -184,6 +323,12 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
             page_language = "en" if latin_only else "ar"
         elif settings.ocr_language in {"ar", "en"}:
             page_language = settings.ocr_language
+        elif native_language_unreliable and arabic_document:
+            # A corrupt symbol-font layer can expose only Latin remnants while
+            # neighboring pages establish the document's Arabic script.
+            page_language = "ar"
+        elif native_language_unreliable and lang in ISO_TO_TESS and lang != "und":
+            page_language = lang
         elif page_language == "und" and (arabic_document or (
                 d.get("scripts", {}).get("arab", 0) >= 8 and d.get("native_language", {}).get("script") == "arab")):
             page_language = "ar"
@@ -203,29 +348,64 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
             if decision == "ocr" and settings.ocr_enabled and router is not None:
                 recovery = router.recover_unmapped_text(page, dpi, d,
                     lambda engine: stage("ocr", page=i + 1, engine=engine))
-            if recovery:
+            if d.get("native_unmapped_compare") and settings.ocr_backend == "automatic":
+                # A few unmapped glyphs must not cause a full-page OCR result to
+                # replace otherwise readable multilingual source text.
+                rec["lines"] = native.extract_lines(page)
+                d["ocr"] = {"engine": None, "status": "review_required", "requires_review": True,
+                            "reason": "A small number of source glyphs are unmapped; native text was preserved."}
+                d["reasons"].append("The original text was preserved; verify the unmapped glyphs against the PDF.")
+                audit.event("ocr", "selection", doc=doc_id, page=i + 1, **d["ocr"])
+            elif recovery:
                 rec["lines"], d["ocr"] = recovery
-                rec["source"] = "ocr"
-                if page_language == "ar" and _arabic_numbers_disagree(page.get_text(), _text_of(rec["lines"])):
+                rec["source"] = "native+ocr" if any(line.source == "native" for line in rec["lines"]) else "ocr"
+                if _native_numbers_reliable(d, page.get_text()) and _numbers_disagree(page.get_text(), _text_of(rec["lines"])):
                     d["ocr"].update(requires_review=True,
                                     review_reason="OCR and embedded PDF text disagree on numeric values.")
                 rec["figs"] = native.extract_figures(page, settings, [])
                 audit.event("ocr", "selection", doc=doc_id, page=i + 1, **d["ocr"])
             elif decision != "native" and settings.ocr_enabled and settings.ocr_backend in ENGINE_MODES:
                 model_names = {"glm-ocr": settings.glm_ocr_model, "paddleocr-vl": settings.paddle_vl_model}
-                result, info = router.recognise(page, page_language, dpi, d,
-                                               lambda engine: stage("ocr", page=i + 1, engine=engine, model=model_names.get(engine)),
-                                               event=lambda attempt: stage("ocr_attempt", page=i + 1, **attempt))
+                local_result, local_attempt = (None, None)
+                if settings.ocr_backend == "automatic":
+                    stage("ocr", page=i + 1, engine="tesseract", model=page_language)
+                    local_result, local_attempt = try_tesseract(
+                        page, page_language, dpi, d, layout_pages[i], settings, installed,
+                        native_text=page.get_text())
+                if local_result:
+                    result, info = local_result, local_attempt["info"]
+                    info["attempts"] = [{key: value for key, value in local_attempt.items() if key != "info"}]
+                    audit.event("ocr", "automatic_local_selection", doc=doc_id, page=i + 1,
+                                engine="tesseract", confidence=info.get("confidence"),
+                                language=info.get("language", {}).get("language"))
+                else:
+                    result, info = router.recognise(page, page_language, dpi, d,
+                                                   lambda engine: stage("ocr", page=i + 1, engine=engine, model=model_names.get(engine)),
+                                                   event=lambda attempt: stage("ocr_attempt", page=i + 1, **attempt),
+                                                   layout=layout_pages[i])
+                    if local_attempt:
+                        prior = {key: value for key, value in local_attempt.items() if key != "info"}
+                        info["attempts"] = [prior, *info.get("attempts", [])]
+                        info["fallback_reason"] = "The local OCR candidate did not pass its language, layout, and confidence checks."
+                        stage("ocr_attempt", page=i + 1, **prior)
                 d["ocr"] = info
                 if (result and page_language == "und" and result.language.get("scripts", {}).get("arab", 0) >= 8):
                     page_language = d["ocr_language_hint"] = "ar"
+                if result and _native_numbers_reliable(d, page.get_text()) and _numbers_disagree(page.get_text(), result.text()):
+                    info.update(requires_review=True,
+                                review_reason="OCR and embedded PDF text disagree on numeric values.")
                 if result and decision == "compare":
                     native_text = page.get_text()
                     ocr_text = result.text()
                     similarity = fuzz.token_set_ratio(norm_cmp(native_text), norm_cmp(ocr_text)) / 100
-                    numeric_disagreement = numeric_values(native_text) != numeric_values(ocr_text)
+                    numeric_disagreement = (_native_numbers_reliable(d, native_text)
+                                            and _numbers_disagree(native_text, ocr_text))
                     d["compare_similarity"] = round(similarity, 3)
-                    if d.get("native_decoding_risk"):
+                    if d.get("native_unmapped_compare") and settings.ocr_backend == "automatic":
+                        info.update(requires_review=True,
+                                    review_reason="The mostly readable native text contains unmapped glyphs; verify those glyphs against the PDF.")
+                        result = None
+                    elif d.get("native_decoding_risk"):
                         d["compare_order_similarity"] = round(fuzz.ratio(norm_ws(native_text), norm_ws(ocr_text)) / 100, 3)
                         d["native_order_corroborated"] = norm_ws(native_text) == norm_ws(result.text()) and not info["requires_review"]
                         visual_arabic = (page_language == "ar" and result.engine in {"paddleocr", "tesseract"}
@@ -253,9 +433,6 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                         info["requires_review"] = True
                 if result and page_language == "ar":
                     recognized = result.text()
-                    if d.get("native_chars") and _arabic_numbers_disagree(page.get_text(), recognized):
-                        info.update(requires_review=True,
-                                    review_reason="OCR and embedded PDF text disagree on numeric values.")
                     if d.get("scripts", {}).get("latin", 0) >= 8 and not result.language.get("scripts", {}).get("latin"):
                         d["reasons"].append("OCR did not retain Latin text present in the embedded layer.")
                         info["requires_review"] = True
@@ -302,6 +479,10 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                             "requires_review": not bool(olines), "confidence": round(oconf, 1) if olines else None,
                             "dpi": dpi, "langs": info.get("langs"), "conf": round(oconf, 1), "cached": cached,
                             "lines": len(olines), **{k: info[k] for k in ("rotate", "skew", "osd_script", "retry") if k in info}}
+                if d.get("appears_scanned") and d.get("native_chars", 0) < settings.native_min_chars:
+                    d["ocr"].update(requires_review=True,
+                                    review_reason="Tesseract text on a scanned page has no embedded text to corroborate it.")
+                    d["reasons"].append(d["ocr"]["review_reason"])
                 if decision == "ocr":
                     use_ocr = bool(olines) or d["native_chars"] == 0
                     if not olines and d["health"] != "absent":
@@ -332,7 +513,7 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                     d["reasons"].append(reason)
                     d["ocr"] = {"engine": None, "status": "review_required", "requires_review": True}
             if rec["source"] == "native" and rec["lines"] and d["health"] in ("healthy", "suspicious"):
-                rec["tables"] = native.extract_tables(page, settings, layout_pages[i]["detections"])
+                rec["tables"] = native.extract_tables(page, settings, layout_pages[i]["detections"], rec["lines"])
                 rec["figs"] = native.extract_figures(page, settings, [t.bbox for t in rec["tables"]], rec["lines"])
             audit.event("extraction", "page", doc=doc_id, page=i + 1, source=rec["source"], health=d["health"], lines=len(rec["lines"]),
                         tables=len(rec["tables"]), figures=len(rec["figs"]), seconds=round(time.time() - tp, 2))
@@ -371,6 +552,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     stage("ocr", state="failed" if counts["failed"] else "completed")
     stage("association", state="running")
     for record, detection in zip(raw, layout_pages):
+        if record.get("cached"):
+            continue
         info = record["diag"].get("ocr", {})
         if not record["diag"].get("rotation") and not any(info.get(k) for k in ("rotate", "skew")):
             region_association.prepare(record, detection["detections"])
@@ -388,6 +571,12 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     try:
         for rp in raw:
             stage("layout", page=rp["n"])
+            if rp.get("cached"):
+                pg = previous_ir.pages[rp["n"] - 1]
+                pages.append(pg)
+                running_lines.append(rp["lines"])
+                stage("layout", page=rp["n"], reused_cached=True)
+                continue
             source_page = doc[rp["n"] - 1]
             source_width, source_height = source_page.cropbox.width, source_page.cropbox.height
             rtl = False
@@ -513,6 +702,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     stage("layout", state="failed" if layout_failed else "completed")
     dir_ = DocIR(doc_id=doc_id, path=str(pdf), lang=lang, pages=pages,
                  meta={"settings": settings.schema_profile, "pdf_metadata": metadata, "source_sha256": fkey,
+                       "extraction_settings_sha256": extraction_settings_fingerprint(settings),
+                       "ocr_settings_sha256": ocr_settings_fingerprint(settings),
                        "selected_ocr_engine": settings.ocr_backend,
                        "ocr_metadata_version": 2})
     stage("validation", state="running")
@@ -521,9 +712,16 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     return result
 
 
-def detect_layout(doc, settings, work_dir, stage, audit, *, bulk_layout_runtime=None):
-    pages = [{"status": "disabled", "detections": []} for _ in doc]
+def detect_layout(doc, settings, work_dir, stage, audit, *, bulk_layout_runtime=None, include_pages=None):
+    selected = set(range(1, len(doc) + 1)) if include_pages is None else {
+        int(number) for number in include_pages if str(number).isdigit() and 1 <= int(number) <= len(doc)}
+    pages = [{"status": "skipped" if page not in selected else "disabled", "detections": []}
+             for page in range(1, len(doc) + 1)]
     if not settings.doclayout_enabled:
+        stage("rendering", state="skipped")
+        stage("detection", state="skipped")
+        return pages
+    if not selected:
         stage("rendering", state="skipped")
         stage("detection", state="skipped")
         return pages
@@ -532,12 +730,13 @@ def detect_layout(doc, settings, work_dir, stage, audit, *, bulk_layout_runtime=
     with TemporaryDirectory(prefix="doclayout-", dir=work_dir) as scratch:
         folder = Path(scratch)
         rendered = []
-        for i in range(len(pages)):
+        for i in sorted(selected):
+            i -= 1
             try:
                 rendered.append(doclayout.render(doc[i], folder, settings.doclayout_image_size))
             except (OSError, RuntimeError, ValueError) as error:
                 pages[i].update(status="failed", error=f"Page {i + 1} could not be rendered for layout detection: {error}")
-        stage("rendering", state="completed" if len(rendered) == len(pages) else "failed")
+        stage("rendering", state="completed" if len(rendered) == len(selected) else "failed")
         stage("detection", state="running", runtime_status="loading")
         context = (doclayout.bulk_detector.use(settings, bulk_layout_runtime) if bulk_layout_runtime
                    else doclayout.Detector(settings, folder))
@@ -562,7 +761,8 @@ def detect_layout(doc, settings, work_dir, stage, audit, *, bulk_layout_runtime=
                     result.update(status="failed", error=str(error))
                     audit.event("layout", "doclayout_error", page=number, error=str(error))
                 rendered_page["path"].unlink(missing_ok=True)
-    stage("detection", state="failed" if any(p["status"] == "failed" for p in pages) else "completed")
+    stage("detection", state="failed" if any(p["status"] == "failed" for i, p in enumerate(pages, 1)
+                                                if i in selected) else "completed")
     return pages
 
 

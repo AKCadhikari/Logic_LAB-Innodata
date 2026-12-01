@@ -74,6 +74,19 @@ def test_diagnostics_decisions(tmp_path, settings):
     assert blank["health"] == "absent" and blank["decision"] == "ocr"
 
 
+def test_small_unmapped_glyph_ratio_preserves_native_page_for_review(settings):
+    from types import SimpleNamespace
+
+    text = ("The original document contains readable source text with verified values. " * 30) + "\ufffd\ufffd"
+    page = SimpleNamespace(number=0, rotation=0, rect=SimpleNamespace(width=595, height=842),
+                           get_text=lambda *_args, **_kwargs: text,
+                           get_image_info=lambda: [])
+    result = analyze_page(page, settings, "en")
+    assert result["native_unmapped_characters"] == 2
+    assert result["native_unmapped_compare"]
+    assert result["health"] == "suspicious" and result["decision"] == "compare"
+
+
 @pytest.mark.parametrize(("language", "script", "direction", "pack", "sentence"), [
     ("ar", "arab", "rtl", "ara", "هذا المستند يحتوي على معلومات في التقرير بتاريخ 28/3/1446."),
     ("fr", "latin", "ltr", "fra", "Le rapport de la station indique que la pression est stable à 28 bars."),

@@ -26,6 +26,9 @@ class Settings:
     glm_ocr_keep_alive: str = "30m"
     glm_ocr_retries: int = 0
     glm_ocr_max_edge: int = 1800
+    glm_ocr_adaptive_resolution: bool = True
+    glm_ocr_adaptive_min_edge: int = 1200
+    glm_ocr_adaptive_mid_edge: int = 1500
     glm_ocr_tokens: int = 4096
     formula_glm_on_other_engines: bool = False
     formula_pix2tex_checkpoint: str = ""  # pre-provisioned local model weights, optional independent OCR
@@ -50,6 +53,8 @@ class Settings:
     ocr_max_corruption_ratio: float = 0.03
     ocr_min_paddle_confidence: float = 0.45
     ocr_min_fallback_similarity: float = 0.80
+    ocr_automatic_tesseract_enabled: bool = True
+    ocr_automatic_tesseract_min_confidence: float = 98.0
     ocr_dpi: int = 200                     # render DPI for OCR (CPU friendly)
     ocr_arabic_dpi: int = 300
     ocr_dpi_fast: int = 150                # used once the time budget is under pressure
@@ -57,6 +62,7 @@ class Settings:
     compare_suspicious: bool = True        # OCR suspicious pages and pick the more reliable text
     native_ctrl_ratio_corrupt: float = 0.04
     native_pua_ratio_suspicious: float = 0.01
+    native_unmapped_compare_max_ratio: float = 0.005  # preserve mostly valid text layers with only a few unmapped glyphs
     native_min_chars: int = 25             # fewer chars than this on an image page => treated as scanned
     native_mixed_max_chars: int = 180
     native_mixed_min_image_coverage: float = 0.50

@@ -83,6 +83,41 @@ def test_captions_link_by_column_above_and_below_without_associating_equations()
     assert left.caption == a.text and right.caption == b.text and not equation.caption
 
 
+def test_arabic_caption_identifiers_break_spatial_ties_using_rtl_reading_order():
+    from layout.reconstruct import CAPTION_RE
+
+    right = Block("figure", bbox=(265, 120, 460, 280))
+    left = Block("figure", bbox=(40, 120, 230, 280))
+    first = Block("p", "\u0627\u0644\u0634\u0643\u0644 1. \u0646\u062a\u0627\u0626\u062c",
+                  kind="figure_caption", bbox=(40, 100, 460, 112))
+    second = Block("p", "\u0627\u0644\u0634\u0643\u0644 2. \u0645\u0642\u0627\u0631\u0646\u0629",
+                   kind="figure_caption", bbox=(40, 100, 460, 112))
+    assert CAPTION_RE.match(first.text)
+    assert _attach_captions([first, second, left, right]) == [left, right]
+    assert right.caption == first.text and left.caption == second.text
+    assert right.source_reference["caption_identifier"] == 1
+    assert left.source_reference["caption_identifier"] == 2
+    assert right.source_reference["caption_association"] == "spatial_and_reading_order"
+
+
+def test_caption_recovery_resolves_target_after_reading_caption_text():
+    from layout.model import Line
+    from layout.ocr_geometry import recover_captions
+
+    figure = Block("figure", bbox=(80, 125, 420, 300))
+    caption_text = "Figure 1. Verified source caption"
+    caption_line = Line(caption_text, (90, 100, 410, 115), conf=92, source="ocr")
+    page = PageIR(1, 500, 700, [figure], diag={"layout": {"detections": [
+        {"id": "caption-region", "class_name": "image_caption", "confidence": .9,
+         "bbox": (85, 98, 415, 118)}]}})
+    settings = Settings(schema_profile="sample", ocr_enabled=False)
+
+    recover_captions(object(), page, [caption_line], settings, set())
+
+    assert figure.caption == caption_text
+    assert figure.source_reference["caption_region_id"] == "caption-region"
+
+
 def test_sample_rejects_non_body_continuation_and_out_of_bounds_coordinates():
     pages = [PageIR(1, 500, 700, [Block("header", "Bulletin", bbox=(30, 20, 100, 30)),
                                 Block("p", "The previous run found that", kind="body", bbox=(40, 630, 440, 650))]),

@@ -4,6 +4,8 @@
   "emit_kind": true,
   "ocr_dpi": 200,
   "ocr_backend": "automatic",
+  "ocr_automatic_tesseract_enabled": true,
+  "ocr_automatic_tesseract_min_confidence": 98.0,
   "ocr_automatic_primary": "glm-ocr",
   "ocr_automatic_secondary": "paddleocr-vl",
   "ocr_automatic_tertiary": "paddleocr",

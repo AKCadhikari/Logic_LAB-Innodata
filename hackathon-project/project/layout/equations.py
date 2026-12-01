@@ -131,7 +131,7 @@ def reconcile_displays(page):
     """Use a unique, corroborated source crop in place of a matching unlocated OCR display."""
     displays = [block for block in page.blocks if block.kind == "equation" and block.bbox
                 and block.source_reference.get("formula", {}).get("status") in
-                {"two_pass_agreement", "native_text", "source_reviewed"}]
+                {"two_pass_agreement", "page_crop_agreement", "native_text", "source_reviewed"}]
     if not displays:
         return
     original = page.blocks
@@ -226,9 +226,19 @@ def recognise_formulas(source, page, settings):
     rows = []
     for block in blocks:
         old = block.source_reference.get("formula", {})
-        if old.get("status") in {"two_pass_agreement", "native_text", "source_reviewed"}:
+        if old.get("status") in {"two_pass_agreement", "page_crop_agreement", "native_text", "source_reviewed"}:
             rows.append(old)
             continue
+        page_ocr_text = block.text
+        page_ocr_signature = None
+        page_ocr = page.diag.get("ocr", {})
+        if (block.source == "ocr" and page_ocr.get("status") == "accepted"
+                and not page_ocr.get("requires_review") and tex_tokens(page_ocr_text)):
+            try:
+                page_root = mathml(page_ocr_text)
+                page_ocr_signature = signature(page_root) if page_root is not None else None
+            except (TypeError, ValueError):
+                page_ocr_signature = None
         printed = equation_number(block.text)
         number = block.marker or (printed if "." in printed or block.source == "native" else "")
         if number:
@@ -256,6 +266,7 @@ def recognise_formulas(source, page, settings):
                     record["number_source"] = "two_renders_of_printed_label"
             results = []
             execution_ids = []
+            page_context_agreement = False
             reference = f"pdf/page/{page.n}/equation/{number or len(rows) + 1}"
 
             def rasterize(dpi):
@@ -275,8 +286,18 @@ def recognise_formulas(source, page, settings):
                         for dpi in (300, 450):
                             result = glm.recognise_image(rasterize(dpi), page.n, config, "formula",
                                                          input_reference=f"{reference}/{dpi}dpi")
+                            previous_results = len(results)
                             if not result.issues and len(result.blocks) == 1 and result.blocks[0].kind == "equation":
                                 add(result.blocks[0].text.strip(), "glm-ocr", result.execution_ids)
+                            if (dpi == 300 and page_ocr_signature is not None
+                                    and len(results) > previous_results
+                                    and results[-1][4] == page_ocr_signature):
+                                # The full-page OCR and the localized crop agree on the parsed
+                                # mathematical structure. Keep that evidence and skip the
+                                # second DPI inference; a mismatch still runs the original
+                                # dual-raster confirmation path.
+                                page_context_agreement = True
+                                break
                     except (RecognitionError, OSError, RuntimeError, ValueError) as error:
                         ready = False
                         record["reason"] = str(error)
@@ -287,8 +308,9 @@ def recognise_formulas(source, page, settings):
                         add(text, "pix2tex", audit.ids_since(start))
             block.bbox = tuple(box)
             record.update(bbox=block.bbox, execution_ids=execution_ids)
-            corroborated = len(results) >= 2 and all(
+            corroborated = page_context_agreement or (len(results) >= 2 and all(
                 row[3] == results[0][3] or (row[4] is not None and row[4] == results[0][4]) for row in results[1:])
+            )
             independent = len({row[2] for row in results}) > 1
             if corroborated:
                 block.original_text = block.original_text or block.text
@@ -297,8 +319,12 @@ def recognise_formulas(source, page, settings):
                 tags = {row[1] for row in results if row[1]}
                 if len(tags) == 1 and not number and sum(bool(row[1]) for row in results) >= 2:
                     block.marker = record["number"] = tags.pop()
-                record.update(status="two_pass_agreement", encoding="latex", reason="",
-                              verification="independent_model_agreement" if independent else "two_rasterizations")
+                record.update(status="page_crop_agreement" if page_context_agreement else "two_pass_agreement",
+                              encoding="latex", reason="",
+                              verification=("full_page_ocr_and_region_crop" if page_context_agreement else
+                                            "independent_model_agreement" if independent else "two_rasterizations"))
+                if page_context_agreement:
+                    record["corroborating_page_execution_ids"] = list(page_ocr.get("selected_execution_ids", []))
                 audit.mark(execution_ids, validation="passed")
             else:
                 if independent:

@@ -122,7 +122,11 @@ def _attrs(b: Block, cfg, doc_lang: str, settings) -> dict:
 
 def formula_attributes(block):
     evidence = block.source_reference.get("formula", {})
-    attributes = {"formula_status": evidence.get("status", "review_required")}
+    status = evidence.get("status", "review_required")
+    # This internal verification path has two independent inputs (the accepted
+    # full-page OCR and the localized formula crop). Keep the public XML value
+    # within the established schema vocabulary.
+    attributes = {"formula_status": "two_pass_agreement" if status == "page_crop_agreement" else status}
     if evidence.get("encoding"):
         attributes["formula_encoding"] = evidence["encoding"]
     if block.marker:
@@ -166,7 +170,10 @@ def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None):
                 if c.rowspan > 1: at["rowspan"] = str(c.rowspan)
                 if c.colspan > 1: at["colspan"] = str(c.colspan)
                 cell = etree.SubElement(tr, "th" if c.header else "td", **at)
-                cell.text = xml_safe(c.text)
+                if c.strike:
+                    _inline(cell, c.text, [Span(text=c.text, strike=True)])
+                else:
+                    cell.text = xml_safe(c.text)
                 if nodes is not None:
                     nodes[id(c)] = cell
     elif t == "figure":

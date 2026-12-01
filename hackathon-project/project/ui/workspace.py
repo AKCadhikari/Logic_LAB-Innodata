@@ -16,10 +16,12 @@ from time import monotonic
 from typing import BinaryIO
 from uuid import uuid4
 
-from agents.orchestrator import process_pdf, refresh_layout
+from agents.orchestrator import (extraction_settings_fingerprint, page_reuse_settings_compatible,
+                                 process_pdf, refresh_layout)
 from config.settings import Settings
 from ocr.recognition import ENGINE_MODES
 from layout.model import Block, DocIR, ir_from_dict
+from utils.cache import file_key
 from utils.logs import AuditLog
 
 
@@ -611,6 +613,30 @@ class Workspace:
             if not started.rowcount:
                 return
         settings = Settings(**json.loads(prior["settings"]))
+        previous_ir = None
+        previous_execution_evidence = None
+        if settings.ocr_retry_pages:
+            with connect(root) as db:
+                previous_attempt = db.execute(
+                    "SELECT id,result,settings FROM jobs WHERE document_id=? AND id<? "
+                    "AND status IN ('review','completed') ORDER BY id DESC LIMIT 1", (document_id, job)).fetchone()
+            if previous_attempt:
+                try:
+                    old_settings = Settings(**json.loads(previous_attempt["settings"] or "{}"))
+                    if page_reuse_settings_compatible(old_settings, settings):
+                        previous_run = root / document_id / str(previous_attempt["id"])
+                        previous_ir_path = previous_run / "ir" / "source.json"
+                        candidate_ir = ir_from_dict(json.loads(previous_ir_path.read_text(encoding="utf-8")))
+                        expected = extraction_settings_fingerprint(settings)
+                        source_path = run.parent / "source.pdf"
+                        if (candidate_ir.meta.get("extraction_settings_sha256") == expected
+                                and candidate_ir.meta.get("source_sha256") == file_key(source_path)):
+                            previous_ir = candidate_ir
+                            previous_result = json.loads(previous_attempt["result"] or "{}")
+                            previous_execution_evidence = previous_result.get("execution_evidence")
+                except (OSError, TypeError, ValueError, KeyError):
+                    previous_ir = None
+                    previous_execution_evidence = None
         paired = info["source_pptx"] is not None
         history = deque(maxlen=30)
         page_seconds = {}
@@ -686,6 +712,8 @@ class Workspace:
                     layout_options["bulk_layout_runtime"] = root / "bulk-layout-runtime"
                 result = process_pdf(run.parent / "source.pdf", settings, run / "output", run, audit,
                                      progress=progress, processing=processing, document_id=document_id,
+                                     previous_ir=previous_ir,
+                                     previous_execution_evidence=previous_execution_evidence,
                                      **layout_options)
             if paired and not resume:
                 processing({"stage": "pdf_extraction", "state": "completed" if result.get("ok") else "failed"})
@@ -759,6 +787,8 @@ class Workspace:
                     result["final_export"] = {
                         "id": export["id"], "status": export["status"], "error": export.get("error"),
                         "source_review": export.get("source_review"), "archive_ready": bool(export.get("archive")),
+                        "draft_output": bool((export["outputs"].get("xml") or {}).get("draft") or export.get("review")),
+                        "correction_review_required": bool(export.get("review")),
                         "source_validation": export.get("source_validation"),
                         "deck_ready": bool(export["outputs"]["pptx"]), "xml_ready": bool(export["outputs"]["xml"]),
                         "applied": export["applied"], "review": export["review"], "slides": export.get("slides"),

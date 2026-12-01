@@ -8,6 +8,7 @@ from layout.model import Block
 from ocr import glm, paddle
 from ocr.recognition import Recognition, RecognitionError
 from ocr.router import OCRRouter, should_open_glm_circuit
+from layout.model import Line
 from ocr.summary import observed_runs
 
 
@@ -77,27 +78,97 @@ def test_automatic_conflict_preserves_one_result_and_requires_review(tmp_path, m
     assert "disagree" in debug["review_reason"]
 
 
-def test_arabic_local_conflict_skips_slow_glm_and_requires_review(tmp_path, monkeypatch):
-    tesseract_text = "الضغط المسجل ٤٢ كيلوباسكال"
-    paddle_text = "الضغط المسجل ١٢ كيلوباسكال"
-    local = Recognition(1, "tesseract", blocks=[Block("p", tesseract_text)], confidence=70,
-                        raw={"model": "ara+eng"})
-    router = OCRRouter(Settings(ocr_automatic_primary="paddleocr", ocr_automatic_secondary="glm-ocr",
-                               ocr_automatic_tertiary=""), tmp_path)
-    monkeypatch.setattr(router, "recognise_arabic_tesseract", lambda *args: local)
-    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda *args: paddle_result(paddle_text))
-    monkeypatch.setattr(glm, "model_info", lambda _: pytest.fail("Conflicting local Arabic results need review."))
-    events = []
+def test_non_latin_vision_result_without_native_corroboration_requires_review(tmp_path, monkeypatch):
+    korean = "이 문서는 문서 인식 정확도를 검증합니다."
+    settings = Settings(ocr_automatic_primary="glm-ocr", ocr_automatic_secondary="paddleocr-vl",
+                        ocr_automatic_tertiary="")
+    router = OCRRouter(settings, tmp_path)
+    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
+    monkeypatch.setattr(glm, "recognise", lambda *_args, **_kwargs:
+                        Recognition(1, "glm-ocr", blocks=[Block("p", korean)], confidence=92,
+                                    raw={"model": "fixture-glm"}))
+    monkeypatch.setattr("ocr.router._result_issues", lambda *_args:
+                        ([], {"language": "ko", "script": "hangul", "scripts": {"hangul": 17},
+                              "direction": "ltr", "base_direction": "ltr", "confidence": .95}))
+    monkeypatch.setattr("ocr.router.paddle_vl.model_info",
+                        lambda _: pytest.fail("A non-Latin uncorroborated result must stop before PaddleOCR-VL."))
 
     with pymupdf.open() as pdf:
-        output, debug = router.recognise(pdf.new_page(), "ar", 180, {}, lambda _: None, event=events.append)
+        page = pdf.new_page()
+        output, info = router.recognise(page, "ko", 180,
+                                        {"health": "absent", "native_chars": 0,
+                                         "native_unmapped_characters": 0,
+                                         "native_language": {"script": "hangul", "confidence": .9}},
+                                        lambda _engine: None)
 
-    assert output.engine == "tesseract" and output.text() == tesseract_text
+    assert output is not None and output.text() == korean
+    assert info["requires_review"]
+    assert "Non-Latin vision OCR lacks corroboration" in info["review_reason"]
+
+
+
+def test_automatic_arabic_prefers_configured_vision_engine_over_tesseract(tmp_path, monkeypatch):
+    arabic = "\u0627\u0644\u0636\u063a\u0637 \u0627\u0644\u0645\u0633\u062c\u0644 \u0664\u0662 \u0643\u064a\u0644\u0648\u0628\u0627\u0633\u0643\u0627\u0644"
+    result = Recognition(1, "paddleocr", blocks=[Block("p", arabic)], confidence=92,
+                         raw={"model": "fixture-arabic"})
+    router = OCRRouter(Settings(ocr_automatic_primary="paddleocr", ocr_automatic_secondary="glm-ocr",
+                               ocr_automatic_tertiary=""), tmp_path)
+    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda *args: result)
+    monkeypatch.setattr(router, "recognise_arabic_tesseract",
+                        lambda *args: pytest.fail("A validated configured vision result should stop routing."))
+    monkeypatch.setattr(glm, "model_info", lambda _: pytest.fail("The primary model result was already accepted."))
+
+    with pymupdf.open() as pdf:
+        output, debug = router.recognise(pdf.new_page(), "ar", 180,
+                                         {"appears_scanned": True, "native_chars": 0}, lambda _: None)
+
+    assert output.engine == "paddleocr" and output.text() == arabic
+    assert [attempt["engine"] for attempt in debug["attempts"]] == ["paddleocr"]
+    assert not debug["requires_review"]
+
+
+def test_automatic_arabic_tesseract_fallback_keeps_scanned_text_in_review(tmp_path, monkeypatch):
+    arabic = "\u0627\u0644\u0636\u063a\u0637 \u0627\u0644\u0645\u0633\u062c\u0644 \u0664\u0662 \u0643\u064a\u0644\u0648\u0628\u0627\u0633\u0643\u0627\u0644"
+    tesseract_result = Recognition(1, "tesseract", blocks=[Block("p", arabic)], confidence=92,
+                                   raw={"model": "ara"})
+    router = OCRRouter(Settings(ocr_automatic_primary="paddleocr", ocr_automatic_secondary="glm-ocr",
+                               ocr_automatic_tertiary=""), tmp_path)
+    monkeypatch.setattr(paddle.PaddleOCR, "recognise",
+                        lambda *args: (_ for _ in ()).throw(RecognitionError("Paddle weights are missing.", unavailable=True)))
+    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": False, "reason": "GLM is unavailable."})
+    monkeypatch.setattr(router, "recognise_arabic_tesseract", lambda *args: tesseract_result)
+
+    with pymupdf.open() as pdf:
+        output, debug = router.recognise(pdf.new_page(), "ar", 180,
+                                         {"appears_scanned": True, "native_chars": 0}, lambda _: None)
+
+    assert output.engine == "tesseract" and output.text() == arabic
+    assert [attempt["engine"] for attempt in debug["attempts"]] == ["paddleocr", "glm-ocr", "tesseract"]
     assert debug["requires_review"]
-    assert debug["review_reason"] == "Local recognizers disagree on text, order, or numerical values."
-    assert [attempt["status"] for attempt in debug["attempts"]] == ["accepted", "accepted", "skipped"]
-    assert events[-1]["engine"] == "glm-ocr" and events[-1]["status"] == "skipped"
+    assert "no embedded text to corroborate" in debug["review_reason"]
 
+
+@pytest.mark.parametrize(("language", "scripts", "expected"), [
+    ("ar", {"latin": 24, "arab": 0}, {"ara", "eng"}),
+    ("ar", {"latin": 0, "arab": 35}, {"ara"}),
+])
+def test_arabic_tesseract_uses_english_pack_when_native_page_has_latin(
+        tmp_path, monkeypatch, language, scripts, expected):
+    settings = Settings(ocr_backend="automatic", ocr_language=language)
+    router = OCRRouter(settings, tmp_path)
+    router.arabic_packs = {"ara", "eng"}
+    observed = {}
+
+    def recognize(page, code, dpi, options, packs, **kwargs):
+        observed.update(language=code, packs=set(packs))
+        return [Line("قراءة English", (10, 10, 100, 30), conf=91)], {"langs": "+".join(sorted(packs))}
+
+    monkeypatch.setattr("ocr.router.tesseract.ocr_page", recognize)
+    with pymupdf.open() as pdf:
+        result = router.recognise_arabic_tesseract(
+            pdf.new_page(), 200, {"scripts": scripts, "appears_scanned": True})
+    assert observed == {"language": "ar", "packs": expected}
+    assert result.engine == "tesseract"
 
 def test_slow_failed_glm_attempt_meets_document_circuit_threshold():
     failed = {"document_inference_attempted": True, "status": "rejected", "seconds": 196}
@@ -150,3 +221,5 @@ def test_metrics_exclude_test_and_replayed_executions():
                {"execution_evidence": {"executions": [live]}}]
     row = observed_runs(results)["glm-ocr"]
     assert row["requests"] == 1 and row["duration_ms"] == 71 and row["last_success"]["model"] == "glm-ocr:q8_0"
+    historical = {**live, "execution_id": "historical-only", "historical": True}
+    assert observed_runs([{"execution_evidence": {"executions": [historical]}}]) == {}

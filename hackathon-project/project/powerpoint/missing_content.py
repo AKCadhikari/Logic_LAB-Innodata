@@ -7,6 +7,7 @@ import re
 from lxml import etree
 from pptx.oxml.ns import qn
 from rapidfuzz import fuzz
+from utils.textutil import match_normalize
 
 BODY_NAMES = {"box1", "box2", "box3", "content", "body", "text"}
 IGNORED_NAMES = {"title", "breadcrumb", "footer", "slide-number", "caption"}
@@ -17,11 +18,11 @@ MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 
 def _title(value: str) -> str:
     value = re.sub(r"\s*\((?:cont\.?|continued)\)\s*$", "", value, flags=re.I)
-    return re.sub(r"[^\w]+", "", value.casefold())
+    return re.sub(r"[^\w]+", "", match_normalize(value))
 
 
 def _plain(value: str) -> str:
-    return re.sub(r"[^\w]+", "", value.casefold())
+    return re.sub(r"[^\w]+", "", match_normalize(value))
 
 
 def _blocks(ir):

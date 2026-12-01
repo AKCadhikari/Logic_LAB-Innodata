@@ -105,7 +105,15 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         job, = paused["jobs"]
         assert job["status"] == "review", job
         assert paused["pages"] and job["final_export"]["xml_ready"]
-        assert client.get(base + "/final-output").status_code == 409
+        draft_download = client.get(base + "/final-output")
+        assert draft_download.status_code == 200
+        with ZipFile(io.BytesIO(draft_download.data)) as draft_archive:
+            assert draft_archive.testzip() is None
+            assert {"unified-review.xml", "unified-review_repaired.pptx", "manifest.json",
+                    "source_review_report.json", "correction_report.json", "SOURCE_REVIEW_WARNING.txt",
+                    "validation_report.json", "reports/source_validation_report.json"} <= set(draft_archive.namelist())
+            draft_manifest = json.loads(draft_archive.read("manifest.json"))
+            assert draft_manifest["draft"] and draft_manifest["source_review_required"]
         assert client.get("/api/history").json["presentations"] == []
         assert (root / document_id / "source.pptx").read_bytes() == original
         assert (root / "phase-2/input/unified-original.pptx").read_bytes() == original
@@ -120,8 +128,12 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         download = client.get(base + "/final-output")
         assert download.status_code == 200
         with ZipFile(io.BytesIO(download.data)) as archive:
-            assert set(archive.namelist()) == {"unified-review.xml", "unified-review_repaired.pptx",
-                                              "output_images/unified-review/"}
+            names = set(archive.namelist())
+            assert {"unified-review.xml", "unified-review_repaired.pptx",
+                    "output_images/unified-review/", "manifest.json", "validation_report.json",
+                    "correction_report.json", "source_review_report.json",
+                    "reports/source_validation_report.json", "reports/xml_validation_report.json",
+                    "reports/equations.json"} <= names
             corrected = Presentation(io.BytesIO(archive.read("unified-review_repaired.pptx")))
             assert corrected.slides[0].shapes[0].text == source
             assert corrected.slides[0].shapes[0].text_frame.paragraphs[0].runs[0].font.bold
@@ -142,7 +154,13 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         assert blocked["final_export"]["source_review"]["blocking_pages"] == [1]
         assert client.patch(other_url + "/metadata", json={"title": "Quarterly review", "lang": "en",
                                                             "approved": True}).status_code == 422
-        assert client.get(other_url + "/final-output").status_code == 409
+        blocked_draft = client.get(other_url + "/final-output")
+        assert blocked_draft.status_code == 200
+        with ZipFile(io.BytesIO(blocked_draft.data)) as archive:
+            assert archive.testzip() is None
+            manifest = json.loads(archive.read("manifest.json"))
+            assert manifest["draft"] and manifest["source_review_required"]
+            assert "SOURCE_REVIEW_WARNING.txt" in archive.namelist()
 
 
 def test_deferred_pdf_upload_can_be_inspected_before_processing(workspace):
@@ -199,7 +217,7 @@ def test_export_xml_defaults_to_zip_when_there_is_a_picture(workspace):
         assert client.get(url + f"/xml?download=1&profile={profile}&format=xml").data == data
 
 
-def test_ocr_source_review_blocks_ppt_until_approved(workspace, monkeypatch):
+def test_ocr_source_review_exports_preserved_draft_until_approved(workspace, monkeypatch):
     client, _ = workspace
     text = "The audited report records exactly 240 units."
     url = upload(client, pdf_with_text(text), "source-review.pdf")
@@ -230,9 +248,17 @@ def test_ocr_source_review_blocks_ppt_until_approved(workspace, monkeypatch):
             "mode": "source", "pptx": (io.BytesIO(deck_data), "source.pptx")
         })
 
-    blocked = export_deck()
-    assert blocked.status_code == 422 and blocked.json["status"] == "manual_review_required"
-    assert blocked.json["outputs"]["xml"]["draft"] and blocked.json["outputs"]["pptx"] is None
+    draft = export_deck()
+    assert draft.status_code == 201 and draft.json["status"] == "completed_with_warnings"
+    assert draft.json["outputs"]["xml"]["draft"] and draft.json["outputs"]["pptx"]["valid"]
+    assert draft.json["archive"]["valid"]
+    with ZipFile(draft.json["archive"]["path"]) as archive:
+        assert archive.testzip() is None
+        assert "SOURCE_REVIEW_WARNING.txt" in archive.namelist()
+        pptx_name, = [name for name in archive.namelist() if name.endswith(".pptx")]
+        preserved = Presentation(io.BytesIO(archive.read(pptx_name)))
+        slide_text = " ".join(shape.text for shape in preserved.slides[0].shapes if shape.has_text_frame)
+        assert text in slide_text
 
     reviewed = client.patch(url + "/metadata", json={"title": "Reviewed source", "lang": "en", "approved": True})
     assert reviewed.status_code == 200 and reviewed.json["approved"]

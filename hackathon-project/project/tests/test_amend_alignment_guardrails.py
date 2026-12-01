@@ -6,8 +6,10 @@ from powerpoint.amend import (
     distant_edit_to_function_word,
     positioned_context_phrases,
     preserve_rtl_numeric_value,
+    reference_alignment,
     requires_local_ocr,
     requires_positioned_ocr,
+    positioned_corrections_verified,
     short_source_alignment,
     window_source_alignment,
 )
@@ -66,6 +68,55 @@ def test_similarly_named_organization_is_not_a_source_anchor():
 def test_numeric_and_all_caps_word_edits_need_independent_crop_ocr():
     assert requires_local_ocr({"type": "number_error", "old": "2017", "new": "2016"})
     assert requires_local_ocr({"type": "word_error", "old": "BEZITTERS", "new": "BEZIFLERS"})
+
+
+def test_reliable_native_rtl_numeric_evidence_does_not_need_redundant_ocr():
+    from powerpoint.amend import Unit
+
+    edit = {"type": "number_error", "old": "13.5%", "new": "12.5%"}
+    reliable = Unit("\u0627\u0644\u0642\u064a\u0645\u0629 12.5%", "", 1, "/p", 98,
+                    "native", True, bbox=(40, 80, 400, 120), language="ar")
+    uncertain = Unit(reliable.text, "", 1, "/p", 58, "ocr", False,
+                     engine="tesseract", bbox=(40, 80, 400, 120), language="ar")
+    assert not requires_local_ocr(edit, reliable)
+    assert requires_local_ocr(edit, uncertain)
+
+
+def test_reference_alignment_recovers_missing_author_initials_and_ordinal_from_source():
+    slide = ("29. Current WL. Cryptosporidiosis. In: Diseases of poultry, 10th ed. "
+             "Calnek BW, Barnes HJ, McDougald LR, and Saif YM (eds). Mosby Wolfe International, "
+             "2009; 883-890.")
+    source = ("Current WL. Cryptosporidiosis. In: Diseases of poultry, 12th ed. "
+              "Calnek BW, Barnes HJ, Beard CW, McDougald LR, and Saif YM. (eds) "
+              "Mosby Wolfe International, 2009; 883-890.")
+
+    alignment = reference_alignment(slide, source)
+
+    assert alignment is not None
+    assert alignment.mode == "high"
+    assert alignment.new_text == (
+        "29. Current WL. Cryptosporidiosis. In: Diseases of poultry, 12th ed. "
+        "Calnek BW, Barnes HJ, Beard CW, McDougald LR, and Saif YM (eds). "
+        "Mosby Wolfe International, 2009; 883-890."
+    )
+    assert [edit["type"] for edit in alignment.edits] == ["number_error", "missing_words"]
+    assert all(requires_local_ocr(edit) for edit in alignment.edits)
+    assert positioned_corrections_verified(alignment.edits, verified_ocr=True)
+    assert not positioned_corrections_verified(alignment.edits, verified_ocr=False)
+
+
+def test_positioned_ocr_does_not_clear_context_guard_for_unverified_name_replacement():
+    assert not positioned_corrections_verified(
+        [{"type": "missing_words"}, {"type": "word_error"}], verified_ocr=True)
+
+
+def test_reference_alignment_rejects_different_year_or_unanchored_text():
+    slide = "29. Current WL. Cryptosporidiosis. In: Diseases of poultry, 10th ed. Calnek BW, Barnes HJ, McDougald LR, and Saif YM (eds). Mosby Wolfe International, 2009; 883-890."
+    wrong_year = "Current WL. Cryptosporidiosis. In: Diseases of poultry, 12th ed. Calnek BW, Barnes HJ, Beard CW, McDougald LR, and Saif YM. (eds) Mosby Wolfe International, 2010; 883-890."
+    unrelated = "A different publication with a year, pages: 2010; 883-890."
+
+    assert reference_alignment(slide, wrong_year) is None
+    assert reference_alignment(slide, unrelated) is None
 
 
 def test_arabic_visual_digit_order_does_not_rewrite_an_equivalent_number():

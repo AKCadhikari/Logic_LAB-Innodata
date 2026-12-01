@@ -27,7 +27,8 @@ from powerpoint import bullets, compatibility, equation_images, formulas, struct
 from powerpoint import missing_content
 from utils.logs import AuditLog
 from utils import execution_audit as model_audit
-from utils.textutil import xml_script_digits
+from utils.textutil import match_normalize, xml_script_digits
+from xml_engine.completeness import NUMBER, normalize_numeric_token
 from xml_engine.serializer import to_xml
 
 FURNITURE = {"slide-number", "footer", "rule", "date"}
@@ -87,6 +88,14 @@ def load_ir(pdf: Path, work: Path, settings: Settings, audit: AuditLog) -> DocIR
     return ir_from_dict(json.loads(path.read_text(encoding="utf-8")))
 
 
+def _reliable_native_region(page, block) -> bool:
+    diagnostics = page.diag
+    return (block.source == "native" and block.validation_status != "manual_review_required"
+            and block.conf >= 80 and diagnostics.get("health") == "healthy"
+            and not diagnostics.get("error") and not diagnostics.get("native_decoding_risk")
+            and not diagnostics.get("native_unmapped_compare"))
+
+
 def build_evidence(ir: DocIR, settings: Settings) -> list[Unit]:
     locations = {}
     to_xml(ir, settings, locations)
@@ -113,9 +122,7 @@ def build_evidence(ir: DocIR, settings: Settings) -> list[Unit]:
                     text = xml_script_digits(text)
                 if len(text) < 6 or key not in locations:
                     continue
-                reliable = (item.source == "native" and item.validation_status != "manual_review_required"
-                            and page.diag.get("health") == "healthy"
-                            and not page.requires_review and item.conf >= 80)
+                reliable = _reliable_native_region(page, item)
                 evidence.append(Unit(text, ws_lower(text), page.n, locations[key], item.conf,
                                      item.source, reliable, item.ocr_engine or block.ocr_engine,
                                      item.source_reference.get("block_id") or block.source_reference.get("block_id"),
@@ -239,6 +246,8 @@ def candidate_matches(text: str, evidence: list[Unit], normalized: list[str],
         if alignment is None and unit.kind == "keywords":
             alignment = metadata_alignment(text, unit.text)
         if alignment is None:
+            alignment = reference_alignment(text, unit.text)
+        if alignment is None:
             alignment = align_correct(text, unit.text, vocab,
                                       strict=unit.confidence < 80 and unit.engine not in {"glm-ocr", "paddleocr-vl"},
                                       ocr=unit.source == "ocr" and unit.engine not in {"glm-ocr", "paddleocr-vl"},
@@ -261,6 +270,118 @@ def candidate_matches(text: str, evidence: list[Unit], normalized: list[str],
             alignment = preserve_rtl_numeric_value(text, alignment, unit.text)
             scored.append(Match(unit, alignment, score))
     return sorted(scored, key=lambda match: (match.confidence, match.alignment.match_frac), reverse=True)
+
+
+_REFERENCE_TOKEN = re.compile(
+    r"\d+(?:[.,]\d+)*(?:[eE][+-]?\d+)?(?:st|nd|rd|th)?|[^\W\d_]+(?:['’\-][^\W\d_]+)*",
+    re.UNICODE,
+)
+_REFERENCE_YEAR = re.compile(r"(?<!\d)(?:18|19|20|21)\d{2}(?!\d)")
+_REFERENCE_LABEL = re.compile(r"^\s*(?:\[\s*)?(\d{1,4})(?:\s*[\].):])\s*")
+
+
+def _reference_number(token: str) -> str | None:
+    """Normalize one bibliographic number while retaining its semantic value."""
+    value = xml_script_digits(token).strip()
+    ordinal = re.fullmatch(r"(\d+)(?:st|nd|rd|th)", value, re.I)
+    if ordinal:
+        return str(int(ordinal.group(1)))
+    if not re.fullmatch(NUMBER.pattern, value, re.UNICODE):
+        return None
+    try:
+        return normalize_numeric_token(value)
+    except (ValueError, TypeError):
+        return None
+
+
+def reference_alignment(slide_text: str, source_text: str) -> Alignment | None:
+    """Align a bibliography entry conservatively, including omitted initials.
+
+    The source and slide must share a publication year, bibliographic punctuation,
+    and a long, near-exact token sequence. Only source insertions into an author
+    list and single-token numeric replacements are eligible. Deletions and name
+    substitutions remain review-only through the ordinary alignment path.
+    """
+    slide_years = set(_REFERENCE_YEAR.findall(xml_script_digits(slide_text)))
+    source_years = set(_REFERENCE_YEAR.findall(xml_script_digits(source_text)))
+    if not slide_years or not (slide_years & source_years):
+        return None
+    if not re.search(r"[,;:.()]", slide_text) or not re.search(r"[,;:.()]", source_text):
+        return None
+    old_label = _REFERENCE_LABEL.match(slide_text)
+    new_label = _REFERENCE_LABEL.match(source_text)
+    if old_label and new_label and old_label.group(1) != new_label.group(1):
+        return None
+    old_matches = [match for match in _REFERENCE_TOKEN.finditer(slide_text)
+                   if not old_label or match.start() >= old_label.end()]
+    new_matches = [match for match in _REFERENCE_TOKEN.finditer(source_text)
+                   if not new_label or match.start() >= new_label.end()]
+    old = [match_normalize(xml_script_digits(match.group())) for match in old_matches]
+    new = [match_normalize(xml_script_digits(match.group())) for match in new_matches]
+    if min(len(old), len(new)) < 12:
+        return None
+    matcher = SequenceMatcher(None, old, new, autojunk=False)
+    ratio = matcher.ratio()
+    if ratio < .86 or sum(op[4] - op[3] for op in matcher.get_opcodes() if op[0] == "equal") < 10:
+        return None
+    ops = matcher.get_opcodes()
+    changes = []
+    patches = []
+    for op_index, (tag, i1, i2, j1, j2) in enumerate(ops):
+        if tag == "equal":
+            continue
+        # No source-supported deletion can remove content from the slide.
+        if tag == "insert" and j2 > j1:
+            inserted = new_matches[j1:j2]
+            if not 1 <= len(inserted) <= 2 or any(not item.group().isalpha() for item in inserted):
+                return None
+            if i1 <= 0 or i1 >= len(old_matches):
+                return None
+            # Require source punctuation to show the inserted name is part of a
+            # delimited author list, rather than a title or publisher phrase.
+            left_source_end = new_matches[j1 - 1].end() if j1 else 0
+            right_source_start = new_matches[j2].start() if j2 < len(new_matches) else len(source_text)
+            left_separator = source_text[left_source_end:inserted[0].start()]
+            right_separator = source_text[inserted[-1].end():right_source_start]
+            if not re.search(r"[,;]\s*$", left_separator) or not re.match(r"\s*[,;]", right_separator):
+                return None
+            inserted_text = source_text[inserted[0].start():right_source_start].strip()
+            left_token = old_matches[i1 - 1].group()
+            right_token = old_matches[i1].group()
+            if not left_token.isalpha() or not right_token.isalpha():
+                return None
+            insertion = source_text[inserted[0].start():right_source_start]
+            at = old_matches[i1].start()
+            patches.append((at, at, insertion))
+            changes.append({"type": "missing_words", "old": "", "new": inserted_text,
+                            "oov": True, "applied": True})
+            continue
+        if tag == "replace" and i2 - i1 == 1 and j2 - j1 == 1:
+            before_num = _reference_number(old_matches[i1].group())
+            source_num = _reference_number(new_matches[j1].group())
+            if before_num is None or source_num is None or before_num == source_num:
+                return None
+            if i1 == 0 or i2 >= len(old_matches) or j1 == 0 or j2 >= len(new_matches):
+                return None
+            # Both adjacent tokens must anchor the same local numeric field.
+            if old[i1 - 1] != new[j1 - 1] or old[i2] != new[j2]:
+                return None
+            replacement = source_text[new_matches[j1].start():new_matches[j1].end()]
+            patches.append((old_matches[i1].start(), old_matches[i1].end(), replacement))
+            changes.append({"type": "number_error", "old": old_matches[i1].group(),
+                            "new": replacement, "oov": False, "applied": True})
+            continue
+        return None
+    if not changes or len(changes) > 3:
+        return None
+    corrected = slide_text
+    for start, end, replacement in sorted(patches, reverse=True):
+        corrected = corrected[:start] + replacement + corrected[end:]
+    matched = sum(op[2] - op[1] for op in ops if op[0] == "equal")
+    fraction = matched / max(len(old), 1)
+    if corrected == slide_text or fraction < .88:
+        return None
+    return Alignment(corrected, fraction, changes, "high")
 
 
 def short_source_alignment(slide_text: str, source_text: str):
@@ -483,8 +604,8 @@ def metadata_alignment(old, source):
     return Alignment(before + ":" + source_items, .96, changes, "high")
 
 
-NUMBER_LABEL = re.compile(r"^([^:\r\n]{5,80}:\s*)([+-]?\d+(?:[.,]\d+)*)(\s*[%\w°.-]*)$")
-NUMBER_TOKEN = re.compile(r"(?<![\w.])[+−-]?\d+(?:[.,]\d+)*(?!\w)")
+NUMBER_LABEL = re.compile(rf"^([^:\r\n]{{5,80}}:\s*)({NUMBER.pattern})(\s*[%\w°./-]*)$", re.UNICODE)
+NUMBER_TOKEN = re.compile(rf"(?<![\w.]){NUMBER.pattern}(?![\w.])", re.UNICODE)
 
 
 _BIDI_FORMAT = re.compile("[\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]")
@@ -531,8 +652,8 @@ def preserve_rtl_numeric_value(original: str, alignment: Alignment, source: str)
 def numeric_context_signature(text: str) -> tuple[str, tuple[str, ...]]:
     """Paragraph identity with number runs abstracted, used to detect source reuse."""
     tokens = word_tokens(_BIDI_FORMAT.sub("", text))
-    numbers = tuple(value for token in tokens if (value := _decimal_digits(token)))
-    context = " ".join("#" if _decimal_digits(token) else token.casefold() for token in tokens)
+    numbers = tuple(normalize_numeric_token(token) for token in tokens if NUMBER.fullmatch(token))
+    context = " ".join("#" if NUMBER.fullmatch(token) else match_normalize(token) for token in tokens)
     return context, numbers
 
 
@@ -791,7 +912,9 @@ def verify_positioned_text(ir, unit, revised, settings, cache, *, excerpt=False,
 
 
 def word_tokens(text: str) -> list[str]:
-    return re.findall(r"[+-]?\d+(?:[.,]\d+)*%?|[^\W\d_]+", text.casefold().replace("\N{MINUS SIGN}", "-"))
+    return [normalize_numeric_token(match.group()) if NUMBER.fullmatch(match.group())
+            else match_normalize(match.group())
+            for match in re.finditer(rf"{NUMBER.pattern}|[^\W\d_]+", text, re.UNICODE)]
 
 
 def contains_words(text: str, phrase: list[str]) -> bool:
@@ -832,8 +955,17 @@ def requires_local_ocr(edit: dict, unit: Unit | None = None) -> bool:
     if kind in {"word_error", "character_error"}:
         return True
     if kind == "number_error":
-        return unit is None or unit.source != "native" or has_nonlatin(unit.text)
+        # A healthy, reliable native PDF text layer is direct source evidence,
+        # including when the surrounding paragraph is RTL. OCR-backed or
+        # uncertain native values still require local visual corroboration.
+        return unit is None or unit.source != "native" or not unit.reliable
     return False
+
+
+def positioned_corrections_verified(edits: list[dict], verified_ocr: bool) -> bool:
+    """A successful two-resolution crop can validate a mixed local edit set."""
+    return (bool(edits) and verified_ocr
+            and all(edit.get("type") in {"missing_words", "number_error"} for edit in edits))
 
 
 def has_local_bbox(unit: Unit) -> bool:
@@ -1174,9 +1306,8 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                 verified_ocr = (supported and requires_ocr and settings.ocr_enabled
                                 and confirm_ocr(ir, best, applied_edits, settings, checked_pages,
                                                 positioned_only=bool(local_verification_edits)))
-                verified_insertion = (bool(local_verification_edits) and verified_ocr and
-                                      all(edit["type"] == "missing_words" for edit in local_verification_edits))
-                distant_context_supported = distant_context_supported or verified_insertion
+                verified_local_edits = positioned_corrections_verified(local_verification_edits, verified_ocr)
+                distant_context_supported = distant_context_supported or verified_local_edits
                 apply = (supported and distant_context_supported
                          and ((best.unit.reliable and not requires_ocr) or verified_ocr))
                 if apply:
@@ -1290,7 +1421,7 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                          "block_id": block.source_reference.get("block_id")}
                 field = Unit(source_text, ws_lower(source_text), page.n, "", block.conf, block.source,
                              False, block.ocr_engine, bbox=block.line_boxes[line], kind="algorithm_line", language=block.lang)
-                reliable = (block.source == "native" and page.diag.get("health") == "healthy" and not page.requires_review)
+                reliable = _reliable_native_region(page, block)
                 apply = reliable or (settings.ocr_enabled and verify_positioned_text(ir, field, new, settings, checked_pages))
                 if apply:
                     edits[part].append(patch)
@@ -1457,7 +1588,7 @@ def inspect_table(ir, slide, number, shape, sources, records, edits):
         consistent = all(other.get((row, col)) is not None and ws_lower(other[row, col].text) == ws_lower(new)
                          for _, _, other in candidates[1:])
         paragraphs = target.text_frame.paragraphs
-        reliable = block.source == "native" and page.diag.get("health") == "healthy" and not page.requires_review
+        reliable = _reliable_native_region(page, block)
         can_apply = (consistent and reliable and len(paragraphs) == 1 and editable_paragraph(paragraphs[0])
                      and bool(new.strip()) and source.rowspan == source.colspan == 1)
         if can_apply:

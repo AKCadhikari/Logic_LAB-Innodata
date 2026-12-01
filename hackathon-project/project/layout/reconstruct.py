@@ -6,7 +6,11 @@ from layout.model import Line, Block, PageIR, Span, Cell
 from layout.kinds import ABSTRACT, CLASSIFICATION, KEYW, metadata_kind
 from utils.textutil import norm_cmp, norm_ws, is_rtl, xml_safe
 
-CAPTION_RE = re.compile(r"^\s*(figure|fig\.?|table|tab\.?|chart|diagram|plate|abbildung|abb\.?|tabelle|obr\.?|obrázok|obrázek|tabulka|tabuľka|figura|tabella|tableau|figuur|tabel|afbeelding|schéma|图|図|表|그림|표|الشكل|شكل|جدول|الجدول)\s*[\dIVXivx]+", re.I)
+CAPTION_RE = re.compile(
+    r"^\s*(?:figure|fig\.?|table|tab\.?|chart|diagram|plate|abbildung|abb\.?|tabelle|obr\.?|"
+    r"obrázok|obrázek|tabulka|tabuľka|figura|tabella|tableau|figuur|tabel|afbeelding|schéma|"
+    r"图|图表|図|図表|表|그림|표|الشكل|شكل|جدول|الجدول)\s*"
+    r"(?P<identifier>\d+|[IVXLCDM]+|[〇零一二三四五六七八九十百]+)", re.I)
 TABLE_WORDS = re.compile(r"^\s*(table|tab\.?|tabelle|tabulka|tabuľka|tabella|tableau|tabel|表|표|جدول|الجدول)", re.I)
 PAGENUM_RE = re.compile(r"^[\W_]*(?:page|pg\.?|p\.?|seite|strana|stránka|pagina|página|صفحة)?\s*\d{1,4}(?:\s*(?:/|of|von|z|di|sur)\s*\d{1,4})?[\W_]*$|^[\W_]*[ivxlcdm]{1,6}[\W_]*$", re.I)
 NUMHEAD_RE = re.compile(r"^\s*(\d{1,2}(?:\.\d{1,2}){0,3})\.?\s+([A-ZÀ-ÝĀ-Žا-ي\u3040-\u9fff\uac00-\ud7af])")
@@ -493,17 +497,61 @@ def _attach_captions(blocks: list[Block]) -> list[Block]:
         if not (caption.tag == "p" and caption.bbox
                 and (caption.kind == "figure_caption" or CAPTION_RE.match(caption.text))):
             continue
-        target = caption_target(caption.bbox, bool(TABLE_WORDS.match(caption.text)), blocks)
+        target = caption_target(caption.bbox, bool(TABLE_WORDS.match(caption.text)), blocks,
+                                caption_text=caption.text)
         if target is not None:
             target.caption = caption.text
             target.source_reference.update(caption_bbox=caption.bbox, caption_size=caption.size,
                                            caption_source=caption.source)
+            if reference := caption_identifier(caption.text):
+                target.source_reference["caption_identifier"] = reference
+                target.source_reference["caption_association"] = "spatial_and_reading_order"
             used.add(id(caption))
     return [block for block in blocks if id(block) not in used]
 
 
-def caption_target(box, is_table, blocks):
-    """Use overlap and separation to resolve local captions and reject near-ties."""
+def caption_identifier(text: str) -> int | None:
+    match = CAPTION_RE.match(text or "")
+    if not match:
+        return None
+    value = match.group("identifier")
+    if value.isdecimal():
+        import unicodedata
+        return int("".join(str(unicodedata.decimal(char)) for char in value))
+    if all(char.upper() in "IVXLCDM" for char in value):
+        values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+        total, previous = 0, 0
+        for char in reversed(value.upper()):
+            number = values[char]
+            total += -number if number < previous else number
+            previous = max(previous, number)
+        return total if total else None
+    return None
+
+
+def _sequence_visual_target(caption_text, is_table, blocks, choices):
+    """Use numbered captions to break a spatial tie only when page order is complete."""
+    reference = caption_identifier(caption_text)
+    if reference is None:
+        return None
+    tag = "table" if is_table else "figure"
+    captions = [block for block in blocks if block.tag == "p" and block.bbox
+                and bool(TABLE_WORDS.match(block.text)) == is_table
+                and (identifier := caption_identifier(block.text)) is not None]
+    visuals = [block for block in blocks if block.tag == tag and block.bbox
+               and block.kind != "equation"]
+    identifiers = [caption_identifier(block.text) for block in captions]
+    if len(captions) < 2 or len(captions) != len(visuals) or len(set(identifiers)) != len(identifiers):
+        return None
+    direction = "rtl" if any("\u0600" <= char <= "\u06ff" for char in caption_text) else "ltr"
+    reading_key = lambda block: (block.bbox[1], -block.bbox[0] if direction == "rtl" else block.bbox[0])
+    expected_index = sorted(identifiers).index(reference)
+    expected_visual = sorted(visuals, key=reading_key)[expected_index]
+    return expected_visual if any(visual is expected_visual for _, visual in choices) else None
+
+
+def caption_target(box, is_table, blocks, *, caption_text=""):
+    """Use overlap, distance, reading order, and unambiguous caption numbering."""
     x0, y0, x1, y1 = box
     choices = []
     for visual in blocks:
@@ -518,7 +566,10 @@ def caption_target(box, is_table, blocks):
             continue
         mismatch = abs((x0 + x1) - (left + right)) / max(right - left, x1 - x0)
         choices.append((max(distance, 0) + 12 * (1 - overlap / smaller) + 6 * mismatch, visual))
-    choices.sort(key=lambda item: item[0])
+    sequence_target = _sequence_visual_target(caption_text, is_table, blocks, choices)
+    choices.sort(key=lambda item: (item[0] - (12 if visual is sequence_target else 0), item[0]))
+    if sequence_target is not None:
+        return sequence_target
     if choices and (len(choices) == 1 or choices[1][0] - choices[0][0] > 4):
         return choices[0][1]
     return None

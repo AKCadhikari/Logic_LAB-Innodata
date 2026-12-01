@@ -923,7 +923,8 @@ def sync_deck(document_id: str):
                                     "previous_id": previous_id, "mode": mode, "created": now(),
                                     "job_id": info["jobs"][0]["id"],
                                     "source_review_approved": info["approved"]}, transform,
-                                   progress=lambda phases: ws.export_progress.update({document_id: phases}))
+                                   progress=lambda phases: ws.export_progress.update({document_id: phases}),
+                                   final_package=True)
     except OSError:
         current_app.logger.exception("Could not finalize the export report")
         return fail("The output folder could not be written. Check its location and available space.", 500)
@@ -998,8 +999,8 @@ def latest_unified_export(document_id: str, info):
 def unified_archive(document_id: str, info):
     job = info["jobs"][0]
     final = job.get("final_export") or {}
-    draft_ready = job["status"] == "review" and final.get("status") == "completed_with_warnings" \
-        and final.get("archive_ready")
+    draft_ready = (job["status"] == "review" and final.get("status") == "completed_with_warnings"
+                   and final.get("archive_ready"))
     if job["status"] != "completed" and not draft_ready:
         return None
     if found := latest_unified_export(document_id, info):

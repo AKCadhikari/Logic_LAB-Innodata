@@ -276,10 +276,11 @@ window.updatePairedWorkspace = function (data) {
     }
     const job = data.jobs[0], final = job.final_export;
     homeState.pair = data;
-    const draftReady = job.status === "review" && final?.archive_ready;
+    const draftReady = !!final?.archive_ready && (job.status === "review" || final?.draft_output);
     home$("#final-download").disabled = !(["completed", "completed_with_warnings"].includes(job.status) || draftReady) || !final?.archive_ready;
     home$("#final-download").textContent = draftReady ? "Download Draft Output (ZIP)" : "Download Final Output (ZIP)";
-    const status = draftReady ? "Draft ZIP ready · source review warnings" :
+    const status = draftReady ? final?.correction_review_required ?
+        "Draft ZIP ready · PowerPoint corrections need review" : "Draft ZIP ready · source review warnings" :
         job.status === "review" ? "Source review required" : final?.error || job.error ||
         (final?.status === "completed_with_warnings" ? "Completed with warnings · final ZIP ready" :
             job.status === "completed" ? (final?.warnings ? "Ready · " + final.warnings + " items remain for review" : "Final output ready") :

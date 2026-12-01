@@ -71,8 +71,16 @@ def analyze_page(page, settings, metadata_language: str = "und") -> dict:
     elif h["pua"] > 0.2:
         health, decision = "corrupt", "ocr"; reasons.append(f"private-use glyph ratio {h['pua']:.0%} (legacy symbol-font encoding)")
     elif missing_unicode:
-        health, decision = "corrupt", "ocr"
-        reasons.append(f"The PDF text layer contains {missing_unicode} unmapped Unicode characters.")
+        missing_ratio = missing_unicode / max(1, len(stripped))
+        if missing_ratio <= settings.native_unmapped_compare_max_ratio:
+            health, decision = "suspicious", "compare"
+            reasons.append(
+                f"The mostly readable PDF text layer contains {missing_unicode} unmapped Unicode characters; "
+                "preserve it and flag the missing glyphs for source review."
+            )
+        else:
+            health, decision = "corrupt", "ocr"
+            reasons.append(f"The PDF text layer contains {missing_unicode} unmapped Unicode characters.")
     elif h["moji"] >= 6:
         health, decision = "corrupt", "ocr"; reasons.append(f"{h['moji']} mojibake sequences")
     elif h["latin_tokens"] >= 40 and h["wordlike"] < 0.55:
@@ -115,6 +123,7 @@ def analyze_page(page, settings, metadata_language: str = "und") -> dict:
         "scripts": language["scripts"], "health": health, "decision": decision, "reasons": reasons,
         "native_language": language,
         "native_unmapped_characters": missing_unicode,
+        "native_unmapped_compare": bool(missing_unicode and decision == "compare"),
         "native_decoding_risk": decoding_risk,
         "native_embedded_digit_words": embedded_digit_words,
         "lang_hint": language["language"] if health == "healthy" or (

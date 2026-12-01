@@ -160,6 +160,31 @@ def norm_cmp(s: str) -> str:
     return norm_ws(unicodedata.normalize("NFKC", s)).casefold()
 
 
+_BIDI_FORMATTING = frozenset({"\u061c", "\u200e", "\u200f", *map(chr, range(0x202A, 0x202F)),
+                              *map(chr, range(0x2066, 0x206A))})
+
+
+def match_normalize(text: str) -> str:
+    """Normalize script-specific display variants for matching, never for output.
+
+    NFKC folds Arabic presentation forms, while removing Arabic vowel marks,
+    tatweel, and invisible bidi controls prevents visual equivalents from
+    becoming unrelated source-retrieval tokens. The returned text is only a
+    comparison key; source text and exported XML retain their original form.
+    """
+    normalized = unicodedata.normalize("NFKC", text or "")
+    folded = []
+    for char in normalized:
+        if char in _BIDI_FORMATTING or char == "\u0640":
+            continue
+        if unicodedata.category(char).startswith("M"):
+            continue
+        if char in "\u0622\u0623\u0625\u0671":
+            char = "\u0627"
+        folded.append(char)
+    return norm_ws("".join(folded)).casefold()
+
+
 _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 

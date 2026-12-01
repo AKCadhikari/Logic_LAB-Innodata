@@ -157,7 +157,9 @@ function liveProgress(job) {
     if (job.status === "queued") return job.pending === "retry" ?
         "Retry queued · reprocessing affected pages from the saved pair" : "Queued · waiting for a worker";
     if (job.status === "source_review") return "Source review required · processing paused";
-    if (job.draft_output) return "Draft XML and PowerPoint ready · source review required";
+    if (job.draft_output) return job.correction_review_count ?
+        "Draft XML and PowerPoint ready · PowerPoint corrections need review" :
+        "Draft XML and PowerPoint ready · source review required";
     if (job.status === "completed") return "Completed · final ZIP is ready";
     if (job.status === "completed_with_warnings") return "Completed with warnings · final ZIP is ready";
     if (job.status === "failed") return "Failed · retry uses the saved PDF and PowerPoint";
@@ -218,7 +220,7 @@ function jobRow(job) {
     }).join("");
     const blockedPages = sourceReview?.blocking_pages || [];
     const sourceSummary = sourceReview?.summary || {};
-    const sourceReviewMarkup = job.status === "source_review" || job.draft_output ?
+    const sourceReviewMarkup = job.status === "source_review" || (job.draft_output && job.has_source_warnings) ?
         `<details class="bulk-review-details"><summary>${job.draft_output ? "Draft output source warnings" : "Why export is blocked"} (${sourceReviewItems.length} source checks · ${sourceSummary.recoverable_errors || 0} recoverable · ${sourceSummary.critical_errors || 0} critical)</summary>
             ${blockedPages.length ? `<p>Reprocess pages ${escapeText(blockedPages.join(", "))} to recover missing or inconsistent content.</p>` : ""}
             ${reviewDetails ? `<ul>${reviewDetails}</ul>` : "<p>Open View results for the source review report.</p>"}
@@ -258,7 +260,8 @@ function jobRow(job) {
     const sourceWarningsMarkup = sourceWarnings.length ?
         `<details class="bulk-review-details"><summary>${sourceWarnings.length} non-blocking source warning${sourceWarnings.length === 1 ? "" : "s"}</summary>
             <ul>${sourceWarningDetails}</ul></details>` : "";
-    const statusError = job.draft_output ?
+    const statusError = job.draft_output ? job.correction_review_count && !job.has_source_warnings ?
+        "Draft outputs were generated. Review PowerPoint corrections before treating them as final." :
         "Draft outputs were generated. Verify source warnings before treating them as final." :
         job.status === "source_review" ?
             "XML structure passed validation; source evidence still needs review before export." :

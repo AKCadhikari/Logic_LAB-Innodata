@@ -61,7 +61,8 @@ def publish_batch_document(pdf: Path, extraction: dict, decks: list[Path], out: 
 
     report = publish_document(out / stem / export_id.hex, stem, ir, export_settings, extraction,
                               {"id": str(export_id), "document_id": pdf.stem, "filename": pdf.name,
-                               "created": datetime.now(timezone.utc).isoformat()}, transform, xml_only=xml_only)
+                               "created": datetime.now(timezone.utc).isoformat()}, transform, xml_only=xml_only,
+                              final_package=bool(not xml_only and len(decks) == 1))
     result = {**extraction, "extraction_ok": bool(extraction.get("ok")), "ok": report["status"] in {"completed", "xml_only"},
               "status": report["status"], "outputs": report["outputs"], "output_folder": report["output_folder"],
               "error": report.get("error", ""), "validation": report["validation"]["xml"]}

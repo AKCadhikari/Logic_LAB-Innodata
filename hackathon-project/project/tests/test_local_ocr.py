@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from base64 import b64decode
+import json
 
 import pymupdf
 import pytest
@@ -16,6 +17,68 @@ from ocr.recognition import Recognition, RecognitionError
 from ocr.router import OCRRouter
 
 
+def test_severe_arabic_mapping_recovery_preserves_clean_native_latin_regions(tmp_path, monkeypatch):
+    from layout.model import Line
+    from ocr.router import merge_native_ocr_regions
+
+    clean_latin = Line("Cryptosporidium baileyi", (110, 100, 245, 120), source="native")
+    damaged_native = Line("\ufffd\x01\ufffd", (245, 100, 310, 120), source="native")
+    recognized = [Line("\u0627\u0644\u0645\u0648\u0635\u0644 Ja gall", (110, 100, 310, 120),
+                       source="ocr", rtl=True, conf=94)]
+    monkeypatch.setattr("layout.native.extract_lines", lambda _page: [clean_latin, damaged_native])
+
+    merged, details = merge_native_ocr_regions(object(), recognized, "arab")
+    text = " ".join(line.text for line in merged)
+    assert "Cryptosporidium baileyi" in text
+    assert "\u0627\u0644\u0645\u0648\u0635\u0644" in text
+    assert "Ja gall" not in text
+    assert details["latin_ocr_regions_replaced"] == 1
+    assert details["unresolved_corrupt_regions"] == 0
+
+
+def test_severe_mapping_with_false_latin_hint_uses_arabic_only_draft_probe(tmp_path, settings, monkeypatch):
+    from layout.model import Line
+    from ocr import router as router_module
+
+    settings.ocr_backend = "automatic"
+    settings.ocr_language = ""
+    arabic = ("\u0627\u0644\u0645\u0648\u0635\u0644 \u0645\u062f\u064a\u0646\u0629 "
+              "\u0641\u064a \u0627\u0644\u0639\u0631\u0627\u0642 \u062a\u0633\u062c\u0644 "
+              "\u0627\u0644\u062f\u0631\u0627\u0633\u0629 \u0642\u064a\u0645\u0627\u064b "
+              "\u0645\u0647\u0645\u0629 \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631 "
+              "\u0648\u062a\u062d\u0644\u064a\u0644 \u0645\u0646\u0627\u0637\u0642 "
+              "\u0627\u0644\u0646\u0634\u0627\u0637 \u0627\u0644\u0645\u062e\u062a\u0644\u0641\u0629 "
+              "\u0648\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0646\u062a\u0627\u0626\u062c.")
+    ocr_lines = [Line(arabic, (80, 100, 470, 125), conf=58, source="ocr", rtl=True)]
+    clean_latin = Line("Cryptosporidium baileyi", (100, 100, 260, 125), source="native")
+    corrupt_native = Line("\ufffd\x01\ufffd", (260, 100, 350, 125), source="native")
+    monkeypatch.setattr(router_module.tesseract, "available_langs", lambda _settings: {"ara", "eng"})
+    calls = []
+
+    def recognize(page, language, dpi, _settings, packs, **kwargs):
+        calls.append((language, dpi, set(packs), kwargs))
+        return ocr_lines, {"langs": "ara", "possible_text_omission": False, "selected_execution_ids": []}
+
+    monkeypatch.setattr(router_module.tesseract, "ocr_page", recognize)
+    monkeypatch.setattr("layout.native.extract_lines", lambda _page: [clean_latin, corrupt_native])
+    router = OCRRouter(settings, tmp_path)
+    selected = router.recover_unmapped_text(
+        type("Page", (), {"number": 0})(), 200,
+        {"native_unmapped_characters": 120, "native_chars": 200, "pua_ratio": 0,
+         "ocr_language_hint": "en", "lang_hint": "en",
+         "native_language": {"script": "latin", "scripts": {"latin": 80}},
+         "health": "corrupt"}, lambda _engine: None)
+
+    assert selected is not None
+    lines, info = selected
+    extracted = " ".join(line.text for line in lines)
+    assert len(calls) == 1 and calls[0][0] == "ar" and calls[0][2] == {"ara"}
+    assert "\u0627\u0644\u0645\u0648\u0635\u0644" in extracted
+    assert "Cryptosporidium baileyi" in extracted
+    assert info["status"] == "accepted" and info["requires_review"] is True
+    assert "verify the OCR-only regions" in info["review_reason"]
+
+
 def fixture_pdf(path, *, scanned):
     with pymupdf.open() as pdf:
         page = pdf.new_page()
@@ -26,6 +89,213 @@ def fixture_pdf(path, *, scanned):
                 output.save(path)
         else:
             pdf.save(path)
+
+
+def test_targeted_retry_reuses_only_compatible_unchanged_pages(tmp_path, settings, audit, monkeypatch):
+    source = tmp_path / "unseen-pair-source.pdf"
+    with pymupdf.open() as document:
+        for number in range(1, 4):
+            page = document.new_page()
+            page.insert_text((60, 70), f"Unseen field report page {number}", fontsize=16)
+            page.insert_text((60, 120), f"Measured value {number * 17} units; record {number} verified.")
+        document.save(source)
+
+    settings.ocr_enabled = False
+    settings.doclayout_enabled = False
+    settings.docling_enabled = False
+    settings.ocr_retry_pages = ()
+    first_work = tmp_path / "first-run"
+    first = process_pdf(source, settings, tmp_path / "first-output", first_work, audit)
+    saved_ir = ir_from_dict(json.loads((first_work / "ir" / f"{source.stem}.json").read_text(encoding="utf-8")))
+
+    retry_settings = type(settings)(**settings.to_dict())
+    retry_settings.ocr_retry_pages = (2,)
+    assert orchestrator.page_reuse_settings_compatible(settings, retry_settings)
+    rerouted_settings = type(settings)(**settings.to_dict())
+    rerouted_settings.ocr_retry_pages = (2,)
+    rerouted_settings.ocr_backend = "paddleocr-vl"
+    assert orchestrator.page_reuse_settings_compatible(settings, rerouted_settings)
+    changed_decision = type(settings)(**settings.to_dict())
+    changed_decision.ocr_retry_pages = (2,)
+    changed_decision.ocr_min_native_ratio += 0.01
+    assert not orchestrator.page_reuse_settings_compatible(settings, changed_decision)
+    changed_mapping_threshold = type(settings)(**settings.to_dict())
+    changed_mapping_threshold.ocr_retry_pages = (2,)
+    changed_mapping_threshold.native_unmapped_compare_max_ratio += 0.001
+    assert not orchestrator.page_reuse_settings_compatible(settings, changed_mapping_threshold)
+    analyzed = []
+    original_analyze = orchestrator.analyze_page
+    monkeypatch.setattr(orchestrator, "analyze_page",
+                        lambda page, *args: (analyzed.append(page.number + 1) or original_analyze(page, *args)))
+    stages = []
+    second = process_pdf(source, retry_settings, tmp_path / "retry-output", tmp_path / "retry-run", audit,
+                         processing=stages.append, previous_ir=saved_ir,
+                         previous_execution_evidence=first.get("execution_evidence"))
+    assert analyzed == [2]
+    assert {event["page"] for event in stages if event.get("reused_cached")} == {1, 3}
+    assert second["page_log"][0]["reused"] and second["page_log"][2]["reused"]
+
+    changed_settings = type(settings)(**settings.to_dict())
+    changed_settings.ocr_retry_pages = (2,)
+    changed_settings.heading_ratio += 0.05
+    assert not orchestrator.page_reuse_settings_compatible(settings, changed_settings)
+    analyzed.clear()
+    changed_stages = []
+    process_pdf(source, changed_settings, tmp_path / "changed-output", tmp_path / "changed-run", audit,
+                processing=changed_stages.append, previous_ir=saved_ir)
+    assert analyzed == [1, 2, 3]
+    assert not any(event.get("reused_cached") for event in changed_stages)
+
+    changed_source = tmp_path / "changed-source.pdf"
+    with pymupdf.open() as document:
+        for number in range(1, 4):
+            page = document.new_page()
+            page.insert_text((60, 70), f"Changed unseen report page {number}", fontsize=16)
+            page.insert_text((60, 120), f"Measured value {number * 19} units; record {number} verified.")
+        document.save(changed_source)
+    analyzed.clear()
+    changed_stages = []
+    process_pdf(changed_source, retry_settings, tmp_path / "source-changed-output", tmp_path / "source-changed-run",
+                audit, processing=changed_stages.append, previous_ir=saved_ir)
+    assert analyzed == [1, 2, 3]
+    assert not any(event.get("reused_cached") for event in changed_stages)
+
+
+def test_sparse_unmapped_page_keeps_native_text_without_full_page_ocr(tmp_path, settings, audit, monkeypatch):
+    source = tmp_path / "mostly-readable-source.pdf"
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((60, 80), "The original source contains readable scientific text and values.", fontsize=16)
+        page.insert_text((60, 120), "Verified content must remain unchanged when OCR is uncertain.", fontsize=12)
+        document.save(source)
+
+    settings.doclayout_enabled = settings.docling_enabled = False
+    settings.ocr_enabled = True
+    original_analyze = orchestrator.analyze_page
+
+    def partial_mapping(page, *args):
+        diagnostic = original_analyze(page, *args)
+        diagnostic.update(health="suspicious", decision="compare", ocr_required=True,
+                          native_unmapped_characters=2, native_unmapped_compare=True)
+        return diagnostic
+
+    class Router:
+        def __init__(self, *_args):
+            pass
+
+        def recover_unmapped_text(self, *_args):
+            return None
+
+        def recognise(self, *_args, **_kwargs):
+            pytest.fail("Partial Unicode damage must not trigger destructive full-page OCR.")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(orchestrator, "analyze_page", partial_mapping)
+    monkeypatch.setattr(orchestrator, "OCRRouter", Router)
+    output = tmp_path / "partial-output"
+    result = process_pdf(source, settings, output, tmp_path / "partial-work", audit)
+    root = etree.parse(str(output / "mostly-readable-source.xml")).getroot()
+    extracted = "".join(root.itertext())
+    assert "readable scientific text and values" in extracted
+    assert result["page_log"][0]["source"] == "native"
+    assert result["page_log"][0]["ocr"]["requires_review"]
+
+
+def test_manual_ocr_selection_can_process_sparse_unmapped_page(tmp_path, settings, audit, monkeypatch):
+    source = tmp_path / "manual-ocr-source.pdf"
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((60, 80), "The original text is mostly readable but contains uncertain glyphs.", fontsize=16)
+        page.insert_text((60, 120), "A manually selected engine should still be allowed to inspect it.", fontsize=12)
+        document.save(source)
+
+    settings.doclayout_enabled = settings.docling_enabled = False
+    settings.ocr_backend = "glm-ocr"
+    original_analyze = orchestrator.analyze_page
+
+    def partial_mapping(page, *args):
+        diagnostic = original_analyze(page, *args)
+        diagnostic.update(health="suspicious", decision="compare", ocr_required=True,
+                          native_unmapped_characters=2, native_unmapped_compare=True)
+        return diagnostic
+
+    candidate = Recognition(1, "glm-ocr", blocks=[Block("p", "Manually selected OCR result.")], confidence=92,
+                            language={"language": "en", "script": "latin", "scripts": {"latin": 26},
+                                      "direction": "ltr", "base_direction": "ltr", "confidence": .9})
+
+    class Router:
+        calls = 0
+
+        def __init__(self, *_args):
+            pass
+
+        def recover_unmapped_text(self, *_args):
+            return None
+
+        def recognise(self, *_args, **_kwargs):
+            self.calls += 1
+            return candidate, {"engine": "glm-ocr", "status": "accepted", "attempts": [],
+                               "confidence": 92, "requires_review": False,
+                               "selected_execution_ids": [], "selected_engine": "glm-ocr",
+                               "language": candidate.language}
+
+        def close(self):
+            pass
+
+    router = Router()
+    monkeypatch.setattr(orchestrator, "analyze_page", partial_mapping)
+    monkeypatch.setattr(orchestrator, "OCRRouter", lambda *_args: router)
+    result = process_pdf(source, settings, tmp_path / "manual-output", tmp_path / "manual-work", audit)
+    assert router.calls == 1
+    assert result["page_log"][0]["source"] == "native"
+    assert result["page_log"][0]["ocr"]["engine"] == "glm-ocr"
+
+
+def test_native_ocr_numeric_disagreement_is_reviewed_for_any_language(tmp_path, settings, audit, monkeypatch):
+    source = tmp_path / "unseen-numeric-conflict.pdf"
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((60, 80), "Annual report 2024 records exactly 17 units.", fontsize=16)
+        document.save(source)
+
+    settings.doclayout_enabled = False
+    settings.docling_enabled = False
+    settings.ocr_enabled = True
+    settings.ocr_backend = "automatic"
+    native_page = {"page": 1, "health": "corrupt", "decision": "ocr", "ocr_required": True,
+                   "native_chars": 200, "native_unmapped_characters": 0, "width": 595, "height": 842,
+                   "image_coverage": 0.1, "native_language": {"script": "latin", "confidence": 0.9,
+                   "direction": "ltr"}, "scripts": {"latin": 35}, "reasons": [], "rotation": 0}
+    monkeypatch.setattr(orchestrator, "analyze_page", lambda *args: dict(native_page))
+    candidate = Recognition(1, "glm-ocr", blocks=[Block("p", "Annual report 2024 records exactly 71 units.")],
+                           confidence=94, raw={"model": "fixture-glm"}, language={"language": "en",
+                           "script": "latin", "scripts": {"latin": 41}, "direction": "ltr",
+                           "base_direction": "ltr", "confidence": 0.9})
+
+    class Router:
+        def __init__(self, *_args):
+            pass
+
+        def recover_unmapped_text(self, *_args):
+            return None
+
+        def recognise(self, *_args, **_kwargs):
+            return candidate, {"engine": "glm-ocr", "status": "accepted", "attempts": [],
+                               "confidence": 94, "requires_review": False,
+                               "selected_execution_ids": [], "selected_engine": "automatic",
+                               "language": candidate.language}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(orchestrator, "OCRRouter", Router)
+    report = process_pdf(source, settings, tmp_path / "numeric-output", tmp_path / "numeric-run", audit)
+    saved = ir_from_dict(json.loads((tmp_path / "numeric-run" / "ir" / f"{source.stem}.json").read_text(encoding="utf-8")))
+    page = saved.pages[0]
+    assert report["page_log"][0]["ocr"]["requires_review"]
+    assert "numeric values" in page.diag["ocr"]["review_reason"]
 
 
 def test_native_pages_bypass_both_engines(tmp_path, settings, audit, monkeypatch):
@@ -45,6 +315,7 @@ def test_native_vs_ocr_numeric_comparison_preserves_text_and_review_status(
     tmp_path, settings, audit, monkeypatch, ocr_value, review_required
 ):
     settings.docling_enabled = False
+    settings.ocr_automatic_tesseract_enabled = False  # isolate the mocked AI comparison path
     native_text = (
         "This carefully reviewed laboratory report records 120 samples. Each sample was checked twice, "
         "and all measurements were independently reviewed before approval by the laboratory team."

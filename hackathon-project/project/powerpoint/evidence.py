@@ -7,10 +7,22 @@ from rapidfuzz import fuzz, process
 
 from comparison.differ import STOPWORDS, ws_lower
 from utils import execution_audit as audit, ollama
+from utils.textutil import match_normalize
 
 
 def terms(text):
-    return {word for word in re.findall(r"[^\W_]+", text.casefold()) if word not in STOPWORDS and len(word) > 2}
+    tokens = re.findall(r"[^\W_]+", match_normalize(text))
+    result = set()
+    cjk = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+    for word in tokens:
+        if word in STOPWORDS:
+            continue
+        if cjk.search(word):
+            result.update(word)
+            result.update(word[index:index + 2] for index in range(max(0, len(word) - 1)))
+        elif len(word) > 2:
+            result.add(word)
+    return result
 
 
 class EvidenceIndex:

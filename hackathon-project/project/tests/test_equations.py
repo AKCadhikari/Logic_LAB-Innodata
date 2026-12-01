@@ -48,6 +48,38 @@ def test_xml_keeps_formula_crops_and_only_marks_agreed_transcriptions(monkeypatc
     assert validation["formulas_for_review"] == 1 and not validation["issues"]
 
 
+def test_page_ocr_and_first_formula_crop_agreement_skips_second_raster(monkeypatch, settings):
+    latex = r"\vec{X}(t+1)=\vec{X}(t)-\vec{A}\cdot\vec{D}"
+    calls = []
+    monkeypatch.setattr(glm, "model_info", lambda _settings: {"ready": True})
+
+    def recognise(image, page, *_args, **_kwargs):
+        calls.append(page)
+        return Recognition(page, "glm-ocr", blocks=[Block("p", latex, kind="equation")],
+                           execution_ids=["formula-crop-exec"])
+
+    monkeypatch.setattr(glm, "recognise_image", recognise)
+    settings.ocr_enabled = True
+    settings.ocr_backend = "glm-ocr"
+    page = PageIR(1, 500, 700, [Block("p", latex, bbox=(80, 120, 400, 160),
+                                      source="ocr", kind="equation")], source="ocr",
+                  diag={"ocr": {"status": "accepted", "requires_review": False,
+                                 "selected_execution_ids": ["page-ocr-exec"]}})
+    with pymupdf.open() as document:
+        source = document.new_page(width=500, height=700)
+        source.insert_text((80, 145), "X(t+1) = X(t) - A . D")
+        recognise_formulas(source, page, settings)
+    formula = page.blocks[0].source_reference["formula"]
+    assert calls == [1]
+    assert formula["status"] == "page_crop_agreement"
+    assert formula["verification"] == "full_page_ocr_and_region_crop"
+    assert formula["corroborating_page_execution_ids"] == ["page-ocr-exec"]
+    settings.schema_profile = "sample"
+    xml = to_xml(DocIR("page-crop-agreement", "source.pdf", "en", [page]), settings, assets={})
+    assert etree.fromstring(xml).find(".//img").get("formula_status") == "two_pass_agreement"
+    assert not validate_xml(xml, 1, settings)["issues"]
+
+
 def test_reconcile_saved_duplicate_refreshes_only_equation_review():
     before = Block("p", "The formula follows.", bbox=(10, 90, 170, 110))
     alternate = Block("p", r"q=\vec{p}+4", source="ocr", kind="equation")

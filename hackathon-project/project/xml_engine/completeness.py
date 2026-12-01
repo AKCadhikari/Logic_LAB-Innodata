@@ -7,13 +7,65 @@ from lxml import etree
 from utils.textutil import norm_ws, xml_script_digits
 
 
-NUMBER = re.compile(r"[+−-]?\d+(?:[.,٫٬]\d+)*(?:[eE][+−-]?\d+)?(?:\s*[%٪‰])?")
+_DIGITS = r"\d+"
+_SIGN = r"[+\-\u2212\uFE63\uFF0B]?"
+_DECIMAL = r"[.,\u066b\u066c]"
+_DATE = rf"{_DIGITS}(?:[./\-\u2010-\u2014]{_DIGITS}){{2}}"
+_EXPONENT = r"[+\-\u2212\u207a\u207b]?(?:\d+|[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+)"
+_SCIENTIFIC = rf"{_SIGN}{_DIGITS}(?:{_DECIMAL}{_DIGITS})?(?:[eE]{_EXPONENT}|\s*[xX\u00d7]\s*10\s*(?:\^\s*)?{_EXPONENT})?"
+_UNIT = (r"(?:\s*(?:%|\u066a|\u2030|\u00b0\s*[CF]|\u2103|\u2109|"
+         r"(?:km|cm|mm|nm|kg|mg|ug|g|ml|mL|L|ms|min|h|s|kW|MW|W|kJ|J|"
+         r"MPa|kPa|Pa|MHz|kHz|Hz|mV|V|mA|A|mmol|mol|ppm|ppb|\u00b5m|\u03bcm)"
+         r"(?:\s*/\s*(?:dL|L|mL|kg|g|mol|h|s))?))?")
+NUMBER = re.compile(rf"(?:{_DATE}|{_SCIENTIFIC}{_UNIT}|{_SIGN}{_DIGITS}(?:{_DECIMAL}{_DIGITS})*{_UNIT})")
+
+
+def normalize_numeric_token(value: str) -> str:
+    """Canonicalize numeral scripts and explicit unit spellings without guessing locales."""
+    import unicodedata
+    arabic_decimal = "\u066b" in value
+    text = "".join(str(unicodedata.decimal(char)) if unicodedata.category(char) == "Nd" else char
+                   for char in value if unicodedata.bidirectional(char) not in {
+                       "LRE", "RLE", "PDF", "LRO", "RLO", "LRI", "RLI", "FSI", "PDI", "LRM", "RLM"})
+    text = text.replace("\u2212", "-").replace("\ufe63", "-").replace("\uff0b", "+")
+    text = text.replace("\u066b", ".").replace("\u066c", "")
+    text = text.replace("\u066a", "%").replace("\u2030", "‰")
+    text = text.replace("\u03bc", "u").replace("\u00b5", "u")
+    text = re.sub(r"\s+", "", text)
+    if re.fullmatch(r"[+\-]?\d+(?:[.,]\d+)?[x\u00d7]10[+\-]?\d+", text, re.I):
+        text = re.sub(r"[x\u00d7]10([+\-]?)(\d+)$", lambda match: "e" + match[1] + match[2], text, flags=re.I)
+    elif re.fullmatch(r"[+\-]?\d+(?:[.,]\d+)?[x\u00d7]10[+\-\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+", text, re.I):
+        exponent = text.rsplit("10", 1)[1]
+        sign = "-" if exponent.startswith("\u207b") else "" if exponent.startswith("\u207a") else ""
+        exponent = exponent.lstrip("\u207a\u207b")
+        exponent = "".join(str(unicodedata.digit(char)) for char in exponent)
+        text = re.sub(r"[x\u00d7]10.*$", "e" + sign + exponent, text, flags=re.I)
+    if re.fullmatch(r"\d{1,4}[./-]\d{1,2}[./-]\d{1,4}", text):
+        return text
+    match = re.fullmatch(r"([+\-]?\d[\d.,]*)(.*)", text)
+    if not match:
+        return text.casefold()
+    number, suffix = match.groups()
+    # Grouping separators are safely removable only when the punctuation form
+    # is explicit (Arabic thousands separator above) or consistently grouped.
+    if not arabic_decimal and re.fullmatch(r"[+\-]?\d{1,3}(?:,\d{3}){2,}(?:\.\d+)?", number):
+        number = number.replace(",", "")
+    elif not arabic_decimal and re.fullmatch(r"[+\-]?\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?", number):
+        number = number.replace(".", "").replace(",", ".")
+    else:
+        # A single comma or point is locale-ambiguous if followed by three
+        # digits. Keep its spelling so a possible source disagreement is not hidden.
+        punctuation = [char for char in number if char in ".,"]
+        if not arabic_decimal and len(punctuation) == 1 and len(number.split(punctuation[0], 1)[1]) == 3:
+            return number.casefold() + suffix
+        number = number.replace(",", ".")
+    return number.casefold() + suffix
 TEXT_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "reference", "td", "th",
              "caption", "figcaption", "aside", "pre", "blockquote", "header", "footer", "page_header", "page_footer"}
 
 
 def numeric_values(text):
-    return Counter("".join(match[0].split()) for match in NUMBER.finditer(text))
+    return Counter(normalize_numeric_token(match[0]) for match in NUMBER.finditer(text))
 
 
 def compare_content(data, document, locations, *, sample=False):

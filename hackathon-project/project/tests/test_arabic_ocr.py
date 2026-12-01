@@ -73,7 +73,7 @@ def test_mixed_pdf_preserves_native_english_and_routes_scan_to_arabic(tmp_path, 
     assert arabic_text in text
     assert text.index(arabic_text) < text.index("هذا نص في الجانب الأيسر.")
     assert "".join(pages[2].itertext()) == text
-    assert (tmp_path / "recognition" / "mixed" / "page-0002-2-paddleocr.json").is_file()
+    assert (tmp_path / "recognition" / "mixed" / "page-0002-1-paddleocr.json").is_file()
 
 
 def test_arabic_table_keeps_rtl_grid_with_english_leftmost_cell():
@@ -124,7 +124,8 @@ def test_automatic_recovers_arabic_scan_when_script_probe_is_inconclusive(tmp_pa
     with pymupdf.open() as pdf:
         result, info = router.recognise(pdf.new_page(), "und", 200, {"appears_scanned": True}, lambda _: None)
     assert result.text() == text and info["engine"] == "tesseract"
-    assert not info["requires_review"]
+    assert info["requires_review"]
+    assert "no embedded text to corroborate" in info["review_reason"]
 
 
 def test_automatic_arabic_probe_does_not_replace_unverified_non_arabic_scan(tmp_path, monkeypatch):

@@ -199,9 +199,6 @@ def recover_captions(source, page, lines, settings, packs):
             continue
         is_table = label == "table_caption"
         box = region["bbox"]
-        target = caption_target(box, is_table, page.blocks)
-        if target is None:
-            continue
         matching = [line for line in lines if line.conf >= 75 and coverage(line.bbox, box) >= .65]
         values = sorted(matching, key=lambda line: (line.bbox[1], line.bbox[0]))
         text, _ = join_lines(values)
@@ -209,6 +206,9 @@ def recover_captions(source, page, lines, settings, packs):
         if not CAPTION_RE.match(text) and settings.ocr_enabled and packs:
             text, values, ids = _read_caption_crop(source, page, region, settings, packs)
         if not values or not CAPTION_RE.match(text) or bool(TABLE_WORDS.match(text)) != is_table:
+            continue
+        target = caption_target(box, is_table, page.blocks, caption_text=text)
+        if target is None:
             continue
         caption_box = box_of(values)
         target.caption = text

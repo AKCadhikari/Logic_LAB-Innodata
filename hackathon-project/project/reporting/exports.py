@@ -473,6 +473,16 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
     result["xml_assets"] = validation["xml"]["assets"]["files"] if outputs["xml"] else []
     originals = validation["xml"]["assets"].get("original_files", []) if outputs["xml"] else []
     result["archive"] = None
+    manual_correction_reviews = [item for item in corrections if item.get("status") == "MANUAL_REVIEW_REQUIRED"]
+    if final_package and outputs["xml"] and manual_correction_reviews:
+        # A generated deck with unresolved correction candidates is a usable
+        # draft, never a final package, even when PDF source validation passed.
+        outputs["xml"]["draft"] = True
+        if result["status"] == "completed":
+            result.update(status="completed_with_warnings",
+                          error=(f"The draft PowerPoint contains {len(manual_correction_reviews)} corrections "
+                                 "that need visual review."))
+        validation["pptx"]["status"] = "completed_with_warnings"
     reports = {
         "ocr_report.json": {"summary": extraction.get("processing_counts"), "pages": extraction.get("page_log", [])},
         "validation_report.json": validation,
@@ -487,7 +497,12 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         "manifest.json": {"document_id": report["document_id"], "xml_profile": settings.schema_profile,
                           "status": result["status"], "outputs": {key: item["filename"] if item else None
                                                                  for key, item in outputs.items()},
-                          "images": result["xml_assets"], "image_originals": originals},
+                          "images": result["xml_assets"], "image_originals": originals,
+                          "draft": bool(outputs["xml"] and outputs["xml"].get("draft")),
+                          "manual_review_required": bool(manual_review_required or manual_correction_reviews),
+                          "source_review_required": bool(manual_review_required),
+                          "manual_correction_review_count": len(manual_correction_reviews),
+                          "review_required": bool(manual_review_required or manual_correction_reviews)},
     }
     if outputs["xml"]:
         from layout.math_structure import equation_catalog
@@ -500,7 +515,6 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
                                      edits=audited_edits, analysis=result.get("analysis"),
                                      pptx=deck_path if outputs["pptx"] else None))
     complete = result["status"] in {"completed", "completed_with_warnings"}
-    manual_correction_reviews = [item for item in corrections if item.get("status") == "MANUAL_REVIEW_REQUIRED"]
     if complete or (not final_package and outputs["xml"] and result["xml_assets"] and not outputs["pptx"]):
         archive = folder / (f"{stem}_Final_Output.zip" if final_package else f"{stem}.zip")
         temp_zip = archive.with_suffix(".tmp")
@@ -513,6 +527,11 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
             files = [xml_path.name, deck_path.name, *result["xml_assets"]]
             stage("zip", "running", zip_started)
             package_reports = {
+                # The final archive is the delivery artifact, so carry forward
+                # the same validation, extraction, and execution evidence that
+                # is written beside the outputs on disk. The package-specific
+                # records below replace their pre-package snapshots.
+                **reports,
                 "manifest.json": {
                     "document_id": report["document_id"],
                     "status": result["status"],

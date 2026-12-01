@@ -109,22 +109,31 @@ def reports(ir, evidence, xml=None, locations=None, *, edits=(), analysis=None, 
         if row["mode"] == "MOCKED_TEST":
             statuses.append("MOCKED_TEST")
         row["statuses"] = statuses
-    real = [row for row in executions if row["mode"] != "MOCKED_TEST"]
-    models = Counter(row.get("returned_model") or row["model"] for row in real if row["executed"])
+    current = [row for row in executions if not row.get("historical")]
+    historical = [row for row in executions if row.get("historical")]
+    real = [row for row in current if row["mode"] != "MOCKED_TEST"]
+    historical_real = [row for row in historical if row["mode"] != "MOCKED_TEST"]
+
+    def usage_summary(rows):
+        models = Counter(row.get("returned_model") or row["model"] for row in rows if row["executed"])
+        return {"executed_models": dict(models),
+                "requests": sum(row["request_status"] in {"attempted", "sent"} for row in rows),
+                "responses": sum(row["response_status"] == "received" for row in rows),
+                "failures": sum("FAILED" in row["statuses"] for row in rows),
+                "fallback_executions": sum(row["executed"] and bool(row.get("fallback_reason")) for row in rows),
+                "used_responses": sum(bool(row["downstream"]) for row in rows)}
+
     identity = {"trace_id": trace_id, "document_sha256": document_hash or evidence.get("document_sha256"),
                 "document_id": evidence.get("document_id") or (ir.doc_id if ir else None), "mode": evidence.get("mode")}
-    usage = {**identity, "executed_models": dict(models),
-             "requests": sum(row["request_status"] in {"attempted", "sent"} for row in real),
-             "responses": sum(row["response_status"] == "received" for row in real),
-             "failures": sum("FAILED" in row["statuses"] for row in real),
-             "fallback_executions": sum(row["executed"] and bool(row.get("fallback_reason")) for row in real),
-             "used_responses": sum(bool(row["downstream"]) for row in real),
+    usage = {**identity, **usage_summary(real),
+             "historical": usage_summary(historical_real),
              "native_pages": sum(row["method"] == "NATIVE_EXTRACTION_USED" for row in pages),
              "ocr_pages": sum(row["method"] == "OCR_OUTPUT_USED" for row in pages),
              "paddleocr": ("EXECUTED" if any(row["provider"] == "paddleocr" and row["executed"] for row in real)
                            else "REQUESTED" if any(row["provider"] == "paddleocr" for row in real)
                            else "UNAVAILABLE_OR_NOT_EXECUTED" if paddle_attempted else "NOT_REQUIRED")}
-    return {"ai_execution_report.json": {**identity, "executions": executions},
+    return {"ai_execution_report.json": {**identity, "executions": current,
+                                         "historical_executions": historical},
             "model_usage_report.json": usage,
             "processing_trace.json": {**identity, "pages": pages, "blocks": lineage, "pptx": pptx_links,
                                       "deterministic_stages": [

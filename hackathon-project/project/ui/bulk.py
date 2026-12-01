@@ -450,6 +450,7 @@ class BulkQueue:
                     json_extract(j.result,'$.submission_export.status') AS submission_status,
                     json_extract(j.result,'$.final_export.error') AS export_error,
                     json_extract(j.result,'$.final_export.status') AS final_status,
+                    json_extract(j.result,'$.final_export.draft_output') AS final_draft,
                     json_extract(j.result,'$.final_export.archive_ready') AS archive_ready,
                     json_extract(j.result,'$.final_export.deck_ready') AS deck_ready,
                     json_extract(j.result,'$.final_export.xml_ready') AS xml_ready

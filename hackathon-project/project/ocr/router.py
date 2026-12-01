@@ -5,16 +5,20 @@ import json
 import inspect
 import re
 import time
+from dataclasses import replace
 from pathlib import Path
 from subprocess import TimeoutExpired
 from typing import Callable
 
+from rapidfuzz import fuzz
 from config.settings import Settings
 from ocr import engine as tesseract
 from ocr import glm, paddle, paddle_vl
 from ocr.quality import validate_recognition
+from ocr.resolution import plan_resolution
+from quality.numeric_conflicts import numeric_conflicts
 from ocr.recognition import ENGINE_MODES, OCR_ENGINES, Recognition, RecognitionError
-from utils.textutil import ISO_TO_TESS, LANGUAGE_SCRIPTS, language_profile, norm_cmp, xml_script_digits
+from utils.textutil import ISO_TO_TESS, LANGUAGE_SCRIPTS, language_profile, match_normalize, norm_cmp, xml_script_digits
 from utils import execution_audit as audit
 
 
@@ -36,6 +40,104 @@ def should_open_glm_circuit(engine, attempt, timeout_s) -> bool:
     return (engine == "glm-ocr" and attempt.get("document_inference_attempted")
             and attempt.get("status") in {"timeout", "rejected"}
             and attempt.get("seconds", 0) >= max(60, timeout_s * 0.5))
+
+
+def _result_issues(result, page_number, diagnostics, settings, language, engine, probe_arabic,
+                   native_text=""):
+    issues = validate_recognition(result, page_number, diagnostics, settings)
+    detected = language_profile(result.text(), language)
+    if engine == "tesseract" and probe_arabic and (
+            detected["scripts"].get("arab", 0) < 8 or (result.confidence or 0) < 80):
+        issues.append("An Arabic scan could not be confirmed reliably.")
+    expected = diagnostics.get("native_language", {})
+    if ((diagnostics.get("health") in {"healthy", "suspicious"} or diagnostics.get("native_unmapped_characters"))
+            and expected.get("confidence", 0) >= .6
+            and expected.get("script") not in detected["scripts"]):
+        issues.append("OCR lost the script detected in the native PDF text.")
+    if (settings.ocr_language == "ar" and expected.get("script") in {None, "und", "arab"}
+            and detected["scripts"].get("latin", 0) >= 8 and "arab" not in detected["scripts"]):
+        issues.append("OCR returned Latin text for an Arabic page. Verify the page language.")
+    if (engine == "glm-ocr" and native_text and diagnostics.get("health") == "healthy"
+            and not diagnostics.get("native_decoding_risk") and not diagnostics.get("native_unmapped_characters")
+            and numeric_conflicts(native_text, result.text())):
+        issues.append("OCR numeric values conflict with reliable embedded PDF text.")
+    return issues, detected
+
+
+def merge_native_ocr_regions(page, recognized, expected_script="arab"):
+    """Keep clean native regions; use OCR only for damaged text in overlapping regions."""
+    from layout import native
+    from diagnostics.page_diagnostics import text_health
+
+    native_lines = native.extract_lines(page)
+    trusted = []
+    for line in native_lines:
+        health = text_health(line.text)
+        if (health["chars"] and health["ctrl"] <= .002 and health["pua"] <= .001
+                and not health["moji"] and (sum(char.isalpha() for char in line.text) >= 2
+                                             or sum(char.isdigit() for char in line.text) >= 2)):
+            trusted.append(line)
+    trusted_ids = {id(line) for line in trusted}
+    corrupt = [line for line in native_lines if line.text.strip() and id(line) not in trusted_ids]
+
+    def overlap(a, b):
+        x0, y0, x1, y1 = a.bbox
+        u0, v0, u1, v1 = b.bbox
+        width = max(0.0, min(x1, u1) - max(x0, u0))
+        height = max(0.0, min(y1, v1) - max(y0, v0))
+        return width * height / max(1.0, min((x1 - x0) * (y1 - y0), (u1 - u0) * (v1 - v0)))
+
+    merged, represented_native, covered_corrupt, latin_replaced = [], set(), set(), 0
+    for line in recognized:
+        covered_corrupt.update(id(original) for original in corrupt if overlap(line, original) >= .28)
+        near = [(overlap(line, original), original) for original in trusted]
+        near = [(score, original) for score, original in near if score >= .28]
+        same_script = [(score, original) for score, original in near
+                       if language_profile(original.text).get("script") == expected_script]
+        if same_script:
+            same_script.sort(key=lambda pair: pair[0], reverse=True)
+            best_score, original = same_script[0]
+            similarity = fuzz.token_set_ratio(match_normalize(original.text), match_normalize(line.text))
+            if best_score >= .65 and similarity >= 82:
+                merged.append(original)
+                represented_native.add(id(original))
+                continue
+        latin_native = [(score, original) for score, original in near
+                        if language_profile(original.text).get("script") == "latin"]
+        if latin_native and language_profile(line.text).get("scripts", {}).get("latin", 0):
+            # Arabic-only OCR can hallucinate Latin words in mixed-script lines.
+            # Retain the source's intact Latin span and remove OCR Latin tokens
+            # from that same visual region; leave all other OCR content reviewable.
+            filtered = re.sub(r"(?<![A-Za-z])[A-Za-z]+(?:[-'’][A-Za-z]+)*(?![A-Za-z])", " ", line.text)
+            filtered = re.sub(r"\s+", " ", filtered).strip()
+            latin_replaced += 1
+            if not filtered:
+                continue
+            line = replace(line, text=filtered, rtl=True)
+        merged.append(line)
+
+    for line in trusted:
+        if id(line) in represented_native:
+            continue
+        if any(overlap(line, candidate) >= .65 and
+               language_profile(candidate.text).get("script") == language_profile(line.text).get("script")
+               and fuzz.token_set_ratio(match_normalize(line.text), match_normalize(candidate.text)) >= 82
+               for candidate in merged):
+            continue
+        merged.append(line)
+
+    unresolved = [line for line in corrupt if id(line) not in covered_corrupt]
+    merged.extend(unresolved)
+
+    direction = expected_script == "arab"
+    merged.sort(key=lambda line: (round((line.bbox[1] + line.bbox[3]) / 2, 1),
+                                  -line.bbox[0] if direction else line.bbox[0],
+                                  line.source != "native"))
+    return merged, {"native_lines_preserved": sum(line.source == "native" for line in merged),
+                    "ocr_lines_used": sum(line.source == "ocr" for line in merged),
+                    "latin_ocr_regions_replaced": latin_replaced,
+                    "corrupt_native_regions": len(corrupt),
+                    "unresolved_corrupt_regions": len(unresolved)}
 
 
 class OCRRouter:
@@ -61,7 +163,11 @@ class OCRRouter:
             self.arabic_packs = tesseract.available_langs(self.settings)
         if "ara" not in self.arabic_packs:
             raise RecognitionError("Tesseract's Arabic language pack is unavailable.", unavailable=True)
-        packs = {"ara"} if self.settings.ocr_language == "ar" else {"ara", "eng"} & self.arabic_packs
+        has_latin_evidence = int((diagnostics.get("scripts") or {}).get("latin", 0)) >= 8
+        use_english = (self.settings.ocr_language == "ar-en"
+                       or self.settings.ocr_language == "ar" and has_latin_evidence
+                       or self.settings.ocr_language not in {"ar", "ar-en"})
+        packs = ({"ara", "eng"} if use_english else {"ara"}) & self.arabic_packs
         scan = bool(diagnostics.get("appears_scanned"))
         try:
             lines, evidence = tesseract.ocr_page(page, "ar", dpi, self.settings, packs, orient=scan, deskew=scan)
@@ -74,21 +180,95 @@ class OCRRouter:
                            issues=["OCR may have missed visible Arabic lines."] if evidence.get("possible_text_omission") else [],
                            execution_ids=evidence.get("selected_execution_ids", []))
 
-    def recover_unmapped_text(self, page, dpi: int, diagnostics: dict, status: Callable[[str], None]):
-        """Read damaged PDF text from pixels using the installed pack for the detected language."""
-        if self.settings.ocr_backend != "automatic" or not diagnostics.get("native_unmapped_characters"):
+    def _probe_arabic_mapping(self, page, dpi, diagnostics, installed, status):
+        """Use a constrained visual probe when damaged glyphs falsely look Latin.
+
+        A script-heavy Arabic result may be used as draft extraction only; it is
+        always review-required because this probe cannot establish factual
+        correctness. Clean native regions are merged back by page coordinates.
+        """
+        if "ara" not in installed:
             return None
-        language = diagnostics.get("lang_hint", "und")
+        status("tesseract")
+        try:
+            lines, evidence = tesseract.ocr_page(
+                page, "ar", max(260, dpi), self.settings, {"ara"}, orient=False, deskew=False)
+        except (OSError, RuntimeError, ValueError, TimeoutExpired):
+            return None
+        candidate = Recognition(page.number + 1, "tesseract", lines=lines,
+                                execution_ids=evidence.get("selected_execution_ids", []))
+        text = candidate.text()
+        profile = language_profile(text, "ar")
+        script_counts = profile.get("scripts", {})
+        script_total = sum(script_counts.values())
+        arabic_chars = int(script_counts.get("arab", 0))
+        confidence = sum(line.conf for line in lines) / max(1, len(lines))
+        minimum_chars = max(40, round(int(diagnostics.get("native_chars") or 0) * .10))
+        if (profile.get("script") != "arab" or arabic_chars < minimum_chars
+                or arabic_chars / max(1, script_total) < .55 or confidence < 50):
+            audit.mark(candidate.execution_ids, validation="rejected", detected_language=profile["language"],
+                       reason="The isolated Arabic script probe was not sufficiently supported.")
+            return None
+
+        expected = {**diagnostics, "native_language": {"script": "arab", "confidence": .6}}
+        issues = validate_recognition(candidate, page.number + 1, expected, self.settings)
+        if issues:
+            audit.mark(candidate.execution_ids, validation="rejected", detected_language=profile["language"],
+                       issues=issues)
+            return None
+        raw_regions = [{"text": line.text, "bbox": line.bbox, "confidence": line.conf} for line in lines]
+        candidate.raw = {**evidence, "model": "ara", "regions": raw_regions}
+        try:
+            self._save(candidate, 1)
+        except OSError:
+            evidence["evidence_error"] = "Could not write the raw OCR response to the run folder."
+        merged, preservation = merge_native_ocr_regions(page, lines, "arab")
+        audit.mark(candidate.execution_ids, validation="review_required", detected_language=profile["language"],
+                   review_reason="The native glyph mapping is damaged; Arabic OCR is a draft requiring visual verification.")
+        info = {**evidence, **preservation, "engine": "tesseract", "status": "accepted",
+                "confidence": round(confidence, 1), "requires_review": True,
+                "language": profile, "selected_engine": "automatic",
+                "review_reason": "Arabic OCR recovered a strongly Arabic-script page from damaged native glyph mappings; verify the OCR-only regions against the PDF.",
+                "recovery_reason": "An Arabic-only visual probe recovered text from a severely unmapped page while retaining clean native regions."}
+        if evidence.get("possible_text_omission"):
+            info["review_reason"] += " The OCR engine also reported possible omitted lines."
+        return merged, info
+
+    def recover_unmapped_text(self, page, dpi: int, diagnostics: dict, status: Callable[[str], None]):
+        """Recover damaged glyph mappings and merge clean native text by visual region."""
+        unmapped = int(diagnostics.get("native_unmapped_characters") or 0)
+        native_chars = max(1, int(diagnostics.get("native_chars") or 0))
+        severe_mapping = unmapped / native_chars >= .10 or float(diagnostics.get("pua_ratio") or 0) >= .10
+        if self.settings.ocr_backend != "automatic" or not (unmapped or severe_mapping):
+            return None
+        language = diagnostics.get("ocr_language_hint") or diagnostics.get("lang_hint", "und")
+        native_profile = diagnostics.get("native_language") or {}
+        if language == "und" and native_profile.get("script") in {"arab", "hangul", "kana"}:
+            language = {"arab": "ar", "hangul": "ko", "kana": "ja"}[native_profile["script"]]
+        if (severe_mapping and language not in {"ar", "fa", "ur"}
+                and native_profile.get("script") == "latin"
+                and self.settings.ocr_language in {"", "auto"}):
+            installed = (self.arabic_packs if self.arabic_packs is not None
+                         else tesseract.available_langs(self.settings))
+            self.arabic_packs = installed
+            probe = self._probe_arabic_mapping(page, dpi, diagnostics, installed, status)
+            if probe is not None:
+                return probe
         pack = ISO_TO_TESS.get(language)
         if pack is None:
             return None
         packs = tesseract.available_langs(self.settings)
         if pack not in packs:
             return None
-        native_language = diagnostics["native_language"]
-        script = native_language["script"]
-        scripts = native_language["scripts"]
-        if script != "latin" and scripts.get("latin", 0) < scripts.get(script, 0) * .02:
+        native_language = diagnostics.get("native_language") or {}
+        script = native_language.get("script", "und")
+        scripts = native_language.get("scripts") or {}
+        if language == "ar" and severe_mapping and self.settings.ocr_language not in {"ar-en"}:
+            # A damaged Arabic font can leave enough Latin fragments to fool
+            # automatic pack selection. Use the installed Arabic recognizer
+            # alone; clean Latin PDF spans are merged back by their geometry.
+            packs = {"ara"}
+        elif script != "latin" and scripts.get("latin", 0) < scripts.get(script, 0) * .02:
             packs = {pack}
         status("tesseract")
         try:
@@ -100,10 +280,18 @@ class OCRRouter:
                                 execution_ids=evidence.get("selected_execution_ids", []))
         profile = language_profile(candidate.text(), language)
         confidence = sum(line.conf for line in lines) / max(1, len(lines))
-        issues = validate_recognition(candidate, page.number + 1, diagnostics, self.settings)
+        validation_diag = diagnostics
+        expected_script = LANGUAGE_SCRIPTS.get(language, script)
+        if severe_mapping and expected_script and native_language.get("script") != expected_script:
+            # Native language classification is itself untrustworthy when a
+            # material share of the text layer has no Unicode mapping.
+            validation_diag = {**diagnostics, "native_language": {"script": expected_script, "confidence": .6}}
+        issues = validate_recognition(candidate, page.number + 1, validation_diag, self.settings)
         if evidence.get("possible_text_omission"):
             issues.append("OCR may have missed visible Arabic lines.")
-        accepted = profile["script"] in {script, LANGUAGE_SCRIPTS.get(language)} and confidence >= 75 and not issues
+        expected_chars = profile.get("scripts", {}).get(expected_script or "", 0)
+        accepted = (profile["script"] in {script, expected_script} and confidence >= 75 and not issues
+                    and (expected_script not in {"arab", "hangul", "kana"} or expected_chars >= 8))
         audit.mark(candidate.execution_ids, validation="passed" if accepted else "rejected",
                    detected_language=profile["language"])
         if not accepted:
@@ -116,19 +304,30 @@ class OCRRouter:
                 self._save(candidate, 1)
             except OSError:
                 evidence["evidence_error"] = "Could not write the raw OCR response to the run folder."
-        return lines, {**evidence, "engine": "tesseract", "status": "accepted",
-                       "confidence": round(confidence, 1), "requires_review": False,
-                       "language": profile, "selected_engine": "automatic",
-                       "recovery_reason": "Visual OCR recovered text from a PDF page with missing Unicode mappings."}
+        merged_lines, preservation = (merge_native_ocr_regions(page, lines, expected_script)
+                                      if severe_mapping else (lines, {}))
+        unresolved = int(preservation.get("unresolved_corrupt_regions", 0))
+        review = bool(unresolved or confidence < 90 or language in {"ar", "ja", "ko"})
+        info = {**evidence, **preservation, "engine": "tesseract", "status": "accepted",
+                "confidence": round(confidence, 1), "requires_review": review,
+                "language": profile, "selected_engine": "automatic",
+                "recovery_reason": "Visual OCR recovered damaged glyph regions while retaining clean native text."
+                if preservation else "Visual OCR recovered text from a PDF page with missing Unicode mappings."}
+        if review:
+            info["review_reason"] = (
+                "OCR-only regions require source review; clean native text was retained and unresolved glyph regions were reported."
+                if unresolved else "OCR recovery needs a visual source check; clean native regions were preserved.")
+        return merged_lines, info
 
     def recognise(self, page, language: str, dpi: int, diag: dict,
                   status: Callable[[str], None], *, event: Callable[[dict], None] | None = None,
-                  probe: bool = False) -> tuple[Recognition | None, dict]:
+                  probe: bool = False, layout: dict | None = None) -> tuple[Recognition | None, dict]:
         page_number = page.number + 1
         attempts = []
         observed = ""
         provisional = None
         engines = self.engines
+        resolution_language = language
         probe_arabic = False
         unmapped = int(diag.get("native_unmapped_characters") or 0)
         native_chars = max(1, int(diag.get("native_chars") or 0))
@@ -144,13 +343,31 @@ class OCRRouter:
                         detected = "und"
                     if detected == "ar":
                         language = "ar"
+                    if detected != "und":
+                        resolution_language = detected
                     probe_arabic = detected == "und" or suspect_mapping and detected != "ar"
+        verified_arabic_pack = False
         if language == "ar":
-            primary = (("paddleocr", "tesseract") if self.settings.ocr_language == "ar"
-                       else ("tesseract", "paddleocr"))
-            engines = tuple(dict.fromkeys((*primary, *engines)))
+            if self.settings.ocr_language == "ar-en":
+                if self.arabic_packs is None:
+                    try:
+                        self.arabic_packs = tesseract.available_langs(self.settings)
+                    except (OSError, RuntimeError, ValueError, TimeoutExpired):
+                        self.arabic_packs = set()
+                verified_arabic_pack = {"ara", "eng"}.issubset(self.arabic_packs)
+            if verified_arabic_pack:
+                # Use Tesseract for explicitly requested Arabic+English only when
+                # both language packs are installed; the result still needs script
+                # and confidence checks and remains reviewable without source text.
+                engines = tuple(dict.fromkeys(("tesseract", *engines, "paddleocr")))
+            else:
+                # Arabic pages have a language-specific local recognizer. Put it
+                # ahead of general vision models; fall through when it is weak.
+                engines = tuple(dict.fromkeys(("paddleocr", *engines, "tesseract")))
         elif probe_arabic:
-            engines = tuple(dict.fromkeys(("tesseract", "arabic-paddle", *engines)))
+            # This is a constrained language probe, not a speed winner: accept only
+            # a high-confidence Arabic-script reading, otherwise try vision models.
+            engines = tuple(dict.fromkeys(("tesseract", *engines, "arabic-paddle")))
         arabic_paddle_tried = False
         for engine_index, engine in enumerate(engines):
             if engine == "glm-ocr" and self.glm_circuit_open:
@@ -196,6 +413,12 @@ class OCRRouter:
             if event and fallback_reason:
                 event({"engine": engine, "model": model, "status": "switching", "fallback_reason": fallback_reason})
             repeats = 1 + min(2, max(0, self.settings.glm_ocr_retries)) if engine == "glm-ocr" else 1
+            resolution_plan = (plan_resolution(page, self.settings, language=resolution_language, diagnostics=diag,
+                                               layout=layout)
+                               if engine == "glm-ocr" else None)
+            engine_settings = (replace(self.settings, glm_ocr_max_edge=resolution_plan.edge)
+                               if resolution_plan and resolution_plan.edge != self.settings.glm_ocr_max_edge
+                               else self.settings)
             for _ in range(repeats):
                 started = time.monotonic()
                 result = None
@@ -203,6 +426,8 @@ class OCRRouter:
                 input_language = language
                 inference_attempted = False
                 audit_start = audit.cursor()
+                resolution_superseded_ids = []
+                resolution_trace = resolution_plan.as_dict() if resolution_plan else None
                 try:
                     with audit.details(selected_ocr_engine=self.settings.ocr_backend, ocr_engine=engine,
                                        fallback_reason=fallback_reason):
@@ -234,9 +459,9 @@ class OCRRouter:
                                     except (TypeError, ValueError):
                                         supports_progress = True
                                     if event and supports_progress:
-                                        result = adapter.recognise(page, dpi, self.settings, progress=on_progress)
+                                        result = adapter.recognise(page, dpi, engine_settings, progress=on_progress)
                                     else:
-                                        result = adapter.recognise(page, dpi, self.settings)
+                                        result = adapter.recognise(page, dpi, engine_settings)
                                 else:
                                     result = adapter.recognise(page, dpi, self.settings)
                         elif engine == "tesseract":
@@ -252,26 +477,50 @@ class OCRRouter:
                                      "fallback_reason": fallback_reason}))
                             else:
                                 result = self.paddle.recognise(page, input_language, render_dpi)
-                    issues = validate_recognition(result, page_number, diag, self.settings)
+                    issues, detected = _result_issues(result, page_number, diag, self.settings, language,
+                                                       engine, probe_arabic, page.get_text("text"))
                     observed = result.text()
-                    expected = diag.get("native_language", {})
-                    detected = language_profile(result.text(), language)
-                    if engine == "tesseract" and probe_arabic and (
-                            detected["scripts"].get("arab", 0) < 8 or (result.confidence or 0) < 80):
-                        issues.append("An Arabic scan could not be confirmed reliably.")
-                        observed = ""
-                    if ((diag.get("health") in {"healthy", "suspicious"} or diag.get("native_unmapped_characters"))
-                            and expected.get("confidence", 0) >= .6
-                            and expected.get("script") not in detected["scripts"]):
-                        issues.append("OCR lost the script detected in the native PDF text.")
-                    if (self.settings.ocr_language == "ar" and expected.get("script") in {None, "und", "arab"}
-                            and detected["scripts"].get("latin", 0) >= 8 and "arab" not in detected["scripts"]):
-                        issues.append("OCR returned Latin text for an Arabic page. Verify the page language.")
                 except RecognitionError as error:
                     issues = [str(error)]
                     failure_status = error.status
                 except (OSError, ValueError, RuntimeError, TypeError, KeyError, IndexError):
                     issues = [f"{engine} returned an invalid result or stopped."]
+                if (engine == "glm-ocr" and result is not None and issues and resolution_plan
+                        and resolution_plan.edge < resolution_plan.max_edge):
+                    low_result, low_issues = result, list(issues)
+                    low_text = norm_cmp(low_result.text())
+                    high_audit_start = audit.cursor()
+                    high_result, high_issues = None, []
+                    try:
+                        if event:
+                            event({"engine": engine, "model": model, "status": "resolution_escalation",
+                                   "from_edge": resolution_plan.edge, "to_edge": resolution_plan.max_edge,
+                                   "scope": "page", "reason": "lower-resolution OCR failed validation"})
+                        with audit.details(selected_ocr_engine=self.settings.ocr_backend, ocr_engine=engine,
+                                           fallback_reason="adaptive-resolution validation escalation"):
+                            high_settings = replace(self.settings, glm_ocr_max_edge=resolution_plan.max_edge)
+                            high_result = adapter.recognise(page, dpi, high_settings)
+                        high_issues, _ = _result_issues(high_result, page_number, diag, self.settings,
+                                                        language, engine, probe_arabic, page.get_text("text"))
+                    except (RecognitionError, OSError, ValueError, RuntimeError, TypeError, KeyError, IndexError) as error:
+                        high_issues = [f"High-resolution GLM retry failed: {type(error).__name__}."]
+                    high_ids = audit.ids_since(high_audit_start)
+                    high_text = norm_cmp(high_result.text()) if high_result is not None else ""
+                    resolution_trace = {**resolution_plan.as_dict(), "escalation": {
+                        "from_edge": resolution_plan.edge, "to_edge": resolution_plan.max_edge,
+                        "scope": "page", "low_issue_count": len(low_issues),
+                        "high_issue_count": len(high_issues), "text_changed": bool(high_text and high_text != low_text),
+                        "execution_ids": high_ids}}
+                    if high_result is not None and len(high_issues) <= len(low_issues):
+                        result, issues = high_result, high_issues
+                        resolution_superseded_ids = list(low_result.execution_ids)
+                        if high_text and high_text != low_text:
+                            issues.append("The high-resolution retry changed recognized text; verify it against the PDF.")
+                    else:
+                        result, issues = low_result, low_issues
+                        resolution_superseded_ids = high_ids
+                if result is not None and resolution_plan is not None and isinstance(result.raw, dict):
+                    result.raw["adaptive_resolution"] = resolution_trace
                 if result is not None:
                     model = result.model or model
                 attempt = {"engine": engine, "model": model, "status": "accepted" if not issues else failure_status,
@@ -281,13 +530,19 @@ class OCRRouter:
                     attempt["dpi"] = result.raw.get("dpi")
                 if engine == "glm-ocr":
                     attempt["language_configuration"] = "model-default"
+                    if resolution_plan is not None:
+                        attempt["adaptive_resolution"] = resolution_trace
                 elif engine == paddle_vl.ENGINE:
                     attempt["pipeline_version"] = self.settings.paddle_vl_pipeline_version
                 if fallback_reason:
                     attempt["fallback_reason"] = fallback_reason
                 ids = audit.ids_since(audit_start)
                 profile = language_profile(result.text(), input_language) if result is not None else {}
-                audit.mark(ids, validation="rejected" if issues else "passed", validation_issue_count=len(issues),
+                if resolution_superseded_ids:
+                    audit.mark(resolution_superseded_ids, validation="superseded_by_resolution_escalation",
+                               validation_issue_count=len(issues), resolution_selected=False)
+                selected_ids = [execution_id for execution_id in ids if execution_id not in resolution_superseded_ids]
+                audit.mark(selected_ids or ids, validation="rejected" if issues else "passed", validation_issue_count=len(issues),
                            detected_language=profile.get("language"))
                 if ids:
                     attempt["execution_ids"] = ids
@@ -316,16 +571,40 @@ class OCRRouter:
                             "confidence": result.confidence, "requires_review": False,
                             "model": model, "language": profile, "selected_execution_ids": result.execution_ids,
                             "selected_engine": self.settings.ocr_backend, "fallback_reason": fallback_reason}
+                    stop_after_review = False
                     if engine == "tesseract":
                         info.update({key: result.raw[key] for key in ("langs", "rotate", "skew", "osd_script")
                                      if key in result.raw})
                     moderate_language = profile["language"] != "und" and profile["confidence"] < .6
                     if engine in self.vision_engines and (profile["direction"] in {"mixed", "rtl"} or moderate_language):
                         info.update(requires_review=True, review_reason="OCR language or direction requires independent verification.")
+                    non_latin_chars = sum(profile["scripts"].get(script, 0)
+                                          for script in ("arab", "hebrew", "devanagari", "sinhala", "tamil",
+                                                         "han", "kana", "hangul"))
+                    if engine in self.vision_engines and non_latin_chars >= 8:
+                        native_available = (bool(page.get_text("text").strip()) and diag.get("health") == "healthy"
+                                            and not diag.get("native_unmapped_characters")
+                                            and not diag.get("native_decoding_risk") and not diag.get("appears_scanned"))
+                        similarity = (fuzz.token_set_ratio(norm_cmp(page.get_text("text")), norm_cmp(result.text())) / 100
+                                      if native_available else 0.0)
+                        if similarity < self.settings.native_vs_ocr_min_similarity:
+                            info.update(requires_review=True,
+                                        review_reason="Non-Latin vision OCR lacks corroboration from a reliable native text layer.")
+                            stop_after_review = True
                     if result.confidence is not None and result.confidence < 80:
                         info.update(requires_review=True, review_reason="OCR confidence requires corroboration.")
+                    if (engine == "tesseract" and diag.get("appears_scanned")
+                            and diag.get("native_chars", 0) < self.settings.native_min_chars):
+                        info.update(requires_review=True,
+                                    review_reason="Tesseract text on a scanned page has no embedded text to corroborate it.")
                     if info.get("review_reason"):
                         result.warnings.append(info["review_reason"])
+                    if stop_after_review:
+                        info["fallback_reason"] = (
+                            "Further full-page OCR engines were skipped because no reliable native text was available "
+                            "to verify the non-Latin result."
+                        )
+                        return result, info
                     if provisional:
                         from rapidfuzz import fuzz
                         a, b = provisional[0].text(), result.text()
@@ -338,7 +617,12 @@ class OCRRouter:
                             if engine_index < len(engines) - 1:
                                 break
                             return provisional
-                    if info["requires_review"] and engine_index < len(engines) - 1:
+                    confirmed_arabic_tesseract = (
+                        engine == "tesseract" and result.confidence is not None and result.confidence >= 80
+                        and detected["scripts"].get("arab", 0) >= 8
+                        and (probe_arabic or verified_arabic_pack)
+                    )
+                    if info["requires_review"] and engine_index < len(engines) - 1 and not confirmed_arabic_tesseract:
                         provisional = provisional or (result, info)
                         break
                     return result, info

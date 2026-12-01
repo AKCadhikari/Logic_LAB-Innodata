@@ -108,6 +108,29 @@ def test_clean_objects_keep_every_package_part_unchanged(tmp_path, settings):
         assert {name: left.read(name) for name in left.namelist()} == {name: right.read(name) for name in right.namelist()}
 
 
+def test_arabic_missing_content_match_ignores_tatweel_diacritics_and_bidi_marks():
+    from powerpoint.missing_content import _has_source_match, _title
+    from powerpoint.amend import Unit
+    from powerpoint.evidence import EvidenceIndex
+    from utils.textutil import match_normalize
+
+    source = ("\u064a\u062a\u0636\u0645\u0646 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 "
+              "\u0645\u0646\u0627\u0642\u0634\u0629 \u0627\u0644\u0642\u064a\u0627\u0633\u0627\u062a "
+              "\u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0641\u064a "
+              "\u0627\u0644\u0645\u0648\u0635\u0644 \u0648\u062a\u062d\u0644\u064a\u0644 "
+              "\u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0639\u0644\u0645\u064a\u0629")
+    variant = ("\u064a\u062a\u0636\u0645\u0646 \u0627\u0644\u0640\u062a\u0642\u0631\u064a\u0631 "
+               "\u0645\u0646\u0627\u0642\u0634\u0629 \u0627\u0644\u0642\u064a\u0627\u0633\u0627\u062a "
+               "\u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0641\u064a "
+               "\u0627\u0644\u0645\u0648\u0635\u0644 \u0648\u062a\u062d\u0644\u064a\u0644 "
+               "\u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0639\u0644\u0645\u064a\u0629" + chr(0x064E) + chr(0x200F))
+    assert _has_source_match(variant, [source])
+    assert _title(variant) == _title(source)
+    evidence = Unit(source, match_normalize(source), 1, "/document/page/p", 98,
+                    "native", True, kind="body", bbox=(30, 60, 500, 140), language="ar")
+    assert EvidenceIndex([evidence]).shortlist(variant, "", set()) == [evidence]
+
+
 def test_advisory_rejects_fabricated_source_quote(monkeypatch, settings):
     settings.amend_ai_review = True
     records = [{"error_id": "E0001", "slide": 1, "shape_id": 2, "old": "The report records 45.",
@@ -197,3 +220,43 @@ def test_technical_document_repairs_words_citation_and_caption(tmp_path, setting
     fixed = Presentation(output)
     assert [shape.text for slide in fixed.slides for shape in list(slide.shapes)[1:]] == paragraphs
     assert {row["change_type"] for row in result["applied"]} == {"missing_words", "extra_text", "number_error", "character_error"}
+
+
+def test_rtl_numeric_correction_keeps_paragraph_direction_and_run_formatting(tmp_path, settings):
+    source_text = ("\u062a\u0633\u062c\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u0629 \u0642\u064a\u0645\u0629 12.5% "
+                   "\u0641\u064a \u0627\u0644\u0645\u0648\u0635\u0644 \u0628\u0639\u062f \u0645\u0631\u0627\u062c\u0639\u0629 "
+                   "\u0627\u0644\u0642\u064a\u0627\u0633\u0627\u062a \u0645\u0646 \u0641\u0631\u064a\u0642 "
+                   "\u0627\u0644\u0639\u0645\u0644 \u0648\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c")
+    slide_text = source_text.replace("12.5%", "13.5%")
+
+    def draw(page):
+        page.insert_htmlbox(page.rect, f'<div dir="rtl" style="font-family:Arial;font-size:18pt">{source_text}</div>')
+
+    pdf = make_pdf(tmp_path / "rtl-source.pdf", [draw])
+    ir = DocIR("rtl-source", str(pdf), "ar", [PageIR(1, 595, 842, [
+        Block("p", source_text, bbox=(45, 70, 540, 115), kind="body", source="native", conf=98,
+              language={"language": "ar", "script": "arab", "direction": "rtl"})
+    ], diag={"health": "healthy"})])
+    deck = Presentation()
+    slide = deck.slides.add_slide(deck.slide_layouts[6])
+    paragraph = slide.shapes.add_textbox(Inches(.8), Inches(.8), Inches(8), Inches(1)).text_frame.paragraphs[0]
+    paragraph._p.get_or_add_pPr().set("rtl", "1")
+    run = paragraph.add_run()
+    run.text = slide_text
+    run.font.size = Pt(17)
+    run.font.bold = True
+    original, corrected = tmp_path / "rtl-original.pptx", tmp_path / "rtl-corrected.pptx"
+    deck.save(original)
+    settings.amend_render_validation = False
+
+    report = repair_presentation(ir, original, corrected, settings)
+
+    assert any(item["change_type"] == "number_error" and item["action"] == "applied"
+               for item in report["applied"]), str(report["review"])
+    saved = Presentation(corrected)
+    paragraph = saved.slides[0].shapes[0].text_frame.paragraphs[0]
+    assert paragraph.text == source_text
+    assert paragraph._p.pPr.get("rtl") == "1"
+    assert paragraph.runs[0].font.bold and paragraph.runs[0].font.size == Pt(17)
+    with ZipFile(corrected) as package:
+        assert package.testzip() is None

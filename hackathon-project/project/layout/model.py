@@ -62,6 +62,7 @@ class Cell:
     language: dict = field(default_factory=dict)
     original_text: str | None = None
     bbox: Optional[BBox] = None
+    strike: bool = False
 
 
 @dataclass

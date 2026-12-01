@@ -25,6 +25,13 @@ def test_table_structure_spans_and_header(settings):
     assert len(t.findall("tbody/tr")) == 2
 
 
+def test_struck_table_cell_uses_deletion_markup(settings):
+    table = _xml([Block("table", cells=[Cell("Old value", 0, 0, strike=True),
+                                         Cell("Current value", 0, 1)])], settings).find(".//table")
+    assert table.find(".//td/del").text == "Old value"
+    assert table.findall(".//td")[1].text == "Current value"
+
+
 def test_figure_alt_and_caption_and_lang(settings):
     fig = Block(tag="figure", alt="Diagram of a pipeline", caption="Figure 1. Pipeline")
     ar = Block(tag="p", text="نص عربي", lang="ar", kind="body")

@@ -618,7 +618,8 @@ def validation_report(document, xml_data, xml_validation, asset_report, complete
             fallback_pages.append({"page": page.n, "selected_engine": ocr.get("engine"),
                                    "attempts": [{"engine": attempt.get("engine"), "status": attempt.get("status")}
                                                 for attempt in attempts]})
-    verified_formulas = sum(item.get("verification") in {"two_pass_agreement", "native_text", "source_reviewed"}
+    verified_formulas = sum(item.get("verification") in {"two_pass_agreement", "full_page_ocr_and_region_crop",
+                                                          "native_text", "source_reviewed"}
                             for item in mathematics)
     applied = presentation.get("applied", []) if isinstance(presentation, dict) else []
     applied_corrections = applied if isinstance(applied, int) else len(applied)

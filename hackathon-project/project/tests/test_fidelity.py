@@ -50,10 +50,10 @@ def test_export_validates_assets_and_preformatted_pseudocode_after_extracting_zi
     folder = tmp_path / "output"
     report = publish_document(folder, "paper", doc, settings,
                               {"ok": True, "source_review_approved": True}, {"document_id": "paper"},
-                              lambda out: synchronize(pptx, out, []))
+                              lambda out: synchronize(pptx, out, []), final_package=True)
     assert report["status"] == "completed_with_warnings"
-    archive = folder / "paper.zip"
-    verified = validate_archive(archive, "paper.xml", "paper_updated.pptx")
+    archive = folder / "paper_Final_Output.zip"
+    verified = validate_archive(archive, "paper.xml", "paper_repaired.pptx")
     assert verified["assets"]["resolved_references"] == verified["assets"]["total_references"] == 1
     assert verified["valid"]
     with ZipFile(archive) as bundle:
@@ -62,9 +62,11 @@ def test_export_validates_assets_and_preformatted_pseudocode_after_extracting_zi
         assert xml.find(".//p[@kind='pseudocode']").get("{http://www.w3.org/XML/1998/namespace}space") == "preserve"
         image = xml.find(".//img[@type='formula']").get("src")
         assert bundle.read(image) == (folder / image).read_bytes()
-        assert {"correction_report.json", "validation_report.json", "ai_execution_report.json"} <= set(bundle.namelist())
+        assert {"correction_report.json", "validation_report.json", "ai_execution_report.json",
+                "source_review_report.json", "reports/source_validation_report.json",
+                "reports/xml_validation_report.json", "reports/equations.json"} <= set(bundle.namelist())
     truth = compare_ground_truth(pdf, pptx, folder / "paper.xml", pptx, folder / "paper.xml",
-                                 folder / "paper_updated.pptx", archive=archive)
+                                 folder / "paper_repaired.pptx", archive=archive)
     assert truth["text_accuracy"]["exact_native_matches"] == 1
     assert truth["equations"][0]["status"] == "CORRECT"
     assert truth["original_deck_preservation"]["slides"][0]["shapes"][0]["status"] == "CORRECT"
@@ -141,6 +143,47 @@ def test_final_package_keeps_safe_pptx_and_reports_recoverable_source_review(tmp
         assert review["manual_correction_review_count"] == 1
         assert b"Human review required: yes" in bundle.read("SOURCE_REVIEW_WARNING.txt")
         assert b"PowerPoint corrections requiring review: 1" in bundle.read("SOURCE_REVIEW_WARNING.txt")
+
+
+def test_correction_only_review_is_reported_as_a_draft_package(tmp_path):
+    pdf, source_deck = tmp_path / "source.pdf", tmp_path / "source.pptx"
+    create_source(pdf)
+    create_deck(source_deck)
+    with pymupdf.open(pdf) as source:
+        page = source[0]
+        doc = DocIR("correction-draft", str(pdf), "en", [PageIR(
+            1, page.rect.width, page.rect.height,
+            [Block("p", page.get_text("text"), source="native")], source="native",
+            diag={"health": "healthy"})
+        ])
+
+    def transform(output):
+        result = synchronize(source_deck, output, [])
+        result["review"].append({"action": "review", "change_type": "ambiguous_text", "slide": 1,
+                                 "old": "Unclear slide text", "new": "",
+                                 "reason": "More than one source passage could support this correction."})
+        return result
+
+    result = publish_document(
+        tmp_path / "final", "correction-draft", doc, Settings(schema_profile="sample"),
+        {"ok": True, "source_review_approved": True}, {"document_id": doc.doc_id}, transform,
+        final_package=True,
+    )
+    assert result["status"] == "completed_with_warnings"
+    assert result["outputs"]["xml"]["draft"] and result["outputs"]["pptx"]["valid"]
+    assert result["archive"]["valid"]
+    folder_manifest = json.loads((tmp_path / "final" / "manifest.json").read_text(encoding="utf-8"))
+    assert folder_manifest["status"] == "completed_with_warnings"
+    assert folder_manifest["draft"] and folder_manifest["manual_correction_review_count"] == 1
+    with ZipFile(result["archive"]["path"]) as bundle:
+        package_manifest = json.loads(bundle.read("manifest.json"))
+        source_review = json.loads(bundle.read("source_review_report.json"))
+        assert package_manifest["status"] == "completed_with_warnings" and package_manifest["draft"]
+        assert package_manifest["manual_review_required"] and not package_manifest["source_review_required"]
+        assert package_manifest["manual_correction_review_count"] == 1
+        assert source_review["source_review_status"] == "clear"
+        assert source_review["manual_correction_review_count"] == 1
+        assert "SOURCE_REVIEW_WARNING.txt" in bundle.namelist()
 
 
 def test_asset_validator_reports_missing_duplicate_and_unsafe_paths(tmp_path):

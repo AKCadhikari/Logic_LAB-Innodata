@@ -15,11 +15,26 @@ from lxml import etree
 from pptx import Presentation
 from pptx.util import Inches
 
+from ui.bulk_routes import has_unresolved_source_warnings
 from ui.server import app, configure_workspace
 from xml_engine.assets import validate_archive
 
 SOURCE = "The regional inventory contains 260 units verified by the audit coordinator."
 BASE = "/api/bulk/batches"
+
+
+def test_bulk_warning_detection_ignores_resolved_checks():
+    assert not has_unresolved_source_warnings({
+        "status": "completed",
+        "items": [],
+        "issues": [],
+        "checks": [{"status": "passed", "applicable": True},
+                   {"status": "not_applicable", "applicable": False}],
+        "summary": {"recoverable_errors": 0, "warnings": 0, "critical_errors": 0},
+    }, [])
+    assert has_unresolved_source_warnings({
+        "checks": [{"status": "recoverable_error", "applicable": True}],
+    }, [])
 
 
 def documents(*, encrypted=False):
@@ -263,7 +278,7 @@ def test_pending_upload_and_cancel_claimed_but_not_running(workspace):
     assert (ws.phase_output_dir("1") / "bulk" / result["id"] / canceled["folder"]).is_dir()
 
 
-def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(workspace, monkeypatch):
+def test_source_review_exports_marked_draft_warning_and_preserves_xml_assets(workspace, monkeypatch):
     from reporting import exports
 
     client, _ = workspace
@@ -289,12 +304,16 @@ def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(wo
         assert client.post(url + "/start").status_code == 202
         waiting = wait_batch(client, url)
         job, = waiting["jobs"]
-        assert job["status"] == "source_review" and not job["downloads"]
+        assert job["status"] == "completed_with_warnings" and job["draft_output"]
+        assert job["has_source_warnings"] and job["downloads"]
         assert job["source_review"]["items"] == [{"page": 1, "kind": "source_numeric_disagreement"}]
         assert job["source_review"]["checks"]
         assert job["source_review"]["summary"]["total"] == len(job["source_review"]["checks"])
         assert job["source_validation"]["status"] == "needs_source_review"
-        assert client.get(url + "/download").status_code == 409
+        with ZipFile(BytesIO(client.get(waiting["download"]).data)) as archive:
+            warning_name = "PL202611161/SOURCE_REVIEW_WARNING.txt"
+            assert warning_name in archive.namelist()
+            assert "Page 1: source_numeric_disagreement" in archive.read(warning_name).decode("utf-8")
 
     response = client.patch(f"/api/documents/{job['id']}/metadata",
                             json={"title": "Quarterly review", "lang": "en", "approved": True})
@@ -305,15 +324,61 @@ def test_source_review_keeps_drafts_out_of_downloads_and_preserves_xml_assets(wo
     xml = client.get(job["downloads"]["xml"])
     assert xml.mimetype == "application/zip"
     assert validate_archive(BytesIO(xml.data), "illustrated.xml")["valid"]
+    ws = app.extensions["workspace"]
+    with ws.db() as db:
+        latest = db.execute("SELECT id,status,result FROM jobs WHERE document_id=? ORDER BY id DESC LIMIT 1",
+                            (job["id"],)).fetchone()
+        assert latest["status"] == "completed"
+        result = json.loads(latest["result"])
+        result["final_export"]["source_warnings"] = [{"page": 1, "kind": "unverified_numeric_evidence"}]
+        db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(result), latest["id"]))
+    finished = client.get(url).json
     with ZipFile(BytesIO(client.get(finished["download"]).data)) as archive:
         data = archive.read("PL202611161/illustrated.xml")
         assets = etree.fromstring(data).xpath("//img/@src")
         assert assets
         for asset in assets:
             assert archive.read(f"PL202611161/{asset}").startswith(b"\x89PNG\r\n\x1a\n")
+        warning_name = "PL202611161/SOURCE_REVIEW_WARNING.txt"
+        assert warning_name in archive.namelist()
+        warning = archive.read(warning_name).decode("utf-8")
+        assert "Page 1: unverified_numeric_evidence" in warning
+        report = json.loads(archive.read("bulk-report.json"))
+        assert report["jobs"][0]["has_source_warnings"] is True
     assert client.post(f"/api/documents/{job['id']}/layout").status_code == 202
     assert wait_batch(client, url)["jobs"][0]["status"] == "completed_with_warnings"
     assert len(client.get(f"/api/documents/{job['id']}").json["jobs"]) == 2
+
+
+def test_bulk_correction_only_warning_is_marked_and_downloaded_as_draft(workspace, monkeypatch):
+    import powerpoint.amend as amend
+
+    client, _ = workspace
+    pdf, deck = documents()
+    original = amend.repair_presentation
+
+    def add_manual_review(*args, **kwargs):
+        result = original(*args, **kwargs)
+        if not kwargs.get("analysis_only"):
+            result["review"].append({"action": "review", "change_type": "ambiguous_text", "slide": 1,
+                                     "old": "Candidate content", "new": "",
+                                     "reason": "The source passage does not identify one safe correction."})
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(amend, "repair_presentation", add_manual_review)
+        url, _ = stage(client, [("Correction Review", [("review.pdf", pdf), ("review.pptx", deck)])])
+        assert client.post(url + "/start").status_code == 202
+        result = wait_batch(client, url)
+        job, = result["jobs"]
+        assert job["status"] == "completed_with_warnings"
+        assert job["draft_output"] and not job["has_source_warnings"]
+        assert job["correction_review_count"] == 1
+        with ZipFile(BytesIO(client.get(result["download"]).data)) as archive:
+            assert "Correction Review/SOURCE_REVIEW_WARNING.txt" in archive.namelist()
+            manifest = json.loads(archive.read("bulk-report.json"))["jobs"][0]
+            assert manifest["draft_output"] and not manifest["has_source_warnings"]
+            assert any(item["kind"] == "source_review_warning" for item in manifest["outputs"])
 
 
 def test_retry_reuses_saved_pair_and_targets_source_review_pages(workspace, monkeypatch):
@@ -334,7 +399,11 @@ def test_retry_reuses_saved_pair_and_targets_source_review_pages(workspace, monk
         assert client.post(url + "/start").status_code == 202
         waiting = wait_batch(client, url)
         job, = waiting["jobs"]
-        assert job["status"] == "source_review"
+        # A validated draft can be downloadable as completed_with_warnings while
+        # its underlying attempt remains in review and eligible for retry.
+        assert job["status"] == "completed_with_warnings", job
+        assert job["can_retry"] and job["source_review"]
+        assert job["source_review"]["items"] == [{"page": 1, "kind": "source_numeric_disagreement"}]
 
     ws = app.extensions["workspace"]
     submitted = []

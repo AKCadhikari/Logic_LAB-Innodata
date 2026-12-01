@@ -15,6 +15,8 @@ def observed_runs(results):
             if key in seen_ids or execution["mode"] == "MOCKED_TEST" or execution["task"] != "page_ocr":
                 continue
             seen_ids.add(key)
+            if execution.get("historical"):
+                continue
             engine = execution.get("ocr_engine") or ("glm-ocr" if execution["provider"] == "ollama" else execution["provider"])
             row = engines[engine]
             row["requests"] += execution["request_status"] in {"attempted", "sent"}

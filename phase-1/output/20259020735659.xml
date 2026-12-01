@@ -1,0 +1,442 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document lang="multiple" reading_order_layout_source="corrected" dir="ltr" reading_order_multicolumn_pages="2,3,7,11">
+  <header>
+    <page num="1" height="841.89" width="595.28" dir="ltr"/>
+    <page_header page="1" id="PH1" dir="ltr" kind="publication_metadata" lang="unknown" x0="60.94" y0="42.92" x1="365.35" y1="55.11" align="left" font_size="8.0" serif="true">[溶接学会論文集　第43 巻　第2 号　p. 151-161（2025）　<all-caps>DOI</all-caps>: 10.2207/qjjws.43.151]</page_header>
+  </header>
+  <body>
+    <section level="2" kind="body" id="S1">
+      <p page="1" id="P1" dir="ltr" kind="body" lang="japanese">データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム*</p>
+      <p page="1" id="P2" dir="ltr" kind="body" lang="unknown">山内 悠暉**, 木谷 悠二***, 生島 一樹****, 柴原 正和****</p>
+      <p page="1" id="P3" dir="ltr" kind="body" lang="english" x0="78.72" y0="163.52" x1="516.16" y1="175.04" align="center">Digital Twin System for Estimation of Creep Damage in Welded Piping Joint Using Data Assimilation.*</p>
+      <p page="1" id="P4" dir="ltr" kind="body" lang="english" x0="114.88" y0="194.24" x1="480.32" y1="205.44" align="center">by <all-caps>YAMAUCHI</all-caps> Yuki**, <all-caps>KITANI</all-caps> Yuji***, <all-caps>IKUSHIMA</all-caps> Kazuki**** and <all-caps>SHIBAHARA</all-caps> Masakazu****</p>
+      <p page="1" id="P5" dir="ltr" kind="body" lang="english" x0="65.28" y0="223.68" x1="530.24" y1="367.04" align="center" sub_bboxes="79.68,223.68,529.92,230.72|65.28,234.24,529.92,241.28|65.28,244.80,530.24,251.84|65.28,255.04,529.60,262.08|65.28,265.60,529.92,272.64|65.28,276.16,529.60,283.20|65.28,286.72,529.92,293.76|65.60,297.28,529.92,304.32|65.28,307.52,529.92,314.56|65.28,318.08,529.92,325.12|65.28,328.64,529.28,335.68|65.28,339.20,529.92,346.24|65.28,349.76,529.92,356.80|65.28,360.00,446.08,367.04">With the increasing adoption of renewable energy, thermal power plants are expected to shift from baseload power sources to load-adjusting power sources. This change in operating environment may lead to temperature and strain variations during load fluctuations, including start-stop cycles, which can cause creep-fatigue damage in addition to creep damage due to internal pressure in large-diameter pipes of thermal power plants. As the damage mechanism may change with the operating conditions, it is crucial to develop a digital twin system that monitors temperature and strain during operation and estimates the remaining life of the components. In this study, we developed a system integrating data assimilation techniques with finite element method (<all-caps>FEM</all-caps>) to construct a digital twin for estimating the creep-fatigue life of high-temperature piping structures. We conducted numerical twin experiments using the developed system to estimate the state of a welded pipe structure subjected to internal pressure and bending loads, and verified the validity of the system. Additionally, we performed state estimation with measurement errors to demonstrate the robustness of the system against disturbances. When assuming errors in the measurement locations, the estimation errors increased compared to the case using simulated experimental data without errors. However, the system was able to estimate boundary conditions following the trend of the phenomenon. This trend was similar for both load estimation and creep-fatigue life estimation. When assuming errors in the measurement range, a similar trend was observed as in the case of measurement location errors, but with larger estimation errors. When random noise of up to 10% of the maximum strain was added to the pseudo-measurement data, the creep-fatigue life estimation was not significantly affected. However, when biased noise was added, the impact was relatively significant.</p>
+      <p page="1" id="P6" dir="ltr" kind="keywords" lang="english" x0="65.28" y0="377.28" x1="402.88" y1="384.64" align="left">Key Words: Creep damage analysis, Digital twin, Thermal power station, <all-caps>HAZ</all-caps>, Ensemble Kalman Filter</p>
+      <ol id="OL1" kind="body">
+        <li page="1" id="LI1" dir="ltr" kind="body" lang="unknown">1. 緒 言</li>
+      </ol>
+      <p page="1" id="P7" dir="ltr" kind="body" lang="japanese">再生可能エネルギーの導入拡大により，火力発電所の運用形態は，従来のベースロード電源としてのものから，変動する発電容量を吸収するための負荷調整用のものへと変化する事が想定されている1). 負荷調整のための運用では，出力の変動に伴い火力発電のボイラ配管設備は運転の停止や再開を繰り返すことになるため，負荷変動時に生じる温度やひずみの変化が生じる．これによって発電所内の大径管には内圧によるクリープ変形に加えて，繰り返す負荷変動による疲労損傷が発生すると考えられる．このクリープ疲労環境下では，クリープ損傷に併せて疲労損傷が無視できないものとなり，損傷形態がより悪化することが想定される．クリープ損傷と疲労損傷が同時に発生する状況においては，配管の寿命が、それぞれの損傷の和として求まる寿命に比べて短くなりうることが報告2)されており，クリープ損傷と疲労損傷が同時に発生することを考慮する必要があると考えられる．</p>
+      <p page="1" id="P8" dir="ltr" kind="affiliation" lang="english">*受付日 2024年7月3日 受理日 2024年10月17日
+**学生員 大阪公立大学大学院 Student member, Graduate School of Engineering, Osaka Metropolitan University
+*** 大阪公立大学大学院 Graduate School of Engineering, Osaka Metropolitan University
+****正員 大阪公立大学大学院 Member, Graduate School of Engineering, Osaka Metropolitan University</p>
+      <p page="1" id="P9" dir="ltr" kind="body" lang="japanese">従来の火力発電所における大口径ボイラ配管の残存寿命を予測する方法において，数值計算を用いた残存寿命の評価方法としては，計測された実機の温度や压力などを解析条件として用いる方法がある．寿命評価の代表的な方法としては，非線形累積損傷則3)をベースとした手法や，エネルギー消耗則に基づく手法4)，延性消耗則と Manson-Coffin 則を組み合わせた寿命評価則5)があり，そのほかにも様々な手法が提案されている6,7). これらの手法は，いずれも実機の配管の時々刻々と変化する状態を考慮することが難しく，負荷変動に対応した残存寿命を評価するためには，実機のリアルタイム状態を反映できるようなシステムが望まれる．また実験的に事前に作成したボイドおよびクリープひずみのマスターカーブと実際の配管のボイド発生状態を照らし合わせ，損傷状態を予測するとというものがある8,9). この方法では，マスターカーブはボイドの発生を加速させる条件で作成されるため，実機における損傷の高精度な予測が困難となる10). そのため，後続の残存寿命の評価において，精度が低下する可能性が懸念される．また，より精度の高い方法として，配管の一部を使用する，破壊試験による残存寿命の評価方法11,12)が存在するものの，大口径管では適用が難しいと考えられる．</p>
+      <p page="1" id="P10" dir="ltr" kind="body" lang="japanese">実現象により即した数値予測を行うためには，計算の途中で計測データを取り込み，諸条件を更新し，解析の精度をより向上させる必要がある．こうした考え方の総称として近年，デジタルツインと呼ばれる技術が注目されている．</p>
+      <page num="2" height="841.89" width="595.28" dir="ltr" lang="japanese"/>
+      <page_header page="2" id="PH2" kind="publication_metadata" lang="unknown" x0="68.03" y0="43.62" x1="80.03" y1="55.11" align="left" font_size="8.0" serif="true">152</page_header>
+      <page_header page="2" id="PH3" dir="ltr" kind="publication_metadata" lang="unknown" x0="96.38" y0="43.62" x1="128.38" y1="55.04" align="left" font_size="8.0" serif="true">研究論文</page_header>
+      <page_header page="2" id="PH4" dir="ltr" kind="publication_metadata" lang="unknown" x0="144.38" y0="43.62" x1="456.38" y1="55.11" align="center" font_size="8.0" serif="true">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+      <p page="2" id="P11" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="70.06" x1="292.98" y1="82.99" align="left" font_size="9.0" serif="true">デジタルツイン技術を用いることで，デジタル空間上に，</p>
+      <p page="2" id="P12" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="84.46" x1="288.42" y1="97.66" align="left" font_size="9.0" serif="true">現実空間で取得した計測データを反映した双子( ツイン) と</p>
+      <p page="2" id="P13" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="98.86" x1="288.43" y1="111.79" align="left" font_size="9.0" serif="true">なるデジタルモデルを構築する．これにより，計測のみで</p>
+      <p page="2" id="P14" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="113.26" x1="288.42" y1="126.19" align="left" font_size="9.0" serif="true">は取得が難しい部位の物理量に関しても推定する事が可能</p>
+      <p page="2" id="P15" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="127.66" x1="288.33" y1="140.59" align="left" font_size="9.0" serif="true">になるため，構造全体の寿命管理などへの活用が期待され</p>
+      <p page="2" id="P16" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="142.06" x1="288.43" y1="154.99" align="left" font_size="9.0" serif="true">ている．デジタルツイン技術において，計測データを数値</p>
+      <p page="2" id="P17" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="156.46" x1="288.33" y1="169.39" align="left" font_size="9.0" serif="true">解析モデルに反映する代表的な手法として，データ同化手</p>
+      <p page="2" id="P18" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="170.86" x1="288.42" y1="184.06" align="left" font_size="9.0" serif="true">法があげられる．データ同化手法とは，有限要素法(<all-caps>FEM</all-caps>)</p>
+      <p page="2" id="P19" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="185.26" x1="288.42" y1="198.19" align="left" font_size="9.0" serif="true">をはじめとする数値予測モデルにより得られる予測データ</p>
+      <p page="2" id="P20" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="199.66" x1="288.43" y1="212.59" align="left" font_size="9.0" serif="true">と，実現象の計測を通して得られる計測データに対し，誤</p>
+      <p page="2" id="P21" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="214.06" x1="288.33" y1="226.99" align="left" font_size="9.0" serif="true">差を最小化するよう仮定した重み付けを行うことで，デジ</p>
+      <p page="2" id="P22" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="228.46" x1="288.33" y1="241.39" align="left" font_size="9.0" serif="true">タルモデル全体の状態を推定する手法である．データ同化</p>
+      <p page="2" id="P23" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="242.86" x1="288.33" y1="255.79" align="left" font_size="9.0" serif="true">手法を用いた状態推定としては，地盤における力学問題へ</p>
+      <p page="2" id="P24" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="253.19" x1="288.42" y1="270.19" align="left" font_size="7.9" serif="true">の適用<sup>13, 14) </sup>や，宇宙機の状態推定<sup>15) </sup>などの事例が挙げられ</p>
+      <p page="2" id="P25" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="271.66" x1="288.33" y1="284.59" align="left" font_size="9.0" serif="true">るが，主として気象予報での活用事例が多く報告されてい</p>
+      <p page="2" id="P26" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="286.06" x1="288.43" y1="298.99" align="left" font_size="8.3" serif="true">る<sup>16-18)</sup>．しかしながら，対象のモデル全体の状態推定が可能</p>
+      <p page="2" id="P27" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="300.46" x1="288.33" y1="313.39" align="left" font_size="9.0" serif="true">な手法であることから，本研究で対象とする溶接配管継手</p>
+      <p page="2" id="P28" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="314.86" x1="288.33" y1="327.79" align="left" font_size="9.0" serif="true">の残存寿命監視に対しても，データ同化技術は有用である</p>
+      <p page="2" id="P29" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="329.26" x1="109.77" y1="342.19" align="left" font_size="9.0" serif="true">と考えられる．</p>
+      <p page="2" id="P30" dir="ltr" kind="body" lang="japanese" x0="55.77" y0="343.66" x1="288.39" y1="356.86" align="left" font_size="9.0" serif="true">本研究では，非線形FEM 解析手法とデータ同化手法を統</p>
+      <p page="2" id="P31" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="358.06" x1="288.33" y1="370.99" align="left" font_size="9.0" serif="true">合したシステムを開発し，溶接配管構造物のクリープ疲労</p>
+      <p page="2" id="P32" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="372.46" x1="288.42" y1="385.39" align="left" font_size="9.0" serif="true">時の残存寿命を推定するデジタルツインを構築することを</p>
+      <p page="2" id="P33" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="386.86" x1="288.33" y1="399.79" align="left" font_size="9.0" serif="true">目的とする．開発したシステムを双子実験に対して適用す</p>
+      <p page="2" id="P34" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="401.26" x1="288.49" y1="414.19" align="left" font_size="9.0" serif="true">ることで，開発システムの妥当性を検証する．加えて，計</p>
+      <p page="2" id="P35" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="415.66" x1="288.42" y1="428.59" align="left" font_size="9.0" serif="true">測結果に種々の誤差を仮定した状態推定に対して開発シス</p>
+      <p page="2" id="P36" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="430.06" x1="288.33" y1="442.99" align="left" font_size="9.0" serif="true">テムを適用することで，開発システムのロバスト性につい</p>
+      <p page="2" id="P37" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="444.46" x1="288.43" y1="457.39" align="left" font_size="9.0" serif="true">ても検討する．以上の検討により，溶接配管構造物のクリー</p>
+      <p page="2" id="P38" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="458.86" x1="288.42" y1="471.79" align="left" font_size="9.0" serif="true">プ疲労損傷時のリアルタイムの残存寿命の評価への開発シ</p>
+      <p page="2" id="P39" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="473.26" x1="145.77" y1="486.19" align="left" font_size="9.0" serif="true">ステムの適用性を示す．</p>
+    </section>
+    <section level="2" kind="body" id="S2">
+      <h2 page="2" id="H1" dir="ltr" kind="section_heading" lang="japanese" x0="47.22" y0="502.40" x1="287.97" y1="515.95" align="left" font_size="9.0" serif="true" level="2">2.　損傷解析による寿命評価及びデータ同化による高精度化</h2>
+      <section level="3" kind="body" id="S3">
+        <h3 page="2" id="H2" dir="ltr" kind="section_heading" lang="japanese" x0="55.77" y0="524.00" x1="166.02" y1="537.55" align="left" font_size="9.0" serif="true" level="3">2.1　クリープ疲労損傷解析</h3>
+        <p page="2" id="P40" dir="ltr" kind="body" lang="japanese" x0="55.77" y0="545.26" x1="288.33" y1="558.19" align="left" font_size="9.0" serif="true">クリープひずみおよびクリープ損傷度の算出に用いた手</p>
+        <p page="2" id="P41" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="555.59" x1="288.42" y1="572.86" align="left" font_size="8.7" serif="true">法について説明する．本研究では，次式のNorton 則<sup>19) </sup>に基</p>
+        <p page="2" id="P42" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="574.06" x1="262.77" y1="586.99" align="left" font_size="9.0" serif="true">づくクリープ構成則によりクリープひずみを求めた．</p>
+        <figure_wrap kind="equation" id="F1">
+          <img id="P2_FORMULA1" page="2" kind="equation" x0="55.77" y0="594.05" x1="273.27" y1="609.10" src="output_images/20259020735659/20259020735659_P2_FORMULA1.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="1" alt="Δε－c＝Aσ－nΔt (1)"/>
+        </figure_wrap>
+        <p page="2" id="P43" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="615.41" x1="288.43" y1="630.86" align="left" font_size="8.8" serif="true">ここで，Δ<em>ε</em><sup>－</sup><em><sup>c</sup></em>は相当クリープひずみ増分，<em>σ</em><sup>－</sup> は相当応力，Δ<em>t</em></p>
+        <p page="2" id="P44" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="631.62" x1="288.43" y1="644.86" align="left" font_size="9.0" serif="true">は時間増分で<em>A</em> および<em>n</em> は材料定数である．また，3 次元の</p>
+        <p page="2" id="P45" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="646.06" x1="288.42" y1="658.99" align="left" font_size="9.0" serif="true">多軸応力状態におけるクリープ構成式は弾塑性構成則にお</p>
+        <p page="2" id="P46" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="660.46" x1="240.87" y1="673.66" align="left" font_size="9.0" serif="true">ける塑性ひずみ増分と同様に式(2) で表現する．</p>
+        <figure_wrap kind="equation" id="F2">
+          <img id="P2_FORMULA2" page="2" kind="equation" x0="262.77" y0="689.96" x1="273.27" y1="702.08" src="output_images/20259020735659/20259020735659_P2_FORMULA2.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="2" alt="(2)"/>
+        </figure_wrap>
+        <p page="2" id="P47" dir="ltr" kind="body" lang="japanese" x0="93.53" y0="713.73" x1="288.42" y1="732.36" align="left" font_size="8.6" serif="true"><em>c</em> はクリープひずみ増分テンソル，<em>S</em><em><sub>ij</sub></em> は偏差応力</p>
+        <p page="2" id="P48" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="718.06" x1="95.96" y1="731.63" align="left" font_size="8.1" serif="true">ここで，Δ<em>ε</em><em><sub>ij</sub></em></p>
+        <p page="2" id="P49" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="732.46" x1="288.43" y1="745.66" align="left" font_size="9.0" serif="true">テンソルである．クリープ疲労余寿命の算出式を式(3) に示</p>
+        <p page="2" id="P50" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="746.86" x1="288.43" y1="759.79" align="left" font_size="8.7" serif="true">す．本研究では緒方らによって提案されている累積損傷則<sup>3)</sup></p>
+        <p page="2" id="P51" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="761.26" x1="91.77" y1="774.19" align="left" font_size="9.0" serif="true">を用いた．</p>
+        <figure_wrap kind="equation" id="F3">
+          <img id="P2_FORMULA3" page="2" kind="equation" x0="522.85" y0="84.16" x1="533.34" y1="96.28" src="output_images/20259020735659/20259020735659_P2_FORMULA3.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="3" alt="(3)"/>
+        </figure_wrap>
+      </section>
+    </section>
+    <section level="2" kind="body" id="S4">
+      <h2 page="2" id="H3" dir="ltr" kind="section_heading" lang="unknown" x0="306.85" y0="113.22" x1="548.50" y1="126.71" align="left" font_size="9.0" serif="true" level="2">ここで，<em>B</em> および<em>m</em> は疲労損傷則1 つであるManson-Coﬃn</h2>
+      <p page="2" id="P52" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="123.59" x1="548.50" y1="141.46" align="left" font_size="8.3" serif="true">則<sup>20) </sup>のパラメータであり，Δ<em>εin</em> は非弾性ひずみ振幅，<em>Dc</em> は</p>
+      <p page="2" id="P53" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="142.06" x1="548.50" y1="155.86" align="left" font_size="8.5" serif="true">粒界クリープ損傷<em>Ddc</em> と粒内クリープ損傷<em>Dgb</em> により求まる</p>
+      <p page="2" id="P54" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="156.46" x1="543.83" y1="170.26" align="left" font_size="8.5" serif="true">損傷度である．<em>Dc</em>，<em>Ddc</em>，<em>Dgb</em> の算出式を式(4) ～(6) に示す．</p>
+      <figure_wrap kind="equation" id="F4">
+        <img id="P2_FORMULA4" page="2" kind="equation" x0="522.85" y0="180.00" x1="533.34" y1="192.12" src="output_images/20259020735659/20259020735659_P2_FORMULA4.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="4" alt="(4)"/>
+      </figure_wrap>
+      <figure_wrap kind="equation" id="F5">
+        <img id="P2_FORMULA5" page="2" kind="equation" x0="522.85" y0="206.36" x1="533.34" y1="218.48" src="output_images/20259020735659/20259020735659_P2_FORMULA5.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="5" alt="(5)"/>
+      </figure_wrap>
+      <figure_wrap kind="equation" id="F6">
+        <img id="P2_FORMULA6" page="2" kind="equation" x0="522.85" y0="241.56" x1="533.34" y1="253.68" src="output_images/20259020735659/20259020735659_P2_FORMULA6.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="6" alt="(6)"/>
+      </figure_wrap>
+      <p page="2" id="P55" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="271.66" x1="548.47" y1="286.06" align="left" font_size="8.7" serif="true">ここで，<em>ε f</em> は粒内破断延性ひずみ，<em>ε r</em> は粒界破断延性ひず</p>
+      <p page="2" id="P56" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="286.06" x1="548.50" y1="300.06" align="left" font_size="8.5" serif="true">み，Δ<em>εdc</em> は粒内クリープひずみ増分，Δ<em>εgb</em> は粒界クリープひ</p>
+      <p page="2" id="P57" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="300.46" x1="548.51" y1="313.66" align="left" font_size="9.0" serif="true">ずみ増分で，本研究で対象としている9Cr-1Mo 鋼の値は式(7)</p>
+      <p page="2" id="P58" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="314.86" x1="454.82" y1="328.06" align="left" font_size="8.5" serif="true">および式(8) によって求められる<sup>21)</sup>．</p>
+      <figure_wrap kind="equation" id="F7">
+        <img id="P2_FORMULA7" page="2" kind="equation" x0="522.85" y0="336.08" x1="533.34" y1="348.20" src="output_images/20259020735659/20259020735659_P2_FORMULA7.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="7" alt="(7)"/>
+      </figure_wrap>
+      <figure_wrap kind="equation" id="F8">
+        <img id="P2_FORMULA8" page="2" kind="equation" x0="522.85" y0="364.76" x1="533.34" y1="376.88" src="output_images/20259020735659/20259020735659_P2_FORMULA8.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="8" alt="(8)"/>
+      </figure_wrap>
+      <p page="2" id="P59" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="386.53" x1="548.49" y1="400.86" align="left" font_size="8.9" serif="true">ここで<em>T</em> は昇温時の温度を示しており，<em>t</em><sup> </sup><em><sub>h</sub></em> は1 サイクルあた</p>
+      <p page="2" id="P60" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="401.26" x1="396.85" y1="414.19" align="left" font_size="9.0" serif="true">りの保持時間を表す．</p>
+      <p page="2" id="P61" dir="ltr" kind="body" lang="japanese" x0="315.85" y0="415.66" x1="548.41" y1="428.59" align="left" font_size="9.0" serif="true">以上のクリープ変形の構成式およびクリープ疲労寿命評</p>
+      <p page="2" id="P62" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="430.06" x1="548.51" y1="442.99" align="left" font_size="9.0" serif="true">価手法を用いて残存寿命評価を行う．なお，クリープひず</p>
+      <p page="2" id="P63" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="444.46" x1="548.41" y1="457.39" align="left" font_size="9.0" serif="true">みの予測は非線形問題となるため，既存の力学解析手法で</p>
+      <p page="2" id="P64" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="458.86" x1="553.00" y1="471.79" align="left" font_size="9.0" serif="true">は，計算時間が問題となる．本研究においては，後述の通り，</p>
+      <p page="2" id="P65" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="473.26" x1="548.50" y1="486.19" align="left" font_size="9.0" serif="true">アンサンブル解析を行うことからさらに計算時間が増大す</p>
+      <p page="2" id="P66" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="487.66" x1="548.51" y1="500.59" align="left" font_size="9.0" serif="true">るため，効率的な解析を達成するために，クリープひずみ</p>
+      <p page="2" id="P67" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="502.06" x1="548.50" y1="514.99" align="left" font_size="9.0" serif="true">の解析には著者らにより開発が進められている理想化陽解</p>
+      <p page="2" id="P68" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="512.39" x1="435.15" y1="529.66" align="left" font_size="8.4" serif="true">法FEM<sup>22) </sup>を用いることとした．</p>
+      <section level="3" kind="body" id="S5">
+        <h3 page="2" id="H4" dir="ltr" kind="section_heading" lang="japanese" x0="315.85" y0="538.40" x1="399.10" y1="551.95" align="left" font_size="9.0" serif="true" level="3">2.2　データ同化手法</h3>
+        <p page="2" id="P69" dir="ltr" kind="body" lang="japanese" x0="315.85" y0="559.66" x1="553.09" y1="572.59" align="left" font_size="9.0" serif="true">配管の残存寿命を数値計算で高精度に予測するためには，</p>
+        <p page="2" id="P70" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="574.06" x1="548.50" y1="586.99" align="left" font_size="9.0" serif="true">配管に作用する荷重や発生するひずみを正確にとらえる必</p>
+        <p page="2" id="P71" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="588.46" x1="548.51" y1="601.39" align="left" font_size="9.0" serif="true">要がある．しかしながら，解析空間上で想定しているシス</p>
+        <p page="2" id="P72" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="602.86" x1="552.93" y1="615.79" align="left" font_size="9.0" serif="true">テム荷重と現実の荷重には，運転・停止を繰り返す中で，</p>
+        <p page="2" id="P73" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="617.26" x1="548.41" y1="630.19" align="left" font_size="9.0" serif="true">誤差が生じる可能性がある．実機において配管に生じてい</p>
+        <p page="2" id="P74" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="631.66" x1="548.50" y1="644.86" align="left" font_size="9.0" serif="true">る状態を予測モデルに反映するため，本研究ではFig.1 に示</p>
+        <p page="2" id="P75" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="646.06" x1="548.50" y1="659.26" align="left" font_size="9.0" serif="true">すような，<all-caps>FEM</all-caps> とデータ同化手法を用いたデジタルツイン</p>
+        <p page="2" id="P76" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="660.46" x1="548.57" y1="673.39" align="left" font_size="9.0" serif="true">システムを提案する．同図に示すように，本研究では，カ</p>
+        <p page="2" id="P77" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="674.86" x1="548.49" y1="688.06" align="left" font_size="9.0" serif="true">ルマンフィルタ(Kalman ﬁlter, <all-caps>KF</all-caps>) と呼ばれるデータ同化手</p>
+        <p page="2" id="P78" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="689.26" x1="550.76" y1="702.46" align="left" font_size="9.0" serif="true">法の一種であるアンサンブルカルマンフィルタ(Ensemble</p>
+        <p page="2" id="P79" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="703.66" x1="548.47" y1="716.86" align="left" font_size="9.0" serif="true"><all-caps>KF</all-caps>, EnKF) を採用する．EnKF では，初期値にばらつきを持</p>
+        <p page="2" id="P80" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="718.06" x1="548.54" y1="731.26" align="left" font_size="9.0" serif="true">つ複数の数値予測( アンサンブル解析) を行うことで，予測</p>
+        <p page="2" id="P81" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="732.46" x1="548.51" y1="745.39" align="left" font_size="9.0" serif="true">対象とする物理現象のばらつきを表現する．これと，ばら</p>
+        <p page="2" id="P82" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="746.86" x1="553.00" y1="760.06" align="left" font_size="9.0" serif="true">つきを持った計測データをKF によって同化させることで，</p>
+        <p page="2" id="P83" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="761.26" x1="548.41" y1="774.19" align="left" font_size="9.0" serif="true">計測データと予測データを同化させた解析結果を得る．こ</p>
+        <page num="3" height="841.89" width="595.28" dir="ltr" lang="japanese"/>
+        <page_header page="3" id="PH5" dir="ltr" kind="publication_metadata" lang="unknown" x0="62.36" y0="43.62" x1="140.30" y1="55.11" align="left" font_size="8.0" serif="true">溶接学会論文集</page_header>
+        <page_header page="3" id="PH6" dir="ltr" kind="publication_metadata" lang="unknown" x0="406.73" y0="43.62" x1="496.06" y1="55.11" align="right" font_size="8.0" serif="true">第43 巻（2025）第2 号</page_header>
+        <page_header page="3" id="PH7" kind="publication_metadata" lang="unknown" x0="516.66" y0="43.62" x1="528.66" y1="55.11" align="right" font_size="8.0" serif="true">153</page_header>
+        <figure_wrap kind="figure_caption" id="F9">
+          <img id="P3_IMG1" page="3" kind="figure_caption" x0="157.78" y0="70.87" x1="437.49" y1="229.67" src="output_images/20259020735659/20259020735659_P3_IMG1.png" alt="Photograph, scanned image or illustration in the top centre of the page (280 by 159 points)"/>
+          <figcaption page="3" id="FC1" kind="figure_caption" lang="unknown" x0="191.26" y0="233.94" x1="404.04" y1="245.01" align="center">Fig.1    Schematic illustration of the proposed digital twin system.</figcaption>
+        </figure_wrap>
+        <p page="3" id="P84" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="271.66" x1="288.40" y1="284.86" align="left" font_size="9.0" serif="true">こでは，提案システムで用いたEnKF，および，その基礎と</p>
+        <p page="3" id="P85" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="286.06" x1="196.87" y1="299.26" align="left" font_size="9.0" serif="true">なるKF について，概略を説明する．</p>
+        <section level="4" kind="body" id="S6">
+          <h4 page="3" id="H5" dir="ltr" kind="section_heading" lang="japanese" x0="55.77" y0="300.30" x1="154.77" y1="313.85" align="left" font_size="9.0" serif="true" level="4">2.2.1　カルマンフィルタ</h4>
+          <p page="3" id="P86" dir="ltr" kind="body" lang="japanese" x0="55.77" y0="314.86" x1="288.46" y1="328.06" align="left" font_size="9.0" serif="true"><all-caps>KF</all-caps> は，数値予測と計測の共分散行列から，計測データに</p>
+          <p page="3" id="P87" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="329.26" x1="292.92" y1="342.19" align="left" font_size="9.0" serif="true">対して誤差が最も小さくなる解析値を推定する手法である．</p>
+          <p page="3" id="P88" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="343.66" x1="288.42" y1="356.86" align="left" font_size="9.0" serif="true"><all-caps>KF</all-caps> において，更新された状態変数は，次式(9) の様に表さ</p>
+          <p page="3" id="P89" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="358.06" x1="73.77" y1="370.99" align="left" font_size="9.0" serif="true">れる．</p>
+          <figure_wrap kind="equation" id="F10">
+            <img id="P3_FORMULA1" page="3" kind="equation" x0="262.77" y0="380.16" x1="273.27" y1="392.28" src="output_images/20259020735659/20259020735659_P3_FORMULA1.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="9" alt="(9)"/>
+          </figure_wrap>
+          <p page="3" id="P90" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="401.22" x1="288.40" y1="414.46" align="left" font_size="9.0" serif="true">ここで，<strong><em>X</em></strong> は系の状態を表したベクトル( 状態変数ベクト</p>
+          <p page="3" id="P91" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="415.62" x1="288.36" y1="428.86" align="left" font_size="9.0" serif="true">ル) を表し，<strong><em>K</em></strong> は予測と計測の重みに相当するカルマンゲ</p>
+          <p page="3" id="P92" dir="ltr" kind="body" lang="japanese" x0="46.66" y0="430.02" x1="288.35" y1="443.26" align="left" font_size="9.0" serif="true">イン，<strong><em>Y</em></strong> は計測データを並べたベクトル( 計測ベクトル)，<strong><em>H</em></strong></p>
+          <p page="3" id="P93" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="444.46" x1="288.42" y1="457.39" align="left" font_size="9.0" serif="true">は状態変数ベクトルを計測データに等価する量に変換する</p>
+          <p page="3" id="P94" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="458.86" x1="291.80" y1="472.06" align="left" font_size="9.0" serif="true">演算子( 観測行列) である．また，各ベクトルの右付きの<em>a</em>，</p>
+        </section>
+      </section>
+    </section>
+    <section level="2" kind="body" id="S7">
+      <h2 page="3" id="H6" dir="ltr" kind="section_heading" lang="unknown" x0="46.77" y0="472.25" x1="288.46" y1="487.16" align="left" font_size="9.0" serif="true" level="2"><em>p</em>，<em>o</em> は，それぞれ，同化(assimilation)，予測(prediction)，計</h2>
+      <p page="3" id="P95" dir="ltr" kind="body" lang="japanese" x0="46.70" y0="487.66" x1="288.44" y1="500.86" align="left" font_size="9.0" serif="true">測(observation) を表す．なお，同化は式(9) によるフィルタ</p>
+      <p page="3" id="P96" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="502.06" x1="292.91" y1="515.26" align="left" font_size="9.0" serif="true">の適用を，予測はFEM などによる予測を意味する．また，</p>
+      <p page="3" id="P97" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="516.46" x1="292.86" y1="529.66" align="left" font_size="9.0" serif="true">本研究では，<all-caps>FEM</all-caps> による構造解析を予測に用いることから，</p>
+      <p page="3" id="P98" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="530.86" x1="199.77" y1="543.79" align="left" font_size="9.0" serif="true">状態変数ベクトルを次式で定義する．</p>
+      <figure_wrap kind="equation" id="F11">
+        <img id="P3_FORMULA2" page="3" kind="equation" x0="262.77" y0="560.36" x1="277.77" y1="572.48" src="output_images/20259020735659/20259020735659_P3_FORMULA2.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="10" alt="(10)"/>
+      </figure_wrap>
+      <p page="3" id="P99" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="588.42" x1="288.38" y1="601.66" align="left" font_size="9.0" serif="true">ここで，<strong><em>u</em></strong> はFEM 予測における自由度，すなわち，変位ベ</p>
+      <p page="3" id="P100" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="602.82" x1="288.37" y1="616.02" align="left" font_size="9.0" serif="true">クトルであり，<strong><em>α</em></strong> は解析時に推定するパラメータを表す．式</p>
+      <ol id="OL2" kind="body">
+        <li page="3" id="LI2" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="613.33" x1="288.43" y1="630.46" align="left" font_size="8.9" serif="true">(9) により，計測データ<strong><em>Y</em></strong> <em><sup>o</sup></em><sup> </sup>と，予測により得られた計測量に</li>
+      </ol>
+      <p page="3" id="P101" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="627.73" x1="288.43" y1="644.82" align="left" font_size="8.9" serif="true">相当するデータ<strong><em><all-caps>HX</all-caps></em></strong> <em><sup>p</sup></em><sup> </sup>の差に対してカルマンゲイン<strong><em>K</em></strong> を作用</p>
+      <p page="3" id="P102" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="646.06" x1="288.49" y1="658.99" align="left" font_size="9.0" serif="true">させることで，フィルタ適用後の値，すなわち，計測と予</p>
+      <p page="3" id="P103" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="656.13" x1="231.42" y1="673.62" align="left" font_size="8.8" serif="true">測を同化させた状態変数ベクトル<strong><em>X</em></strong> <em><sup>a</sup></em><sup> </sup>を得る．</p>
+      <p page="3" id="P104" dir="ltr" kind="body" lang="japanese" x0="55.77" y0="674.82" x1="288.37" y1="688.02" align="left" font_size="9.0" serif="true">カルマンゲイン<strong><em>K</em></strong> は，同化後，の誤差共分散を最小化す</p>
+      <p page="3" id="P105" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="689.26" x1="191.03" y1="702.46" align="left" font_size="9.0" serif="true">るよう，次式(11) によって求める．</p>
+      <figure_wrap kind="equation" id="F12">
+        <img id="P3_FORMULA3" page="3" kind="equation" x0="262.77" y0="710.36" x1="277.43" y1="722.48" src="output_images/20259020735659/20259020735659_P3_FORMULA3.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="11" alt="(11)"/>
+      </figure_wrap>
+      <p page="3" id="P106" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="728.13" x1="288.45" y1="745.62" align="left" font_size="8.9" serif="true">ここで，<strong><em>P</em></strong> <em><sup>p</sup></em><sup> </sup>は予測誤差共分散行列，<strong><em>R</em></strong> は計測誤差共分散行</p>
+      <p page="3" id="P107" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="746.86" x1="267.69" y1="759.79" align="left" font_size="9.0" serif="true">列である．予測誤差共分散行列は，状態変数ベクトル</p>
+      <p page="3" id="P108" dir="ltr" kind="body" lang="japanese" x0="279.43" y0="746.86" x1="288.43" y1="759.79" align="left" font_size="9.0" serif="true">の</p>
+      <p page="3" id="P109" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="761.26" x1="288.33" y1="774.19" align="left" font_size="9.0" serif="true">各成分同士の共分散を表すものとなるため，状態変数ベク</p>
+      <p page="3" id="P110" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="271.66" x1="552.98" y1="284.86" align="left" font_size="9.0" serif="true">トルの大きさをn とすると，その大きさは，n × n となり，</p>
+      <p page="3" id="P111" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="286.06" x1="548.55" y1="299.26" align="left" font_size="9.0" serif="true"><all-caps>FEM</all-caps> の自由度数の2 乗を超えるサイズとなる．開発システ</p>
+      <p page="3" id="P112" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="300.46" x1="548.50" y1="313.39" align="left" font_size="9.0" serif="true">ムは実大構造物の状態推定に適用することを目的としてお</p>
+      <p page="3" id="P113" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="314.86" x1="548.51" y1="327.79" align="left" font_size="9.0" serif="true">り，予測誤差共分散行列のサイズが問題となる．次節で述</p>
+      <p page="3" id="P114" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="329.26" x1="548.53" y1="342.46" align="left" font_size="9.0" serif="true">べるEnKF では，アンサンブル近似を採用することでこの問</p>
+      <p page="3" id="P115" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="343.66" x1="369.85" y1="356.59" align="left" font_size="9.0" serif="true">題を解決する．</p>
+      <section level="4" kind="body" id="S8">
+        <h4 page="3" id="H7" dir="ltr" kind="section_heading" lang="japanese" x0="315.85" y0="357.90" x1="468.85" y1="371.45" align="left" font_size="9.0" serif="true" level="4">2.2.2　アンサンブルカルマンフィルタ</h4>
+        <p page="3" id="P116" dir="ltr" kind="body" lang="japanese" x0="315.85" y0="372.46" x1="548.45" y1="385.66" align="left" font_size="9.0" serif="true">EnKF では，予測誤差共分散行列をアンサンブル近似によ</p>
+        <p page="3" id="P117" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="386.86" x1="548.51" y1="399.79" align="left" font_size="9.0" serif="true">り表現する．アンサンブル近似では，初期値をばらつかせ</p>
+        <p page="3" id="P118" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="401.26" x1="548.53" y1="414.46" align="left" font_size="9.0" serif="true">た多数の予測モデル( アンサンブルメンバー) により，誤差</p>
+        <p page="3" id="P119" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="415.66" x1="548.54" y1="428.86" align="left" font_size="9.0" serif="true">共分散を表現する．そのため，EnKF においては，予測誤差</p>
+        <p page="3" id="P120" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="425.73" x1="537.84" y1="464.06" align="left" font_size="8.9" serif="true" sub_bboxes="306.85,425.73,446.45,443.22|522.85,451.94,537.84,464.06">共分散行列<strong><em>P</em></strong> <em><sup>p</sup></em><sup> </sup>は次式で表される． (12)</p>
+        <p page="3" id="P121" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="468.93" x1="490.15" y1="486.42" align="left" font_size="8.8" serif="true">ただし，<strong><em>E</em></strong> <em><sup>p</sup></em><sup> </sup>は次式で定義される行列である．</p>
+        <p page="3" id="P122" kind="body" lang="unknown" x0="381.41" y0="498.88" x1="411.55" y1="508.67" align="left" font_size="5.6" serif="true" sub_bboxes="381.41,498.88,388.31,508.67|404.64,498.88,411.55,508.67">… …</p>
+        <figure_wrap kind="equation" id="F13">
+          <img id="P3_FORMULA4" page="3" kind="equation" x0="522.85" y0="498.76" x1="537.84" y1="510.88" src="output_images/20259020735659/20259020735659_P3_FORMULA4.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="13" alt="(13)"/>
+        </figure_wrap>
+        <figure_wrap kind="equation" id="F14">
+          <img id="P3_FORMULA5" page="3" kind="equation" x0="522.85" y0="523.64" x1="537.84" y1="535.77" src="output_images/20259020735659/20259020735659_P3_FORMULA5.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="14" alt="(14)"/>
+        </figure_wrap>
+        <p page="3" id="P123" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="545.22" x1="548.50" y1="559.66" align="left" font_size="8.9" serif="true">ここで，<em>m</em> はアンサンブルメンバー数，<em>δ</em><strong><em>X</em></strong><em> i</em> はi 番目のアン</p>
+        <p page="3" id="P124" dir="ltr" kind="body" lang="japanese" x0="499.13" y0="555.31" x1="548.50" y1="572.59" align="left" font_size="9.3" serif="true">－は全アン</p>
+        <p page="3" id="P125" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="559.66" x1="507.68" y1="572.92" align="left" font_size="9.0" serif="true">サンブルメンバーに関するアンサンブル摂動，<strong><em>X</em></strong></p>
+        <p page="3" id="P126" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="574.06" x1="548.41" y1="586.99" align="left" font_size="9.0" serif="true">サンブルメンバーの状態変数ベクトルの平均，すなわちア</p>
+        <p page="3" id="P127" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="584.13" x1="548.50" y1="601.62" align="left" font_size="8.9" serif="true">ンサンブル平均である．行列<strong><em>E</em></strong> <em><sup>p</sup></em><sup> </sup>は，各アンサンブルメンバー</p>
+        <p page="3" id="P128" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="602.86" x1="548.41" y1="615.79" align="left" font_size="9.0" serif="true">の摂動ベクトルを並べたものであるため，状態変数ベクト</p>
+        <p page="3" id="P129" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="617.22" x1="548.51" y1="630.42" align="left" font_size="9.0" serif="true">ルの大きさを<em>n</em> とすると，その大きさは，<em>n</em>×<em>m</em> となる．ア</p>
+        <p page="3" id="P130" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="631.62" x1="552.96" y1="644.82" align="left" font_size="9.0" serif="true">ンサンブルメンバー数<em>m</em> は，同化対象の問題にもよるが，</p>
+        <p page="3" id="P131" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="646.06" x1="548.41" y1="658.99" align="left" font_size="9.0" serif="true">数十から数百程度とすることが一般的であり，本研究では</p>
+        <p page="3" id="P132" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="660.46" x1="548.51" y1="673.66" align="left" font_size="9.0" serif="true">20とした．これは，一度の時間発展を解析するために，20ケー</p>
+        <p page="3" id="P133" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="674.86" x1="490.95" y1="688.06" align="left" font_size="9.0" serif="true">スのFEM による予測を行うことに相当する．</p>
+        <p page="3" id="P134" dir="ltr" kind="body" lang="japanese" x0="315.85" y0="689.26" x1="548.51" y1="702.19" align="left" font_size="9.0" serif="true">予測誤差共分散行列をこのように近似することで，カル</p>
+        <p page="3" id="P135" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="703.66" x1="495.85" y1="716.59" align="left" font_size="9.0" serif="true">マンゲインは次式により近似的に計算される．</p>
+        <figure_wrap kind="equation" id="F15">
+          <img id="P3_FORMULA6" page="3" kind="equation" x0="522.85" y0="732.66" x1="537.84" y1="744.78" src="output_images/20259020735659/20259020735659_P3_FORMULA6.png" type="formula" formula_status="native_text" formula_encoding="unicode" equation_number="15" alt="(15)"/>
+        </figure_wrap>
+        <p page="3" id="P136" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="761.26" x1="552.96" y1="774.46" align="left" font_size="9.0" serif="true">式(15) において，予測誤差共分散行列が陽に現れないため，</p>
+        <page num="4" height="841.89" width="595.28" dir="ltr" lang="japanese"/>
+        <page_header page="4" id="PH8" kind="publication_metadata" lang="unknown" x0="68.03" y0="43.62" x1="80.03" y1="55.11" align="left" font_size="8.0" serif="true">154</page_header>
+        <page_header page="4" id="PH9" dir="ltr" kind="publication_metadata" lang="unknown" x0="96.38" y0="43.62" x1="128.38" y1="55.04" align="left" font_size="8.0" serif="true">研究論文</page_header>
+        <page_header page="4" id="PH10" dir="ltr" kind="publication_metadata" lang="unknown" x0="144.38" y0="43.62" x1="456.38" y1="55.11" align="center" font_size="8.0" serif="true">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+        <p page="4" id="P137" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="70.06" x1="288.49" y1="97.39" align="left" font_size="9.0" serif="true" sub_bboxes="46.77,70.06,288.49,83.26|46.77,84.46,145.77,97.39">行列サイズをFEM における自由度数に比例する程度に削減することが可能になる．</p>
+      </section>
+      <section level="4" kind="body" id="S9">
+        <h4 page="4" id="H8" dir="ltr" kind="section_heading" lang="japanese" x0="55.77" y0="98.70" x1="216.08" y1="112.25" align="left" font_size="9.0" serif="true" level="4">2.2.3　EnKF によるデータ同化システム</h4>
+        <p page="4" id="P138" dir="ltr" kind="body" lang="japanese" x0="46.68" y0="113.26" x1="292.93" y1="212.86" align="left" font_size="9.0" serif="true" sub_bboxes="55.77,113.26,288.45,126.46|46.77,127.66,292.93,140.86|46.77,142.02,288.43,155.26|46.77,156.46,288.33,169.39|46.77,170.86,288.40,184.06|46.77,185.26,288.39,198.46|46.68,199.66,288.43,212.86">本研究で構築したEnKF によるデジタルツインシステムのフローをFig.2 に示す．同図に示すように，本システムでは，まず式(10) の<strong><em>α</em></strong> で示される初期値をばらつかせたデータセットをアンサンブルメンバー数の分だけ作成する．そして各アンサンブルメンバーについてのFEM 予測を実施後，計測データに相当する物理量をFEM 予測結果から算出する．これと計測データを用いて，式(15) によってカルマンゲイン<strong><em>K</em></strong></p>
+        <p page="4" id="P139" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="70.06" x1="553.00" y1="183.79" align="left" font_size="9.0" serif="true" sub_bboxes="306.85,70.06,548.46,83.26|306.85,84.46,548.41,97.39|306.85,98.86,553.00,112.86|306.85,113.26,548.41,126.19|306.85,127.66,548.50,140.59|306.85,142.06,548.57,154.99|306.85,156.42,548.50,169.66|306.85,170.86,441.85,183.79">を求め，式(9) によりフィルタを適用し，データ同化結果としている．データ同化結果によってアンサンブルメンバーを更新し，解析空間上の終了時刻<em>t</em><em><sub>end</sub></em> まで同手順を繰り返す．その後，解析空間上の各ステップにおける同化後の各メンバーの状態変数のアンサンブル平均値より配管の残存寿命の計算を行う．また，本研究では，境界条件も合わせて推定するため，式(10) の状態変数ベクトル中の<strong><em>α</em></strong> に，荷重条件の内圧と負荷荷重を設定する．</p>
+      </section>
+    </section>
+    <section level="2" kind="body" id="S10">
+      <h2 page="4" id="H9" dir="ltr" kind="section_heading" lang="japanese" x0="343.30" y0="200.00" x1="512.05" y1="213.55" align="left" font_size="9.0" serif="true" level="2">3.　双子実験による提案手法の妥当性検証</h2>
+      <figure_wrap kind="figure_caption" id="F16">
+        <img id="P4_IMG1" page="4" kind="figure_caption" x0="47.98" y0="245.41" x1="289.11" y1="504.65" src="output_images/20259020735659/20259020735659_P4_IMG1.png" alt="Photograph, scanned image or illustration in the middle centre of the page (241 by 259 points)"/>
+        <figcaption page="4" id="FC2" kind="figure_caption" lang="unknown" x0="55.28" y0="508.91" x1="281.98" y1="519.98" align="left">Fig.2     Flow of the proposed digital twin system for estimating</figcaption>
+      </figure_wrap>
+      <p page="4" id="P140" dir="ltr" kind="body" lang="unknown" x0="81.38" y0="518.84" x1="172.02" y1="529.62" align="left" font_size="8.0" serif="true">remaining creep fatigue life.</p>
+      <p page="4" id="P141" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="228.46" x1="548.51" y1="385.39" align="left" font_size="9.0" serif="true" sub_bboxes="315.85,228.46,548.51,241.39|306.85,242.86,548.50,255.79|306.85,257.26,548.41,270.19|306.85,271.66,548.51,284.59|306.85,286.06,548.50,298.99|306.85,300.46,548.41,313.39|306.85,314.86,548.51,327.79|306.85,329.26,548.51,342.19|306.85,343.66,548.41,356.59|306.85,358.06,548.41,370.99|306.85,372.46,378.85,385.39">提案システムの妥当性を検証するために，火力発電所の実機配管を模擬したエルボ管におけるクリープ疲労損傷度の推定に対して提案システムを適用し，双子実験を通して検討する．双子実験を行うために，内圧および曲げの複合荷重を仮定した数値計算より模擬的な計測データを作成する．取得した模擬ひずみ計測結果の時刻歴データを提案システムに入力し，状態推定を行うことで，クリープ疲労損傷度を求め残存寿命を予測する．なお本章以降，双子実験において，計測データ取得のために行う解析を数値実験と呼び，提案するシステムへの入力に使用したものを模擬計測データと呼ぶ．</p>
+      <section level="3" kind="body" id="S11">
+        <h3 page="4" id="H10" dir="ltr" kind="section_heading" lang="japanese" x0="315.85" y0="394.40" x1="525.10" y1="407.95" align="left" font_size="9.0" serif="true" level="3">3.1　解析モデルおよび条件と模擬計測データの作成</h3>
+        <p page="4" id="P142" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="415.66" x1="553.01" y1="529.66" align="left" font_size="9.0" serif="true" sub_bboxes="315.85,415.66,548.51,428.86|306.85,430.06,548.50,442.99|306.85,444.46,553.01,457.66|306.85,458.86,548.51,471.79|306.85,473.26,548.49,486.46|306.85,487.66,548.51,501.66|306.85,502.06,548.51,515.26|306.85,516.46,548.53,529.66">本検討において使用した解析モデルをFig.3 に示す．本解析モデルは火力発電所内の再熱蒸気管のエルボ部を模したものであり，配管の外径は609.6mm，内径は529.6mm である．本解析モデルには，六面体一次要素を使用し，要素分割の結果，要素数は354,972，節点数は429,628 となった．荷重条件として，配管内部からの内圧<em>P</em><em><sub>I</sub></em> および曲げ荷重<em>P</em><em><sub>B</sub></em> を付与した．内圧と荷重については，負荷開始から200 秒かけて内圧10MPa および曲げ荷重100kN に達するまで荷重およ</p>
+        <figure_wrap kind="figure_caption" id="F17">
+          <img id="P4_IMG2" page="4" kind="figure_caption" x0="86.50" y0="559.91" x1="508.78" y1="743.69" src="output_images/20259020735659/20259020735659_P4_IMG2.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (422 by 184 points)"/>
+          <figcaption page="4" id="FC3" kind="figure_caption" lang="unknown" x0="55.28" y0="508.91" x1="281.98" y1="529.62" align="left">Fig.2     Flow of the proposed digital twin system for estimating remaining creep fatigue life.</figcaption>
+        </figure_wrap>
+        <ol id="OL3" kind="body">
+          <li page="4" id="LI3" dir="ltr" kind="body" lang="unknown" x0="179.98" y0="748.07" x1="233.88" y1="758.85" align="left" font_size="8.0" serif="true">(a) Overall view.</li>
+          <li page="4" id="LI4" dir="ltr" kind="body" lang="unknown" x0="258.81" y0="748.07" x1="463.89" y1="775.52" align="left" font_size="8.0" serif="true" sub_bboxes="412.02,748.07,463.89,758.85|258.81,764.45,336.47,775.52">(b) Welded part. <strong>Fig</strong>.<strong>3</strong>    Analysis model.</li>
+        </ol>
+        <page num="5" height="841.89" width="595.28" dir="ltr" lang="japanese"/>
+        <page_header page="5" id="PH11" dir="ltr" kind="publication_metadata" lang="unknown" x0="62.36" y0="43.62" x1="140.30" y1="55.11" align="left" font_size="8.0" serif="true">溶接学会論文集</page_header>
+        <page_header page="5" id="PH12" dir="ltr" kind="publication_metadata" lang="unknown" x0="406.73" y0="43.62" x1="496.06" y1="55.11" align="right" font_size="8.0" serif="true">第43 巻（2025）第2 号</page_header>
+        <page_header page="5" id="PH13" kind="publication_metadata" lang="unknown" x0="516.66" y0="43.62" x1="528.66" y1="55.11" align="right" font_size="8.0" serif="true">155</page_header>
+        <p page="5" id="P143" dir="ltr" kind="body" lang="japanese">び压力を増加させる。その後，曲げ荷重 <span kind="equation">P_B</span> を200秒ごとに，25kNずつ増加，800秒から1000秒までかけて内圧および曲げ荷重を除荷する解析を実施した。運転温度は650℃とした。また，FEM予測時の時間増分は1.0秒とし，1000秒までの予測を実施した。配管エルボ部の入口と出口付近にそれぞれ一点ずつ，計測点をFig.3(a)に示すように配置し，計測点が位置する要素の配管周方向および配管軸方向のひずみを模拟計測データとした。計測位置は同図に○及び△で示された，入口から1120mmの位置における，y方向の座標値が最大の箇所とした。材料は9Cr-1Mo鋼を想定し，Fig.4およびTable1に示す材料定数を仮定した<span kind="equation">^{23}</span>。</p>
+        <p page="5" id="P144" dir="ltr" kind="body" lang="japanese">荷重および内圧の負荷開始から800秒後，すなわち，曲げ荷重が最大値であり，除荷直前の状態における相当応力および相当クリープひずみの分布を、それぞれ，Fig.5(a)および(b)に示す。Fig.5(a)で灰色の枠線は変形前の配管の形状を示しており，Fig.5(a)(b)のいずれも変形倍率は50倍に拡大して示している。Fig.5より，曲げ荷重が負荷されている入口側の変形量が大きいことがわかる。また，母材部においては生じている相当応力が大きい箇所ほど，生じる相当クリープひずみ量も大きいことがわかる。</p>
+        <p page="5" id="P145" dir="ltr" kind="body" lang="japanese">Fig.6に，荷重が完全に除荷された時点(1000秒)における，エルボ中央付近の配管の内部および断面でのクリープ疲労</p>
+        <figure_wrap kind="figure_caption" id="F18">
+          <img id="P5_IMG1" page="5" kind="figure_caption" x0="56.57" y0="72.78" x1="280.51" y1="247.80" src="output_images/20259020735659/20259020735659_P5_IMG1.png" alt="Photograph, scanned image or illustration in the top centre of the page (224 by 175 points)"/>
+          <figcaption page="5" id="FC4" kind="figure_caption" lang="unknown" x0="123.00" y0="252.10" x1="212.21" y1="263.17" align="left">Fig.4    Material properties.</figcaption>
+        </figure_wrap>
+        <figure_wrap kind="figure_caption" id="F19">
+          <img id="P5_IMG2" page="5" kind="figure_caption" x0="56.44" y0="411.55" x1="538.84" y1="539.71" src="output_images/20259020735659/20259020735659_P5_IMG2.png" alt="Photograph, scanned image or illustration in the middle centre of the page (482 by 128 points)"/>
+          <figcaption page="5" id="FC5" kind="figure_caption" lang="unknown" x0="207.68" y0="563.52" x1="387.20" y1="570.56" align="center">Fig.5 Results of <all-caps>FEM</all-caps> analysis for pseudo experiment.</figcaption>
+        </figure_wrap>
+        <figure_wrap kind="figure_caption" id="F20">
+          <img id="P5_IMG3" page="5" kind="figure_caption" x0="107.36" y0="303.52" x1="229.72" y1="388.08" src="output_images/20259020735659/20259020735659_P5_IMG3.png" alt="Photograph, scanned image or illustration in the middle left of the page (122 by 85 points)"/>
+        </figure_wrap>
+        <figure_wrap kind="figure_caption" id="F21">
+          <img id="P5_IMG4" page="5" kind="figure_caption" x0="91.96" y0="601.66" x1="503.31" y1="743.69" src="output_images/20259020735659/20259020735659_P5_IMG4.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (411 by 142 points)"/>
+          <figcaption page="5" id="FC6" kind="figure_caption" lang="unknown" x0="170.88" y0="767.36" x1="424.00" y1="774.40" align="center">Fig.6 Estimated creep fatigue life from <all-caps>FEM</all-caps> analysis for pseudo experiment.</figcaption>
+        </figure_wrap>
+        <page num="6" height="841.89" width="595.28" dir="ltr"/>
+        <page_header page="6" id="PH14" kind="publication_metadata" lang="unknown" x0="68.03" y0="43.62" x1="80.03" y1="55.11" align="left" font_size="8.0" serif="true">156</page_header>
+        <page_header page="6" id="PH15" dir="ltr" kind="publication_metadata" lang="unknown" x0="96.38" y0="43.62" x1="128.38" y1="55.04" align="left" font_size="8.0" serif="true">研究論文</page_header>
+        <page_header page="6" id="PH16" dir="ltr" kind="publication_metadata" lang="unknown" x0="144.38" y0="43.62" x1="456.38" y1="55.11" align="center" font_size="8.0" serif="true">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+        <p page="6" id="P146" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="70.06" x1="293.01" y1="140.59" align="left" font_size="9.0" serif="true" sub_bboxes="46.77,70.06,288.43,83.26|46.77,84.46,292.97,97.66|46.77,98.86,293.01,111.79|46.77,113.26,288.42,126.19|46.77,127.66,109.77,140.59">残存寿命の分布を示す．同図はエルボ配管のうち，Fig.3 (a)中の破線A 部で示すスロープとなっている配管中央部分を，その傾斜に沿って切断した断面図となっている．同図から，溶接熱影響部において特に残存寿命が短くなっていることが確認できた．</p>
+      </section>
+      <section level="3" kind="body" id="S12">
+        <h3 page="6" id="H11" dir="ltr" kind="section_heading" lang="japanese" x0="55.77" y0="149.60" x1="139.02" y1="163.15" align="left" font_size="9.0" serif="true" level="3">3.2　データ同化結果</h3>
+        <p page="6" id="P147" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="70.06" x1="553.09" y1="270.46" align="left" font_size="9.0" serif="true" sub_bboxes="306.85,70.06,548.41,82.99|306.85,84.46,553.06,97.39|306.85,98.86,548.50,111.79|306.85,113.26,396.85,126.19|315.85,127.66,548.54,140.86|306.85,142.06,553.09,154.99|306.85,156.46,548.50,169.39|306.85,170.86,552.99,184.86|306.85,183.86,548.50,199.38|306.85,199.66,548.51,213.66|306.85,212.66,548.50,228.18|306.85,228.46,531.85,241.39|315.85,242.86,548.51,256.06|306.85,257.26,548.50,270.46">方向における提案手法による同化後のデータである．同図より，模擬計測データとして用いた全ての位置において，解析空間上でその時間発展する状態を良好に推定できていることが確認できた． Fig.8 に，エルボ配管に作用する内圧及び曲げ荷重のそれぞれについて，双子実験で入力した両者の時刻歴データと，状態変数ベクトルを用いて推定された両者の時刻歴データの比較を示す．数値実験における内圧<em>P</em><em><sub>I</sub></em> の時刻歴を●で，曲げ荷重の時刻歴を▲で示す．また，状態変数ベクトルを用いて推定された内圧<em><all-caps>PI</all-caps></em> の時刻歴を○で，曲げ荷重<em><all-caps>PB</all-caps></em> の推定結果を△で示す．同図より，提案システムは，配管に作用するシステム荷重の時刻歴を推定できることを確認した． Fig.9 に，Fig.6 (a) 中において点線で囲んだ残存寿命が最も小さかったA 部における，数値実験の結果および，提案</p>
+        <figure_wrap kind="figure_caption" id="F22">
+          <img id="P6_IMG1" page="6" kind="figure_caption" x0="53.62" y0="311.80" x1="541.65" y1="502.59" src="output_images/20259020735659/20259020735659_P6_IMG1.png" alt="Photograph, scanned image or illustration in the middle centre of the page (488 by 191 points)"/>
+          <figcaption page="6" id="FC7" kind="figure_caption" lang="unknown" x0="46.77" y0="170.86" x1="292.92" y1="270.19" align="left">Fig.7 に，3.1 節で示したFEM による数値実験の結果得られた模擬計測データおよび，<all-caps>FEM</all-caps> とアンサンブル・カルマンフィルタによって同化された後の時刻歴データを示す．同図(a) はエルボ入口側，(b) はエルボ出口側の時刻歴データである．同図の内，◆および■で示すのがそれぞれの地点での配管の軸方向と周方向における模擬計測データである．また同図の内，◇及び□で示すのがそれぞれの地点での各</figcaption>
+        </figure_wrap>
+        <ol id="OL4" kind="body">
+          <li page="6" id="LI5" dir="ltr" kind="body" lang="unknown" x0="152.12" y0="504.14" x1="214.98" y1="514.92" align="left" font_size="8.0" serif="true">(a) Elbow entrance.</li>
+          <li page="6" id="LI6" dir="ltr" kind="body" lang="english" x0="206.93" y0="504.14" x1="447.18" y1="531.59" align="left" font_size="8.0" serif="true" sub_bboxes="398.97,504.14,447.18,514.92|206.93,520.52,388.36,531.59">(b) Elbow exit. <strong>Fig</strong>.<strong>7</strong>    Comparison of Input data and assimilated strain.</li>
+        </ol>
+        <figure_wrap kind="figure_caption" id="F23">
+          <img id="P6_IMG2" page="6" kind="figure_caption" x0="168.66" y0="563.31" x1="427.82" y1="737.01" src="output_images/20259020735659/20259020735659_P6_IMG2.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (259 by 174 points)"/>
+          <figcaption page="6" id="FC8" kind="figure_caption" lang="unknown" x0="180.27" y0="741.91" x1="415.03" y1="752.98" align="center">Fig.8    Comparison of history of input pressure/load and estimated ones.</figcaption>
+        </figure_wrap>
+        <page num="7" height="841.89" width="595.28" dir="ltr" lang="japanese"/>
+        <page_header page="7" id="PH17" dir="ltr" kind="publication_metadata" lang="unknown" x0="62.36" y0="43.62" x1="140.30" y1="55.11" align="left" font_size="8.0" serif="true">溶接学会論文集</page_header>
+        <page_header page="7" id="PH18" dir="ltr" kind="publication_metadata" lang="unknown" x0="406.73" y0="43.62" x1="496.06" y1="55.11" align="right" font_size="8.0" serif="true">第43 巻（2025）第2 号</page_header>
+        <page_header page="7" id="PH19" kind="publication_metadata" lang="unknown" x0="516.66" y0="43.62" x1="528.66" y1="55.11" align="right" font_size="8.0" serif="true">157</page_header>
+        <p page="7" id="P148" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="70.06" x1="292.98" y1="327.79" align="left" font_size="9.0" serif="true" sub_bboxes="46.77,70.06,288.33,82.99|46.77,84.46,288.49,97.39|46.77,98.86,288.33,111.79|46.77,113.26,288.33,126.19|46.77,127.66,292.98,140.59|46.77,142.06,288.42,155.26|46.77,156.46,288.41,169.66|46.77,166.79,288.42,184.06|46.77,181.19,288.41,198.46|46.77,199.66,288.33,212.59|46.77,214.06,82.77,226.99|55.77,228.46,288.43,241.39|46.77,242.86,288.43,256.06|46.77,257.26,288.43,270.19|46.77,271.66,288.42,284.59|46.77,286.06,288.43,298.99|46.77,300.46,288.33,313.39|46.77,314.86,136.77,327.79">システムによって得られた，クリープ疲労残存寿命の分布を示す．同図より，クリープ疲労残存寿命は，特に配管内側において小さくなっていることが確認できる．また同図より，提案手法によって推定されたクリープ疲労余寿命分布は，数値実験と良好に一致していることが確認できる．また，同図(a) における線分A-B 上の両者の残存寿命の比較をFig.10 に示す．同図から，Fig.9(a) において最も余寿命が短く算出されたのは1.424×10<sup>6 </sup>サイクルで，Fig.9 (b) において最も余寿命が短く算出されたのは1.469×10<sup>6 </sup>サイクルであることが確認でき，両者がほぼ一致していることが確認できた．以上の結果より，計測に誤差がない理想的な場合においては，エルボの入口及び出口付近の計測データとEnKF によって，計測位置での計測データの時刻歴および，配管に作用するシステム荷重の時刻歴が良好に推定可能であることが確認できた．またそれらを用いて，継手部分におけるクリープ疲労の残存寿命分布を，比較的高い精度で得られることが確認できた．</p>
+        <figure_wrap kind="figure_caption" id="F24">
+          <img id="P7_IMG1" page="7" kind="figure_caption" x0="48.79" y0="367.24" x1="286.41" y1="524.56" src="output_images/20259020735659/20259020735659_P7_IMG1.png" alt="Photograph, scanned image or illustration in the middle centre of the page (238 by 157 points)"/>
+          <figcaption page="7" id="FC9" kind="figure_caption" lang="unknown" x0="82.12" y0="546.74" x1="253.10" y1="557.82" align="left">Fig.9    Comparison of creep fatigue life distribution.</figcaption>
+        </figure_wrap>
+        <ol id="OL5" kind="body">
+          <li page="7" id="LI7" dir="ltr" kind="body" lang="unknown" x0="166.39" y0="437.79" x1="251.03" y1="448.57" align="left" font_size="8.0" serif="true">(a) Numerical experiment.</li>
+          <li page="7" id="LI8" dir="ltr" kind="body" lang="unknown" x0="82.12" y0="530.37" x1="253.10" y1="557.82" align="left" font_size="8.0" serif="true" sub_bboxes="183.15,530.37,234.26,541.14|82.12,546.74,253.10,557.82">(b) Assimilated. <strong>Fig</strong>.<strong>9</strong>    Comparison of creep fatigue life distribution.</li>
+        </ol>
+        <figure_wrap kind="figure_caption" id="F25">
+          <img id="P7_IMG2" page="7" kind="figure_caption" x0="47.48" y0="590.17" x1="287.72" y1="750.39" src="output_images/20259020735659/20259020735659_P7_IMG2.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (240 by 160 points)"/>
+          <figcaption page="7" id="FC10" kind="figure_caption" lang="unknown" x0="72.28" y0="754.65" x1="262.87" y1="775.35" align="left">Fig.10     Comparison of creep fatigue life calculated from numerical experiment and assimilated result.</figcaption>
+        </figure_wrap>
+      </section>
+    </section>
+    <section level="2" kind="body" id="S13">
+      <h2 page="7" id="H12" dir="ltr" kind="section_heading" lang="japanese" x0="347.80" y0="84.80" x1="507.55" y1="98.35" align="left" font_size="9.0" serif="true" level="2">4.　提案手法のロバスト性に関する検討</h2>
+      <p page="7" id="P149" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="113.26" x1="548.51" y1="154.99" align="left" font_size="9.0" serif="true" sub_bboxes="315.85,113.26,548.41,126.19|306.85,127.66,548.51,140.59|306.85,142.06,441.85,154.99">本節では計測に誤差が含まれている際に推定の可否について検討をおこなう．本検討では計測位置の誤差と，計測装置の誤差について検討を行う．</p>
+      <section level="3" kind="body" id="S14">
+        <h3 page="7" id="H13" dir="ltr" kind="section_heading" lang="japanese" x0="315.85" y0="164.00" x1="462.10" y1="177.55" align="left" font_size="9.0" serif="true" level="3">4.1　計測位置に誤差が含まれる場合</h3>
+        <p page="7" id="P150" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="185.26" x1="553.09" y1="515.26" align="left" font_size="9.0" serif="true" sub_bboxes="315.85,185.26,548.50,198.46|306.85,199.66,548.53,212.86|306.85,214.06,548.51,227.26|306.85,228.46,548.48,241.66|306.85,242.86,553.00,255.79|306.85,257.26,548.53,270.46|306.85,271.66,548.50,284.59|306.85,286.06,550.75,299.26|306.85,300.46,548.41,313.39|306.85,314.86,553.09,327.79|306.85,329.26,548.43,342.46|306.85,343.66,548.49,356.86|306.85,358.06,548.41,370.99|306.85,372.46,548.41,385.39|306.85,386.86,548.50,400.06|306.85,401.26,548.47,414.46|306.85,415.66,548.51,428.59|306.85,430.06,548.54,443.26|306.85,444.46,548.51,457.66|306.85,458.86,548.50,471.79|306.85,473.26,450.85,486.19|315.85,487.66,548.43,500.86|306.85,502.06,548.52,515.26">想定した誤差についての概念図をFig.11 に示す．(a) は配管の入り口側，(b) は配管の出口側においてそれぞれ誤差が発生したものと仮定した．発生した誤差として，1) ひずみ計測器の貼り付け位置に誤差がある場合と2) ひずみ計測器のサイズが想定していたよりも大きかった場合を想定した．同図において，1) はPositional error として示されており，計測位置がシステムの想定している地点よりも配管の周方向に6°傾いたものとなっている．また2) はDimensional errorとして，図中点線で示されている計測点周囲の要素の平均値が，システムの想定している地点の値として入力される． Fig.12 に，入力されたひずみの模擬計測データの時刻歴を示している．同図より，2) のひずみ計測器のサイズが想定していたよりも大きかった場合においては，エルボ入口付近において，周方向のひずみに比較的大きい誤差が発生していることが確認できる．また，Fig.13 に，Fig.12 のうち200 秒から800 秒における，入力された模擬計測データの数値実験との誤差率の推移を，想定したエラー別に示す．同図より，1) と2) の両者において，概ね配管出口よりも配管入口における誤差率が大きく，特に1) のひずみ計測器の貼り付け位置に誤差がある場合において入り口の誤差率が大きくなっていることが確認できた． Fig.14 にシステムによって推定された内圧および曲げ荷重の履歴を示す．同図において，3 章において検討した理想</p>
+        <figure_wrap kind="figure_caption" id="F26">
+          <img id="P7_IMG3" page="7" kind="figure_caption" x0="316.60" y0="553.86" x1="538.76" y1="746.65" src="output_images/20259020735659/20259020735659_P7_IMG3.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (222 by 193 points)"/>
+          <figcaption page="7" id="FC11" kind="figure_caption" lang="unknown" x0="349.20" y0="764.58" x1="506.15" y1="775.66" align="left">Fig.11    Schematic image of measurement error.</figcaption>
+        </figure_wrap>
+        <ol id="OL6" kind="body">
+          <li page="7" id="LI9" dir="ltr" kind="body" lang="unknown" x0="340.09" y0="751.04" x1="402.95" y1="761.82" align="left" font_size="8.0" serif="true">(a) Elbow entrance.</li>
+          <li page="7" id="LI10" dir="ltr" kind="body" lang="unknown" x0="349.20" y0="751.04" x1="507.95" y1="775.66" align="left" font_size="8.0" serif="true" sub_bboxes="459.73,751.04,507.95,761.82|349.20,764.58,506.15,775.66">(b) Elbow exit. <strong>Fig</strong>.<strong>11</strong>    Schematic image of measurement error.</li>
+        </ol>
+        <page num="8" height="841.89" width="595.28" dir="ltr" lang="english"/>
+        <page_header page="8" id="PH20" kind="publication_metadata" lang="unknown" x0="68.03" y0="43.62" x1="80.03" y1="55.11" align="left" font_size="8.0" serif="true">158</page_header>
+        <page_header page="8" id="PH21" dir="ltr" kind="publication_metadata" lang="unknown" x0="96.38" y0="43.62" x1="128.38" y1="55.04" align="left" font_size="8.0" serif="true">研究論文</page_header>
+        <page_header page="8" id="PH22" dir="ltr" kind="publication_metadata" lang="unknown" x0="144.38" y0="43.62" x1="456.38" y1="55.11" align="center" font_size="8.0" serif="true">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+        <figure_wrap kind="figure_caption" id="F27">
+          <img id="P8_IMG1" page="8" kind="figure_caption" x0="76.13" y0="70.65" x1="519.15" y1="301.77" src="output_images/20259020735659/20259020735659_P8_IMG1.png" alt="Photograph, scanned image or illustration in the top centre of the page (443 by 231 points)"/>
+          <figcaption page="8" id="FC12" kind="figure_caption" lang="unknown" x0="246.14" y0="316.87" x1="349.14" y1="327.94" align="center">Fig.12    History of input strain.</figcaption>
+        </figure_wrap>
+        <ol id="OL7" kind="body">
+          <li page="8" id="LI11" dir="ltr" kind="body" lang="english" x0="156.37" y0="303.33" x1="219.23" y1="314.10" align="left" font_size="8.0" serif="true">(a) Elbow entrance.</li>
+          <li page="8" id="LI12" dir="ltr" kind="body" lang="english" x0="246.14" y0="303.33" x1="442.93" y1="327.94" align="left" font_size="8.0" serif="true" sub_bboxes="394.71,303.33,442.93,314.10|246.14,316.87,349.14,327.94">(b) Elbow exit. <strong>Fig</strong>.<strong>12</strong>    History of input strain.</li>
+        </ol>
+        <figure_wrap kind="figure_caption" id="F28">
+          <img id="P8_IMG2" page="8" kind="figure_caption" x0="59.13" y0="362.65" x1="536.14" y1="529.10" src="output_images/20259020735659/20259020735659_P8_IMG2.png" alt="Photograph, scanned image or illustration in the middle centre of the page (477 by 166 points)"/>
+          <figcaption page="8" id="FC13" kind="figure_caption" lang="unknown" x0="238.26" y0="544.08" x1="357.02" y1="555.15" align="center">Fig.13    History of strain error ratio.</figcaption>
+        </figure_wrap>
+        <ol id="OL8" kind="body">
+          <li page="8" id="LI13" dir="ltr" kind="body" lang="english" x0="152.55" y0="530.66" x1="214.54" y1="541.43" align="left" font_size="8.0" serif="true">(a) Positional error.</li>
+          <li page="8" id="LI14" dir="ltr" kind="body" lang="english" x0="238.26" y0="530.66" x1="460.14" y1="555.15" align="left" font_size="8.0" serif="true" sub_bboxes="388.83,530.66,460.14,541.43|238.26,544.08,357.02,555.15">(b) Dimensional error. <strong>Fig</strong>.<strong>13</strong>    History of strain error ratio.</li>
+        </ol>
+        <figure_wrap kind="figure_caption" id="F29">
+          <img id="P8_IMG3" page="8" kind="figure_caption" x0="170.05" y0="588.39" x1="425.22" y1="761.19" src="output_images/20259020735659/20259020735659_P8_IMG3.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (255 by 173 points)"/>
+          <figcaption page="8" id="FC14" kind="figure_caption" lang="unknown" x0="236.60" y0="764.45" x1="358.69" y1="775.52" align="center">Fig.14    Estimated load and pressure.</figcaption>
+        </figure_wrap>
+        <page num="9" height="841.89" width="595.28" dir="ltr"/>
+        <page_header page="9" id="PH23" dir="ltr" kind="publication_metadata" lang="unknown" x0="62.36" y0="43.62" x1="140.30" y1="55.11" align="left" font_size="8.0" serif="true">溶接学会論文集</page_header>
+        <page_header page="9" id="PH24" dir="ltr" kind="publication_metadata" lang="unknown" x0="406.73" y0="43.62" x1="496.06" y1="55.11" align="right" font_size="8.0" serif="true">第43 巻（2025）第2 号</page_header>
+        <page_header page="9" id="PH25" kind="publication_metadata" lang="unknown" x0="516.66" y0="43.62" x1="528.66" y1="55.11" align="right" font_size="8.0" serif="true">159</page_header>
+        <p page="9" id="P151" dir="ltr" kind="body" lang="japanese" x0="46.77" y0="68.66" x1="292.89" y1="342.19" align="left" font_size="9.0" serif="true" sub_bboxes="46.77,68.66,288.42,84.18|46.77,84.46,288.42,97.39|46.77,97.46,288.44,112.98|46.77,113.26,288.42,126.19|46.77,127.66,288.43,140.59|46.77,142.06,288.33,154.99|46.77,156.46,292.89,169.39|46.77,170.86,288.44,184.06|46.77,185.26,288.44,198.46|46.77,199.66,288.33,212.59|46.77,214.06,288.45,227.26|46.77,228.46,288.42,241.39|46.77,242.86,73.77,255.79|55.77,257.26,288.43,270.19|46.77,271.66,288.42,284.59|46.77,286.06,288.43,298.99|46.77,300.46,288.33,313.39|46.77,314.86,288.33,327.79|46.77,329.26,127.77,342.19">的な計測データによる推定結果を●及び▲で示し，1) のひずみ計測器の貼り付け位置に誤差がある場合における推定結果を〇および△で，2) のひずみ計測器のサイズが想定していたよりも大きかった場合における推定結果を□及び◇で表している．同図より，提案システムは計測ひずみに対して一部大きな誤差を持っていた場合でも，配管に作用する荷重および内圧を良好に推定できることが分かった． Fig.15 に，Fig.9 と同じ位置におけるクリープ疲労残存寿命分布の比較を示す．Fig.15 から，1) および2) の双方においても理想的なデータの場合と同様に，残存寿命が推定できていることを確認した．ただし，2) の場合においては数値実験により得られる値よりも長めに残存寿命が推定されている．以上の結果から，計測位置に誤差が含まれる場合でも傾向を追った配管に作用する内圧および荷重の推定が可能であることを確認した．また，推定される残存寿命分布についても，理想的な入力データを用いた場合における推定結果，また数値実験の結果とおおよそ一致したものが得られることを確認した．</p>
+        <figure_wrap kind="figure_caption" id="F30">
+          <img id="P9_IMG1" page="9" kind="figure_caption" x0="49.07" y0="363.97" x1="286.69" y1="518.80" src="output_images/20259020735659/20259020735659_P9_IMG1.png" alt="Photograph, scanned image or illustration in the middle centre of the page (238 by 155 points)"/>
+          <figcaption page="9" id="FC15" kind="figure_caption" lang="unknown" x0="88.01" y0="534.41" x1="247.21" y1="545.48" align="left">Fig.15    Estimated creep fatigue life distribution.</figcaption>
+        </figure_wrap>
+        <ol id="OL9" kind="body">
+          <li page="9" id="LI15" dir="ltr" kind="body" lang="unknown" x0="177.71" y0="433.92" x1="239.69" y1="444.70" align="left" font_size="8.0" serif="true">(a) Positional error.</li>
+          <li page="9" id="LI16" dir="ltr" kind="body" lang="unknown" x0="88.01" y0="518.03" x1="247.21" y1="545.48" align="left" font_size="8.0" serif="true" sub_bboxes="173.04,518.03,244.36,528.81|88.01,534.41,247.21,545.48">(b) Dimensional error. <strong>Fig</strong>.<strong>15</strong>    Estimated creep fatigue life distribution.</li>
+        </ol>
+      </section>
+      <section level="3" kind="body" id="S15">
+        <h3 page="9" id="H14" dir="ltr" kind="section_heading" lang="japanese" x0="315.85" y0="77.60" x1="462.10" y1="91.15" align="left" font_size="9.0" serif="true" level="3">4.2　計測装置に誤差が含まれる場合</h3>
+        <p page="9" id="P152" dir="ltr" kind="body" lang="japanese" x0="306.85" y0="98.86" x1="553.06" y1="356.59" align="left" font_size="9.0" serif="true" sub_bboxes="315.85,98.86,548.41,111.79|306.85,113.26,548.51,126.19|306.85,127.66,548.41,140.59|306.85,142.06,548.51,155.26|306.85,156.46,548.52,169.66|306.85,170.86,548.54,184.06|306.85,185.26,548.51,198.19|306.85,199.62,548.49,212.82|306.85,214.02,548.51,227.26|306.85,228.46,553.06,241.39|306.85,242.86,548.50,256.06|306.85,257.26,548.47,270.46|306.85,271.66,548.54,284.86|306.85,286.06,548.50,299.26|306.85,300.46,548.41,313.39|306.85,313.46,548.50,328.98|306.85,329.26,548.41,342.19|306.85,343.66,540.85,356.59">本節では計測装置から出力されるデータに誤差が含まれる場合を想定して検討を行う．本検討では，ランダムなノイズが含まれる場合と，それに加えて偏りも含まれる場合を想定した．ランダムなノイズとして，Fig.7 で得られたひずみの模擬計測データの最大値の10% を上限( ひずみ量換算で0.0005%) として，各時刻にガウス分布にしたがってランダムにノイズを付与した．以降，これをホワイトノイズとする．また，ホワイトノイズに加えて，<em>z</em> 軸方向成分に対しては+20% の偏りを，<em>x</em> 軸方向成分に対しては -20% の偏りを一律に加えた，このノイズをバイアスノイズとする．システムに入力した周方向のひずみ履歴データをFig.16 に示す．同図(a) はホワイトノイズを加えた場合とその推定結果を，(b) はバイアスノイズを加えた場合とその推定結果をそれぞれ示している．Fig.16 において，数値実験の結果を実線および破線で，ノイズ付与後の入力データを■および●で，同化後のデータを◇および△で，配管入口部分と出口部分においてそれぞれ示している．どちらの条件においても誤差に追従して推定結果が変動していることがわかる．</p>
+        <figure_wrap kind="figure_caption" id="F31">
+          <img id="P9_IMG2" page="9" kind="figure_caption" x0="86.90" y0="588.15" x1="508.37" y1="748.78" src="output_images/20259020735659/20259020735659_P9_IMG2.png" alt="Photograph, scanned image or illustration in the bottom centre of the page (421 by 161 points)"/>
+          <figcaption page="9" id="FC16" kind="figure_caption" lang="unknown" x0="306.85" y0="358.06" x1="553.09" y1="544.06" align="left">Fig.17 にFig.6 (a) 内で示す配管の内側における溶接熱影響部のクリープ疲労寿命分布を示す．横軸はz 座標最小位置から配管の軸を中心に，図中矢印で示す方向の角度を，z 座標の最大位置まで示している．同図より，30°および，180°において推定残存寿命が短くなっていることがわかる．また，同図より，ホワイトノイズを加えた場合では，クリープ疲労寿命に及ぼす影響ほとんど見られないが，バイアスノイズを加えた場合では，平均して10％程度，残存寿命が短く算出されていることがわかる．また，クリープ疲労残存寿命の最小値を比べると，ホワイトノイズを加えた場合では1.850×106 サイクルと，双子実験における入力から計算された結果の1.860×106 サイクルに対してほぼ等しい推定結果となっており，バイアスノイズを加えた場合は，1.56×106</figcaption>
+        </figure_wrap>
+        <ol id="OL10" kind="body">
+          <li page="9" id="LI17" dir="ltr" kind="body" lang="english" x0="128.95" y0="751.03" x1="255.16" y1="761.81" align="left" font_size="8.0" serif="true">(a) 10% noise with normal distribution.</li>
+          <li page="9" id="LI18" dir="ltr" kind="body" lang="english" x0="160.06" y0="751.03" x1="461.68" y1="775.52" align="left" font_size="8.0" serif="true" sub_bboxes="344.79,751.03,461.68,761.81|160.06,764.45,435.25,775.52">(b) 10% noise with bias distribution. <strong>Fig</strong>.<strong>16</strong>    Input data including noise and assimilated result (Circumferential direction).</li>
+        </ol>
+        <page num="10" height="841.89" width="595.28" dir="ltr"/>
+        <page_header page="10" id="PH26" kind="publication_metadata" lang="unknown" x0="68.03" y0="43.62" x1="80.03" y1="55.11" align="left" font_size="8.0" serif="true">160</page_header>
+        <page_header page="10" id="PH27" dir="ltr" kind="publication_metadata" lang="unknown" x0="96.38" y0="43.62" x1="128.38" y1="55.04" align="left" font_size="8.0" serif="true">研究論文</page_header>
+        <page_header page="10" id="PH28" dir="ltr" kind="publication_metadata" lang="unknown" x0="144.38" y0="43.62" x1="456.38" y1="55.11" align="center" font_size="8.0" serif="true">生島他：データ同化技術を用いた配管溶接継手のクリープ損傷デジタルツインシステム</page_header>
+        <p page="10" id="P153" dir="ltr" kind="body" lang="japanese">サイクルで数値実験結果よりも 15%程度短く寿命を予測する結果となった。</p>
+        <p page="10" id="P154" dir="ltr" kind="body" lang="japanese">以上のように，計測結果にノイズが含まれる場合を想定して提案手法のロバスト性について検討した結果，最大ひずみの 10%程度のランダムノイズを加えた模擬計測データを用いて推定を行った場合では，クリープ疲労寿命の推定結果に大きな影響はなかったものの，偏りを持ったノイズを加えた場合は，影響が比較的大きいことが分かった。</p>
+        <ol id="OL11" kind="body">
+          <li page="10" id="LI19" dir="ltr" kind="body" lang="unknown">5. 结 言</li>
+        </ol>
+        <p page="10" id="P155" dir="ltr" kind="body" lang="japanese">本研究では，測定ひずみ履歴を用いたクリープ疲労寿命推定を目的としてFEMとデータ同化手法を組み合わせ，配管の残存寿命を予測するデジタルツインシステムの開発を行った。開発システム用いて，内圧と曲げ荷重が作用する溶接配管を模した構造物の状態推定の双子実験を行い，開発システムの妥当性検証を行った。また，開発システムの外乱に対するロバスト性を示すために，計測に誤差が含まれている場合の状態推定を行った。これらの検討の結果，以下の知見を得た。</p>
+        <p page="10" id="P156" dir="ltr" kind="body" lang="japanese">・解析，計測とともに誤差がない場合，開発システム用いることで，取得したひずみの模擬計測データの履歴から配管継手に作用する荷重の履歴が良好に推定できる事を確認した。またその結果得られた残存寿命分布も数値実験より算出したものと良好に一致する結果が得られた。</p>
+        <p page="10" id="P157" dir="ltr" kind="body" lang="japanese">・計測位置に誤差を仮定した場合，誤差のない模擬計測データ用いる場合に比べて，推定誤差は大きくなるが，現象の傾向に追従した境界条件の推定が可能であることを確認した。この傾向は荷重推定とクリープ疲労寿命推定で同様の傾向であった。計測範囲に誤差を仮定した場合は，計測位置の誤差を仮定した場合と同様の傾向が得られたが，計測位置の誤差を仮定した場合に比べて，推定結果の誤差が大きくなることを確認した。</p>
+        <p page="10" id="P158" dir="ltr" kind="body" lang="japanese">・計測結果にノイズが含まれる場合，最大ひずみの 10%程度のランダムノイズを加えた模擬計測データ用いて推定を行った場合では，クリープ疲労寿命の推定結果に大きな影響はなかったが，偏りを持ったノイズを加えた場合は，影響が比較的大きいことが分かった。</p>
+        <p page="10" id="P159" dir="ltr" kind="body" lang="unknown">謝 辞</p>
+        <p page="10" id="P160" dir="ltr" kind="body" lang="japanese">この成果の一部は，国立研究開発法人新エネルギー・産業技術総合開発機構(<all-caps>NEDO</all-caps>)の委託事業(<all-caps>JPNP16002</all-caps>)の結果得られたものである。</p>
+        <p page="10" id="P161" dir="ltr" kind="body" lang="unknown">参 考 文 献</p>
+        <figure_wrap kind="figure_caption" id="F32">
+          <img id="P10_IMG1" page="10" kind="figure_caption" x0="162.64" y0="70.87" x1="432.63" y1="253.08" src="output_images/20259020735659/20259020735659_P10_IMG1.png" alt="Photograph, scanned image or illustration in the top centre of the page (270 by 182 points)"/>
+          <figcaption page="10" id="FC17" kind="figure_caption" lang="unknown" x0="229.60" y0="257.34" x1="365.69" y1="268.41" align="center">Fig.17    Comparison of creep fatigue life.</figcaption>
+        </figure_wrap>
+        <ol id="OL12" kind="body">
+          <li page="10" id="LI20" dir="ltr" kind="body" lang="english">1) The 6th Strategic Energy Plan, <all-caps>METI</all-caps>, (2021), p. 77.</li>
+          <li page="10" id="LI21" dir="ltr" kind="body" lang="english">2) Y.Kadoya, T.Goto, K.Kawamoto and K.Sugai: Creep-Fatigue Phenomena and Creep-Fatigue Damage in Cr-Mo-V Steel Forgings, Journal of the Society of Materials Science, 39-440(1990), 516-521. (in Japanese)</li>
+          <li page="10" id="LI22" dir="ltr" kind="body" lang="english">3) T.Ogata, S.Ikeda and S.Komatsuzaki: Creep-fatigue life evaluation of circular notch specimen on a CrMoV forging steel under multiaxial stress gradient condition, Transactions of the <all-caps>JSME</all-caps>, 84-867(2018), 1-15. (in Japanese)</li>
+          <li page="10" id="LI23" dir="ltr" kind="body" lang="english">4) Y.Takahashi, <all-caps>S.</all-caps> Nishinoiri and <all-caps>M.</all-caps> Yaguchi: Development of analytical evaluation methods for creep failure in weldments of high chromium steels and application to full scale pipe experiments, Proceedings. <all-caps>ASME</all-caps> 2016 Pressure Vessels and Piping Conference, (2016), <all-caps>PVP2016-63834</all-caps>.</li>
+          <li page="10" id="LI24" dir="ltr" kind="body" lang="english">5) M.Arai: On Estimation of Creep Constitutive Equation for Welded Joint by High-Temperature Indentation Creep Testing Method, Journal of the Society of Materials Science, 68-8(2019), 607-613. (in Japanese)</li>
+          <li page="10" id="LI25" dir="ltr" kind="body" lang="english">6) T.Fujita and Y.Monma: Accuracy of Extrapolation for Creep-rupture Strength and Standardization of Extrapolation Methods, Tetsu to Hagane, 70-3(1984), 29-37. (in Japanese)</li>
+          <li page="10" id="LI26" dir="ltr" kind="body" lang="english">7) K.Okuno, M.Arai, K.Ito and H.Nishida: Creep-Fatigue Life Property of <all-caps>P91</all-caps> Welded Piping Subjected to Bending and Torsional Moments at High Temperature, <all-caps>JOURNAL OF PRESSURE VESSEL TECHNOLOGY</all-caps>-<all-caps>TRANSACTIONS OF THE ASME</all-caps>, 145-5(2023).</li>
+          <li page="10" id="LI27" dir="ltr" kind="body" lang="english">8) <all-caps>B.</all-caps> Neubauer and <all-caps>V.</all-caps> Wedel, “Restlife Estimation of Creeping</li>
+        </ol>
+        <page num="11" height="841.89" width="595.28" dir="ltr" lang="english"/>
+        <page_header page="11" id="PH29" dir="ltr" kind="publication_metadata" lang="unknown" x0="62.36" y0="43.62" x1="140.30" y1="55.11" align="left" font_size="8.0" serif="true">溶接学会論文集</page_header>
+        <page_header page="11" id="PH30" dir="ltr" kind="publication_metadata" lang="unknown" x0="406.73" y0="43.62" x1="496.06" y1="55.11" align="right" font_size="8.0" serif="true">第43 巻（2025）第2 号</page_header>
+        <page_header page="11" id="PH31" kind="publication_metadata" lang="unknown" x0="516.66" y0="43.62" x1="528.66" y1="55.11" align="right" font_size="8.0" serif="true">161</page_header>
+        <p page="11" id="P162" dir="ltr" kind="body" lang="english" x0="66.61" y0="68.63" x1="290.46" y1="102.76" align="left" font_size="8.0" serif="true" sub_bboxes="66.61,68.63,290.38,80.36|66.61,80.79,290.46,91.56|66.61,91.99,131.28,102.76">Components by Means of Replicas,” Advances in Life Prediction Methods, ed. D.<all-caps>A.</all-caps> Woodford and J.<all-caps>R.</all-caps> Whitehead (New York: <all-caps>ASME</all-caps>, 1983), pp. 307–314.</p>
+        <ol id="OL13" kind="body">
+          <li page="11" id="LI28" dir="ltr" kind="body" lang="english" x0="50.74" y0="103.19" x1="290.38" y1="158.76" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,103.19,290.32,113.96|66.61,114.39,290.38,125.16|66.61,125.59,290.28,136.36|66.61,135.83,288.43,147.56|66.61,147.03,157.93,158.76">9) Tetsuro <all-caps>SADA</all-caps>, Fusayuki <all-caps>NANJO</all-caps>, Fujimitsu <all-caps>MASUYAMA</all-caps>, Nobuhiko <all-caps>NISHIMURA</all-caps>: Development of non-destructive damage detection and life evaluation technology for long-term used boiler pressure parts.，Mitsubishi Heavy Industries technical review，24- 3(1987)，255. (in Japanese)</li>
+          <li page="11" id="LI29" dir="ltr" kind="body" lang="english" x0="50.74" y0="159.19" x1="290.43" y1="192.36" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,159.19,290.37,169.96|66.61,170.39,290.43,181.16|66.61,181.59,280.89,192.36">10) M.Yaguchi: Current Status and Future Issues of Equipment Diagnostic Technology for Major Facilities of Thermal Power Plant, The thermal and nuclear power, 70-9(2019), 462-469.(in Japanese)</li>
+          <li page="11" id="LI30" dir="ltr" kind="body" lang="english" x0="50.74" y0="192.79" x1="290.52" y1="237.16" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,192.79,290.29,203.56|66.61,203.99,290.52,214.76|66.61,215.19,288.36,225.96|66.61,226.39,158.59,237.16">11) I.Nonaka: Prospect of Life Prediction in Long-Term Fatigue, Creep and Creep-Fatigue for Components Operated at Elevated Temperatures, Journal of the Society of Materials Science, 64- 2(2015),65-73. (in Japanese)</li>
+          <li page="11" id="LI31" dir="ltr" kind="body" lang="english" x0="50.74" y0="237.59" x1="290.44" y1="281.96" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,237.59,290.44,248.36|66.61,248.79,290.31,259.56|66.61,259.99,288.44,270.76|66.61,271.19,164.59,281.96">12) T.Ogata, T.Sakai and M.Yaguchi: Uniaxial Creep Rupture Property of Mod.9Cr-1Mo Steel Weld Joint and Proposal of Creep Damage Evaluation Method, Journal of the Society of Materials Science, 58- 2(2009), 94-100. (in Japanese)</li>
+          <li page="11" id="LI32" dir="ltr" kind="body" lang="english" x0="50.74" y0="282.39" x1="290.44" y1="315.56" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,282.39,290.43,293.16|66.61,293.59,290.44,304.36|66.61,304.79,260.51,315.56">13) N.Kobayashi, E.Saito: Back analysis by  <all-caps>EK-FILTER</all-caps> for coeﬃcient of subgrade reaction and earth pressure in excavation work, Doboku Gakkai Ronbunshu, 1997-561(1997), 119-127. (in Japanese)</li>
+          <li page="11" id="LI33" dir="ltr" kind="body" lang="english" x0="50.74" y0="315.99" x1="290.44" y1="360.36" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,315.99,290.43,326.76|66.61,327.19,290.32,337.96|66.61,338.39,290.44,349.16|66.61,349.59,280.48,360.36">14) S.Koyama, R.Matsushita and T.Kuuwabara: Development of <all-caps>RBSM</all-caps> Inverse Analysis using Extended Kalman Filter Algorithm, Transactions of The Japanese Society of Irrigation, Drainage and Reclamation Engineering, 1995-180(1995), 703-711. (in Japanese)</li>
+          <li page="11" id="LI34" dir="ltr" kind="body" lang="english" x0="50.74" y0="360.79" x1="290.50" y1="393.96" align="left" font_size="8.0" serif="true" sub_bboxes="50.74,360.79,290.45,371.56|66.61,371.99,290.50,382.76|66.61,383.19,290.40,393.96">15) T.Akita, R.Takaki and E.Shimma: Model Parameter Estimation by Using the Ensemble Kalman Filter, Transactions of the Japan Society for Computational Engineering and Science, (2010), 20100021. (in</li>
+        </ol>
+        <p page="11" id="P163" dir="ltr" kind="body" lang="english" x0="326.69" y0="69.59" x1="357.79" y1="80.36" align="left" font_size="8.0" serif="true">Japanese)</p>
+        <ol id="OL14" kind="body">
+          <li page="11" id="LI35" dir="ltr" kind="body" lang="english" x0="310.82" y0="80.79" x1="550.53" y1="125.16" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,80.79,550.38,91.56|326.69,91.99,550.53,102.76|326.69,103.19,550.38,113.96|326.69,114.39,388.68,125.16">16) M.Sawada, T.Sakai, T.Iwasaki, H.Seko, K.Saito and T.Miyoshi: Assimilating high-resolution winds from a Doppler lidar using an ensemble Kalman ﬁlter with lateral boundary adjustment, Tellus A, 67-1(2015), 23473.</li>
+          <li page="11" id="LI36" dir="ltr" kind="body" lang="english" x0="310.82" y0="125.59" x1="550.52" y1="169.96" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,125.59,550.38,136.36|326.69,136.79,550.52,147.56|326.69,147.99,548.51,158.76|326.69,159.19,386.02,169.96">17) T.S.Finn, G.Geppert and F.Ament: Towards assimilation of wind profile observations in the atmospheric boundary layer with a subkilometre-scale ensemble data assimilation system, Tellus A, 72- 1(2020), 1764307.</li>
+          <li page="11" id="LI37" dir="ltr" kind="body" lang="english" x0="310.82" y0="170.39" x1="550.58" y1="203.56" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,170.39,550.58,181.16|326.69,181.59,550.52,192.36|326.69,192.79,469.98,203.56">18) R.Yoshimura, A.Yakeno, T.Misaka and S.Obayashi: Application of observability Gramian to targeted observation in <all-caps>WRF</all-caps> data assimilation, Tellus A, 72-1(2020), 1697602.</li>
+          <li page="11" id="LI38" dir="ltr" kind="body" lang="english" x0="310.82" y0="203.99" x1="550.52" y1="225.96" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,203.99,550.52,214.76|326.69,215.19,371.58,225.96">19) <all-caps>F.</all-caps> <all-caps>H.</all-caps> Norton: Creep of steel ay high temperature, McGraw-Hill, (1929), <all-caps>P.</all-caps> 67.</li>
+          <li page="11" id="LI39" dir="ltr" kind="body" lang="english" x0="310.82" y0="226.39" x1="550.53" y1="270.76" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,226.39,550.52,237.16|326.69,237.59,550.53,248.36|326.69,248.79,550.51,259.56|326.69,259.99,466.17,270.76">20) <all-caps>S.</all-caps> <all-caps>S.</all-caps> Manson: The challenge to unify treatment of high temperature fatigue - a partisan proposal based on strainrange partitioning, Fatigue at Elevated Temperatures, American Society for Testing and Materials, <all-caps>ASTM STP</all-caps> 520(1973), 744-782.</li>
+          <li page="11" id="LI40" dir="ltr" kind="body" lang="english" x0="310.82" y0="271.19" x1="550.61" y1="304.36" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,271.19,550.36,281.96|326.69,282.39,550.61,293.16|326.69,293.59,355.06,304.36">21) Takashi Ogata: Creep-fatigue damage and life prediction of alloy steels, Materials at High Temperatures, Volume 27, 2010 - Issue 1 pp.11-19</li>
+          <li page="11" id="LI41" dir="ltr" kind="body" lang="english" x0="310.82" y0="304.79" x1="550.57" y1="337.96" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,304.79,550.57,315.56|326.69,315.99,550.43,326.76|326.69,327.19,460.45,337.96">22) <all-caps>K.</all-caps> Ikushima, <all-caps>M.</all-caps> Shibahara: Nonlinear computational welding mechanics for large structures, Journal of Oﬀshore Mechanics and Arctic Engineering, 2019, 141-2, 021603.</li>
+          <li page="11" id="LI42" dir="ltr" kind="body" lang="english" x0="310.82" y0="338.39" x1="550.59" y1="382.76" align="left" font_size="8.0" serif="true" sub_bboxes="310.82,338.39,550.59,349.16|326.69,349.59,550.42,360.36|326.69,360.79,550.47,371.56|326.69,371.99,393.57,382.76">23) Y.Kitani, K.Ikushima, M.Arai, H.Nishida, N.Ma and M.Shibahara: Effect of Load Changing on Creep fatigue Life of Pipe Joints, <all-caps>QUARTERLY JOURNAL OF THE JAPAN WELDING SOCIETY</all-caps>, 41-2(2023), 36s-40s.</li>
+        </ol>
+      </section>
+    </section>
+  </body>
+</document>

@@ -1,9 +1,0 @@
-Recovery notes (2026-11-29)
-
-Original main checkout and active batch were left in place. A local susi-DEV clone is at hackathon-project/storage/recovery-susi-dev because the original .git area is read-only and main was already checked out.
-
-Repair in the isolated branch: execution audit accepts review-state jobs without StopIteration; slow failed GLM OCR opens a document-local circuit while preserving later PaddleOCR fallback and marking those pages for manual review; default automatic OCR uses GLM then the installed Python PaddleOCR because the configured PaddleOCR-VL Ollama model reports that it does not support vision.
-
-Verification: combined OCR selector, execution audit and startup suites: 31 passed. Existing phase-1 output: 12 XML/PPTX pairs parse/open structurally. Existing run evidence: 224 DocLayout execution records across 25 reports, 221 validated and consumed by layout_regions. The main app health endpoint returned ok. The existing main bulk job was active during this recovery and was not stopped or restarted.
-
-No commit or push was made by this recovery.

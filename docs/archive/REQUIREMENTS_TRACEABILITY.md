@@ -1,8 +1,8 @@
 # Requirements traceability
 
-The rows below record the original batch implementation. See the [implementation roadmap](../../docs/IMPLEMENTATION_ROADMAP.md)
-for the current Windows and individual document workflow evidence, and the [repository audit](../../docs/REPOSITORY_AUDIT.md)
-for source availability and schema caveats.
+**Historical traceability for the original batch implementation.** Its statuses are not a current feature or test report. See the [implementation roadmap](../IMPLEMENTATION_ROADMAP.md)
+for recorded Windows and individual-document workflow evidence, and the [repository audit](../REPOSITORY_AUDIT.md)
+for historical source-availability and schema notes.
 
 | # | Requirement (source) | Module | Tests / evidence | Status |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ for source availability and schema caveats.
 | R15 | Change record: id, locations, type, old/new, confidence, action | `powerpoint/amend.py` | same test | Done |
 | R16 | Output decks reopen; originals never overwritten | `powerpoint/amend.py` | same test; benchmark 13/13 | Done |
 | R17 | Unattended, failure isolation, checkpoints/cache, time budget | `agents/orchestrator.py`, `utils/cache.py` | `test_unreadable_pdf_does_not_stop_batch` | Done (resume flag not exposed) |
-| R18 | 2-hour Phase 3 runtime | orchestrator | docs/BENCHMARKS.md | Indicated, not proven on target HW |
+| R18 | 2-hour Phase 3 runtime | orchestrator | ../BENCHMARKS.md | Indicated, not proven on target HW |
 | R19 | QA reports, heuristic confidence (not accuracy) | `quality/`, `reporting/` | run_report.json | Done |
 | R20 | Dashboard | `ui/` | manual + API smoke test | Done (Flask, not React/FastAPI) |
 | R21 | Offline / confidential data | whole system | no network calls at run time | Done |

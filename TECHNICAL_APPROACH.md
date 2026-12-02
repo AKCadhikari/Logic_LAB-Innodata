@@ -1,5 +1,7 @@
 # Technical approach
 
+Environment versions, model availability, and license observations below are documented snapshots; verify them against current installations and upstream terms before use or redistribution.
+
 ## Architecture
 
 `project/main.py` is the batch entry point. The Flask review workspace uses the same extraction and export modules. `layout.model` is the shared structured document representation; extraction, XML, PowerPoint edits, validation and audit reports operate on it.
@@ -74,4 +76,4 @@ The relevant license sources are [DocLayout-YOLO](https://github.com/opendatalab
 - The exact DocLayout, PaddleOCR and optional Docling model-weight licenses/revisions need to be recorded before any redistribution.
 - The team should confirm the XML profile expected by the organizers and check repository privacy/member access, naming, submission URL and demo-video delivery.
 
-The current local execution and engineering-reference comparison are recorded in [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md); historical benchmark figures in `docs/BENCHMARKS.md` were not rerun in this pass.
+The recorded local execution and engineering-reference comparison are in [historical sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md); benchmark figures in `docs/BENCHMARKS.md` are historical and were not rerun during repository cleanup.

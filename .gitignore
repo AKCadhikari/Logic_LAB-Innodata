@@ -35,6 +35,8 @@ docsync_run/
 **/.recovery-backups/
 **/backup/
 **/backups/
+/hackathon-project/.resume_f857_batch.py
+/hackathon-project/.retry_fresh_batch.py
 storage/
 logs/
 

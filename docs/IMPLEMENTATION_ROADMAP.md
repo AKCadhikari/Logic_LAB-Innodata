@@ -1,5 +1,7 @@
 # DocuSync AI development roadmap
 
+Historical implementation and Windows verification record. The measurements and checkmarks below describe earlier runs and were not re-executed during repository cleanup.
+
 Canonical application directory is [project](../project). Keep the phase folders and starter baseline available as reference. Run the application locally on Windows from its dedicated Python 3.11 environment. See [repository audit](REPOSITORY_AUDIT.md) for the source inventory and requirement conflicts.
 
 | Phase | Priority | Current state | Dependencies and acceptance criteria |

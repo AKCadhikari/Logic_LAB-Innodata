@@ -1,5 +1,7 @@
 # Benchmarks (measured with `project/tests/benchmark.py`; raw numbers in `benchmark_results.json`)
 
+Historical benchmark record. Results describe the listed machines, samples, and run dates; they are not current performance guarantees or tests rerun during cleanup.
+
 Run the benchmark against a directory of source PDFs and presentations. Reference comparisons are optional.
 
 ```powershell
@@ -38,7 +40,7 @@ native Office visual fidelity, and independently labeled general-purpose formula
 
 ## Historical Linux baseline
 
-The [implementation roadmap](../../docs/IMPLEMENTATION_ROADMAP.md)
+The [implementation roadmap](IMPLEMENTATION_ROADMAP.md)
 records the Windows synthetic run and browser verification separately. Windows process memory is now sampled
 with psutil, so those memory figures use a different method.
 

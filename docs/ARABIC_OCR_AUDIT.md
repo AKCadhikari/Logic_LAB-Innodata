@@ -1,5 +1,7 @@
 # Arabic OCR and RTL verification
 
+Historical measurements on local development samples; the reported accuracy and timing are not current guarantees and were not rerun during repository cleanup.
+
 ## Baseline and reference
 
 The supplied estimate was approximately 30% accuracy. Its numerator, denominator and scoring rules
@@ -126,7 +128,7 @@ retain the established GLM and PaddleOCR-VL fallbacks and use native text where 
 - The language controls and diagnostics are in `project/ui/workspace.py`,
   `project/ui/workspace_routes.py`, and `project/ui/static/{index.html,home.js,workspace.js}`.
 - The benchmark is `project/arabic_ocr_check.py`. Regression coverage is in
-  `project/tests/test_arabic_ocr.py`. Setup is documented in `docs/LOCAL_OCR.md`.
+  `project/tests/test_arabic_ocr.py`. Setup is documented in `LOCAL_OCR.md`.
 
 Run from the repository root with the original local sample. Use a new output directory for each run.
 

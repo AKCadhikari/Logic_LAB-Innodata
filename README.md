@@ -55,7 +55,7 @@ The browser workspace lives in the repository-root `project/` directory. If you 
 
 6. The launcher opens [DocuSync AI on localhost](http://127.0.0.1:8765/). Check **AI startup** in the workspace for model status. If startup fails, open `logs/startup.log`.
 
-After setup, run `.\Start_DocuSync_AI.bat` from the repository root to reopen the workspace. Run `.\Start_DocuSync_AI.bat -Action Stop` to shut it down. Existing local installs automatically reuse legacy Python and DocLayout assets when root-level equivalents are absent; those files stay in place. Existing storage, logs, and outputs also remain untouched. See the [project guide](hackathon-project/README.md) for settings and environment overrides. Use `-Python` or `DOCUSYNC_PYTHON` to select another interpreter. See [local OCR setup](hackathon-project/docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
+After setup, run `.\Start_DocuSync_AI.bat` from the repository root to reopen the workspace. Run `.\Start_DocuSync_AI.bat -Action Stop` to shut it down. Existing local installs automatically reuse legacy Python and DocLayout assets when root-level equivalents are absent; those files stay in place. Existing storage, logs, and outputs also remain untouched. See the [detailed project guide](docs/USER_GUIDE.md) for settings and environment overrides. Use `-Python` or `DOCUSYNC_PYTHON` to select another interpreter. See [local OCR setup](docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
 
 ## Use the workspace
 
@@ -128,6 +128,11 @@ For a server started directly in a terminal, stop it from that terminal and star
 
 ## Project references
 
-- [Detailed setup, troubleshooting, and pipeline configuration](hackathon-project/README.md)
-- [Benchmarks and evaluation caveats](hackathon-project/docs/BENCHMARKS.md)
+- [Project details](PROJECT_DETAILS.md)
+- [Technical approach and disclosures](TECHNICAL_APPROACH.md)
+- [Detailed setup, troubleshooting, and pipeline configuration](docs/USER_GUIDE.md)
+- [Local OCR setup](docs/LOCAL_OCR.md)
+- [Historical benchmarks and evaluation caveats](docs/BENCHMARKS.md)
 - [Official sample validation](docs/OFFICIAL_SAMPLE_VALIDATION.md)
+
+Benchmark and verification reports are dated snapshots; their results are not fresh runtime tests.

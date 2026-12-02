@@ -1,5 +1,7 @@
 # Local engineering-sample verification
 
+Historical Windows verification run dated 26 November 2026. Its measurements and test results were not repeated during repository cleanup.
+
 Run date: 26 November 2026. Competition source files and generated outputs remain local in Git-ignored phase folders.
 
 ## Batch application run

@@ -1,5 +1,7 @@
 # DocuSync AI - Innodata AI Catalyst 2026 (Internal Track)
 
+This consolidated guide uses the root-level application paths. Historical measurements and verification results cited here are dated snapshots, not fresh test results.
+
 Turns scanned / corrupted / multilingual PDFs into structured XML and proof-reads the matching PowerPoint decks
 against the source document. CPU-first and local. Qwen3 4B provides advisory review of document-version changes.
 
@@ -27,9 +29,9 @@ python project\main.py --phase 1
 # For phase 2, pass --phase 2.
 ```
 
-See [local OCR setup](docs/LOCAL_OCR.md) for OCR engines, DocLayout-YOLO, optional Docling, and runtime controls.
-See the [AI Catalyst compliance checklist](COMPLIANCE_CHECKLIST.md) for official requirements and current evidence.
-See [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md) for measured DocLayout inference, XML comparison and PPTX reference results.
+See [local OCR setup](LOCAL_OCR.md) for OCR engines, DocLayout-YOLO, optional Docling, and runtime controls.
+See the [historical AI Catalyst compliance checklist](archive/COMPLIANCE_CHECKLIST-2026-11-26.md) for the dated requirements review.
+See [local sample verification](LOCAL_SAMPLE_VERIFICATION.md) for the recorded DocLayout inference, XML comparison and PPTX reference results.
 
 * **Input**: any folder containing `*.pdf` (and optionally `*.pptx`). Nothing is hard-coded to file names.
 * **Output** (`--output`): each export has its own `<pdf stem>/<export id>/` folder containing
@@ -237,11 +239,11 @@ The execution check distinguishes live model probes from the full pipeline run. 
 .\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider project/tests -q
 .\.venv\Scripts\python.exe -B project\tests\benchmark.py --corpus "<path>\Hackathon-Internal-Track\Data" --out storage\windows-benchmark.json
 ```
-Measured results and their caveats: `docs/BENCHMARKS.md`. Requirement-to-module mapping: `docs/REQUIREMENTS_TRACEABILITY.md`.
-Design, limitations and tool/AI declarations: `TECHNICAL_APPROACH.md`.
-The [official sample validation](../docs/OFFICIAL_SAMPLE_VALIDATION.md) records the source and reference comparisons,
+Measured results and their caveats: `BENCHMARKS.md`. Historical requirement-to-module mapping: `archive/REQUIREMENTS_TRACEABILITY.md`.
+Design, limitations and tool/AI declarations: `../TECHNICAL_APPROACH.md`.
+The [official sample validation](OFFICIAL_SAMPLE_VALIDATION.md) records the source and reference comparisons,
 the remaining differences, and the command for reproducing the reports. The [repository audit](../docs/REPOSITORY_AUDIT.md)
-and [implementation roadmap](../docs/IMPLEMENTATION_ROADMAP.md) record the earlier Windows verification.
+and [implementation roadmap](IMPLEMENTATION_ROADMAP.md) record earlier Windows verification.
 For a saved bundle, use `project/sample_check.py --export-dir <folder>` with the reference inputs described there.
 In an individual workspace document, **XML preview** and **Export XML** use the organizer's sample hierarchy.
 Approve the metadata review, then choose **Export XML**. If the XML links to figures or equation crops, the download
@@ -301,9 +303,9 @@ still requires visual review, especially for dates, units, and punctuation.
 project/            main.py, requirements.txt, config/ ingestion/ diagnostics/ ocr/ layout/ xml_engine/
                     comparison/ powerpoint/ agents/ quality/ reporting/ ui/ utils/ tests/
 phase-1/ phase-2/   input/ and output/ (inputs are git-ignored: the data is confidential)
-docs/               traceability matrix, benchmarks
+docs/               setup guides, historical verification and evaluation reports
 ```
 
-Competition inputs are confidential. Keep this repository private and share only with authorized reviewers. The
-`.gitignore` intentionally excludes local inputs and generated output bundles; when preparing the official submission,
-stage only the required, generated examples in the designated private team repository after confirming access and privacy.
+Competition inputs may be confidential under organizer rules. Do not commit them or generated runtime data unless
+specifically authorized for this repository. Confirm repository visibility and reviewer access with the organizers.
+The `.gitignore` excludes local inputs and generated output bundles.

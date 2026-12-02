@@ -43,11 +43,11 @@ Convert PDFs with native, degraded or scanned text into structured XML, then pro
 
 These are expected product behaviors, not a claim that the full competition data set has been processed. At this audit, the local engineering sample consists of one 12-page PDF and one paired error PPTX; full Phase 1 coverage requires the remaining supplied files.
 
-Measured current-run results and comparisons with the local engineering XML/PPTX are in [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md).
+Recorded local results and comparisons with the engineering XML/PPTX are in [historical sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md).
 
 ## Recorded historical benchmark
 
-`docs/BENCHMARKS.md` and `docs/OFFICIAL_SAMPLE_VALIDATION.md` contain previously recorded project measurements and sample comparisons. They were not rerun as part of this compliance pass and should not be presented as current coverage or as results from the currently available single PDF/deck pair.
+`docs/BENCHMARKS.md`, `docs/LOCAL_SAMPLE_VERIFICATION.md`, and `docs/OFFICIAL_SAMPLE_VALIDATION.md` contain dated project measurements and sample comparisons. They were not rerun during repository cleanup and should not be presented as current coverage or runtime results.
 
 ## Limitations
 

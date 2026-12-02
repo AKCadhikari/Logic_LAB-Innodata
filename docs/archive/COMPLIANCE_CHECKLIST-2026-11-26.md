@@ -1,5 +1,7 @@
 # AI Catalyst 2026 compliance checklist
 
+**Historical snapshot, reviewed 26 November 2026.** Statuses and statements below predate later repository changes and are not a current submission or compliance assessment. Recheck requirements and repository contents before relying on them.
+
 Reviewed against all seven pages of `AI_Catalyst_2026_Internal_Submission_Guidelines.pdf` on 26 November 2026. The PDF is the source for the official requirements below. Local implementation improvements requested separately are listed in their own section.
 
 **Status key:** PASS = evidence checked; PARTIAL = some evidence exists but a required deliverable or coverage is missing; FAIL = known gap; N/A = conditional requirement does not currently apply; UNVERIFIED = depends on team or organizer information unavailable in this checkout.

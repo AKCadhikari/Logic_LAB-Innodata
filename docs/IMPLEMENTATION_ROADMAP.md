@@ -1,6 +1,6 @@
 # DocuSync AI development roadmap
 
-Canonical application directory is [hackathon-project/project](../hackathon-project/project). Keep the phase folders and starter baseline available as reference. Run the application locally on Windows from its dedicated Python 3.11 environment. See [repository audit](REPOSITORY_AUDIT.md) for the source inventory and requirement conflicts.
+Canonical application directory is [project](../project). Keep the phase folders and starter baseline available as reference. Run the application locally on Windows from its dedicated Python 3.11 environment. See [repository audit](REPOSITORY_AUDIT.md) for the source inventory and requirement conflicts.
 
 | Phase | Priority | Current state | Dependencies and acceptance criteria |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ No processing errors were recorded in that synthetic batch. The multilingual OCR
 
 ### Reproduce locally
 
-From `hackathon-project` in PowerShell:
+From the repository root in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
@@ -57,7 +57,7 @@ The batch and benchmark commands require input files. The benchmark accepts a ne
 
 ### Implementation files
 
-| Change | Files under `hackathon-project/project` |
+| Change | Files under `project` |
 | --- | --- |
 | Workspace API, storage, jobs and browser controls | `ui/server.py`, `ui/workspace.py`, `ui/workspace_routes.py`, `ui/static/index.html`, `ui/static/workspace.js` |
 | Extraction, review IR, OCR and XML validation | `agents/orchestrator.py`, `layout/model.py`, `layout/native.py`, `layout/kinds.py`, `ocr/engine.py`, `xml_engine/validate.py` |

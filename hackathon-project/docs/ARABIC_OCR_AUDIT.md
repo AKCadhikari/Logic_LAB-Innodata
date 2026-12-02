@@ -128,7 +128,7 @@ retain the established GLM and PaddleOCR-VL fallbacks and use native text where 
 - The benchmark is `project/arabic_ocr_check.py`. Regression coverage is in
   `project/tests/test_arabic_ocr.py`. Setup is documented in `docs/LOCAL_OCR.md`.
 
-Run from `hackathon-project` with the original local sample. Use a new output directory for each run.
+Run from the repository root with the original local sample. Use a new output directory for each run.
 
 ```powershell
 .\.venv\Scripts\python.exe -B project/arabic_ocr_check.py phase-1/input/PL202611161.pdf storage/arabic-repeat

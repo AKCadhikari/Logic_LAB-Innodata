@@ -1,1 +1,1 @@
-hackathon-project/models/layout/universal/DocLayout-YOLO-universal.pt filter=lfs diff=lfs merge=lfs -text
+models/layout/universal/DocLayout-YOLO-universal.pt filter=lfs diff=lfs merge=lfs -text

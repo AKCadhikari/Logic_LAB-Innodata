@@ -48,7 +48,7 @@ See [local sample verification](docs/LOCAL_SAMPLE_VERIFICATION.md) for measured 
 
 ### Correct one presentation from its source PDF
 
-From the `hackathon-project` directory, run the explicit pair command:
+From the repository root, run the explicit pair command:
 
 ```powershell
 .\.venv\Scripts\python.exe -B project\repair_pptx.py --pdf "path\source.pdf" --pptx "path\original.pptx" --out "path\corrected.pptx"
@@ -63,7 +63,7 @@ and unsupported equation structures require manual review. `--ai-review` adds ad
 selected unresolved items using local Ollama. Set `amend_embedding_model` in the project configuration to
 an installed local embedding model to supplement keyword and fuzzy retrieval.
 
-On Windows, double-click **[Start_DocuSync_AI.bat](Start_DocuSync_AI.bat)**. The launcher finds or starts Ollama,
+On Windows, double-click **[Start_DocuSync_AI.bat](../Start_DocuSync_AI.bat)**. The launcher finds or starts Ollama,
 warms each configured model in turn, and verifies which models Ollama keeps loaded. It then starts the existing
 workspace, checks the backend and frontend, and opens [DocuSync AI](http://127.0.0.1:8765/) in the default browser.
 Open **AI startup** in the workspace to see each model's installation, residency and synthetic inference status.
@@ -89,7 +89,7 @@ different Ollama endpoint. If memory is tight, use `OLLAMA_STARTUP_MODE=ocr-only
 See `logs/startup.log` for startup events, `logs/backend.log` for Flask output and `logs/ollama-11434.log`
 for output from an Ollama server started by the launcher.
 
-For controlled shutdown or restart, run one of these from the project directory. Shutdown leaves a workspace
+For controlled shutdown or restart, run one of these from the repository root. Shutdown leaves a workspace
 with active requests or document jobs running. Repeat the command after the work completes.
 
 ```cmd
@@ -175,24 +175,24 @@ layout model; optional Docling enrichment is disabled unless `DOCUSYNC_DOCLING_E
 the extraction retains its native or OCR content for review.
 
 From the repository root, install Git LFS and retrieve the checkpoint and pinned model code. Then create the
-local DocLayout environment from the `hackathon-project` directory.
+local DocLayout environment from the repository root.
 
 ```powershell
 git lfs install
 git lfs pull
-git submodule update --init -- hackathon-project/third_party/DocLayout-YOLO-release-v2
-Set-Location hackathon-project
+git submodule update --init -- third_party/DocLayout-YOLO-release-v2
+Set-Location Logic_LAB-Innodata
 py -3.11 -m venv .venv-doclayout
 .\.venv-doclayout\Scripts\python.exe -m pip install .\third_party\DocLayout-YOLO-release-v2
 ```
 
 Set `DOCUSYNC_DOCLAYOUT_PYTHON`, `DOCUSYNC_DOCLAYOUT_REPO` or `DOCUSYNC_DOCLAYOUT_CHECKPOINT` to override their
-paths. Relative paths resolve from the hackathon project root. Set `DOCUSYNC_DOCLAYOUT_ENABLED=false` to use the
+paths. Relative paths resolve from the repository root. Set `DOCUSYNC_DOCLAYOUT_ENABLED=false` to use the
 existing reconstruction path without YOLO. `DOCUSYNC_DOCLAYOUT_IMAGE_SIZE`, `DOCUSYNC_DOCLAYOUT_CONFIDENCE` and
 `DOCUSYNC_DOCLAYOUT_TIMEOUT_S` control inference. Zoning supports PDF page rotation. Links to reconstructed
 text require corroborated geometry and may be unavailable for skewed or rotated text.
 
-If Ollama is already running, start the review workspace directly from the hackathon project root:
+If Ollama is already running, start the review workspace directly from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -B project\ui\server.py --port 8765

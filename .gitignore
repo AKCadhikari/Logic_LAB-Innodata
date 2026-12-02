@@ -1,0 +1,57 @@
+# Python and runtime environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv-*/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+
+# Local configuration, logs, caches, databases, backups, and temporary artifacts
+.env
+*.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+*.swo
+.docsync_cache/
+docsync_run/
+.cache/
+**/.recovery-backups/
+**/backup/
+**/backups/
+storage/
+logs/
+
+# Competition inputs and generated phase outputs are local/private
+/phase-1/input/*
+!/phase-1/input/.gitkeep
+/phase-1/output/*
+!/phase-1/output/.gitkeep
+/phase-1/reports/*
+!/phase-1/reports/.gitkeep
+/phase-2/input/*
+!/phase-2/input/.gitkeep
+/phase-2/output/*
+!/phase-2/output/.gitkeep
+/phase-2/reports/*
+!/phase-2/reports/.gitkeep
+
+# In-place assets retained by the legacy local runtime
+/hackathon-project/models/layout/universal/DocLayout-YOLO-universal.pt
+/hackathon-project/third_party/DocLayout-YOLO-release-v2/

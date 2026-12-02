@@ -5,12 +5,12 @@ A Phase 1 PDF-to-XML baseline for the Innodata AI Catalyst 2026 Employee Track. 
 ## Launch the DocuSync AI workspace
 
 Double-click [Start_DocuSync_AI.bat](Start_DocuSync_AI.bat) in this folder. It opens the browser workspace from
-the repository's `hackathon-project` folder. The shared launcher starts or reuses Ollama, checks and warms
+the repository root. The shared launcher starts or reuses Ollama, checks and warms
 the configured models, and opens DocuSync AI when the workspace is ready. The **AI startup** panel shows
 installation, residency, inference checks, and model errors.
 
-The workspace uses `hackathon-project/.venv`, the optional `hackathon-project/.env`, and
-`hackathon-project/logs/startup.log`. See the [workspace setup, shutdown, and troubleshooting instructions](../../hackathon-project/README.md).
+The workspace uses repository-root `.venv`, optional `.env`, and
+`logs/startup.log`. See the [workspace setup and commands](../../README.md).
 
 ## Technology stack
 

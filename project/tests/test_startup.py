@@ -144,7 +144,7 @@ def test_windows_click_twice_shutdown_and_restart(tmp_path, entry):
     batch = ["cmd.exe", "/d", "/c", "Start_DocuSync_AI.bat"]
     ps = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "start_doc_sync.ps1"]
     launcher_dir = (startup.ROOT if entry == "workspace" else
-                    startup.ROOT.parent / "DocuSyncAI-starter" / "DocuSyncAI")
+                    startup.ROOT / "DocuSyncAI-starter" / "DocuSyncAI")
     args = ["-NoBrowser", "-Port", str(port), "-Storage", str(storage), "-Logs", str(logs)]
     env = {**os.environ, "OLLAMA_STARTUP_ENABLED": "false"}
 

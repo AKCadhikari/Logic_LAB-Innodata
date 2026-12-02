@@ -2,7 +2,7 @@
 
 DocuSync AI is a local document inspection and conversion workspace. It extracts text and structure from digital, scanned, and multilingual PDFs, produces validated XML, and helps users review and correct PowerPoint presentations.
 
-The browser workspace lives in `hackathon-project`. If you are working in `DocuSyncAI-starter`, its Python entry point runs the original PDF-to-XML baseline. See the [starter setup guide](DocuSyncAI-starter/DocuSyncAI/README.md) for that command.
+The browser workspace lives in the repository-root `project/` directory. If you are working in `DocuSyncAI-starter`, its Python entry point runs the original PDF-to-XML baseline. See the [starter setup guide](DocuSyncAI-starter/DocuSyncAI/README.md) for that command.
 
 ## Technology stack
 
@@ -21,11 +21,11 @@ The browser workspace lives in `hackathon-project`. If you are working in `DocuS
 
 1. Install Python 3.11, Git with Git LFS, and Ollama. Install LibreOffice if you want slide previews and render-based checks. Open PowerShell and confirm that `python --version` reports Python 3.11 and that `git lfs version` and `ollama --version` work. If you select Python 3.11 through the Windows Python launcher, use `py -3.11` in place of `python` for the environment creation commands below.
 
-2. Clone the repository if you need a local copy, then open the `Logic_LAB` folder in PowerShell.
+2. Clone the repository if you need a local copy, then open the `Logic_LAB-Innodata` folder in PowerShell.
 
    ```powershell
-   git clone https://github.com/AKCadhikari/Logic_LAB.git
-   Set-Location Logic_LAB
+   git clone https://github.com/AKCadhikari/Logic_LAB-Innodata.git
+   Set-Location Logic_LAB-Innodata
    ```
 
 3. From the repository root, fetch the model checkpoint and the DocLayout-YOLO submodule.
@@ -33,13 +33,12 @@ The browser workspace lives in `hackathon-project`. If you are working in `DocuS
    ```powershell
    git lfs install
    git lfs pull
-   git submodule update --init -- hackathon-project/third_party/DocLayout-YOLO-release-v2
+   git submodule update --init -- third_party/DocLayout-YOLO-release-v2
    ```
 
-4. Create the workspace and layout-analysis environments. Run the remaining setup commands from `hackathon-project`.
+4. Create the workspace and layout-analysis environments from the repository root.
 
    ```powershell
-   Set-Location hackathon-project
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r project\requirements.txt
    python -m venv .venv-doclayout
@@ -54,9 +53,9 @@ The browser workspace lives in `hackathon-project`. If you are working in `DocuS
    .\Start_DocuSync_AI.bat
    ```
 
-6. The launcher opens [DocuSync AI on localhost](http://127.0.0.1:8765/). Check **AI startup** in the workspace for model status. If startup fails, open `hackathon-project/logs/startup.log`.
+6. The launcher opens [DocuSync AI on localhost](http://127.0.0.1:8765/). Check **AI startup** in the workspace for model status. If startup fails, open `logs/startup.log`.
 
-After the first setup, run `.\Start_DocuSync_AI.bat` from `hackathon-project` to reopen the workspace. Run `.\Start_DocuSync_AI.bat -Action Stop` to shut it down. See the [project guide](hackathon-project/README.md) for environment overrides and [local OCR setup](hackathon-project/docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
+After setup, run `.\Start_DocuSync_AI.bat` from the repository root to reopen the workspace. Run `.\Start_DocuSync_AI.bat -Action Stop` to shut it down. Existing local installs automatically reuse legacy Python and DocLayout assets when root-level equivalents are absent; those files stay in place. Existing storage, logs, and outputs also remain untouched. See the [project guide](hackathon-project/README.md) for settings and environment overrides. Use `-Python` or `DOCUSYNC_PYTHON` to select another interpreter. See [local OCR setup](hackathon-project/docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
 
 ## Use the workspace
 
@@ -77,11 +76,11 @@ If the job pauses for source review, check the affected pages and submit the rev
 4. Use the queue to track PDF or slide progress, cancel pending jobs, retry failed or partial jobs, or open **View results** to inspect a pair. If source review is required, submit it in the document workspace. The queue shows the share of finished jobs with a **Failed** status and a target of 0%. The 100% document accuracy target requires verified reference outputs to measure.
 5. Download an individual XML or PPTX, or choose **Download All Results** for a ZIP with the original folder names and a report of the batch. The ZIP includes successful outputs from partial jobs and any image assets referenced by their XML.
 
-Bulk exports are versioned under `hackathon-project/phase-1/output/bulk/` or `hackathon-project/phase-2/output/bulk/`. **Bulk history** reopens batches for the same browser session. Each batch accepts up to 500 folders and 2,000 files, with each PDF or PPTX under 64 MB. Browser folder pickers may omit empty folders. If DocuSync was already running before the update, use the launcher’s restart command to load the bulk routes.
+Bulk exports are versioned under `phase-1/output/bulk/` or `phase-2/output/bulk/`. **Bulk history** reopens batches for the same browser session. Each batch accepts up to 500 folders and 2,000 files, with each PDF or PPTX under 64 MB. Browser folder pickers may omit empty folders. If DocuSync was already running before the update, use the launcher’s restart command to load the bulk routes.
 
 ## Command-line workflows
 
-Run these commands from `hackathon-project`.
+Run these commands from the repository root.
 
 **Extract XML from a folder**
 
@@ -107,13 +106,13 @@ GLM-OCR is the standard local visual recognizer. To corroborate equations with a
 
 | Location | Contents |
 | --- | --- |
-| `hackathon-project/phase-1/` and `phase-2/` | Archived uploads and versioned XML or PowerPoint exports under the selected phase |
-| `hackathon-project/storage/` | Workspace database and local processing attempts |
-| `hackathon-project/logs/` | Launcher and backend diagnostics |
+| `phase-1/` and `phase-2/` | Archived uploads and versioned XML or PowerPoint exports under the selected phase |
+| `storage/` | Workspace database and local processing attempts |
+| `logs/` | Launcher and backend diagnostics |
 
 XML downloads may be ZIP files when the XML references extracted images. Keep the asset folder beside the XML after extracting the ZIP. Keep client documents, generated outputs, and local configuration out of Git.
 
-Run the automated tests from `hackathon-project`.
+Run the automated tests from the repository root.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m pytest -q project\tests

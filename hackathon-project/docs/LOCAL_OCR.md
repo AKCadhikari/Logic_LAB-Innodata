@@ -19,7 +19,7 @@ selection uses the existing engine order.
 
 ## Windows setup
 
-Run these commands from `hackathon-project` with Python 3.11 and Ollama installed. Open the Ollama
+Run these commands from the repository root with Python 3.11 and Ollama installed. Open the Ollama
 app or run `ollama serve` if the server is stopped.
 
 ```powershell

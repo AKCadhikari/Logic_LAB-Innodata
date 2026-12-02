@@ -1,10 +1,9 @@
 @echo off
-setlocal
-set "DocuSyncLauncher=%~dp0..\..\hackathon-project\Start_DocuSync_AI.bat"
+set "DocuSyncLauncher=%~dp0..\..\Start_DocuSync_AI.bat"
 if not exist "%DocuSyncLauncher%" (
-    echo The DocuSync workspace launcher is missing. Keep this folder and hackathon-project in the same repository checkout.
+    echo The repository root DocuSync launcher is missing. Keep this starter folder beside the repository root launcher.
     pause
     exit /b 1
 )
 call "%DocuSyncLauncher%" %*
-exit /b %ERRORLEVEL%
+exit /b %errorlevel%

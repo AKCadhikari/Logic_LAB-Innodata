@@ -18,7 +18,7 @@ include reference XML and presentations. No organizer XSD was present in the ins
 To run the full application with real OCR and validate a saved export from PowerShell:
 
 ```powershell
-cd D:\Logic_LAB\Logic_LAB\hackathon-project
+# Run these commands from the repository root.
 $sample = 'D:\Hackathon-Internal-Track\Hackathon-Internal-Track\Data\Example Data Set\20239005532129'
 $run = "storage\fidelity-check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\.venv\Scripts\python.exe -B project\main.py --input "$sample\input" --output "$run\output" --work-dir "$run\run" --workers 1
@@ -63,7 +63,7 @@ The organizer's written PDF brief requires HTML-style XML with numbered page wra
 
 ## Reproduce
 
-From `hackathon-project` in PowerShell, use the extracted archive directory and a fresh local output path:
+From the repository root in PowerShell, use the extracted archive directory and a fresh local output path:
 
 ```powershell
 $sample = 'D:\Hackathon-Internal-Track\Hackathon-Internal-Track\Data\Example Data Set\20239005532129'

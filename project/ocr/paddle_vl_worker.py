@@ -2,9 +2,58 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
+import traceback
 from pathlib import Path
 
+MAX_TRACEBACK_CHARS = 8000
+MAX_DIAGNOSTIC_CHARS = 12000
+
+
+def _bounded_text(value: str, limit: int) -> str:
+    value = str(value)
+    if len(value) <= limit:
+        return value
+    marker = "\n...[diagnostic truncated]...\n"
+    side = max(0, (limit - len(marker)) // 2)
+    return value[:side] + marker + value[-side:]
+
+
+def _worker_diagnostics(error: BaseException) -> dict:
+    trace = "".join(traceback.format_exception(type(error), error, error.__traceback__, limit=48))
+    chain = []
+    missing_module = None
+    current = error
+    seen = set()
+    while current is not None and id(current) not in seen and len(chain) < 12:
+        seen.add(id(current))
+        chain.append({"type": type(current).__name__, "message": _bounded_text(str(current), 1000)})
+        if isinstance(current, ModuleNotFoundError) and missing_module is None:
+            missing_module = current.name or None
+        current = current.__cause__ or current.__context__
+    details = {
+        "exception_type": type(error).__name__,
+        "exception_message": _bounded_text(str(error), 1000),
+        "exception_chain": chain,
+        "missing_module": missing_module,
+        "python_executable": _bounded_text(sys.executable, 1024),
+        "working_directory": _bounded_text(os.getcwd(), 1024),
+        "worker_script": _bounded_text(str(Path(__file__).resolve()), 1024),
+        "pythonpath": _bounded_text(os.environ.get("PYTHONPATH", ""), 2048),
+        "sys_path": [_bounded_text(item, 512) for item in sys.path[:16]],
+        "traceback": _bounded_text(trace, MAX_TRACEBACK_CHARS),
+    }
+    while len(json.dumps(details, ensure_ascii=False)) > MAX_DIAGNOSTIC_CHARS:
+        if len(details["traceback"]) > 1024:
+            details["traceback"] = _bounded_text(details["traceback"], max(1024, len(details["traceback"]) - 1024))
+        elif len(details["sys_path"]) > 4:
+            details["sys_path"].pop()
+        elif len(details["pythonpath"]) > 256:
+            details["pythonpath"] = _bounded_text(details["pythonpath"], len(details["pythonpath"]) - 256)
+        else:
+            break
+    return details
 
 def main(image_path: str, settings_path: str, result_path: str) -> int:
     target = Path(result_path)
@@ -30,7 +79,8 @@ def main(image_path: str, settings_path: str, result_path: str) -> int:
     except BaseException as error:
         try:
             target.write_text(json.dumps({"ok": False,
-                                          "error": f"{type(error).__name__}: {str(error)[:500]}"}),
+                                          "error": f"{type(error).__name__}: {str(error)[:500]}",
+                                          "diagnostics": _worker_diagnostics(error)}, ensure_ascii=False),
                               encoding="utf-8")
         except OSError:
             pass

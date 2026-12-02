@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import uuid
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
@@ -207,6 +208,69 @@ def recognise(page, dpi, settings):
             ) from error
 
 
+WORKER_DIAGNOSTIC_LIMIT = 12000
+WORKER_DIAGNOSTIC_DIRECTORY = Path(tempfile.gettempdir()) / "DocuSyncAI" / "paddle-vl-diagnostics"
+
+
+def _bounded_worker_text(value: str, limit: int) -> str:
+    value = str(value)
+    if len(value) <= limit:
+        return value
+    marker = "\n...[diagnostic truncated]...\n"
+    side = max(0, (limit - len(marker)) // 2)
+    return value[:side] + marker + value[-side:]
+
+
+def _worker_failure_detail(payload, parent_context) -> str:
+    diagnostic_id = uuid.uuid4().hex[:12]
+    worker_diagnostics = (payload or {}).get("diagnostics") if isinstance(payload, dict) else None
+    if not isinstance(worker_diagnostics, dict):
+        worker_diagnostics = {}
+    context_keys = ("python_executable", "working_directory", "worker_entrypoint", "pythonpath")
+    safe_context = {key: _bounded_worker_text(parent_context.get(key, ""), 1024)
+                    for key in context_keys if parent_context.get(key) is not None}
+    record = {
+        "diagnostic_id": diagnostic_id,
+        "worker_error": _bounded_worker_text((payload or {}).get("error", "") if isinstance(payload, dict) else "", 1000),
+        "worker_diagnostics": worker_diagnostics,
+        "parent_context": safe_context,
+    }
+    encoded = json.dumps(record, ensure_ascii=False)
+    while len(encoded) > WORKER_DIAGNOSTIC_LIMIT:
+        trace = worker_diagnostics.get("traceback")
+        if isinstance(trace, str) and len(trace) > 512:
+            worker_diagnostics["traceback"] = _bounded_worker_text(trace, len(trace) - 512)
+        elif isinstance(worker_diagnostics.get("sys_path"), list) and len(worker_diagnostics["sys_path"]) > 4:
+            worker_diagnostics["sys_path"].pop()
+        elif isinstance(worker_diagnostics.get("exception_chain"), list) and len(worker_diagnostics["exception_chain"]) > 2:
+            worker_diagnostics["exception_chain"].pop()
+        elif "exception_message" in worker_diagnostics:
+            worker_diagnostics.pop("exception_message", None)
+        elif "pythonpath" in worker_diagnostics:
+            worker_diagnostics.pop("pythonpath", None)
+        elif record["worker_error"]:
+            record["worker_error"] = _bounded_worker_text(record["worker_error"], 256)
+        else:
+            record["worker_diagnostics"] = {
+                key: worker_diagnostics[key] for key in ("exception_type", "missing_module")
+                if key in worker_diagnostics
+            }
+        encoded = json.dumps(record, ensure_ascii=False)
+    try:
+        directory = Path(WORKER_DIAGNOSTIC_DIRECTORY)
+        directory.mkdir(parents=True, exist_ok=True)
+        temporary = directory / f".{diagnostic_id}.tmp"
+        destination = directory / "latest.json"
+        temporary.write_text(encoded, encoding="utf-8")
+        os.replace(temporary, destination)
+    except OSError:
+        try:
+            temporary.unlink(missing_ok=True)
+        except (NameError, OSError):
+            pass
+        return "PaddleOCR-VL worker failed."
+    return f"PaddleOCR-VL worker failed. Diagnostic ID: {diagnostic_id}."
+
 def _predict_with_deadline(pix, settings):
     """Run native PaddleX OCR in a page-scoped process with a real wall-clock bound."""
     limit = max(1, min(int(settings.paddle_vl_timeout_s), 1800))
@@ -219,17 +283,19 @@ def _predict_with_deadline(pix, settings):
         project_root = str(Path(__file__).resolve().parents[1])
         env = os.environ.copy()
         env["PYTHONPATH"] = project_root + os.pathsep + env.get("PYTHONPATH", "")
-        command = [sys.executable, str(Path(__file__).with_name("paddle_vl_worker.py")),
+        command = [sys.executable, "-m", "ocr.paddle_vl_worker",
                    str(image_path), str(settings_path), str(result_path)]
+        parent_context = {"python_executable": sys.executable, "working_directory": project_root,
+                          "worker_entrypoint": "python -m ocr.paddle_vl_worker",
+                          "pythonpath": env.get("PYTHONPATH", "")}
         completed = subprocess.run(command, cwd=project_root, env=env, capture_output=True,
                                    timeout=limit, check=False)
         if not result_path.is_file():
-            detail = completed.stderr.decode("utf-8", errors="replace")[-800:]
-            raise RecognitionError("PaddleOCR-VL worker exited without a result." + (" " + detail if detail else ""),
+            detail = _worker_failure_detail(None, parent_context)
+            raise RecognitionError("PaddleOCR-VL worker exited without a result: " + detail,
                                    status="rejected")
         payload = json.loads(result_path.read_text(encoding="utf-8"))
         if completed.returncode or not payload.get("ok"):
-            detail = payload.get("error") or completed.stderr.decode("utf-8", errors="replace")[-800:]
-            raise RecognitionError("PaddleOCR-VL worker failed: " + (detail or "unknown worker error"),
-                                   status="rejected")
+            detail = _worker_failure_detail(payload, parent_context)
+            raise RecognitionError("PaddleOCR-VL worker failed: " + detail, status="rejected")
         return payload.get("result")

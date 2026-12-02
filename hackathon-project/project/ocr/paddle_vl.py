@@ -4,6 +4,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
+import sys
+import tempfile
 import threading
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -180,12 +183,7 @@ def recognise(page, dpi, settings):
                          input_reference=f"pdf/page/{number}/render", image_shape=list(image.shape),
                          prompt_template="PaddleOCRVL/v1/document-parse") as event:
         try:
-            with _PIPELINE_LOCK:
-                rows = list(_pipeline(settings).predict(image))
-            if len(rows) != 1:
-                raise RecognitionError(f"PaddleOCR-VL returned {len(rows)} results for one page.")
-            raw_page = rows[0].json
-            data = json.loads(raw_page) if isinstance(raw_page, str) else raw_page
+            data = _predict_with_deadline(pix, settings)
             if isinstance(data, dict) and isinstance(data.get("res"), dict):
                 data = data["res"]
             if not isinstance(data, dict):
@@ -198,7 +196,40 @@ def recognise(page, dpi, settings):
             return result
         except RecognitionError:
             raise
+        except subprocess.TimeoutExpired as error:
+            raise RecognitionError(
+                f"PaddleOCR-VL exceeded its {settings.paddle_vl_timeout_s}s page limit; the isolated inference was stopped.",
+                status="timeout",
+            ) from error
         except Exception as error:
             raise RecognitionError(
                 f"PaddleOCR-VL inference failed ({type(error).__name__}).", status="rejected"
             ) from error
+
+
+def _predict_with_deadline(pix, settings):
+    """Run native PaddleX OCR in a page-scoped process with a real wall-clock bound."""
+    limit = max(1, min(int(settings.paddle_vl_timeout_s), 1800))
+    with tempfile.TemporaryDirectory(prefix="docusync-paddle-vl-") as scratch:
+        folder = Path(scratch)
+        image_path, settings_path, result_path = (folder / "page.png", folder / "settings.json",
+                                                   folder / "result.json")
+        pix.save(str(image_path))
+        settings_path.write_text(json.dumps(settings.to_dict(), ensure_ascii=False), encoding="utf-8")
+        project_root = str(Path(__file__).resolve().parents[1])
+        env = os.environ.copy()
+        env["PYTHONPATH"] = project_root + os.pathsep + env.get("PYTHONPATH", "")
+        command = [sys.executable, str(Path(__file__).with_name("paddle_vl_worker.py")),
+                   str(image_path), str(settings_path), str(result_path)]
+        completed = subprocess.run(command, cwd=project_root, env=env, capture_output=True,
+                                   timeout=limit, check=False)
+        if not result_path.is_file():
+            detail = completed.stderr.decode("utf-8", errors="replace")[-800:]
+            raise RecognitionError("PaddleOCR-VL worker exited without a result." + (" " + detail if detail else ""),
+                                   status="rejected")
+        payload = json.loads(result_path.read_text(encoding="utf-8"))
+        if completed.returncode or not payload.get("ok"):
+            detail = payload.get("error") or completed.stderr.decode("utf-8", errors="replace")[-800:]
+            raise RecognitionError("PaddleOCR-VL worker failed: " + (detail or "unknown worker error"),
+                                   status="rejected")
+        return payload.get("result")

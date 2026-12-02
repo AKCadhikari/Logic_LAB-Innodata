@@ -37,7 +37,7 @@ def test_completeness_reports_changed_unicode_numbers_and_duplicates():
     report = compare_content(etree.tostring(root), doc, locations, sample=True)
     assert report["status"] == "review_required"
     discrepancy = next(item for item in report["issues"] if item["kind"] == "numerical_discrepancy")
-    assert discrepancy["page"] == 1 and discrepancy["missing"] == {"−5.25%": 1}
+    assert discrepancy["page"] == 1 and discrepancy["missing"] == {"-5.25%": 1}
     assert discrepancy["added"] == {"-5.52%": 1}
     etree.SubElement(paragraph.getparent(), "p", page="1").text = paragraph.text
     assert compare_content(etree.tostring(root), doc, locations, sample=True)["duplicate_paragraphs"] == 1

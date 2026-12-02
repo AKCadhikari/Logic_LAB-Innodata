@@ -80,6 +80,14 @@
    </section>
   </div>
  </main>
+ <dialog id="job-control-dialog" class="job-control-dialog" aria-labelledby="job-control-dialog-title">
+  <form method="dialog"><span class="dialog-mark" aria-hidden="true">!</span>
+   <h2 id="job-control-dialog-title">Stop processing?</h2>
+   <p id="job-control-dialog-copy">Processing will pause at the next safe checkpoint.</p>
+   <div class="dialog-actions"><button class="btn" value="dismiss">Keep processing</button>
+    <button class="btn" id="job-control-confirm" value="confirm">Confirm</button></div>
+  </form>
+ </dialog>
 </div>
 </body>
 </html>

@@ -406,7 +406,19 @@ async function openPptxWorkspace(job, show = true) {
 
 function statusLabel(status) {
     return ({uploaded: "Ready to process", review: "Source review required", queued: "Queued", running: "Processing",
-        completed: "Completed", completed_with_warnings: "Completed with warnings", failed: "Failed"})[status] || status;
+        paused: "Paused", stopped: "Stopped · resumable", canceled: "Canceled", completed: "Completed",
+        completed_with_warnings: "Completed with warnings", failed: "Failed"})[status] || status;
+}
+
+function historyJobControls(item) {
+    if (!item.job_id || !["queued", "running", "paused", "stopped"].includes(item.status)) return "";
+    const actions = [
+        ["pause", item.status !== "running" || item.control !== "run"],
+        ["resume", !["paused", "stopped"].includes(item.status)],
+        ["stop", !["queued", "running", "paused"].includes(item.status)],
+        ["cancel", !["queued", "running", "paused", "stopped"].includes(item.status)]
+    ];
+    return actions.map(([action, disabled]) => window.jobActionButton(action, disabled, item.job_id)).join("");
 }
 
 function renderHistory(data) {
@@ -423,7 +435,7 @@ function renderHistory(data) {
             (item.source_pptx && item.status === "completed" ? '<button class="btn" data-history-versions="' +
                 homeEsc(item.id) + '">Versions &amp; exports</button>' : '') + (!item.source_pptx && item.status === "completed" ?
             '<button class="btn" data-history-xml="' + homeEsc(item.id) + '">Download XML</button>' : '') +
-            pptxLink(item) + '</div></article>'});
+            historyJobControls(item) + pptxLink(item) + '</div></article>'});
     }
     for (const item of data.presentations || []) {
         items.push({created: item.created, html: '<article class="history-item"><div class="history-item-main"><strong>' + homeEsc(item.filename) +
@@ -440,6 +452,22 @@ function renderHistory(data) {
         try { await openPdfWorkspace(button.dataset.historyPdf); }
         catch (error) { home$("#history-list").prepend(Object.assign(document.createElement("p"), {className: "notice", textContent: error.message})); }
     });
+    home$("#history-list").onclick = async event => {
+        const button = event.target.closest("button[data-job-control]");
+        if (!button || button.disabled) return;
+        const action = button.dataset.jobControl;
+        if (["stop", "cancel"].includes(action) && !(await window.confirmJobAction(action))) return;
+        const item = (data.pdfs || []).find(record => String(record.job_id) === button.dataset.jobId);
+        if (!item) return;
+        button.disabled = true;
+        try {
+            await workspaceFetch(`/api/documents/${encodeURIComponent(item.id)}/jobs/${encodeURIComponent(item.job_id)}/control/${action}`, {method: "POST"});
+            await loadHistory();
+        } catch (error) {
+            button.title = error.message;
+            button.disabled = false;
+        }
+    };
     home$("#history-list").querySelectorAll("[data-history-versions]").forEach(button => button.onclick = () =>
         openPdfWorkspace(button.dataset.historyVersions, "review", true).catch(showError));
     home$("#history-list").querySelectorAll("[data-history-xml]").forEach(button => button.onclick = async () => {

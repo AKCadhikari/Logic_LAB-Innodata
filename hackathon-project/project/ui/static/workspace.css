@@ -82,6 +82,24 @@ a { color: var(--accent); }
 #paired-progress #processing-stages { display: flex; flex-wrap: wrap; }
 #paired-progress #processing-stages li { display: flex; align-items: baseline; gap: 4px; padding: 4px 7px; }
 #paired-progress #processing-output { border: 0; padding: 4px 8px; }
+.job-control-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 12px; border: 1px solid transparent; border-radius: 11px; font-weight: 650; transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.job-control-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px #23332f1c; }
+.job-control-btn:active:not(:disabled) { transform: translateY(0); }
+.job-control-btn svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.job-control-btn.pause { background: #fff2d3; border-color: #f1dfad; color: #815514; }
+.job-control-btn.resume { background: #e0eee5; border-color: #c6dfcf; color: #175c43; }
+.job-control-btn.stop { background: #ffeadf; border-color: #f2d2bf; color: #a34d1e; }
+.job-control-btn.cancel { background: #fde5e5; border-color: #f1cccc; color: #a52e35; }
+.job-control-btn:disabled { opacity: .42; }
+.job-control-dialog { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid #d8d4c8; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 90px #10231c40; }
+.job-control-dialog::backdrop { background: #12251f88; backdrop-filter: blur(3px); }
+.job-control-dialog form { display: grid; justify-items: start; gap: 11px; }
+.job-control-dialog .dialog-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: #fff0dc; color: #95531f; font-size: 20px; font-weight: 800; }
+.job-control-dialog h2 { font: normal 22px/1.2 var(--display); color: var(--accent-dark); }
+.job-control-dialog p { color: var(--mute); }
+.job-control-dialog .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 5px; }
+.job-control-dialog[data-action="cancel"] #job-control-confirm { background: #a52e35; border-color: #a52e35; color: white; }
+.job-control-dialog[data-action="stop"] #job-control-confirm { background: #a34d1e; border-color: #a34d1e; color: white; }
 .pair-retry { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin: 16px auto 0; }
 #pair-error { color: var(--danger); }
 #home, #history { grid-column: 1 / -1; min-width: 0; min-height: 0; overflow: auto; }
@@ -134,6 +152,7 @@ a { color: var(--accent); }
 .history-item-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .history-item-meta { color: var(--mute); font-size: 12px; }
 .history-item-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.history-item-actions .job-control-btn { min-height: 34px; padding: 6px 9px; font-size: 12px; }
 .history-status { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: 12px; }
 .history-status.failed { background: #fcf0ed; color: var(--danger); }
 .settings-advanced { margin-top: 18px; }

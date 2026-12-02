@@ -1,6 +1,7 @@
 """Document diagnostics, local OCR, layout reconstruction and validated XML."""
 from __future__ import annotations
 import hashlib, json, os, time, traceback
+from dataclasses import asdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import ExitStack
 from copy import deepcopy
@@ -88,6 +89,42 @@ def page_reuse_settings_compatible(previous, current) -> bool:
         return False
     return extraction_settings_fingerprint(previous_values) == extraction_settings_fingerprint(current_values)
 
+
+CHECKPOINT_VERSION = 1
+
+
+def load_page_checkpoint(path: Path, source_hash: str, settings_hash: str, page_count: int) -> dict[int, PageIR]:
+    """Load only individually valid pages whose source and extraction settings still match."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if (payload.get("version") != CHECKPOINT_VERSION or payload.get("source_sha256") != source_hash
+                or payload.get("extraction_settings_sha256") != settings_hash
+                or payload.get("page_count") != page_count or not isinstance(payload.get("pages"), dict)):
+            return {}
+    except (OSError, TypeError, ValueError):
+        return {}
+    pages = {}
+    for number, value in payload["pages"].items():
+        try:
+            page_number = int(number)
+            page = PageIR(**value)
+            if 1 <= page_number <= page_count and page.n == page_number:
+                pages[page_number] = page
+        except (TypeError, ValueError, KeyError):
+            continue
+    return pages
+
+
+def save_page_checkpoint(path: Path, source_hash: str, settings_hash: str, page_count: int,
+                         pages: dict[int, PageIR]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"version": CHECKPOINT_VERSION, "source_sha256": source_hash,
+               "extraction_settings_sha256": settings_hash, "page_count": page_count,
+               "pages": {str(number): asdict(page) for number, page in sorted(pages.items())}}
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    os.replace(temporary, path)
+
 def ocr_cache_identity(settings, installed):
     if not settings.use_cache or not installed or not settings.tessdata_dir:
         return None
@@ -140,12 +177,13 @@ def _native_numbers_reliable(diag, native_text):
 def process_pdf(pdf: Path, settings: Settings, out_dir: Path, work_dir: Path, audit: AuditLog,
                 deadline: float | None = None, progress: Callable[[int, int], None] | None = None,
                 processing: Callable[[dict], None] | None = None, *, document_id=None, bulk_layout_runtime=None,
-                previous_ir: DocIR | None = None, previous_execution_evidence: dict | None = None) -> dict:
+                previous_ir: DocIR | None = None, previous_execution_evidence: dict | None = None,
+                checkpoint_hook: Callable[[int, str], None] | None = None) -> dict:
     private = work_dir / "private-model-responses" if settings.audit_private_responses else None
     with model_audit.scope(document_id or pdf.stem, file_key(pdf), private):
         try:
             result = _process_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing,
-                                  bulk_layout_runtime, previous_ir, previous_execution_evidence)
+                                  bulk_layout_runtime, previous_ir, previous_execution_evidence, checkpoint_hook)
         except Exception:
             save_execution_reports(work_dir, pdf.stem, {})
             raise
@@ -155,14 +193,14 @@ def process_pdf(pdf: Path, settings: Settings, out_dir: Path, work_dir: Path, au
 
 
 def _process_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, bulk_layout_runtime,
-                 previous_ir, previous_execution_evidence):
+                 previous_ir, previous_execution_evidence, checkpoint_hook):
     with ExitStack() as resources:
         return _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, resources,
-                            bulk_layout_runtime, previous_ir, previous_execution_evidence)
+                            bulk_layout_runtime, previous_ir, previous_execution_evidence, checkpoint_hook)
 
 
 def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, processing, resources,
-                 bulk_layout_runtime, previous_ir, previous_execution_evidence):
+                 bulk_layout_runtime, previous_ir, previous_execution_evidence, checkpoint_hook):
     import pymupdf
     from rapidfuzz import fuzz
     t0 = time.time()
@@ -203,6 +241,9 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     retry_pages = {int(number) for number in settings.ocr_retry_pages if str(number).isdigit()}
     retry_pages = {number for number in retry_pages if 1 <= number <= n}
     reuse_pages = set()
+    checkpoint_path = work_dir / "checkpoints" / "page-ir.json"
+    extraction_fingerprint = extraction_settings_fingerprint(settings)
+    checkpoint_pages = load_page_checkpoint(checkpoint_path, fkey, extraction_fingerprint, n)
     if previous_ir:
         previous_source = previous_ir.meta.get("source_sha256")
         previous_page_count = len(previous_ir.pages)
@@ -222,6 +263,18 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                 trace = model_audit.current()
                 trace["executions"].extend({**row, "historical": True}
                                            for row in previous_execution_evidence.get("executions", []))
+            for page_number in reuse_pages:
+                checkpoint_pages[page_number] = previous_ir.pages[page_number - 1]
+    elif checkpoint_pages:
+        reuse_pages = set(checkpoint_pages) - retry_pages
+        pages = [checkpoint_pages.get(number) or PageIR(n=number, width=1, height=1)
+                 for number in range(1, n + 1)]
+        previous_ir = DocIR(doc_id=doc_id, path=str(pdf), pages=pages,
+                            meta={"source_sha256": fkey,
+                                  "extraction_settings_sha256": extraction_fingerprint,
+                                  "execution_trace_id": "checkpoint-recovery"})
+        audit.event("cache", "page_checkpoint_recovery", doc=doc_id,
+                    reused_pages=sorted(reuse_pages), invalidated_retry_pages=sorted(retry_pages))
     if progress:
         progress(0, n)
     res["pages"] = n
@@ -266,8 +319,9 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                 decisions={k: sum(d["decision"] == k for d in diags) for k in ("native", "compare", "ocr")})
     stage("diagnostics", state="failed" if any(d["health"] == "error" for d in diags) else "completed")
     layout_options = {"bulk_layout_runtime": bulk_layout_runtime} if bulk_layout_runtime else {}
+    layout_selection = (retry_pages if retry_pages else set(range(1, n + 1)) - reuse_pages) if previous_ir else None
     layout_pages = detect_layout(doc, settings, work_dir, stage, audit,
-                                 include_pages=retry_pages if previous_ir else None, **layout_options)
+                                 include_pages=layout_selection, **layout_options)
     if previous_ir:
         for page_number in reuse_pages:
             old_layout = previous_ir.pages[page_number - 1].diag.get("layout", {})
@@ -279,6 +333,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
     stage("ocr", state="running")
     raw = []
     for i in range(n):
+        if checkpoint_hook:
+            checkpoint_hook(i + 1, "page_start")
         d = diags[i]; tp = time.time()
         if i + 1 in reuse_pages:
             prior_page = previous_ir.pages[i]
@@ -570,12 +626,18 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
             for evidence in layout_pages for region in evidence["detections"])) else set()
     try:
         for rp in raw:
+            if checkpoint_hook:
+                checkpoint_hook(rp["n"], "layout_start")
             stage("layout", page=rp["n"])
             if rp.get("cached"):
                 pg = previous_ir.pages[rp["n"] - 1]
                 pages.append(pg)
                 running_lines.append(rp["lines"])
                 stage("layout", page=rp["n"], reused_cached=True)
+                checkpoint_pages[pg.n] = pg
+                save_page_checkpoint(checkpoint_path, fkey, extraction_fingerprint, n, checkpoint_pages)
+                if checkpoint_hook:
+                    checkpoint_hook(pg.n, "page_complete")
                 continue
             source_page = doc[rp["n"] - 1]
             source_width, source_height = source_page.cropbox.width, source_page.cropbox.height
@@ -690,6 +752,10 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                                review_required=pg.requires_review,
                                confidence=pg.diag["confidence"])
             pages.append(pg)
+            checkpoint_pages[pg.n] = pg
+            save_page_checkpoint(checkpoint_path, fkey, extraction_fingerprint, n, checkpoint_pages)
+            if checkpoint_hook:
+                checkpoint_hook(pg.n, "page_complete")
         running.apply(pages, running_lines, settings.header_band)
         counts["review"] = sum(page.requires_review for page in pages)
     finally:

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
 from threading import Lock, Thread
-from time import monotonic
+from time import monotonic, sleep
 from typing import BinaryIO
 from uuid import uuid4
 
@@ -23,6 +23,12 @@ from ocr.recognition import ENGINE_MODES
 from layout.model import Block, DocIR, ir_from_dict
 from utils.cache import file_key
 from utils.logs import AuditLog
+
+
+class JobInterrupted(Exception):
+    def __init__(self, status: str):
+        super().__init__(status)
+        self.status = status
 
 
 def now() -> str:
@@ -115,6 +121,7 @@ class Workspace:
                     id INTEGER PRIMARY KEY, document_id TEXT NOT NULL REFERENCES documents(id),
                     status TEXT NOT NULL, created TEXT NOT NULL, started TEXT, finished TEXT,
                     done INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0,
+                    control TEXT NOT NULL DEFAULT 'run', run_token TEXT,
                     error TEXT, result TEXT, settings TEXT NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS jobs_document ON jobs(document_id, id);
@@ -156,10 +163,16 @@ class Workspace:
             if "bulk_path" not in columns:
                 db.execute("ALTER TABLE documents ADD COLUMN bulk_path TEXT")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS documents_upload_key ON documents(owner, upload_key)")
-            interrupted = db.execute("SELECT id,result FROM jobs WHERE status IN ('queued','running')").fetchall()
+            if "control" not in {row["name"] for row in db.execute("PRAGMA table_info(jobs)")}:
+                db.execute("ALTER TABLE jobs ADD COLUMN control TEXT NOT NULL DEFAULT 'run'")
+            if "run_token" not in {row["name"] for row in db.execute("PRAGMA table_info(jobs)")}:
+                db.execute("ALTER TABLE jobs ADD COLUMN run_token TEXT")
+            interrupted = db.execute("SELECT id,document_id,result FROM jobs WHERE status IN ('queued','running','paused')").fetchall()
             for row in interrupted:
                 stamp = now()
-                message = "Processing was interrupted. Retry to start a new attempt."
+                checkpoint = self.root / row["document_id"] / str(row["id"])
+                message = "Processing was interrupted. Resume to recover validated pages." if (
+                    checkpoint / "checkpoints" / "page-ir.json").is_file() else "Processing was interrupted. Retry to start a new attempt."
                 try:
                     result = json.loads(row["result"] or "{}")
                 except (TypeError, ValueError):
@@ -170,15 +183,17 @@ class Workspace:
                     if phase.get("status") == "running":
                         phase.update(status="failed", at=stamp)
                 history = snapshot.get("history") if isinstance(snapshot.get("history"), list) else []
-                snapshot.update(stage="failed", state="failed", error=message, finished=stamp,
-                                history=[*history[-29:], {"stage": "failed", "state": "failed",
+                recovered = "Resume to recover" in message
+                state = "stopped" if recovered else "failed"
+                snapshot.update(stage=state, state=state, error=message, finished=stamp,
+                                history=[*history[-29:], {"stage": state, "state": state,
                                                          "error": message, "at": stamp}])
                 result.update(processing=snapshot, error=message)
-                db.execute("UPDATE jobs SET status='failed', finished=?, error=?, result=? WHERE id=?",
-                           (stamp, message, json.dumps(result), row["id"]))
+                db.execute("UPDATE jobs SET status=?, control=?, finished=?, error=?, result=? WHERE id=?",
+                           (state, "stop" if recovered else "run", stamp, message, json.dumps(result), row["id"]))
             db.execute("UPDATE presentation_jobs SET status='failed', finished=?, "
                        "error='Proofreading was interrupted. Upload the presentation again to retry.' "
-                       "WHERE status IN ('queued','running')", (now(),))
+                       "WHERE status IN ('queued','running','paused')", (now(),))
         from ui.bulk import BulkQueue
 
         self.bulk = BulkQueue(self)
@@ -423,7 +438,7 @@ class Workspace:
             return [dict(row) for row in db.execute("""
                 SELECT d.id, d.filename, d.created, d.previous_id, d.approved, d.phase, d.source_pptx,
                        json_extract(j.result, '$.final_export.status') AS final_status,
-                       j.status, j.done, j.total
+                       j.id AS job_id, j.status, j.control, j.done, j.total
                 FROM documents d JOIN jobs j ON j.id =
                     (SELECT MAX(id) FROM jobs WHERE document_id=d.id)
                 WHERE d.owner=? AND d.bulk_path IS NULL ORDER BY d.created DESC
@@ -435,7 +450,7 @@ class Workspace:
             if row is None:
                 return None
             jobs = db.execute("""
-                SELECT id, status, created, started, finished, done, total, error, settings,
+                SELECT id, status, control, created, started, finished, done, total, error, settings,
                        json_extract(result, '$.final_export') AS final_json,
                        COALESCE(json_extract(result, '$.processing'),
                            CASE WHEN json_type(result, '$.stage')='text' THEN result END) AS stage_json
@@ -547,21 +562,73 @@ class Workspace:
         cursor = db.execute("""
             INSERT INTO jobs(document_id, status, created, settings)
             SELECT ?, ?, ?, ? WHERE NOT EXISTS(
-                SELECT 1 FROM jobs WHERE document_id=? AND status IN ('queued','running'))
+                SELECT 1 FROM jobs WHERE document_id=? AND status IN ('queued','running','paused'))
         """, (document_id, status, now(), json.dumps(settings.to_dict()), document_id))
         return cursor.lastrowid if cursor.rowcount else None
 
+    def control_job(self, document_id: str, job_id: int, action: str) -> dict | None:
+        """Apply a cooperative control to exactly one persisted job."""
+        submit = False
+        kick_bulk = False
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT j.status,j.control,d.phase,d.bulk_path FROM jobs j
+                                JOIN documents d ON d.id=j.document_id
+                                WHERE j.id=? AND j.document_id=?""", (job_id, document_id)).fetchone()
+            if not row:
+                return None
+            status, control = row["status"], row["control"]
+            if action == "pause" and status == "running" and control == "run":
+                db.execute("UPDATE jobs SET control='pause' WHERE id=?", (job_id,))
+            elif action == "resume" and status == "paused":
+                db.execute("UPDATE jobs SET control='run',status='running' WHERE id=?", (job_id,))
+            elif action == "resume" and status == "stopped":
+                if row["bulk_path"]:
+                    kick_bulk = self.bulk.schedule_checkpoint_resume(db, document_id)
+                    if not kick_bulk:
+                        return {"accepted": False, "status": status}
+                else:
+                    db.execute("UPDATE jobs SET status='queued',control='run',finished=NULL,error=NULL WHERE id=?",
+                               (job_id,))
+                    submit = True
+            elif action == "stop" and status == "queued":
+                db.execute("UPDATE jobs SET status='stopped',control='stop',finished=? WHERE id=?",
+                           (now(), job_id))
+            elif action == "stop" and status in {"running", "paused"} and control not in {"stop", "cancel"}:
+                db.execute("UPDATE jobs SET control='stop' WHERE id=?", (job_id,))
+            elif action == "cancel" and status in {"queued", "stopped"}:
+                db.execute("UPDATE jobs SET status='canceled',control='cancel',finished=? WHERE id=?",
+                           (now(), job_id))
+            elif action == "cancel" and status in {"running", "paused"} and control != "cancel":
+                db.execute("UPDATE jobs SET control='cancel' WHERE id=?", (job_id,))
+            else:
+                return {"accepted": False, "status": status, "control": control}
+        if submit:
+            self._submit(document_id, job_id, phase=row["phase"])
+        if kick_bulk:
+            self.bulk.kick()
+        return {"accepted": True, "status": "queued" if submit or kick_bulk else status,
+                "control": action}
+
     def _submit(self, document_id: str, job: int, layout_from: int | None = None, *, phase: str = "1",
                 resume: bool = False, on_done=None) -> bool:
+        run_token = uuid4().hex
+        with self.db() as db:
+            claimed = db.execute("UPDATE jobs SET run_token=? WHERE id=? AND status='queued' AND control='run'",
+                                 (run_token, job))
+        if not claimed.rowcount:
+            return False
+
         def finished(task):
             try:
-                self._check_worker(task, job)
+                self._check_worker(task, job, run_token)
             finally:
                 if on_done:
                     on_done()
 
         try:
-            future = self.worker.submit(self._process, self.root, self.output, document_id, job, layout_from, phase, resume)
+            future = self.worker.submit(self._process, self.root, self.output, document_id, job, layout_from,
+                                        phase, resume, run_token)
         except RuntimeError:
             self._worker_failed(job)
             return False
@@ -569,16 +636,20 @@ class Workspace:
             future.add_done_callback(finished)
             return True
 
-    def _check_worker(self, task: Future, job: int) -> None:
+    def _check_worker(self, task: Future, job: int, run_token: str) -> None:
         if task.cancelled() or task.exception() is not None:
-            self._worker_failed(job)
+            self._worker_failed(job, run_token)
 
-    def _worker_failed(self, job: int) -> None:
+    def _worker_failed(self, job: int, run_token: str) -> None:
         stamp = now()
         message = "The processing worker stopped. Restart the workspace and retry."
         with self.db() as db:
-            row = db.execute("SELECT result FROM jobs WHERE id=?", (job,)).fetchone()
+            row = db.execute("SELECT status,result,run_token FROM jobs WHERE id=?", (job,)).fetchone()
             if not row:
+                return
+            if row["run_token"] != run_token:
+                return
+            if row["status"] not in {"queued", "running", "paused"}:
                 return
             try:
                 result = json.loads(row["result"] or "{}")
@@ -594,12 +665,12 @@ class Workspace:
                             history=[*history[-29:], {"stage": "failed", "state": "failed",
                                                      "error": message, "at": stamp}])
             result.update(processing=snapshot, error=message)
-            db.execute("UPDATE jobs SET status='failed', finished=?, error=?, result=? WHERE id=?",
-                       (stamp, message, json.dumps(result), job))
+            db.execute("UPDATE jobs SET status='failed', finished=?, error=?, result=? WHERE id=? AND run_token=?",
+                       (stamp, message, json.dumps(result), job, run_token))
 
     @staticmethod
     def _process(root: Path, output: Path, document_id: str, job: int, layout_from: int | None = None,
-                 phase: str = "1", resume: bool = False) -> None:
+                 phase: str = "1", resume: bool = False, run_token: str | None = None) -> None:
         run = root / document_id / str(job)
         with connect(root) as db:
             prior = db.execute("SELECT settings,result FROM jobs WHERE id=?", (job,)).fetchone()
@@ -608,8 +679,8 @@ class Workspace:
             previous_result = (db.execute("SELECT result FROM jobs WHERE id=? AND document_id=? AND status='completed'",
                                           (layout_from, document_id)).fetchone() if layout_from is not None else None)
             started = db.execute("UPDATE jobs SET status='running', started=COALESCE(started,?) "
-                                 "WHERE id=? AND (? IS NULL OR status='queued')",
-                                 (now(), job, info["bulk_path"]))
+                                 "WHERE id=? AND status='queued' AND control='run' AND run_token=?",
+                                 (now(), job, run_token))
             if not started.rowcount:
                 return
         settings = Settings(**json.loads(prior["settings"]))
@@ -653,7 +724,29 @@ class Workspace:
 
         def progress(done: int, total: int) -> None:
             with connect(root) as db:
-                db.execute("UPDATE jobs SET done=?, total=? WHERE id=?", (done, total, job))
+                db.execute("UPDATE jobs SET done=?, total=? WHERE id=? AND run_token=?",
+                           (done, total, job, run_token))
+
+        def checkpoint_hook(page: int, point: str) -> None:
+            while True:
+                with connect(root) as db:
+                    control = db.execute("SELECT status,control,run_token FROM jobs WHERE id=?", (job,)).fetchone()
+                    if control is None:
+                        raise JobInterrupted("canceled")
+                    if control["run_token"] != run_token:
+                        raise JobInterrupted("superseded")
+                    if control["control"] in {"stop", "cancel"} or control["status"] in {"stopped", "canceled"}:
+                        raise JobInterrupted("canceled" if control["control"] == "cancel" or control["status"] == "canceled"
+                                             else "stopped")
+                    if control["control"] == "pause":
+                        db.execute("UPDATE jobs SET status='paused' WHERE id=? AND status='running'", (job,))
+                        paused = True
+                    else:
+                        db.execute("UPDATE jobs SET status='running' WHERE id=? AND status='paused'", (job,))
+                        paused = False
+                if not paused:
+                    return
+                sleep(.25)
 
         def processing(stage: dict) -> None:
             nonlocal snapshot
@@ -684,9 +777,11 @@ class Workspace:
                                                                    if item["stage"] == "ocr_attempt"), None)}
             with connect(root) as db:
                 stored = {**result, "processing": snapshot} if paired and result.get("ok") else snapshot
-                db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(stored), job))
+                db.execute("UPDATE jobs SET result=? WHERE id=? AND run_token=?",
+                           (json.dumps(stored), job, run_token))
 
         error = None
+        interrupted = None
         needs_review = False
         try:
             if not info["bulk_path"] or layout_from is not None:
@@ -714,6 +809,7 @@ class Workspace:
                                      progress=progress, processing=processing, document_id=document_id,
                                      previous_ir=previous_ir,
                                      previous_execution_evidence=previous_execution_evidence,
+                                     checkpoint_hook=checkpoint_hook,
                                      **layout_options)
             if paired and not resume:
                 processing({"stage": "pdf_extraction", "state": "completed" if result.get("ok") else "failed"})
@@ -735,8 +831,10 @@ class Workspace:
                             if phases.get(name) != state:
                                 phases[name] = state
                         current = next(reversed(stages))
+                        checkpoint_hook(0, "export_checkpoint")
                         processing({"stage": current})
                     else:
+                        checkpoint_hook(0, "export_checkpoint")
                         processing({"stage": "validation", "state": stages.get("validation", {}).get("status"),
                                     "export_phases": stages})
 
@@ -744,6 +842,7 @@ class Workspace:
                     from powerpoint.amend import repair_presentation
 
                     def repair_progress(stage, slide, total):
+                        checkpoint_hook(slide, "slide_checkpoint")
                         previous = "pptx_analysis"
                         if stage != previous and phases.get(previous, {}).get("status") == "running":
                             processing({"stage": previous, "state": "completed"})
@@ -759,6 +858,7 @@ class Workspace:
 
                     def analysis_progress(stage, slide, total):
                         if stage == "pptx_analysis":
+                            checkpoint_hook(slide, "slide_checkpoint")
                             processing({"stage": stage, "slide": slide, "total_slides": total})
 
                     return repair_presentation(ir, run.parent / "source.pptx", target, settings,
@@ -808,19 +908,37 @@ class Workspace:
                          else "The PDF could not be processed. Check that the original opens.")
             elif any(page["health"] == "error" for page in result["page_log"]):
                 error = "One or more PDF pages could not be read."
+        except JobInterrupted as signal:
+            interrupted = signal.status
         except (ValueError, RuntimeError) as failure:
             logging.getLogger(__name__).exception("Processing failed for document %s, job %s", document_id, job)
             error = str(failure) or "Processing failed. Check the local runtime and retry."
         except Exception:
             logging.getLogger(__name__).exception("Processing failed for document %s, job %s", document_id, job)
             error = "Processing failed. Check the local runtime and retry."
+        if interrupted:
+            stamp = now()
+            result.pop("final_export", None)
+            result.pop("submission_export", None)
+            phases.update({name: {"status": "stopped" if interrupted == "stopped" else "canceled", "at": stamp}
+                           for name, state in phases.items() if state.get("status") == "running"})
+            snapshot.update(stage=interrupted, state=interrupted, finished=stamp,
+                            history=[*list(history)[-29:], {"stage": interrupted, "state": interrupted, "at": stamp}])
+            result["processing"] = snapshot
+            message = "Stopped at the last saved checkpoint. Resume to continue." if interrupted == "stopped" else None
+            with connect(root) as db:
+                db.execute("UPDATE jobs SET status=?,control=?,finished=?,error=?,result=? WHERE id=? AND run_token=?",
+                           (interrupted, "stop" if interrupted == "stopped" else "cancel", stamp,
+                            message, json.dumps(result), job, run_token))
+            return
         for name, started in clocks.items():
             phases[name] = {"status": "failed" if error else "completed", "at": now(),
                             "seconds": round(monotonic() - started, 2)}
         result["processing"] = snapshot
         with connect(root) as db:
-            db.execute("UPDATE jobs SET status=?, finished=?, error=?, result=? WHERE id=?",
-                       ("failed" if error else "review" if needs_review else "completed", now(), error, json.dumps(result), job))
+            db.execute("UPDATE jobs SET status=?, finished=?, error=?, result=? WHERE id=? AND run_token=?",
+                       ("failed" if error else "review" if needs_review else "completed", now(), error,
+                        json.dumps(result), job, run_token))
 
     def extracted(self, document_id: str, *, reviewed: bool = True) -> tuple[DocIR, Settings, dict] | None:
         with self.db() as db:

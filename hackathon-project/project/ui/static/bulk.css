@@ -33,6 +33,8 @@
 .bulk-table td:nth-child(5) { min-width: 150px; }
 .bulk-table td:last-child { min-width: 130px; }
 .bulk-table td .bulk-actions { gap: 4px 9px; }
+.bulk-actions .job-control-btn { min-height: 31px; padding: 5px 8px; gap: 5px; font-size: 11px; }
+.bulk-actions .job-control-btn svg { width: 13px; height: 13px; }
 .bulk-retry { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--mute); }
 .bulk-retry select { max-width: 145px; min-width: 0; padding: 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
 .bulk-table progress { display: block; width: 100%; height: 7px; margin-top: 5px; accent-color: var(--accent); }
@@ -40,7 +42,7 @@
 .bulk-review-details ul { margin: 5px 0; padding-left: 20px; }
 .bulk-review-details li { margin: 4px 0; }
 .bulk-table .history-status { display: inline-block; }
-.bulk-table .history-status:is(.partial, .needs_review, .source_review, .canceled, .completed_with_warnings) { color: var(--warn); background: #f6ecdb; }
+.bulk-table .history-status:is(.partial, .needs_review, .source_review, .canceled, .paused, .stopped, .completed_with_warnings) { color: var(--warn); background: #f6ecdb; }
 .bulk-table small { display: block; margin-top: 3px; color: var(--mute); font-weight: 400; }
 .bulk-table details { margin-top: 4px; font-size: 12px; font-weight: 400; }
 .bulk-table details summary { color: var(--accent); cursor: pointer; }

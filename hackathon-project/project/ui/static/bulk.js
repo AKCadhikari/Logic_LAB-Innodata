@@ -8,7 +8,8 @@ const chooser = bulk("#bulk-history");
 const uploadProgress = bulk("#bulk-upload-progress");
 const statusName = {
     checking: "Checking files", ready: "Ready", needs_review: "Needs file review",
-    queued: "Queued", processing: "Processing", completed: "Completed", failed: "Failed",
+    queued: "Queued", processing: "Processing", paused: "Paused", stopped: "Stopped · resumable",
+    completed: "Completed", failed: "Failed",
     completed_with_warnings: "Completed with warnings", partial: "Partially completed",
     source_review: "Needs source review", canceled: "Canceled"
 };
@@ -25,7 +26,7 @@ const summaryLabels = {
     missing_pdf: "Missing PDF", missing_pptx: "Missing PPTX", invalid: "Invalid files", review: "Need file review"
 };
 const countLabels = {
-    total: "Total jobs", queued: "Queued", processing: "Processing", completed: "Completed",
+    total: "Total jobs", queued: "Queued", processing: "Processing", paused: "Paused", stopped: "Stopped", completed: "Completed",
     completed_with_warnings: "Completed with warnings", failed: "Failed", partial: "Partial",
     source_review: "Source review", canceled: "Canceled"
 };
@@ -37,6 +38,28 @@ let busy = false;
 let update = 0;
 let poll;
 let previousMarkup = "";
+
+const bulkControlIcons = {
+    pause: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M8 7v6M12 7v6"></path></svg>',
+    resume: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="m8 6 6 4-6 4z"></path></svg>',
+    stop: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"></rect></svg>',
+    cancel: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>'
+};
+const bulkActionButton = (action, disabled, job) => `<button type="button" class="job-control-btn ${action}" data-action="${action}" data-job="${job.id}" aria-label="${action} ${escapeText(job.folder)}" title="${action}" ${disabled ? "disabled" : ""}>${bulkControlIcons[action]}<span>${action[0].toUpperCase() + action.slice(1)}</span></button>`;
+function confirmBulkAction(action) {
+    const dialog = bulk("#job-control-dialog");
+    const canceling = action === "cancel";
+    dialog.dataset.action = action;
+    bulk("#job-control-dialog-title").textContent = canceling ? "Cancel this job?" : "Stop this job?";
+    bulk("#job-control-dialog-copy").textContent = canceling ?
+        "This folder will not retry automatically. Completed work and saved outputs will remain available." :
+        "The folder will stop at its next safe checkpoint. Validated pages will remain saved for resume.";
+    bulk("#job-control-confirm").textContent = canceling ? "Cancel job" : "Stop job";
+    return new Promise(resolve => {
+        dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {once: true});
+        dialog.showModal();
+    });
+}
 
 function escapeText(value) {
     return String(value ?? "").replace(/[&<>"']/g, character =>
@@ -265,7 +288,14 @@ function jobRow(job) {
         "Draft outputs were generated. Verify source warnings before treating them as final." :
         job.status === "source_review" ?
             "XML structure passed validation; source evidence still needs review before export." :
-            ["queued", "processing"].includes(job.status) ? "" : job.error;
+            ["queued", "processing", "paused", "stopped"].includes(job.status) ? "" : job.error;
+    const controls = job.status === "processing" ? [
+        bulkActionButton("pause", job.control !== "run", job), bulkActionButton("stop", false, job),
+        bulkActionButton("cancel", false, job)
+    ] : job.status === "paused" ? [bulkActionButton("resume", false, job),
+        bulkActionButton("stop", false, job), bulkActionButton("cancel", false, job)] :
+        job.status === "stopped" ? [bulkActionButton("resume", false, job), bulkActionButton("cancel", false, job)] :
+            job.status === "queued" ? [bulkActionButton("cancel", false, job)] : [];
     return `<tr><th scope="row">${escapeText(job.folder)}
         ${issues.length ? `<details data-folder="${job.id}"><summary>File issues</summary>
             <ul>${issues.map(issue => `<li>${escapeText(issue)}</li>`).join("")}</ul></details>` : ""}
@@ -286,7 +316,7 @@ function jobRow(job) {
         }).join("")}
         ${job.can_retry ? `<label class="bulk-retry">Retry OCR with <select aria-label="OCR engine for retry" data-retry-engine="${job.id}"><option value="automatic">Automatic fallback</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr-vl">PaddleOCR-VL</option><option value="paddleocr">PaddleOCR</option></select></label>
             <button id="retry-${job.id}" class="bulk-text-button" data-action="retry" data-job="${job.id}">${job.status === "canceled" ? "Requeue" : "Retry"}</button>` : ""}
-        ${job.status === "queued" ? `<button id="cancel-${job.id}" class="bulk-text-button" data-action="cancel" data-job="${job.id}">Cancel</button>` : ""}
+        ${controls.join("")}
         </div></td></tr>`;
 }
 
@@ -401,13 +431,17 @@ async function intake(loadGroups) {
 
 async function action(path, button) {
     if (button.disabled) return;
+    const controlAction = button.dataset.action;
+    if (["stop", "cancel"].includes(controlAction) && !(await confirmBulkAction(controlAction))) return;
     button.disabled = true;
     try {
-        const retryJob = button.dataset.action === "retry" ? button.dataset.job : null;
+        const retryJob = controlAction === "retry" ? button.dataset.job : null;
         const engine = retryJob ? bulk(`[data-retry-engine="${retryJob}"]`)?.value : null;
         const options = retryJob ? {method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({ocr_engine: engine})} : {method: "POST"};
-        const result = await api(`${endpoint}/${current}/${path}`, options);
+        const requestPath = ["pause", "resume", "stop"].includes(controlAction) ?
+            `${endpoint}/${current}/jobs/${button.dataset.job}/control/${controlAction}` : `${endpoint}/${current}/${path}`;
+        const result = await api(requestPath, options);
         message(path.endsWith("cancel") ? `${result.canceled} pending job${result.canceled === 1 ? "" : "s"} canceled.` : "");
     } catch (error) {
         message(error.message, true);
@@ -440,6 +474,10 @@ bulk("#bulk-start").onclick = event => action("start", event.currentTarget);
 bulk("#bulk-cancel").onclick = event => action("cancel", event.currentTarget);
 bulk("#bulk-jobs").onclick = event => {
     const button = event.target.closest("button[data-action]");
-    if (button) action(`jobs/${button.dataset.job}/${button.dataset.action}`, button);
+    if (button) {
+        const actionPath = button.dataset.action === "cancel" ? `jobs/${button.dataset.job}/cancel` :
+            `jobs/${button.dataset.job}/${button.dataset.action}`;
+        action(actionPath, button);
+    }
 };
 historyList().then(() => refresh()).catch(error => message(error.message, true));

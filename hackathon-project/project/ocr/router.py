@@ -370,6 +370,21 @@ class OCRRouter:
             engines = tuple(dict.fromkeys(("tesseract", *engines, "arabic-paddle")))
         arabic_paddle_tried = False
         for engine_index, engine in enumerate(engines):
+            if (engine == paddle_vl.ENGINE and attempts and diag.get("native_chars", 0) >= 200
+                    and not diag.get("appears_scanned") and not diag.get("mixed_content")
+                    and not diag.get("native_decoding_risk") and float(diag.get("image_coverage") or 0) < .20
+                    and any(attempt.get("engine") == "glm-ocr"
+                            and any("duplicated" in str(issue).casefold() for issue in attempt.get("issues", []))
+                            for attempt in attempts)):
+                reason = ("Skipped full-page PaddleOCR-VL because GLM-OCR found excessive repeated text on a "
+                          "text-rich page; native text, layout, and equation-region validation remain available.")
+                attempt = {"engine": engine, "model": self.models.get(engine), "status": "skipped",
+                           "issues": [reason], "fallback_reason": reason,
+                           "route_reason": "duplicate full-page output with substantial native text"}
+                attempts.append(attempt)
+                if event:
+                    event(attempt)
+                continue
             if engine == "glm-ocr" and self.glm_circuit_open:
                 fallback_reason = self.glm_circuit_reason
                 attempt = {"engine": engine, "model": self.models.get(engine), "status": "skipped",
@@ -412,7 +427,8 @@ class OCRRouter:
             model = self.models.get(engine)
             if event and fallback_reason:
                 event({"engine": engine, "model": model, "status": "switching", "fallback_reason": fallback_reason})
-            repeats = 1 + min(2, max(0, self.settings.glm_ocr_retries)) if engine == "glm-ocr" else 1
+            repeats = (1 + min(2, max(0, self.settings.glm_ocr_retries))
+                       if engine == "glm-ocr" and self.settings.ocr_backend != "automatic" else 1)
             resolution_plan = (plan_resolution(page, self.settings, language=resolution_language, diagnostics=diag,
                                                layout=layout)
                                if engine == "glm-ocr" else None)

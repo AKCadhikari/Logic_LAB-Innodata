@@ -108,6 +108,26 @@ def cancel(batch_id, job_id=None):
     return jsonify(canceled=count) if count is not None else fail("Batch not found.", 404)
 
 
+@bulk_api.post("/batches/<batch_id>/jobs/<job_id>/control/<action>")
+def control(batch_id, job_id, action):
+    worker = workspace().bulk
+    owner = browser_owner()
+    if action not in {"pause", "resume", "stop"}:
+        return fail("Unsupported job control.", 400)
+    if not worker.owns_job(batch_id, job_id, owner):
+        return fail("Folder not found.", 404)
+    result = workspace().control_job(job_id, _latest_job_id(job_id), action)
+    if not result:
+        return fail("The processing job is no longer available.", 404)
+    return jsonify(result), 202 if result.get("accepted") else 409
+
+
+def _latest_job_id(document_id):
+    with workspace().db() as db:
+        row = db.execute("SELECT MAX(id) FROM jobs WHERE document_id=?", (document_id,)).fetchone()
+        return row[0]
+
+
 @bulk_api.post("/batches/<batch_id>/jobs/<job_id>/retry")
 def retry(batch_id, job_id):
     worker = workspace().bulk
@@ -169,6 +189,10 @@ def job_status(batch, row, issues, pending, outputs):
         return "queued"
     if row["attempt_status"] == "running":
         return "processing"
+    if row["attempt_status"] == "paused":
+        return "paused"
+    if row["attempt_status"] == "stopped":
+        return "stopped"
     if row["canceled"]:
         return "canceled"
     if (row["attempt_status"] == "review" and row["final_status"] == "completed_with_warnings"
@@ -313,6 +337,7 @@ def batch_view(batch_id, owner):
                      "pptx": [file["name"] for file in groups["pptx"]],
                      "stage": row["stage"] if row["attempt_status"] != "queued" else None,
                      "pending": row["pending"],
+                     "control": row["attempt_control"],
                      "pages": row["done"], "page_count": row["total"],
                      "slide": row["slide"], "slide_count": row["slides"],
                      "started": row["started"], "finished": row["finished"] or row["attempt_finished"],
@@ -331,7 +356,8 @@ def batch_view(batch_id, owner):
                                   bool(status == "completed_with_warnings" and row["attempt_status"] == "review")})
         if outputs:
             artifacts[key] = outputs
-    count_keys = ("queued", "processing", "completed", "completed_with_warnings", "failed", "partial", "canceled", "source_review")
+    count_keys = ("queued", "processing", "paused", "stopped", "completed", "completed_with_warnings",
+                  "failed", "partial", "canceled", "source_review")
     summary_keys = ("folders", "pdf", "pptx", "complete_pairs", "missing_pdf", "missing_pptx", "invalid", "review", "pending")
     public = {**batch, "summary": {key: summary[key] for key in summary_keys},
               "counts": {"total": len(rows), **{key: counts[key] for key in count_keys}},

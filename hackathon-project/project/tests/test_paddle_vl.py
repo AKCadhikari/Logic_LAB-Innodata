@@ -1,10 +1,11 @@
 import json
-from types import SimpleNamespace
 
 import pymupdf
+import pytest
 
 from config.settings import Settings
 from ocr import glm, paddle, paddle_vl
+from ocr.recognition import RecognitionError
 from ocr.router import OCRRouter
 
 
@@ -22,11 +23,9 @@ def test_native_document_blocks_are_consumed_with_model_provenance(monkeypatch):
         {"block_label": "text", "block_content": "Known inspection number 42.", "block_bbox": [10, 20, 300, 55]},
         {"block_label": "paragraph_title", "block_content": "Invoice total", "block_bbox": [10, 70, 300, 110]},
     ]}
-    class Pipeline:
-        def predict(self, image):
-            assert image.ndim == 3 and image.shape[2] == 3
-            return [SimpleNamespace(json=json.dumps(data))]
-    monkeypatch.setattr(paddle_vl, "_pipeline", lambda _: Pipeline())
+    def predict(_pix, _settings):
+        return data
+    monkeypatch.setattr(paddle_vl, "_predict_with_deadline", predict)
     with pymupdf.open() as pdf:
         result = paddle_vl.recognise(pdf.new_page(), 175, settings)
     assert result.text() == "Known inspection number 42.\nInvoice total"
@@ -35,6 +34,17 @@ def test_native_document_blocks_are_consumed_with_model_provenance(monkeypatch):
     assert result.blocks[0].bbox is not None
     assert result.raw["model"] == "PaddleOCR-VL-0.9B"
     assert result.raw["pipeline_version"] == "v1"
+
+
+def test_native_pipeline_timeout_is_reported_as_timeout(tmp_path, monkeypatch):
+    from subprocess import TimeoutExpired
+
+    monkeypatch.setattr(paddle_vl.subprocess, "run", lambda *args, **kwargs:
+                        (_ for _ in ()).throw(TimeoutExpired("paddle-vl", kwargs["timeout"])))
+    with pymupdf.open() as pdf:
+        with pytest.raises(RecognitionError) as failure:
+            paddle_vl.recognise(pdf.new_page(), 175, Settings(paddle_vl_timeout_s=1))
+    assert getattr(failure.value, "status", None) == "timeout"
 
 
 def test_strict_native_mode_stops_when_runtime_is_not_ready(tmp_path, monkeypatch):

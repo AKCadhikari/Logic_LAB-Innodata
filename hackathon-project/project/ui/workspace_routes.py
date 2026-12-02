@@ -138,7 +138,7 @@ def retry_startup_models():
     ws = workspace()
     folder = app.extensions.get("startup_logs", ROOT / "logs")
     with ws.db() as db:
-        if db.execute("SELECT 1 FROM jobs WHERE status IN ('queued', 'running') "
+        if db.execute("SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'paused') "
                       "UNION ALL SELECT 1 FROM bulk_jobs WHERE pending IS NOT NULL OR active=1 LIMIT 1").fetchone():
             return fail("Wait until document processing finishes before warming models again.", 409)
 
@@ -572,6 +572,19 @@ def retry(document_id: str):
     if not ws.enqueue(document_id, engine=engine, language=language):
         return fail("A processing attempt is already active.", 409)
     return jsonify(ws.get(document_id)), 202
+
+
+@api.post("/documents/<document_id>/jobs/<int:job_id>/control/<action>")
+def control_document_job(document_id: str, job_id: int, action: str):
+    ws = workspace()
+    if action not in {"pause", "resume", "stop", "cancel"}:
+        return fail("Unsupported job control.", 400)
+    if not ws.owns(document_id, browser_owner()):
+        return fail("Document not found.", 404)
+    result = ws.control_job(document_id, job_id, action)
+    if result is None:
+        return fail("Processing job not found.", 404)
+    return jsonify(result), 202 if result.get("accepted") else 409
 
 
 @api.post("/documents/<document_id>/layout")

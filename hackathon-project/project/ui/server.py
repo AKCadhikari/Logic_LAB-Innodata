@@ -74,7 +74,7 @@ def managed_shutdown():
     with lifecycle["lock"]:
         ws = app.extensions["workspace"]
         with ws.db() as db:
-            busy = db.execute("SELECT 1 FROM jobs WHERE status IN ('queued', 'running') "
+            busy = db.execute("SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'paused') "
                               "UNION ALL SELECT 1 FROM bulk_jobs WHERE pending IS NOT NULL OR active=1 LIMIT 1").fetchone()
         retry = app.extensions.get("startup_retry")
         if lifecycle["active"] or busy or (retry and retry.is_alive()):

@@ -310,4 +310,13 @@ $("#reproc").onclick=async()=>{if(!S.id)return;const b=$("#reproc");b.disabled=t
  if(W.batch){await J(`/api/reprocess/${encodeURIComponent(S.id)}`,{method:"POST"});await open(S.id)}
  else await startPdfProcessing(ocrJobOptions(true));
  }catch(e){showError(e)}finally{b.disabled=false}};
-</script><script src="/static/workspace.js?v=20261130-draft-completion"></script><script src="/static/home.js?v=20261130-draft-zip"></script></body></html>
+</script><script src="/static/workspace.js?v=20261130-draft-completion"></script><script src="/static/home.js?v=20261130-draft-zip"></script>
+<dialog id="job-control-dialog" class="job-control-dialog" aria-labelledby="job-control-dialog-title">
+ <form method="dialog"><span class="dialog-mark" aria-hidden="true">!</span>
+  <h2 id="job-control-dialog-title">Stop processing?</h2>
+  <p id="job-control-dialog-copy">Processing will pause at the next safe checkpoint.</p>
+  <div class="dialog-actions"><button class="btn" value="dismiss">Keep processing</button>
+   <button class="btn" id="job-control-confirm" value="confirm">Confirm</button></div>
+ </form>
+</dialog>
+</body></html>

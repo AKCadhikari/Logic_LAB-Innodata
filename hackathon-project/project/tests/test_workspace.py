@@ -381,10 +381,15 @@ def test_upload_review_export_compare_and_sync(workspace):
     files = report["outputs"]
     folder = Path(report["output_folder"])
     assert folder.parent.name == "report"
-    for kind, filename in (("xml", "report.xml"), ("pptx", "report_updated.pptx")):
+    for kind, filename in (("xml", "report.xml"), ("pptx", "report_repaired.pptx")):
         item = files[kind]
-        path = folder / filename
-        assert item == {"filename": filename, "path": str(path), "valid": True, "size_bytes": path.stat().st_size}
+        assert item["filename"] == filename
+        path = folder / item["filename"]
+        assert path.is_file(), report
+        expected = {"filename": filename, "path": str(path), "valid": True, "size_bytes": path.stat().st_size}
+        if kind == "xml":
+            expected["draft"] = True  # Warning-bearing output must not look like a final package.
+        assert item == expected
     for name in ("processing_report", "validation_report", "ocr_report"):
         assert json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
     url = new + "/presentations/" + report["id"]
@@ -401,10 +406,10 @@ def test_upload_review_export_compare_and_sync(workspace):
     assert final.slides[0].shapes[0].text == after
     assert final.slides[0].shapes[0].text_frame.paragraphs[0].runs[0].font.bold
     assert final.slides[1].shapes[0].text == "Keep this slide"
-    assert "report_updated.pptx" in exported.headers["Content-Disposition"]
+    assert "report_repaired.pptx" in exported.headers["Content-Disposition"]
     with ZipFile(io.BytesIO(client.get(url + "/zip").data)) as archive:
         assert archive.read("report.xml") == xml.data
-        assert archive.read("report_updated.pptx") == exported.data
+        assert archive.read("report_repaired.pptx") == exported.data
     assert client.get(new + "/presentations").json[0]["outputs"] == files
     assert client.get(old + "/presentations/" + report["id"] + "/xml").status_code == 404
     other = app.test_client()

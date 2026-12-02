@@ -26,7 +26,7 @@ def test_batch_publishes_both_outputs_and_preserves_previous_attempt(tmp_path, m
     assert row["ok"] and row["status"] == "completed"
     xml, pptx = (Path(row["outputs"][kind]["path"]) for kind in ("xml", "pptx"))
     assert xml.parent == pptx.parent and xml.parent.parent == out / "document"
-    assert xml.name == "document.xml" and pptx.name == "document_updated.pptx"
+    assert xml.name == "document.xml" and pptx.name == "document_repaired.pptx"
     assert etree.parse(xml).find(".//page").get("num") == "1"
     assert len(Presentation(pptx).slides) == 1
     original.unlink()

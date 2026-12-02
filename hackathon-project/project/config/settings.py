@@ -38,7 +38,7 @@ class Settings:
     paddle_vl_pipeline_version: str = "v1"
     paddle_vl_model_source: str = "bos"
     paddle_vl_device: str = "cpu"
-    paddle_vl_timeout_s: int = 300            # legacy Ollama setting retained for stored jobs
+    paddle_vl_timeout_s: int = 300            # hard per-page limit for the isolated native PaddleX worker
     paddle_vl_keep_alive: str = "0"          # legacy Ollama setting retained for stored jobs
     paddle_ocr_timeout_s: int = 90
     paddle_det_model_dir: str = ""
@@ -111,6 +111,7 @@ class Settings:
     ollama_startup_mode: str = "all"
     ollama_startup_timeout: int = 300
     ollama_model_timeout: int = 300
+
     ollama_startup_keep_alive: str = "30m"
     ollama_startup_reserve_mb: int = 1536
     ollama_executable: str = ""
@@ -121,6 +122,13 @@ class Settings:
         if str(self.paddle_vl_model).casefold() == "mediaibase/paddleocr-vl:0.9b":
             self.paddle_vl_model = "PaddleOCR-VL-0.9B"
             self.paddle_vl_pipeline_version = "v1"
+        # Keep model timeouts configurable but finite, including local config overrides.
+        for name, maximum in (("glm_ocr_timeout_s", 900), ("paddle_vl_timeout_s", 900),
+                              ("paddle_ocr_timeout_s", 900), ("ocr_timeout_s", 600)):
+            try:
+                setattr(self, name, max(1, min(int(getattr(self, name)), maximum)))
+            except (TypeError, ValueError):
+                setattr(self, name, 120)
 
     @classmethod
     def load(cls, path: str | None = None, *, env_file: Path | None = None,

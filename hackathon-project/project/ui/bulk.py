@@ -226,7 +226,7 @@ class BulkQueue:
                 return None
             held = db.execute("""
                 UPDATE jobs SET status=CASE WHEN json_extract(result,'$.final_export.status')='manual_review_required'
-                    THEN 'review' ELSE 'canceled' END,finished=?
+                    THEN 'review' ELSE 'canceled' END,control='cancel',finished=?
                 WHERE status='queued' AND document_id IN (
                     SELECT id FROM bulk_jobs WHERE batch_id=? AND (? IS NULL OR id=?) AND active=1)
                 RETURNING document_id
@@ -243,6 +243,11 @@ class BulkQueue:
                 WHERE batch_id=? AND (? IS NULL OR id=?) AND pending IS NOT NULL
                 RETURNING id
             """, (now(), batch_id, job_id, job_id)).fetchall()
+            db.execute("""
+                UPDATE jobs SET control='cancel'
+                WHERE document_id IN (SELECT id FROM bulk_jobs WHERE batch_id=? AND (? IS NULL OR id=?) AND active=1)
+                  AND status IN ('running','paused')
+            """, (batch_id, job_id, job_id))
             return len({row["document_id"] for row in held}
                        | {row["id"] for row in active}
                        | {row["id"] for row in pending})
@@ -257,7 +262,7 @@ class BulkQueue:
                 WHERE k.id=?
             """, (document_id,)).fetchone()
             if (not row or not row["batch_started"] or row["pending"]
-                    or row["active"] and row["status"] in {"queued", "running"}
+                    or row["active"] and row["status"] in {"queued", "running", "paused"}
                     or not (row["canceled"] or row["error"] or row["status"] in {"failed", "review"}
                             or missing_outputs and row["status"] == "completed")):
                 return False
@@ -288,7 +293,7 @@ class BulkQueue:
                 UPDATE bulk_jobs SET pending='layout',queued_at=?,canceled=0,error=NULL,finished=NULL
                 WHERE id=? AND pending IS NULL
                   AND EXISTS (SELECT 1 FROM jobs WHERE document_id=? AND status='completed')
-                  AND NOT EXISTS (SELECT 1 FROM jobs WHERE document_id=? AND status IN ('queued','running'))
+                  AND NOT EXISTS (SELECT 1 FROM jobs WHERE document_id=? AND status IN ('queued','running','paused'))
             """, (now(), document_id, document_id, document_id)).rowcount
         if scheduled:
             self.kick()
@@ -300,6 +305,14 @@ class BulkQueue:
             UPDATE bulk_jobs SET pending='resume',queued_at=?,canceled=0,error=NULL,finished=NULL
             WHERE id=? AND pending IS NULL
         """, (now(), document_id)).rowcount == 1
+
+    @staticmethod
+    def schedule_checkpoint_resume(db, document_id):
+        return db.execute("""
+            UPDATE bulk_jobs SET pending='checkpoint_resume',queued_at=?,canceled=0,error=NULL,finished=NULL
+            WHERE id=? AND pending IS NULL AND active=0 AND canceled=0
+              AND EXISTS (SELECT 1 FROM jobs WHERE document_id=? AND status='stopped')
+        """, (now(), document_id, document_id)).rowcount == 1
 
     def _claim(self):
         with self.ws.db() as db:
@@ -331,6 +344,15 @@ class BulkQueue:
 
     def _prepare_job(self, db, entry):
         document_id = entry["id"]
+        if entry["pending"] == "checkpoint_resume":
+            job = db.execute("""
+                UPDATE jobs SET status='queued',control='run',finished=NULL,error=NULL
+                WHERE id=(SELECT MAX(id) FROM jobs WHERE document_id=? AND status='stopped')
+                  AND status='stopped' RETURNING id
+            """, (document_id,)).fetchone()
+            if not job:
+                raise ValueError("The saved page checkpoint is unavailable.")
+            return job["id"], None
         if entry["pending"] == "resume":
             job = db.execute("UPDATE jobs SET status='queued',finished=NULL,error=NULL WHERE id="
                              "(SELECT MAX(id) FROM jobs WHERE document_id=?) AND status='review' RETURNING id",
@@ -435,7 +457,7 @@ class BulkQueue:
                 return None
             files = self._files(db, batch_id)
             rows = list(db.execute("""
-                SELECT k.*,j.status AS attempt_status,j.started,j.finished AS attempt_finished,
+                SELECT k.*,j.status AS attempt_status,j.control AS attempt_control,j.started,j.finished AS attempt_finished,
                     j.done,j.total,j.error AS attempt_error,d.filename AS source_pdf,d.bulk_path,
                     COALESCE(json_extract(j.result,'$.processing.stage'),json_extract(j.result,'$.stage')) AS stage,
                     COALESCE(json_extract(j.result,'$.processing.slide'),json_extract(j.result,'$.slide')) AS slide,

@@ -4,6 +4,33 @@ const W = {batch: false, documents: [], page: 1, zoom: 100, highlight: null,
 const docUrl = () => "/api/documents/" + encodeURIComponent(S.id);
 const workspaceUpdateMessage = "DocuSync is running an earlier backend. Restart the app and reload this page to open the document workspace.";
 const statusText = message => $("#runchip").textContent = message;
+const jobActionIcons = {
+    pause: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M8 7v6M12 7v6"></path></svg>',
+    resume: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="m8 6 6 4-6 4z"></path></svg>',
+    stop: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"></rect></svg>',
+    cancel: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>'
+};
+const jobActionNames = {pause: "Pause", resume: "Resume", stop: "Stop", cancel: "Cancel"};
+function jobActionButton(action, disabled, jobId) {
+    return `<button type="button" class="job-control-btn ${action}" data-job-control="${action}" data-job-id="${jobId}" aria-label="${jobActionNames[action]} job" title="${jobActionNames[action]}" ${disabled ? "disabled" : ""}>${jobActionIcons[action]}<span>${jobActionNames[action]}</span></button>`;
+}
+function confirmJobAction(action) {
+    const dialog = $("#job-control-dialog");
+    const title = $("#job-control-dialog-title"), copy = $("#job-control-dialog-copy"), confirm = $("#job-control-confirm");
+    const canceling = action === "cancel";
+    dialog.dataset.action = action;
+    title.textContent = canceling ? "Cancel this job?" : "Stop this job?";
+    copy.textContent = canceling ?
+        "This job will not retry automatically. Completed work and saved outputs will remain available." :
+        "The job will stop at its next safe checkpoint. Validated pages will be saved so you can resume later.";
+    confirm.textContent = canceling ? "Cancel job" : "Stop job";
+    return new Promise(resolve => {
+        dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {once: true});
+        dialog.showModal();
+    });
+}
+window.jobActionButton = jobActionButton;
+window.confirmJobAction = confirmJobAction;
 const engineName = engine => ({"glm-ocr": "GLM-OCR", "paddleocr-vl": "PaddleOCR-VL (PaddleX)",
     paddleocr: "PaddleOCR", tesseract: "Tesseract"}[engine] || "");
 const ocrModeName = mode => engineName(mode) || (mode === "automatic" ? "Automatic" : "");
@@ -225,7 +252,8 @@ function showOcrTimeline(job, active) {
             analysisStatus === "completed" ? "Slide analysis complete; source review required before correction" :
             analysisStatus === "failed" ? "Slide analysis failed; reprocess to retry the analysis" :
                 "Source review required before slide analysis") :
-        job?.status === "queued" ? "Waiting in queue" : active ?
+        job?.status === "queued" ? "Waiting in queue" : job?.status === "paused" ? "Paused at a safe checkpoint" :
+        job?.status === "stopped" ? "Stopped · validated pages saved" : active ?
         processingStatus(step) || "Starting PDF processing" : "Processing " + job?.status;
     if (!pane.firstElementChild) {
         const status = document.createElement("span"), elapsed = document.createElement("span");
@@ -236,7 +264,7 @@ function showOcrTimeline(job, active) {
     pane.lastElementChild.textContent = seconds == null ? "" : Math.floor(Math.max(0, seconds)) + " s elapsed";
     const stages = $("#processing-stages");
     const phases = {...step?.phases, ...W.exportPhases.get(S.id)};
-    stages.hidden = pane.hidden || (!Object.keys(phases).length && !["queued", "running"].includes(job?.status));
+    stages.hidden = pane.hidden || (!Object.keys(phases).length && !["queued", "running", "paused", "stopped"].includes(job?.status));
     const names = S.data?.source_pptx ? {pdf_extraction: "PDF extraction", xml_generation: "XML generation",
         assets: "Images and formulas", validation: "XML validation", pptx_analysis: "Slide analysis",
         pptx_correction: "Slide correction", final_validation: "Final validation", zip: "ZIP"} :
@@ -414,7 +442,7 @@ async function selectWorkspace(id, reset = true) {
     $("#docsel").value = id;
     const listed = W.documents.find(document => document.id === id);
     if (listed) listed.status = job.status;
-    const active = job.status === "queued" || job.status === "running";
+    const active = ["queued", "running", "paused", "stopped"].includes(job.status);
     $("#preview-heading").textContent = data.filename;
     $("#start-pdf").hidden = job.status !== "uploaded" || !!source.error;
     $("#start-pdf").disabled = active;
@@ -426,7 +454,8 @@ async function selectWorkspace(id, reset = true) {
     const extractionStatus = data.content_validation?.status === "manual_review_required" ?
         "Extraction complete · manual review required" : data.content_validation?.status === "validation_partial" ?
             "Extraction complete · validation partial" : "Extraction complete";
-    const waiting = {queued: "Queued", running: "Processing the PDF"};
+    const waiting = {queued: "Queued", running: "Processing the PDF", paused: "Paused at a safe checkpoint",
+        stopped: "Stopped · validated pages saved"};
     statusText((active && waiting[job.status] || (job.status === "completed" ? extractionStatus :
         job.status === "uploaded" ? source.error || "Ready to process" : job.error || job.status)) +
         (job.total ? " · " + job.done + "/" + job.total + " pages" : "") +
@@ -445,7 +474,7 @@ async function selectWorkspace(id, reset = true) {
     $("#dlxml").title = canDownloadXml ? "Downloads a ZIP when the XML has images" : "Approve metadata review before exporting";
     workspaceViewer();
     await reviewPanel();
-    if (active && !W.batch && W.selection === selection) {
+    if (["queued", "running", "paused"].includes(job.status) && !W.batch && W.selection === selection) {
         W.timer = setTimeout(() => selectWorkspace(id, false).catch(showError), 800);
     }
 }
@@ -700,7 +729,7 @@ function workspaceViewer() {
             positioned.length + " of " + page.blocks.length + " blocks located on the page" :
             "No verified layout coordinates are available for this page.";
         if (page.source === "ocr" && (positioned.length < page.blocks.length || !page.diag.layout?.coordinate_alignment)
-            && !["queued", "running"].includes(doc.jobs[0].status)) {
+            && !["queued", "running", "paused", "stopped"].includes(doc.jobs[0].status)) {
             const refresh = document.createElement("button");
             refresh.className = "btn";
             refresh.textContent = "Refresh layout";

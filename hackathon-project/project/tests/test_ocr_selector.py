@@ -106,6 +106,34 @@ def test_non_latin_vision_result_without_native_corroboration_requires_review(tm
     assert "Non-Latin vision OCR lacks corroboration" in info["review_reason"]
 
 
+def test_text_rich_duplicate_full_page_result_skips_expensive_vl(tmp_path, monkeypatch):
+    duplicate = "Quarterly pressure report sensor value 42 " * 30
+    recovered = ("The independently checked pressure value remained stable at forty two kilopascals. "
+                 "Operators reviewed the reading against the source table and confirmed the recorded range. "
+                 "The report also preserves the surrounding multilingual notes and equation references.")
+    settings = Settings(ocr_automatic_primary="glm-ocr", ocr_automatic_secondary="paddleocr-vl",
+                        ocr_automatic_tertiary="paddleocr")
+    router = OCRRouter(settings, tmp_path)
+    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
+    monkeypatch.setattr(glm, "recognise", lambda *_args, **_kwargs:
+                        Recognition(1, "glm-ocr", blocks=[Block("p", duplicate)], confidence=91))
+    monkeypatch.setattr("ocr.router.paddle_vl.model_info",
+                        lambda _: pytest.fail("Redundant full-page PaddleOCR-VL should be skipped."))
+    monkeypatch.setattr(paddle.PaddleOCR, "recognise", lambda *args:
+                        paddle.parse(1, [[recovered], [.98],
+                                         [[[10, 12], [240, 12], [240, 28], [10, 28]]]], 144, "latin-fixture"))
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((40, 40), "Native text is retained and supports source cross-checking.")
+        output, info = router.recognise(page, "en", 180,
+            {"health": "healthy", "native_chars": 500, "image_coverage": 0,
+             "native_decoding_risk": False, "native_language": {"script": "latin", "confidence": .9}},
+            lambda _: None)
+    assert output and output.engine == "paddleocr"
+    assert info["attempts"][1]["status"] == "skipped"
+    assert "duplicate full-page output" in info["attempts"][1]["route_reason"]
+
+
 
 def test_automatic_arabic_prefers_configured_vision_engine_over_tesseract(tmp_path, monkeypatch):
     arabic = "\u0627\u0644\u0636\u063a\u0637 \u0627\u0644\u0645\u0633\u062c\u0644 \u0664\u0662 \u0643\u064a\u0644\u0648\u0628\u0627\u0633\u0643\u0627\u0644"

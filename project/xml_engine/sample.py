@@ -259,7 +259,8 @@ def sample_xml(doc: DocIR, settings, locations: dict | None, assets: dict | None
                     nodes[id(child)] = item
                 nodes[id(block)] = listing
             elif tag == "table":
-                _emit(target, block, {}, doc.lang, settings, nodes)
+                _emit(target, block, {}, doc.lang, settings, nodes,
+                      page_direction=page.language.get("base_direction", "und"))
                 table = nodes[id(block)]
                 table.attrib.update({"page": str(page.n), "id": identifier("T"), **geometry(box)})
                 for cell in block.cells:
@@ -293,7 +294,7 @@ def sample_xml(doc: DocIR, settings, locations: dict | None, assets: dict | None
     if locations is not None:
         tree = root.getroottree()
         locations.update((key, tree.getpath(node)) for key, node in nodes.items())
-    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", pretty_print=True)
+    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", pretty_print=False)
 
 
 def has_columns(page):

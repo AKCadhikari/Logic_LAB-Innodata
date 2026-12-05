@@ -375,7 +375,7 @@ $("#reproc").onclick=async()=>{if(!S.id)return;const b=$("#reproc");b.disabled=t
  if(W.batch){await J(`/api/reprocess/${encodeURIComponent(S.id)}`,{method:"POST"});await open(S.id)}
  else await startPdfProcessing(ocrJobOptions(true));
  }catch(e){showError(e)}finally{b.disabled=false}};
-</script><script src="/static/workspace.js?v=20261204-ai-model-status-layout-v2"></script><script src="/static/home.js?v=20261203-phase2-watch-reconnect"></script>
+</script><script src="/static/bidi-preview.js?v=20261205-c15"></script><script src="/static/workspace.js?v=20261204-ai-model-status-layout-v2"></script><script src="/static/home.js?v=20261203-phase2-watch-reconnect"></script>
 <script>
 if (new URLSearchParams(location.search).get("settings") === "1") {
  history.replaceState(null, "", location.pathname + location.hash);

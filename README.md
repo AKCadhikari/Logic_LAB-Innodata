@@ -17,6 +17,8 @@ The browser workspace and canonical CLI live in the repository-root `project/` d
 | LibreOffice | Optionally renders slides for previews and visual checks. |
 | pytest | Runs the automated Python tests. |
 
+For DocLayout-YOLO worker, coordinate-space, fallback attribution, and measured inference verification, see [Engineering C3 verification](docs/DOCLAYOUT_YOLO_ENGINEERING_VERIFICATION.md).
+
 ## Get started on Windows
 
 1. Install Python 3.11, Git with Git LFS, and Ollama. Install LibreOffice if you want slide previews and render-based checks. Open PowerShell and confirm that `python --version` reports Python 3.11 and that `git lfs version` and `ollama --version` work. If you select Python 3.11 through the Windows Python launcher, use `py -3.11` in place of `python` for the environment creation commands below.

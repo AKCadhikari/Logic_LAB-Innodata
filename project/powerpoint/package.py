@@ -18,7 +18,7 @@ REL = "http://schemas.openxmlformats.org/package/2006/relationships"
 TYPES = "http://schemas.openxmlformats.org/package/2006/content-types"
 IMAGE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
 MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
-SUBTREE_TAGS = {qn("m:oMath"), qn("p:txBody"), qn("p:spTree")}
+SUBTREE_TAGS = {qn("a:p"), qn("m:oMath"), qn("p:txBody"), qn("p:spTree")}
 
 
 def temporary_parent_for(parent: Path, filename: str, *, prefix: str = "tmp-") -> Path:

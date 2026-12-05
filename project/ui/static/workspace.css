@@ -292,6 +292,12 @@ select, .fld input, .workspace-tools input {
 .tb { margin-bottom: 8px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); overflow-wrap: anywhere; }
 .tb small { display: block; margin-bottom: 4px; color: var(--mute); font: 11px var(--mono); }
 .tb > div[dir] { white-space: pre-line; }
+.tb .preview-text { margin: 0; text-align: start; white-space: pre-line; }
+.tb bdi { unicode-bidi: isolate; }
+.tb .table-caption { margin-top: 7px; font-weight: 600; text-align: start; }
+.tb table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.tb th, .tb td { padding: 5px 8px; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+.tb ol, .tb ul { margin-block: 5px; padding-inline-start: 1.5em; }
 .page-controls, .review-actions {
     display: flex;
     align-items: center;

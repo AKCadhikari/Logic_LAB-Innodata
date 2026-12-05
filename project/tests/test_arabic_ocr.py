@@ -6,7 +6,7 @@ from config.settings import Settings
 from diagnostics.profile import BLOCK_LANGUAGE_WARNING, decorate_document
 from layout.model import Block, Cell, DocIR, Line, PageIR
 from layout.reconstruct import join_arabic_fragments
-from ocr import engine, glm, paddle
+from ocr import engine, glm, paddle, pp_structure_v3
 from ocr.recognition import Recognition
 from ocr.router import OCRRouter
 from reporting.exports import classify_source_review, requires_manual_review
@@ -135,6 +135,8 @@ def test_automatic_arabic_probe_does_not_replace_unverified_non_arabic_scan(tmp_
     monkeypatch.setattr(engine, "ocr_page", lambda *args, **kwargs: (
         [Line("Different words printed here.", (20, 50, 200, 65), source="ocr", conf=94)], {"langs": "ara+eng"}))
     monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
+    monkeypatch.setattr(pp_structure_v3, "model_info", lambda _: {"ready": False,
+                                                                     "reason": "Isolated Arabic routing test."})
     monkeypatch.setattr(glm, "recognise", lambda *args: glm.parse(1, {"done": True, "response": text}))
     router = OCRRouter(Settings(), tmp_path)
     with pymupdf.open() as pdf:

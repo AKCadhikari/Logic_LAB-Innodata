@@ -63,6 +63,7 @@ class Cell:
     original_text: str | None = None
     bbox: Optional[BBox] = None
     strike: bool = False
+    spans: list[Span] = field(default_factory=list)
 
 
 @dataclass

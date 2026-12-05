@@ -2,7 +2,7 @@
 from collections import Counter
 import re
 
-from utils.textutil import direction_of, language_profile, xml_safe
+from utils.textutil import direction_of, language_profile, table_base_direction, xml_safe
 
 
 def block_text(block):
@@ -59,11 +59,13 @@ def decorate_document(ir) -> dict:
             if not sample.strip():
                 base, direction = direction_of(block_text(block))
                 block.language.update(base_direction=base, direction=direction)
-            if (block.tag == "table" and block.source == "native" and block.cells
-                    and (page.language["base_direction"] == "rtl" or block.language["script"] == "arab")):
-                first_row_right = min(block.cells, key=lambda cell: (cell.row, -cell.col))
-                if direction_of(first_row_right.text)[0] == "rtl":
-                    block.language["base_direction"] = "rtl"
+            if block.tag == "table" and block.cells:
+                table_direction = table_base_direction(block.cells, page.language["base_direction"])
+                if table_direction in {"rtl", "ltr"}:
+                    block.language["base_direction"] = table_direction
+                block.language["direction"] = (
+                    "mixed" if any(cell.language.get("direction") == "mixed" for cell in block.cells)
+                    else block.language.get("direction", table_direction))
             block.lang = block.language["language"]
             if block.lang != "und" and block.language["confidence"] >= 0.55:
                 languages.add(block.lang)

@@ -114,12 +114,18 @@ class Detector:
                 if event is not None:
                     event["request_status"] = "sent"
                 result = self._receive()
-                if result.get("page") != request["page"] or result.get("shape") != rendered["shape"]:
-                    raise LayoutError("The layout response does not match the rendered page.")
-                regions = convert_regions(result["regions"], rendered, self.state["classes"])
+                regions = validated_worker_regions(result, rendered, self.state["classes"])
             except (LayoutError, OSError, ValueError, TypeError, KeyError) as error:
                 self.close()
                 raise LayoutError(f"Page {rendered['page']} layout failed: {error}") from error
+            self.last_inference = {
+                "device": self.state.get("device"),
+                "coordinate_space": result["coordinate_space"],
+                "shape": result["shape"],
+                "model_inference_ms": result.get("model_inference_ms"),
+                "predict_elapsed_ms": result.get("predict_elapsed_ms"),
+                "regions": len(regions),
+            }
             audit.response(event, result, executed=True)
             return regions
 
@@ -200,12 +206,79 @@ def render(page, folder, image_size):
     path = folder / f"page-{page.number + 1}.png"
     pixmap.save(path)
     return {"path": path, "page": page.number + 1, "shape": [pixmap.height, pixmap.width],
-            "width": rect.width, "height": rect.height, "derotation": page.derotation_matrix}
+            "width": rect.width, "height": rect.height, "scale": scale,
+            "pixel_origin": [pixmap.x, pixmap.y],
+            "source_width": page.cropbox.width, "source_height": page.cropbox.height,
+            "derotation": page.derotation_matrix}
+
+
+def layout_provenance(detection, docling_status, docling_regions=0):
+    """Identify which engine supplied usable page layout, separately from YOLO execution."""
+    inference_regions = len(detection.get("detections", []))
+    if detection.get("status") == "completed" and inference_regions:
+        engine = MODEL
+    elif docling_status == "applied":
+        engine = "Docling"
+    else:
+        engine = "reconstruction"
+    return {
+        "engine": engine,
+        "status": detection.get("status", "unknown"),
+        "inference_engine": MODEL,
+        "inference_status": detection.get("status", "unknown"),
+        "inference_regions": inference_regions,
+        "inference": detection.get("inference", {}),
+        "docling_status": docling_status,
+        "docling_regions": docling_regions,
+        # Retain the legacy field; it has always counted YOLO regions.
+        "regions": inference_regions,
+    }
+
+
+def reconcile_layout_provenance(current, evidence=None):
+    """Normalize saved layout metadata after a refresh without relabeling fallbacks."""
+    value = dict(current)
+    if evidence is not None:
+        value.update(evidence)
+        inference_status = evidence.get("status", "unknown")
+        inference = evidence.get("inference", {})
+        if evidence.get("detections"):
+            docling_status = "skipped (DocLayout regions available)"
+        elif current.get("docling_status") == "applied":
+            # A refresh updates detections, not the Docling-derived saved IR.
+            docling_status = "applied"
+        else:
+            docling_status = "not run during layout refresh"
+    else:
+        docling_status = value.get("docling_status", "not run during layout refresh")
+        inference_status = value.get("inference_status", value.get("status", "unknown"))
+        inference = value.get("inference", {})
+    detection = {
+        "status": inference_status,
+        "detections": value.get("detections", []),
+        "inference": inference,
+    }
+    value.update(layout_provenance(detection, docling_status, value.get("docling_regions", 0)))
+    return value
+
+
+def validated_worker_regions(result, rendered, classes):
+    """Reject boxes still expressed in model-network/letterbox coordinates."""
+    if result.get("page") != rendered["page"] or result.get("shape") != rendered["shape"]:
+        raise LayoutError("The layout response does not match the rendered page.")
+    if result.get("coordinate_space") != "rendered_image_pixels":
+        raise LayoutError("The layout worker did not return boxes in rendered-image pixel coordinates.")
+    return convert_regions(result["regions"], rendered, classes)
 
 
 def convert_regions(detections, rendered, classes):
     height, width = rendered["shape"]
-    sx, sy = rendered["width"] / width, rendered["height"] / height
+    scale = rendered.get("scale")
+    if not isinstance(scale, (int, float)) or not math.isfinite(scale) or scale <= 0:
+        raise LayoutError("The rendered page has no valid image-to-page scale.")
+    pixel_x, pixel_y = rendered.get("pixel_origin", (0, 0))
+    display_bounds = pymupdf.Rect(0, 0, rendered["width"], rendered["height"])
+    source_bounds = pymupdf.Rect(0, 0, rendered["source_width"], rendered["source_height"])
     regions = []
     for index, item in enumerate(detections, 1):
         x0, y0, x1, y1 = item["pixels"]
@@ -215,8 +288,19 @@ def convert_regions(detections, rendered, classes):
                 or not all(math.isfinite(v) for v in (x0, y0, x1, y1))
                 or not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height)):
             raise LayoutError("DocLayout-YOLO returned an invalid class, confidence or box.")
-        box = pymupdf.Rect(x0 * sx, y0 * sy, x1 * sx, y1 * sy)
+        # The worker returns boxes in the original rendered image's pixel space.
+        # Undo the raster transform, clip the rounded raster edge to the visible
+        # page, then derotate into PyMuPDF's unrotated CropBox-local point space.
+        display_box = pymupdf.Rect((x0 + pixel_x) / scale, (y0 + pixel_y) / scale,
+                                   (x1 + pixel_x) / scale, (y1 + pixel_y) / scale)
+        display_box &= display_bounds
+        if display_box.is_empty:
+            raise LayoutError("DocLayout-YOLO returned a box outside the visible page.")
+        box = display_box * rendered["derotation"]
+        box &= source_bounds
+        if box.is_empty:
+            raise LayoutError("The mapped DocLayout-YOLO box is outside the source page.")
         regions.append({"id": f"p{rendered['page']}-r{index}", "page": rendered["page"], "class_name": label,
                         "class_id": item["class_id"], "confidence": confidence, "source": MODEL,
-                        "display_bbox": list(box), "bbox": list(box * rendered["derotation"])})
+                        "display_bbox": list(display_box), "bbox": list(box)})
     return regions

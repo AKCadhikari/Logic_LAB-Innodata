@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 from lxml import etree
 from layout.model import DocIR, PageIR, Block, Span
-from utils.textutil import xml_safe, lang_attr, xml_script_digits
+from utils.textutil import xml_safe, lang_attr, xml_script_digits, direction_of, table_base_direction
 
 BLOCK_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "ul", "ol", "li", "table", "caption", "thead", "tbody", "tr", "th", "td",
               "figure", "img", "figcaption", "blockquote", "pre", "hr", "header", "footer", "aside"}
@@ -136,7 +136,7 @@ def direction_attributes(language: dict) -> dict:
     return {"dir": base} if base in {"rtl", "ltr"} else {}
 
 
-def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None):
+def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None, page_direction="und"):
     t = b.tag
     if t in ("ul", "ol"):
         el = etree.SubElement(parent, t, **_attrs(b, cfg, doc_lang, settings))
@@ -145,7 +145,11 @@ def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None):
             if nodes is not None:
                 nodes[id(li)] = e
     elif t == "table":
-        el = etree.SubElement(parent, "table", **_attrs(b, cfg, doc_lang, settings))
+        table_direction = table_base_direction(b.cells, page_direction)
+        table_attributes = _attrs(b, cfg, doc_lang, settings)
+        if table_direction in {"ltr", "rtl"}:
+            table_attributes["dir"] = table_direction
+        el = etree.SubElement(parent, "table", **table_attributes)
         if b.caption:
             caption = etree.SubElement(el, "caption")
             caption.text = xml_safe(b.caption)
@@ -159,18 +163,26 @@ def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None):
         tbody = etree.SubElement(el, "tbody")
         for r in sorted(rows):
             tr = etree.SubElement(thead if (thead is not None and r in head_rows) else tbody, "tr")
-            rtl_grid = b.source == "native" and b.language.get("base_direction") == "rtl"
+            rtl_grid = b.source == "native" and table_direction == "rtl"
             for c in sorted(rows[r], key=lambda c: c.col, reverse=rtl_grid):
                 at = direction_attributes(c.language)
+                if "dir" not in at:
+                    cell_direction = direction_of(c.text)[0]
+                    at.update(direction_attributes({"base_direction": cell_direction}))
                 if c.language.get("language") not in {None, "und", doc_lang}:
                     at["lang"] = lang_attr(c.language["language"], settings.lang_format)
                 if c.rowspan > 1: at["rowspan"] = str(c.rowspan)
                 if c.colspan > 1: at["colspan"] = str(c.colspan)
+                if c.bbox:
+                    at.update({key: f"{value:.1f}" for key, value in
+                               zip(("x0", "y0", "x1", "y1"), c.bbox)})
                 cell = etree.SubElement(tr, "th" if c.header else "td", **at)
+                cell_spans = c.spans
                 if c.strike:
-                    _inline(cell, c.text, [Span(text=c.text, strike=True)])
-                else:
-                    cell.text = xml_safe(c.text)
+                    cell_spans = ([replace(span, strike=True) for span in cell_spans]
+                                  if cell_spans and "".join(span.text for span in cell_spans) == xml_safe(c.text)
+                                  else [Span(text=c.text, strike=True)])
+                _inline(cell, c.text, cell_spans)
                 if nodes is not None:
                     nodes[id(c)] = cell
     elif t == "figure":
@@ -223,7 +235,8 @@ def to_xml(doc: DocIR, settings, locations: dict | None = None, assets: dict | N
                 if assets is not None:
                     assets[image_source] = (p.n, b.bbox)
             before = len(pe)
-            _emit(pe, b, cfg, doc.lang, settings, nodes, image_source)
+            _emit(pe, b, cfg, doc.lang, settings, nodes, image_source,
+                  page_direction=p.language.get("base_direction", "und"))
             if len(pe) > before:
                 element = pe[-1]
                 identifiers[element.tag] += 1
@@ -233,4 +246,7 @@ def to_xml(doc: DocIR, settings, locations: dict | None = None, assets: dict | N
     if locations is not None:
         tree = root.getroottree()
         locations.update((key, tree.getpath(node)) for key, node in nodes.items())
-    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", pretty_print=True)
+    # Pretty printing inserts indentation inside mixed-content nodes and changes
+    # their parsed text value. Keep a compact XML serialization so inline text
+    # round-trips byte-for-character after XML parsing.
+    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", pretty_print=False)

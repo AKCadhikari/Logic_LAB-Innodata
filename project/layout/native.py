@@ -19,6 +19,48 @@ def _is_italic(font: str, flags: int) -> bool:
     return bool(flags & 2) or "italic" in f or "oblique" in f
 
 
+def _cell_spans(page, bbox, expected_text: str) -> list[Span]:
+    """Keep native run styling when the PDF's logical cell text aligns exactly."""
+    try:
+        data = page.get_text("dict", clip=bbox)
+    except (RuntimeError, ValueError):
+        return []
+    styled_chars = []
+    for block in data.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line_index, line in enumerate(block.get("lines", [])):
+            if line_index and styled_chars and not styled_chars[-1][0].isspace():
+                styled_chars.append((" ", {}))
+            for item in line.get("spans", []):
+                text = item.get("text", "")
+                font = str(item.get("font", ""))
+                flags = int(item.get("flags", 0))
+                style = {"size": float(item.get("size", 0) or 0),
+                         "bold": _is_bold(font, flags, int(item.get("char_flags", 0) or 0)),
+                         "italic": _is_italic(font, flags), "font": font,
+                         "serif": bool(flags & 4)}
+                styled_chars.extend((char, style) for char in text)
+    normalized = []
+    for char, style in styled_chars:
+        if char.isspace():
+            if normalized and normalized[-1][0] != " ":
+                normalized.append((" ", normalized[-1][1]))
+        else:
+            normalized.append((char, style))
+    if normalized and normalized[-1][0] == " ":
+        normalized.pop()
+    if "".join(char for char, _ in normalized) != expected_text:
+        return []
+    spans = []
+    for char, style in normalized:
+        if spans and all(getattr(spans[-1], key) == value for key, value in style.items()):
+            spans[-1].text += char
+        else:
+            spans.append(Span(text=char, **style))
+    return spans
+
+
 def _hsegments(page, limit=4000):
     """Thin horizontal strokes (candidate strike-through / rules): list of (x0, x1, y)."""
     segs = []
@@ -224,8 +266,10 @@ def extract_tables(page, settings, regions=(), lines=None) -> list[Block]:
             raw = page.get_text("text", clip=(c[0], c[1], c[2], c[3]))
             txt = " ".join(raw.split())
             strike = _fully_struck_cell(c, txt, lines or [])
-            grid_cells.append(Cell(text=xml_safe(txt), row=r0, col=c0, rowspan=max(1, r1 - r0),
+            normalized = xml_safe(txt)
+            grid_cells.append(Cell(text=normalized, row=r0, col=c0, rowspan=max(1, r1 - r0),
                                    colspan=max(1, c1 - c0), original_text=raw, bbox=tuple(c), strike=strike))
+            grid_cells[-1].spans = _cell_spans(page, c, normalized)
         if inferred:
             grid_cells = _remove_table_spacers(grid_cells)
         if not grid_cells:

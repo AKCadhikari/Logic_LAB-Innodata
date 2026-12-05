@@ -13,6 +13,7 @@ from subprocess import TimeoutExpired
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from lxml import etree
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
 from pptx.oxml.ns import qn
 from rapidfuzz import fuzz, process
@@ -28,7 +29,7 @@ from powerpoint import bullets, compatibility, equation_images, formulas, struct
 from powerpoint import missing_content
 from utils.logs import AuditLog
 from utils import execution_audit as model_audit
-from utils.textutil import match_normalize, xml_script_digits
+from utils.textutil import match_normalize, xml_script_digits, direction_of
 from xml_engine.completeness import NUMBER, normalize_numeric_token
 from xml_engine.serializer import to_xml
 
@@ -217,6 +218,25 @@ def editable_paragraph(paragraph) -> bool:
 def record_text_edit(slide, paragraph, new: str, edits: dict[str, list[RunEdit]]) -> None:
     if not editable_paragraph(paragraph):
         raise ValueError("The paragraph contains a field or special break.")
+    base_direction = direction_of(new)[0]
+    if base_direction == "rtl":
+        before = etree.tostring(paragraph._p, method="c14n", exclusive=True).decode("utf-8")
+        apply_text_edit(paragraph, new)
+        if para_text(paragraph) != new:
+            raise ValueError("The edited runs do not reproduce the approved paragraph.")
+        properties = paragraph._p.find(qn("a:pPr"))
+        if properties is None:
+            properties = etree.Element(qn("a:pPr"))
+            paragraph._p.insert(0, properties)
+        properties.set("rtl", "1")
+        if "algn" not in properties.attrib:
+            properties.set("algn", "r")
+        after = etree.tostring(paragraph._p, method="c14n", exclusive=True).decode("utf-8")
+        if before != after:
+            part = str(slide.part.partname).lstrip("/")
+            edits[part].append(RunEdit(slide._element.getroottree().getelementpath(paragraph._p),
+                                       before, after, qn("a:p")))
+        return
     nodes = [run._r.find(qn("a:t")) for run in paragraph.runs]
     originals = [node.text or "" for node in nodes]
     apply_text_edit(paragraph, new)

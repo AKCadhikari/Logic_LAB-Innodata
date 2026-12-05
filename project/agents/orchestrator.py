@@ -753,10 +753,8 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
             else:
                 layout_status, regions = layout.enrich(pdf, pg)
             pg.diag["layout"] = {
-                "engine": doclayout.MODEL if detection["status"] == "completed" else
-                          ("Docling" if layout_status == "applied" else "reconstruction"),
-                "status": detection["status"], "docling_status": layout_status,
-                "regions": len(detection["detections"]), **detection,
+                **doclayout.layout_provenance(detection, layout_status, len(regions)),
+                **detection,
             }
             positioned = []
             if geometry := ocr_geometry.position_page(source_page, pg, settings, geometry_packs, positioned_lines=positioned):
@@ -882,7 +880,8 @@ def detect_layout(doc, settings, work_dir, stage, audit, *, bulk_layout_runtime=
                     if initialization_error:
                         raise doclayout.LayoutError(initialization_error)
                     start = model_audit.cursor()
-                    result.update(status="completed", detections=detector.detect(rendered_page),
+                    regions = detector.detect(rendered_page)
+                    result.update(status="completed", detections=regions, inference=detector.last_inference,
                                   execution_ids=model_audit.ids_since(start))
                 except doclayout.LayoutError as error:
                     result.update(status="failed", error=str(error))
@@ -931,12 +930,17 @@ def _refresh_layout(pdf, saved_ir, settings, out_dir, work_dir, audit, result, p
             current = page.diag.setdefault("layout", {})
             if detections:
                 evidence = detections[page.n - 1]
-                current.update(evidence, regions=len(evidence["detections"]))
-                if evidence["status"] == "completed":
-                    page.layout_engine = current["engine"] = doclayout.MODEL
-                elif evidence.get("error"):
+                current = doclayout.reconcile_layout_provenance(current, evidence)
+                current["inference_regions"] = len(evidence["detections"])
+                current["regions"] = len(evidence["detections"])
+                page.diag["layout"] = current
+                if evidence.get("error"):
                     page.requires_review = True
                     page.diag.setdefault("review_reasons", []).append(evidence["error"])
+            else:
+                current = doclayout.reconcile_layout_provenance(current)
+                page.diag["layout"] = current
+            page.layout_engine = current["engine"]
             positioned = []
             if geometry := ocr_geometry.position_page(original, page, settings, packs, positioned_lines=positioned):
                 current["coordinate_alignment"] = geometry

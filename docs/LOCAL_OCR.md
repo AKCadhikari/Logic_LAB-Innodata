@@ -74,6 +74,14 @@ and recognizer and set `DOCUSYNC_PADDLE_DET_MODEL_DIR` and `DOCUSYNC_PADDLE_REC_
 `DOCUSYNC_PADDLE_OCR_LANG` can override the PDF language hint. The fallback records recognition scores
 and polygon bounds mapped to PDF points. [PaddleOCR models](https://www.paddleocr.ai/main/en/version3.x/module_usage/text_recognition.html)
 
+For Arabic, the application explicitly pairs `PP-OCRv5_mobile_det` with
+`arabic_PP-OCRv5_mobile_rec`. Readiness requires all three local inference files for both models and checks
+the Arabic decoder dictionary before declaring that route available. The isolated inference worker blocks
+non-loopback network connections and runs on CPU with those explicit local directories; missing assets are
+reported as unavailable instead of downloaded during document processing. Runtime execution evidence records
+the detector, recognizer, device and library versions. See [C7 runtime verification](ARABIC_PADDLEOCR_C7_VERIFICATION.md)
+for measured inference, overlays, dictionary coverage and the isolated XML/PPTX smoke result.
+
 ### Optional Docling layout enrichment
 
 DocLayout-YOLO is the default layout detector. Docling enrichment is disabled by default; enable it with

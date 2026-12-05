@@ -598,24 +598,7 @@ function languageLabel(profile) {
 }
 
 function renderTextBlocks(blocks, numbered = false) {
-    return '<div class="textview">' + blocks.map(block => {
-        let details = '<div dir="' + bidiDir(block.language) + '">' + esc(block.text || block.caption || block.alt) + '</div>';
-        if (block.cells.length) {
-            const rows = new Map();
-            const rtl = bidiDir(block.language) === "rtl";
-            const cells = rtl && block.source === "native" ? [...block.cells].sort((a, b) => a.row - b.row || b.col - a.col) : block.cells;
-            for (const cell of cells) {
-                if (!rows.has(cell.row)) rows.set(cell.row, []);
-                const tag = cell.header ? "th" : "td";
-                rows.get(cell.row).push('<' + tag + ' dir="' + bidiDir(cell.language) + '" rowspan="' + cell.rowspan + '" colspan="' + cell.colspan + '">' +
-                    esc(cell.text) + '</' + tag + '>');
-            }
-            details += '<table dir="' + bidiDir(block.language) + '">' + [...rows.values()].map(row => "<tr>" + row.join("") + "</tr>").join("") + "</table>";
-        }
-        return '<article class="tb"><small>' + (numbered ? blockOrder(block) + ". " : "") +
-            esc([block.kind || block.tag, languageLabel(block.language)].filter(Boolean).join(" · ")) +
-            '</small>' + details + '</article>';
-    }).join("") + '</div>';
+    return window.DocuSyncBidi.renderTextBlocks(blocks, numbered, {blockOrder, languageLabel});
 }
 
 function inspectionMessage(doc) {

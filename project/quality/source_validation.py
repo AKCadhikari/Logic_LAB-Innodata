@@ -617,8 +617,13 @@ def validation_report(document, xml_data, xml_validation, asset_report, complete
         checks.append(_row("powerpoint_package", status, expected=presentation.get("slides", 0),
                            checked=presentation.get("slides", 0),
                            evidence=[structure] if structure else [{"deck_status": presentation.get("status")}]))
+        records = presentation.get("records", [])
         correction_reviews = presentation.get("review", [])
         applied_corrections = presentation.get("applied", [])
+        if not isinstance(correction_reviews, list):
+            correction_reviews = [item for item in records if item.get("action") == "review"] if isinstance(records, list) else []
+        if not isinstance(applied_corrections, list) and isinstance(records, list):
+            applied_corrections = [item for item in records if item.get("action") == "applied"]
         applied_count = applied_corrections if isinstance(applied_corrections, int) else len(applied_corrections)
         if correction_reviews:
             checks.append(_row("powerpoint_source_corrections", WARNING, expected=applied_count + len(correction_reviews),

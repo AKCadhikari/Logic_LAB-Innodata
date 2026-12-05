@@ -90,6 +90,57 @@ def direction_of(text: str) -> tuple[str, str]:
     return base, "mixed" if len(directions) > 1 else base
 
 
+def table_base_direction(cells, page_direction: str = "und") -> str:
+    """Infer a table's reading direction from its whole grid and right-edge evidence.
+
+    Numeric-only cells do not vote. Native PDF tables store columns by physical
+    x coordinate, so the rightmost text-bearing cell in each row is useful
+    structural evidence; the first serialized cell is deliberately irrelevant.
+    """
+    rtl_count = ltr_count = 0
+    rows = {}
+    for cell in cells or ():
+        text = getattr(cell, "text", "") or ""
+        row = getattr(cell, "row", 0)
+        col = getattr(cell, "col", 0)
+        rows.setdefault(row, []).append((col, text))
+        for char in text:
+            kind = unicodedata.bidirectional(char)
+            if kind in {"R", "AL"}:
+                rtl_count += 1
+            elif kind == "L":
+                ltr_count += 1
+
+    right_edge = {"rtl": 0, "ltr": 0}
+    for row in rows.values():
+        candidates = []
+        for col, text in row:
+            r, l = 0, 0
+            for char in text:
+                kind = unicodedata.bidirectional(char)
+                r += kind in {"R", "AL"}
+                l += kind == "L"
+            if r + l:
+                candidates.append((col, r, l))
+        if candidates:
+            _, r, l = max(candidates, key=lambda item: item[0])
+            right_edge["rtl" if r >= l else "ltr"] += 1
+
+    edge_total = sum(right_edge.values())
+    total = rtl_count + ltr_count
+    if total and rtl_count / total >= 0.67:
+        return "rtl"
+    if total and ltr_count / total >= 0.67:
+        return "ltr"
+    if edge_total and max(right_edge.values()) / edge_total >= 0.67:
+        return max(right_edge, key=right_edge.get)
+    if page_direction in {"rtl", "ltr"}:
+        return page_direction
+    if edge_total:
+        return max(right_edge, key=right_edge.get)
+    return "und"
+
+
 def language_profile(text: str, hint: str = "und") -> dict:
     scripts = script_counts(text)
     base, direction = direction_of(text)

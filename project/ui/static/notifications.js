@@ -9,22 +9,12 @@
   const previewStatus = $("#email-preview-status");
   const previewLink = $("#email-preview-link");
   const previewFrame = $("#email-preview-frame");
-  const list = $("#email-notifications-list");
 
   async function request(url, options) {
     const response = await fetch(url, {credentials: "same-origin", ...options});
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
     return data;
-  }
-
-  function link(url, label) {
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.target = "_blank";
-    anchor.rel = "noopener";
-    anchor.textContent = label;
-    return anchor;
   }
 
   function showConfig(config) {
@@ -44,56 +34,7 @@
 
   async function refresh() {
     try {
-      const [config, result] = await Promise.all([
-        request("/api/email/config"), request("/api/notifications?hide_sent=1")
-      ]);
-      showConfig(config);
-      list.replaceChildren();
-      const notifications = result.notifications.filter(item => item.status !== "sent_confirmed");
-      if (!notifications.length) {
-        const empty = document.createElement("li");
-        empty.textContent = "No pending or failed notifications.";
-        list.append(empty);
-      }
-      for (const item of notifications) {
-        const row = document.createElement("li");
-        row.className = "email-notification-row";
-        const details = document.createElement("div");
-        const title = document.createElement("strong");
-        title.textContent = `${item.name}: ${item.status.replaceAll("_", " ")}`;
-        const subject = document.createElement("p");
-        subject.textContent = item.subject;
-        details.append(title, subject);
-        if (item.error) {
-          const error = document.createElement("p");
-          error.textContent = item.error;
-          details.append(error);
-        }
-        const actions = document.createElement("div");
-        actions.className = "email-notification-actions";
-        if (item.preview_url) actions.append(link(item.preview_url, "Open preview"));
-        if (item.retryable) {
-          const retry = document.createElement("button");
-          retry.type = "button";
-          retry.className = "btn";
-          retry.textContent = "Retry failed notification";
-          retry.title = "Submits this saved completion message to the verified Classic Outlook account.";
-          retry.addEventListener("click", async () => {
-            retry.disabled = true;
-            try {
-              await request(`/api/notifications/${encodeURIComponent(item.id)}/retry`, {method: "POST"});
-              previewStatus.textContent = "Retry queued for Classic Outlook.";
-              await refresh();
-            } catch (error) {
-              previewStatus.textContent = error.message;
-              retry.disabled = false;
-            }
-          });
-          actions.append(retry);
-        }
-        row.append(details, actions);
-        list.append(row);
-      }
+      showConfig(await request("/api/email/config"));
     } catch (error) {
       configStatus.textContent = error.message;
     }

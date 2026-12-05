@@ -1,6 +1,6 @@
 # SonarQube baseline
 
-Measured on `fix/phase1-evaluation-feedback`, commit `7089abde` before quality changes.
+Measured on `fix/phase1-evaluation-feedback`, commit `44aea952` before quality changes.
 
 ## Existing tests
 

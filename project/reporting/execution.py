@@ -30,7 +30,8 @@ def reports(ir, evidence, xml=None, locations=None, *, edits=(), analysis=None, 
     if analysis and analysis.get("execution"):
         executions.append(deepcopy(analysis["execution"]))
     by_id = {row["execution_id"]: row for row in executions}
-    root = etree.fromstring(xml) if xml else None
+    root = (etree.fromstring(xml, parser=etree.XMLParser(resolve_entities=False, no_network=True,
+                                                        load_dtd=False, dtd_validation=False)) if xml else None)
     lineage, pages, pptx_links = [], [], []
     paddle_attempted = False
     if ir:

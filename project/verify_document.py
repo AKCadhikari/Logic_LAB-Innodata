@@ -70,7 +70,8 @@ class Report:
 
 
 def load_xml(path: Path):
-    root = etree.parse(str(path)).getroot()
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False)
+    root = etree.parse(str(path), parser=parser).getroot()
     rows = [node for node in root.iter() if isinstance(node.tag, str) and node.tag in TEXT_TAGS]
     return root, rows
 

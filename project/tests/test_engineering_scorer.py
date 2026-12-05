@@ -1,4 +1,6 @@
 from quality.engineering_scorer import compare
+from quality.evaluate import full_text
+from verify_document import load_xml
 
 
 def test_identical_source_xml_scores_full_estimated_mark():
@@ -40,3 +42,17 @@ def test_empty_alt_text_image_aligns_on_geometry():
     result = compare(predicted, gold)
     assert result["aligned_elements"] == 1
     assert result["axis_scores"]["coverage"] == 1.0
+
+
+def test_evaluation_and_verification_do_not_expand_external_entities(tmp_path):
+    private_file = tmp_path / "private.txt"
+    private_file.write_text("private marker", encoding="utf-8")
+    xml = (f'<!DOCTYPE document [<!ENTITY leak SYSTEM "{private_file.as_uri()}">]>'
+           '<document><p>&leak;</p></document>').encode()
+    xml_file = tmp_path / "document.xml"
+    xml_file.write_bytes(xml)
+
+    assert "private marker" not in full_text(xml)
+    assert "private marker" not in full_text(xml_file)
+    assert "private marker" not in "".join(load_xml(xml_file)[0].itertext())
+    assert compare(xml, xml)["estimated_mark_out_of_30"] >= 0

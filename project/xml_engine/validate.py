@@ -65,7 +65,7 @@ def validate_xml(data: bytes, expected_pages: int, settings) -> dict:
         pages = root.findall(".//page")
         page_attr = "num"
         allowed = ALLOWED | {"title", "body", "section", "page_header", "page_footer", "figure_wrap",
-                             "reference", "all-caps", "small-caps"}
+                             "reference", "all-caps", "small-caps", "bold", "italic", "underline"}
         if [child.tag for child in root if isinstance(child.tag, str)] != ["header", "body"]:
             issues.append("The sample format uses a document header followed by a body.")
         if any(len(page) or (page.text or "").strip() for page in pages):

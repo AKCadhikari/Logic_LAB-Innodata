@@ -67,3 +67,42 @@ def test_sample_profile_preserves_mixed_case_markup_and_line_boxes(settings):
     assert node.findtext("sup") == "1"
     assert "".join(node.itertext()) == block.text.replace("¹", "1")
     assert not validate_xml(data, 1, settings)["issues"]
+
+
+def test_sample_profile_uses_reference_inline_names_and_unicode_capital_runs(settings):
+    from xml_engine.validate import validate_xml
+
+    settings.schema_profile = "sample"
+    text = "URBANISTICKÝ OBVOD ČÍSLO 01 and note"
+    block = Block("p", text, bbox=(50, 80, 400, 95), kind="body", size=10,
+                  spans=[Span("URBANISTICKÝ OBVOD ", bold=True), Span("ČÍSLO", underline=True),
+                         Span(" 01 and "), Span("note", italic=True)])
+    data = to_xml(DocIR("plan", "plan.pdf", "sk", [PageIR(1, 500, 700, [Block("h2", "Úvod", kind="section_heading",
+                                                                             bbox=(50, 40, 120, 55)), block])]),
+                  settings)
+    node = etree.fromstring(data).find(".//p")
+
+    assert [child.tag for child in node] == ["bold", "underline", "italic"]
+    assert node.findtext("bold/all-caps") == "URBANISTICKÝ OBVOD"
+    assert node.findtext("underline/all-caps") == "ČÍSLO"
+    assert node.findtext("italic") == "note"
+    assert "".join(node.itertext()) == text
+    assert not node.xpath(".//strong|.//em|.//u")
+    assert not validate_xml(data, 1, settings)["issues"]
+
+
+def test_sample_profile_treats_whole_block_emphasis_as_block_typography(settings):
+    settings.schema_profile = "sample"
+    block = Block("p", "International Journal, A. B. Smith", bbox=(50, 80, 400, 95), kind="body",
+                  spans=[Span("International Journal, A. B. Smith", bold=True)])
+    node = etree.fromstring(to_xml(DocIR("d", "d.pdf", "en", [PageIR(1, 500, 700, [
+        Block("h2", "Intro", kind="section_heading", bbox=(50, 40, 120, 55)), block])]), settings)).find(".//p")
+
+    assert node.find("bold") is None
+    assert [child.text for child in node.findall("all-caps")] == ["A. B."]
+
+
+def test_brief_profile_keeps_html_inline_names(settings):
+    settings.schema_profile = "brief"
+    block = Block("p", "plain strong", kind="body", spans=[Span("plain "), Span("strong", bold=True)])
+    assert _xml([block], settings).findtext(".//p/strong") == "strong"

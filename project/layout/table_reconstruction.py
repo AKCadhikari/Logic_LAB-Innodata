@@ -143,7 +143,9 @@ def validate_grid(cells: list[Cell], rows: int, columns: int) -> list[str]:
 def reconstruct_grid(region_bbox, row_count: int, column_count: int,
                      evidence_cells: Iterable[dict], lines: list[Line] | None = None,
                      *, horizontal_rules=(), vertical_rules=(), rtl: bool = False,
-                     evidence_source: str = "native candidate geometry") -> Reconstruction:
+                     evidence_source: str = "native candidate geometry",
+                     x_boundaries: list[float] | None = None,
+                     y_boundaries: list[float] | None = None) -> Reconstruction:
     """Rebuild a regular table from candidate rectangles and positioned source lines.
 
     Each evidence cell may contain row/col, bbox, text, header, rowspan, colspan,
@@ -167,8 +169,12 @@ def reconstruct_grid(region_bbox, row_count: int, column_count: int,
     ys.extend(float(value) for value in horizontal_rules if region[1] < float(value) < region[3])
     heights = [line.bbox[3] - line.bbox[1] for line in (lines or []) if line.bbox[3] > line.bbox[1]]
     tolerance = max(1.0, min(3.5, (median(heights) if heights else 8.0) * .18))
-    x_edges = _boundaries(region[0], region[2], column_count, xs, tolerance)
-    y_edges = _boundaries(region[1], region[3], row_count, ys, tolerance)
+    # Candidate rectangles from ruled tables share their edges with the grid. Text
+    # boxes do not, so a caller that derived boundaries from gaps supplies them.
+    x_edges = (list(x_boundaries) if x_boundaries and len(x_boundaries) == column_count + 1
+               else _boundaries(region[0], region[2], column_count, xs, tolerance))
+    y_edges = (list(y_boundaries) if y_boundaries and len(y_boundaries) == row_count + 1
+               else _boundaries(region[1], region[3], row_count, ys, tolerance))
 
     # Collapse duplicate rectangles emitted for merged cells, retaining their
     # observed row/column slots so span inference remains geometry-grounded.
@@ -243,7 +249,8 @@ def reconstruct_grid(region_bbox, row_count: int, column_count: int,
         text_count = sum(len(span.text) for span in spans)
         row_style[r0].append((bold_count, text_count))
         cells.append(Cell(text, r0, c0, rowspan, colspan, header=header,
-                          original_text=item.get("text"), bbox=cell_box, spans=spans))
+                          original_text=item.get("original_text", item.get("text")), bbox=cell_box,
+                          strike=bool(item.get("strike", False)), spans=spans))
 
     # Preserve every genuinely empty grid slot and its geometry.
     for row in range(row_count):
@@ -257,13 +264,20 @@ def reconstruct_grid(region_bbox, row_count: int, column_count: int,
     for cell in cells:
         if cell.row == 0 and any(item.text for item in cells if item.row == 0):
             cell.header = True
-    for row, styles in row_style.items():
+    # Only rows directly below the first row can extend the header: a bold total or
+    # group row further down belongs to the body and must keep its position.
+    for row in sorted(row_style):
+        styles = row_style[row]
         total = sum(length for _, length in styles)
         bold = sum(count for count, _ in styles)
-        if row > 0 and total and bold / total >= .72:
-            for cell in cells:
-                if cell.row == row:
-                    cell.header = True
+        if row == 0:
+            continue
+        above = [cell for cell in cells if cell.row == row - 1]
+        if not (total and bold / total >= .72 and above and all(cell.header for cell in above)):
+            break
+        for cell in cells:
+            if cell.row == row:
+                cell.header = True
     cells.sort(key=lambda cell: (cell.row, cell.col))
     grid_findings = validate_grid(cells, row_count, column_count)
     findings.extend(grid_findings)
@@ -376,12 +390,10 @@ def reconstruct_scanned_region(region_bbox, lines: list[Line], *, rtl: bool = Fa
                                     "colspan": max(1, min(columns - col, c1 - c0)),
                                     "bbox": box, "text": text, "spans": spans,
                                     "header": row_index == 0})
+    # Boundaries come from the repeated OCR column anchors and row bands.
     result = reconstruct_grid(region, len(rows), columns, candidate_cells, selected, rtl=rtl,
-                              evidence_source="OCR line geometry")
-    # Keep boundaries derived from the repeated OCR column anchors and row bands.
-    result.x_boundaries = x_edges
-    result.y_boundaries = y_edges
-    result.bbox = region
+                              evidence_source="OCR line geometry",
+                              x_boundaries=x_edges, y_boundaries=y_edges)
     result.findings.append("Scanned table grid inferred from OCR line geometry; verify any uncertain merged-cell boundary against the page image.")
     return result
 

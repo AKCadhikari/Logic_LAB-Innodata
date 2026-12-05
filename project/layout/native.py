@@ -25,6 +25,8 @@ def _cell_spans(page, bbox, expected_text: str) -> list[Span]:
         data = page.get_text("dict", clip=bbox)
     except (RuntimeError, ValueError):
         return []
+    if not isinstance(data, dict):
+        return []
     styled_chars = []
     for block in data.get("blocks", []):
         if block.get("type") != 0:
@@ -282,8 +284,39 @@ def extract_tables(page, settings, regions=(), lines=None) -> list[Block]:
             if c.row == 0 and nrows >= 2:
                 c.header = True
         grid_cells.sort(key=lambda c: (c.row, c.col))
-        res.append(Block(tag="table", bbox=tuple(t.bbox), cells=grid_cells, kind="table"))
+        res.append(_application_grid(tuple(t.bbox), grid_cells, inferred)
+                   or Block(tag="table", bbox=tuple(t.bbox), cells=grid_cells, kind="table"))
     return res
+
+
+def _application_grid(bbox, cells, inferred):
+    """Rebuild the table grid with the application's own geometry reconstruction.
+
+    PyMuPDF only proposes the region and candidate cell rectangles. Boundaries,
+    spans, empty positions and occupancy are derived and checked here. The
+    candidate grid is kept unchanged when the reconstruction cannot account for
+    every source cell, so no text is dropped.
+    """
+    from collections import Counter
+    from layout.table_reconstruction import reconstruct_grid
+
+    rows = max(cell.row + cell.rowspan for cell in cells)
+    columns = max(cell.col + cell.colspan for cell in cells)
+    evidence = [{"row": cell.row, "col": cell.col, "rowspan": cell.rowspan, "colspan": cell.colspan,
+                 "bbox": cell.bbox, "text": cell.text, "original_text": cell.original_text,
+                 "header": cell.header, "strike": cell.strike, "spans": cell.spans} for cell in cells]
+    try:
+        grid = reconstruct_grid(bbox, rows, columns, evidence,
+                                evidence_source="text-inferred cell geometry" if inferred
+                                else "ruled cell geometry")
+    except (TypeError, ValueError):
+        return None
+    blocking = [finding for finding in grid.findings
+                if "verlap" in finding or "exceed" in finding or "unoccupied" in finding]
+    if blocking or Counter(cell.text for cell in grid.cells if cell.text) != Counter(
+            cell.text for cell in cells if cell.text):
+        return None
+    return grid.as_block(source="native")
 
 
 def _remove_table_spacers(cells):

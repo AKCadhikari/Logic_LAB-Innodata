@@ -259,7 +259,7 @@ def sample_xml(doc: DocIR, settings, locations: dict | None, assets: dict | None
                     nodes[id(child)] = item
                 nodes[id(block)] = listing
             elif tag == "table":
-                _emit(target, block, {}, doc.lang, settings, nodes,
+                _emit(target, block, {"sample": True}, doc.lang, settings, nodes,
                       page_direction=page.language.get("base_direction", "und"))
                 table = nodes[id(block)]
                 table.attrib.update({"page": str(page.n), "id": identifier("T"), **geometry(box)})

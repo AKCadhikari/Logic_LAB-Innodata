@@ -5,7 +5,8 @@ from pathlib import Path
 
 
 def sha1(path: Path) -> str:
-    h = hashlib.sha1()
+    # Content fingerprint for duplicate detection only; not a security control.
+    h = hashlib.sha1(usedforsecurity=False)
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)

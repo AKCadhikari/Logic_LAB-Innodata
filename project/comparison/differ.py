@@ -229,10 +229,10 @@ def compare_ir(old: DocIR, new: DocIR) -> list[dict]:
                 and replacement["fingerprint"] and unit["fingerprint"] != replacement["fingerprint"]):
             changes.append({**_rec(new.doc_id, "modified", unit, replacement, 1, "review"),
                             "category": "figure appearance"})
-    for field, a, b in (("language", old.lang, new.lang), ("page count", len(old.pages), len(new.pages))):
+    for category, a, b in (("language", old.lang, new.lang), ("page count", len(old.pages), len(new.pages))):
         if a != b:
             changes.append({**_rec(new.doc_id, "modified", {"text": str(a)}, {"text": str(b)}, 1, "review"),
-                            "category": field})
+                            "category": category})
     return changes
 
 

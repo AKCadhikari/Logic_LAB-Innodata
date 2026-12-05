@@ -101,7 +101,12 @@ def table_block(raw: str) -> Block:
             widths.append(sum(r == row for r, _ in occupied))
         if not cells or len(set(widths)) != 1:
             raise ValueError
-        return Block("table", kind="table", cells=cells)
+        from layout.table_reconstruction import normalize_model_block
+
+        block, findings = normalize_model_block(Block("table", kind="table", cells=cells))
+        if findings:
+            raise ValueError
+        return block
     except (ValueError, etree.ParserError) as error:
         raise RecognitionError("GLM-OCR returned an inconsistent table grid.") from error
 

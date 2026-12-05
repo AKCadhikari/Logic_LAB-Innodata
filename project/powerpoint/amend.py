@@ -1197,7 +1197,7 @@ def align_enumerations(slide, shape, number, evidence, pages, ir, settings, chec
     Returns the changed text body, or ``None`` when the slide was left untouched.
     """
     from copy import deepcopy
-    from powerpoint.enumerations import align_bullets
+    from powerpoint.enumerations import align_bullets, ordinal_gap
 
     paragraphs = list(shape.text_frame.paragraphs)
 
@@ -1227,6 +1227,20 @@ def align_enumerations(slide, shape, number, evidence, pages, ir, settings, chec
             continue
         texts = [para_text(paragraph).strip() for _, paragraph in group]
         intro = para_text(paragraphs[group[0][0] - 1])
+        for unit in evidence:
+            if pages and unit.page not in pages:
+                continue
+            for position, clause in ordinal_gap(texts, unit.text):
+                record = change_record(
+                    ir, number, shape, group[min(position, len(group) - 1)][0] + 1, "", "", .6, "review",
+                    "The source continues this numbered sequence with an item the slide does not show. The "
+                    "slide rewords its source, so the item is reported with its source clause, not inserted.",
+                    unit, change_type="missing_bullet")
+                record["proposed_content"] = clause
+                record["original_bullets"] = list(texts)
+                record["proposals"] = [{"type": "missing_bullet", "old": "", "new": clause,
+                                        "applied": False, "oov": True}]
+                records.append(record)
         found = []
         for unit in evidence:
             if pages and unit.page not in pages:
@@ -1243,6 +1257,13 @@ def align_enumerations(slide, shape, number, evidence, pages, ir, settings, chec
                and [(op.kind, op.index, ws_lower(op.new)) for op in other.operations] != signature
                for other, _ in found[1:]):
             continue
+        # A bullet the enumeration confirms word for word needs no further review.
+        edited = {operation.index for operation in proposal.operations if operation.kind != "insert"}
+        confirmed = {index + 1 for offset, (index, _) in enumerate(group) if offset not in edited}
+        records[:] = [row for row in records
+                      if not (row.get("slide") == number and row.get("shape_id") == shape.shape_id
+                              and row.get("paragraph") in confirmed and row.get("action") == "review"
+                              and row.get("change_type") != "missing_bullet")]
         for operation in proposal.operations:
             index, paragraph = group[min(operation.index, len(group) - 1)]
             if operation.kind == "remove" and any(
@@ -1328,6 +1349,12 @@ def citation_repairs(text: str, units: list[Unit], known: set) -> list[tuple[str
             ranked = sorted({(fuzz.ratio(" ".join(key), " ".join(other)), value)
                              for other, value in citation_keys(unit.text)}, reverse=True)
             if ranked and ranked[0][0] >= 72 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= 6):
+                def authors(words):
+                    return tuple(word for word in words if len(word) > 1 and not word[:1].isdigit())
+                best = tuple(word_tokens(ranked[0][1]))
+                same_authors = {other for other, _ in citation_keys(unit.text) if authors(other) == authors(best)}
+                if authors(key) == authors(best) and len(same_authors) > 1:
+                    break       # only the year differs and these authors have several works: do not guess
                 replacement = (ranked[0][1], unit)
                 break
         repairs.append((printed, *(replacement or (None, None))))

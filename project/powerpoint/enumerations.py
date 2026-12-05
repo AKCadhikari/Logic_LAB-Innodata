@@ -267,3 +267,40 @@ def align_bullets(bullets: list[str], source_text: str, intro: str = "") -> Prop
         if proposal and (best is None or (proposal.anchors, proposal.exact) > (best.anchors, best.exact)):
             best = proposal
     return best
+
+
+ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")
+
+
+def ordinal_gap(bullets: list[str], source_text: str) -> list[tuple[int, str]]:
+    """Source clauses that continue the list's numbered sequence but have no bullet.
+
+    "The third section ...", "The fourth section ..." under a source sentence that
+    begins with "the second section" is missing an item. Returns (bullet position,
+    source clause); the clause is evidence for a reviewer, not replacement text.
+    """
+    shown = []
+    for bullet in bullets:
+        found = [ORDINALS.index(word) for word, _, _ in _words(bullet) if word in ORDINALS]
+        if len(found) != 1:
+            return []
+        shown.append(found[0])
+    if len(shown) < 2 or shown != list(range(shown[0], shown[0] + len(shown))):
+        return []
+    gaps = []
+    for start, end in _sentences(source_text):
+        rows = [(ORDINALS.index(word), a + start) for word, a, _ in _words(source_text[start:end]) if word in ORDINALS]
+        order = [value for value, _ in rows]
+        for missing, position in ((shown[0] - 1, 0), (shown[-1] + 1, len(bullets))):
+            wanted = [missing, *shown] if position == 0 else [*shown, missing]
+            if missing < 0 or missing >= len(ORDINALS) or order != wanted and not any(
+                    order[offset:offset + len(wanted)] == wanted for offset in range(len(order))):
+                continue
+            offset = next(index for index in range(len(order)) if order[index:index + len(wanted)] == wanted)
+            at = rows[offset + (0 if position == 0 else len(wanted) - 1)][1]
+            masked = _mask(source_text)
+            left = max(masked.rfind(",", start, at), masked.rfind(";", start, at))
+            right = min([value for value in (masked.find(",", at, end), masked.find(";", at, end)) if value != -1]
+                        or [end])
+            gaps.append((position, source_text[(left + 1 if left != -1 else start):right].strip()))
+    return gaps

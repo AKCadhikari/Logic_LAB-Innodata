@@ -299,10 +299,17 @@ def insert_verified_terms(node, tape, expected, root):
     if anchor is None or (leaf is not None and leaf[1] != len(leaf[0].text) - 1):
         return []
     clone = deepcopy(node)
-    tree = node.getroottree()
-    mirror = clone if anchor is node else clone.getroottree().find(
-        tree.getelementpath(anchor)[len(tree.getelementpath(node)):].lstrip("/") or ".")
-    if mirror is None:
+    steps, current = [], anchor
+    while current is not node:
+        parent = current.getparent()
+        if parent is None:
+            return []
+        steps.append(parent.index(current))
+        current = parent
+    mirror = clone
+    for step in reversed(steps):
+        mirror = mirror[step]
+    if mirror is clone:
         return []
     sample = next((item for item in node.iter(qn("m:r")) if item.find(qn("m:t")) is not None), None)
     sample_vector = next(node.iter(qn("m:acc")), None)

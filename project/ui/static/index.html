@@ -2,7 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DocuSync AI | Document workspace</title>
 <link rel="icon" type="image/png" href="/static/docu-sync-icon.png">
-<link rel="stylesheet" href="/static/workspace.css"></head><body>
+<link rel="stylesheet" href="/static/workspace.css?v=20261204-phase2-recovery-home-action-v3">
+<link rel="stylesheet" href="/static/notifications.css">
+<link rel="stylesheet" href="/static/seasonal-themes.css?v=20261204-seasonal-art-v1">
+<script src="/static/notifications.js?v=20261203-phase2-email-2" defer></script>
+<script src="/static/settings.js?v=20261203-phase2-canonical-3" defer></script>
+<script src="/static/seasonal-themes.js?v=20261204-seasonal-art-v1" defer></script></head><body>
+<div class="seasonal-decoration" id="seasonal-decoration" aria-hidden="true" hidden>
+ <span class="seasonal-particles"></span>
+</div>
 <div class="app home-view">
 <header class="top">
  <h1 class="logo"><img class="logo-image" src="/static/docu-sync-logo.webp" alt="DocuSync AI"></h1>
@@ -18,7 +26,7 @@
  <button type="button" class="tab" id="switch-pdf" aria-pressed="false">PDF</button>
  <button type="button" class="tab" id="switch-pptx" aria-pressed="false">PowerPoint</button>
  <div id="paired-result" hidden><span id="paired-status" role="status"></span>
-  <button type="button" class="btn pri" id="final-download" disabled>Download Final Output (ZIP)</button></div>
+  <button type="button" class="btn pri" id="final-download" disabled>Download Output (ZIP)</button></div>
  <div id="paired-progress" hidden></div>
 </nav>
 <main id="home" class="home-screen" aria-labelledby="home-heading">
@@ -48,19 +56,15 @@
     <summary>Processing settings</summary>
     <div class="settings-grid">
      <label for="phase-select">Submission phase</label>
-     <select id="phase-select"><option value="1">Phase 1</option><option value="2">Phase 2</option></select>
+     <select id="phase-select"><option value="2" selected>Phase 2</option><option value="1">Phase 1</option></select>
      <label for="home-ocr-language">Document language</label>
      <select id="home-ocr-language"><option value="auto">Auto Detect</option><option value="en">English</option><option value="ar">Arabic</option><option value="ar-en">Mixed Arabic and English</option></select>
      <label for="home-ocr-engine">OCR engine</label>
-     <select id="home-ocr-engine"><option value="automatic">Automatic (default)</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr">PaddleOCR</option></select>
+     <select id="home-ocr-engine"><option value="automatic">Automatic (recommended)</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr-vl">PaddleOCR-VL (on demand)</option><option value="paddleocr">PaddleOCR</option></select>
     </div>
    </details>
    <progress id="home-pdf-progress" class="upload-progress" aria-label="PDF processing progress" hidden></progress>
    <p id="home-pdf-status" class="upload-status" role="status" aria-live="polite"></p>
-   <details class="advanced-details"><summary>Advanced details</summary>
-    <p>DocLayout-YOLO detects page structure. OCR reads the page text.</p>
-    <p id="pdf-advanced-status" role="status">Checking model status...</p>
-   </details>
   </article>
 
   <article class="upload-card" aria-labelledby="pptx-card-heading">
@@ -80,9 +84,6 @@
    </div>
    <progress id="home-pptx-progress" class="upload-progress" aria-label="PowerPoint proofreading progress" hidden></progress>
    <p id="home-pptx-status" class="upload-status" role="status" aria-live="polite"></p>
-   <details class="advanced-details"><summary>Advanced details</summary>
-    <p>Supported corrections use evidence extracted from the uploaded PDF.</p>
-   </details>
   </article>
  </div>
  <div class="pair-submit-row">
@@ -124,7 +125,7 @@
   <span>Drop one PDF here</span>
   <button class="btn pri upload" id="upload">Browse PDF</button>
   <label for="review-phase-select">Submission phase</label>
-  <select id="review-phase-select"><option value="1">Phase 1</option><option value="2">Phase 2</option></select>
+  <select id="review-phase-select"><option value="2" selected>Phase 2</option><option value="1">Phase 1</option></select>
   <input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden>
   <form id="pdf-submit" hidden>
    <span id="file-details"></span>
@@ -144,10 +145,8 @@
   <select id="ocr-engine">
    <option value="automatic">Automatic (recommended)</option>
    <option value="glm-ocr">GLM-OCR</option>
+   <option value="paddleocr-vl">PaddleOCR-VL (PaddleX)</option>
    <option value="paddleocr">PaddleOCR</option>
-   <optgroup label="Advanced OCR options">
-    <option value="paddleocr-vl">PaddleOCR-VL (PaddleX)</option>
-   </optgroup>
   </select>
   <label class="ocr-remember"><input id="ocr-remember" type="checkbox" checked> Remember engine</label>
   <div>
@@ -217,6 +216,72 @@
 <dialog id="settings-dialog" aria-labelledby="settings-heading">
  <div class="dialog-heading"><h2 id="settings-heading">Workspace settings</h2><form method="dialog"><button class="btn">Close</button></form></div>
  <p>Choose the OCR engine in PDF processing settings. Layout detection runs automatically.</p>
+ <section class="settings-section seasonal-settings" id="appearance-settings" aria-labelledby="appearance-settings-heading">
+  <header class="settings-section-heading"><h3 id="appearance-settings-heading">Appearance</h3></header>
+  <label class="seasonal-toggle-row" for="seasonal-themes-enabled">
+   <span><strong>Monthly Seasonal Themes</strong><small>Use calm monthly artwork behind the DocuSync workspace.</small></span>
+   <input id="seasonal-themes-enabled" type="checkbox" role="switch" aria-controls="seasonal-theme-options">
+  </label>
+  <div id="seasonal-theme-options" class="seasonal-theme-options" hidden>
+   <label for="seasonal-theme-select">Theme</label>
+   <select id="seasonal-theme-select" aria-label="Monthly seasonal theme">
+    <option value="automatic">Automatic – Current Month</option>
+    <option value="january">January – Thai Pongal</option>
+    <option value="february">February – Independence</option>
+    <option value="march">March – Islamic Cultural Celebration</option>
+    <option value="april">April – Sinhala &amp; Tamil New Year</option>
+    <option value="may">May – Vesak</option>
+    <option value="june">June – Poson</option>
+    <option value="july">July – Tropical Nature</option>
+    <option value="august">August – Cultural Heritage</option>
+    <option value="september">September – Nature &amp; Harvest</option>
+    <option value="october">October – Autumn and Nature</option>
+    <option value="november">November – Deepavali-inspired Celebration</option>
+    <option value="december">December – Christmas &amp; Winter</option>
+   </select>
+   <label class="seasonal-motion-row" for="seasonal-animations-enabled">
+    <span><strong>Enable Animations</strong><small id="seasonal-motion-note">Slow decorative motion. Your system's reduced-motion preference is always respected.</small></span>
+    <input id="seasonal-animations-enabled" type="checkbox" role="switch">
+   </label>
+  </div>
+  <p id="seasonal-theme-status" class="seasonal-theme-status" role="status" aria-live="polite"></p>
+ </section>
+ <section class="settings-section ai-model-status-section" id="ai-model-status-section" aria-labelledby="ai-model-status-heading">
+  <header class="settings-section-heading"><div><h3 id="ai-model-status-heading">AI Model Status</h3>
+   <p>Read-only runtime availability and verification from saved execution logs. Refreshing this section does not run model inference.</p></div>
+   <button type="button" class="btn" id="ai-model-status-refresh">Refresh status</button></header>
+  <p id="ai-model-status-routing" class="ai-model-status-routing" role="status">Checking the current OCR routing...</p>
+  <p id="ai-model-status-message" role="status" aria-live="polite">Checking model availability and saved inference records...</p>
+  <div id="ai-model-status-list" class="ai-model-status-list" aria-live="polite"></div>
+ </section>
+ <section class="settings-section" id="phase2-settings" aria-labelledby="phase2-settings-heading">
+  <header class="settings-section-heading"><h3 id="phase2-settings-heading">Phase 2 synchronization</h3>
+   <button type="button" class="btn" id="phase2-settings-refresh">Refresh status</button></header>
+  <p id="phase2-settings-status" role="status">Checking local folder monitoring...</p>
+  <dl id="phase2-settings-paths" class="settings-paths"></dl>
+  <ul id="phase2-settings-errors" class="settings-errors" aria-label="Phase 2 operational issues"></ul>
+ </section>
+ <section id="email-notifications-panel" class="email-notifications-panel" aria-labelledby="email-notifications-heading">
+  <header><div><h3 id="email-notifications-heading">Email notifications</h3>
+   <p id="email-config-status" role="status">Checking notification settings...</p></div>
+   <div class="email-settings-actions">
+    <button type="button" class="btn" id="email-verify-account">Verify Outlook account</button>
+    <button type="button" class="btn pri" id="email-preview-latest">Preview latest email</button>
+   </div>
+  </header>
+  <dl class="email-config-grid">
+   <dt>From</dt><dd id="email-from">Checking...</dd>
+   <dt>To</dt><dd id="email-to">Checking...</dd>
+   <dt>CC</dt><dd id="email-cc">Checking...</dd>
+   <dt>Outlook connection</dt><dd id="email-outlook-connection">Not checked</dd>
+   <dt>Sender verification</dt><dd id="email-sender-verification">Not checked</dd>
+  </dl>
+  <p id="email-config-edit-note">Changes saved in email_config.json apply to subsequent notifications; no restart is required.</p>
+  <p id="email-preview-status" role="status" aria-live="polite">Previewing a saved result does not send email.</p>
+  <a id="email-preview-link" target="_blank" rel="noopener" hidden>Open email preview in a new tab</a>
+  <iframe id="email-preview-frame" title="Rendered DocuSync email preview" hidden loading="lazy"></iframe>
+  <ul id="email-notifications-list" aria-label="Recent email notification history"></ul>
+ </section>
  <details class="advanced-details settings-advanced"><summary>System diagnostics</summary>
   <p id="settings-info"></p>
   <section id="ocr-dashboard" aria-labelledby="ocr-dashboard-heading">
@@ -310,7 +375,13 @@ $("#reproc").onclick=async()=>{if(!S.id)return;const b=$("#reproc");b.disabled=t
  if(W.batch){await J(`/api/reprocess/${encodeURIComponent(S.id)}`,{method:"POST"});await open(S.id)}
  else await startPdfProcessing(ocrJobOptions(true));
  }catch(e){showError(e)}finally{b.disabled=false}};
-</script><script src="/static/workspace.js?v=20261130-draft-completion"></script><script src="/static/home.js?v=20261130-draft-zip"></script>
+</script><script src="/static/workspace.js?v=20261204-ai-model-status-layout-v2"></script><script src="/static/home.js?v=20261203-phase2-watch-reconnect"></script>
+<script>
+if (new URLSearchParams(location.search).get("settings") === "1") {
+ history.replaceState(null, "", location.pathname + location.hash);
+ requestAnimationFrame(() => document.getElementById("settings")?.click());
+}
+</script>
 <dialog id="job-control-dialog" class="job-control-dialog" aria-labelledby="job-control-dialog-title">
  <form method="dialog"><span class="dialog-mark" aria-hidden="true">!</span>
   <h2 id="job-control-dialog-title">Stop processing?</h2>

@@ -25,6 +25,63 @@ class NoRedirect(HTTPRedirectHandler):
 _inference = Lock()
 
 
+def _direct_json(endpoint, path: str, payload: dict | None, timeout: float) -> dict:
+    request = Request(
+        f"http://{endpoint.netloc}{path}",
+        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
+        headers={"Content-Type": "application/json"},
+    )
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    with opener.open(request, timeout=max(.01, timeout)) as response:
+        raw = response.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        raise OllamaError("Ollama returned an oversized model-residency response.")
+    try:
+        value = json.loads(raw)
+    except (TypeError, ValueError) as error:
+        raise OllamaError("Ollama returned invalid model-residency data.") from error
+    if not isinstance(value, dict) or value.get("error"):
+        raise OllamaError("Ollama rejected a model-residency request.")
+    return value
+
+
+def _release_models_locked(endpoint, *, keep: str | None, timeout: float) -> list[str]:
+    """Unload locally resident models except ``keep`` while inference is serialized."""
+    try:
+        inventory = _direct_json(endpoint, "/api/ps", None, min(timeout, 10))
+    except (OllamaError, OSError, URLError, HTTPError, TimeoutError):
+        # A failed inventory check must fail closed: the caller cannot guarantee
+        # the single-resident-model policy without knowing what is loaded.
+        raise OllamaError("Could not verify loaded Ollama models before inference.", "unavailable")
+    models = inventory.get("models")
+    if not isinstance(models, list):
+        raise OllamaError("Ollama returned an invalid loaded-model list.")
+    release = []
+    for item in models:
+        name = item.get("name") if isinstance(item, dict) else None
+        if not isinstance(name, str) or not name or name == keep:
+            continue
+        try:
+            _direct_json(endpoint, "/api/generate", {"model": name, "prompt": "", "keep_alive": 0,
+                                                       "stream": False},
+                         min(timeout, 30))
+        except (OllamaError, OSError, URLError, HTTPError, TimeoutError) as error:
+            raise OllamaError(f"Could not release inactive local model {name}.", "unavailable") from error
+        release.append(name)
+    return release
+
+
+def release_models(url: str, *, keep: str | None = None, timeout: float = 5) -> list[str]:
+    """Release inactive local models, optionally retaining one named model."""
+    endpoint = local_endpoint(url)
+    if not _inference.acquire(timeout=max(.01, timeout)):
+        raise OllamaError("Timed out waiting to release unused Ollama model memory.", "timeout")
+    try:
+        return _release_models_locked(endpoint, keep=keep, timeout=timeout)
+    finally:
+        _inference.release()
+
+
 def local_endpoint(url: str):
     try:
         if not isinstance(url, str):
@@ -134,6 +191,11 @@ def request_json(url: str, path: str, payload: dict | None, timeout: int, *, det
                 remaining = timeout - (monotonic() - started)
                 if remaining <= 0:
                     raise TimeoutError("Ollama inference queue timed out.")
+                model = payload.get("model") if isinstance(payload, dict) else None
+                released = _release_models_locked(endpoint, keep=model if isinstance(model, str) else None,
+                                                  timeout=remaining)
+                if released and event is not None:
+                    event["released_inactive_models"] = released
                 raw, data = fetch(remaining)
             finally:
                 _inference.release()

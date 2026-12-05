@@ -7,12 +7,21 @@ import pytest
 
 from agents import orchestrator
 from config.settings import Settings
+from layout.model import DocIR, ir_from_dict
 from utils.cache import file_key
 from utils.logs import AuditLog
 
 
 class SimulatedStop(Exception):
     pass
+
+
+def test_page_ir_reuse_accepts_legacy_fingerprint_only_when_workspace_verified():
+    legacy = DocIR(doc_id="legacy", path="source.pdf", meta={"extraction_settings_sha256": "old"})
+    assert not orchestrator.page_ir_fingerprint_compatible(legacy, "current")
+    legacy.meta["targeted_reuse_verified_by_workspace"] = True
+    assert orchestrator.page_ir_fingerprint_compatible(legacy, "current")
+    assert orchestrator.page_ir_fingerprint_compatible(legacy, "old")
 
 
 def make_pdf(path):
@@ -63,3 +72,30 @@ def test_page_checkpoint_recovers_validated_pages_and_checks_fingerprints(tmp_pa
     assert analyzed == [1, 2, 2]
     assert any(page.get("reused") for page in result["page_log"])
     assert result["validation"]["well_formed"] and not result["validation"]["issues"]
+
+
+def test_targeted_retry_reuses_legacy_fingerprint_ir_only_outside_retry_pages(tmp_path, monkeypatch):
+    source = tmp_path / "legacy-two-pages.pdf"
+    make_pdf(source)
+    settings = Settings(ocr_enabled=False, ocr_backend="tesseract", doclayout_enabled=False,
+                        docling_enabled=False, use_cache=False)
+    first_work = tmp_path / "legacy-first"
+    orchestrator.process_pdf(source, settings, tmp_path / "legacy-first-output", first_work,
+                             AuditLog(first_work / "audit.jsonl"))
+    prior = ir_from_dict(json.loads((first_work / "ir" / f"{source.stem}.json").read_text(encoding="utf-8")))
+    prior.meta["extraction_settings_sha256"] = "fingerprint-from-earlier-code"
+    prior.meta["targeted_reuse_verified_by_workspace"] = True
+
+    retry = Settings(**settings.to_dict())
+    retry.ocr_retry_pages = (2,)
+    analyzed = []
+    original_analyze = orchestrator.analyze_page
+    monkeypatch.setattr(orchestrator, "analyze_page",
+                        lambda page, *args: (analyzed.append(page.number + 1) or original_analyze(page, *args)))
+    work = tmp_path / "legacy-retry"
+    result = orchestrator.process_pdf(source, retry, tmp_path / "legacy-retry-output", work,
+                                      AuditLog(work / "audit.jsonl"), previous_ir=prior)
+    assert result["ok"]
+    assert analyzed == [2]
+    audit_text = (work / "audit.jsonl").read_text(encoding="utf-8")
+    assert '"action": "legacy_page_ir_reused"' in audit_text

@@ -4,6 +4,9 @@ const pptxPreview = {slide: 1, total: 0};
 const home$ = selector => document.querySelector(selector);
 const homeEsc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+let historyRefreshTimer = null;
+let historyRefreshInFlight = null;
+let historyRetryDelay = 5000;
 
 window.showAppScreen = function (screen) {
     const app = home$(".app");
@@ -41,14 +44,19 @@ window.showAppScreen = function (screen) {
     home$("#dash").hidden = true;
     setActive(home$("#nav-home"), screen === "home" || screen === "review" || screen === "pptx");
     setActive(home$("#nav-history"), screen === "history");
+    if (screen !== "history") clearTimeout(historyRefreshTimer);
 };
 
 home$("#nav-home").onclick = () => window.showAppScreen("home");
 home$("#nav-history").onclick = () => {
     window.showAppScreen("history");
-    loadHistory().catch(error => { home$("#history-list").textContent = error.message; });
+    historyRetryDelay = 5000;
+    refreshVisibleHistory();
 };
-home$("#history-refresh").onclick = () => loadHistory().catch(error => { home$("#history-list").textContent = error.message; });
+home$("#history-refresh").onclick = () => {
+    historyRetryDelay = 5000;
+    refreshVisibleHistory();
+};
 home$("#open-batch").onclick = () => home$("#batch").click();
 
 function setUploadStatus(kind, message, state = "") {
@@ -206,7 +214,7 @@ async function uploadPair() {
     });
     try {
         const backend = await workspaceFetch("/api/startup/identity");
-        if (backend.workspace_api_version !== 3) throw new Error(workspaceUpdateMessage);
+        if (backend.workspace_api_version !== 4) throw new Error(workspaceUpdateMessage);
         homeState.uploadKey ||= crypto.randomUUID();
         const form = new FormData();
         form.append("pdf", homeState.pdf);
@@ -279,12 +287,14 @@ window.updatePairedWorkspace = function (data) {
     const draftReady = !!final?.archive_ready && (job.status === "review" || final?.draft_output);
     home$("#final-download").disabled = !(["completed", "completed_with_warnings"].includes(job.status) || draftReady) || !final?.archive_ready;
     home$("#final-download").textContent = draftReady ? "Download Draft Output (ZIP)" : "Download Final Output (ZIP)";
-    const status = draftReady ? final?.correction_review_required ?
-        "Draft ZIP ready · PowerPoint corrections need review" : "Draft ZIP ready · source review warnings" :
-        job.status === "review" ? "Source review required" : final?.error || job.error ||
-        (final?.status === "completed_with_warnings" ? "Completed with warnings · final ZIP ready" :
-            job.status === "completed" ? (final?.warnings ? "Ready · " + final.warnings + " items remain for review" : "Final output ready") :
-                statusLabel(job.status));
+    const validationNote = final?.correction_review_required ? "PowerPoint corrections need review" :
+        final?.draft_output || final?.warnings ? "accuracy validation needs review" : "";
+    const status = draftReady ? (final?.correction_review_required ?
+        "Draft ZIP ready · PowerPoint corrections need review" : "Draft ZIP ready · source review warnings remain") :
+        job.status === "review" ? "Source review required to complete output" :
+        ["completed", "completed_with_warnings"].includes(job.status) ?
+            "Processing Completed" + (validationNote ? " · " + validationNote : "") :
+        final?.error || job.error || statusLabel(job.status);
     if (home$("#paired-status").textContent !== status) home$("#paired-status").textContent = status;
     if (home$("#pptx-workspace").hidden || homeState.activePptx) return;
     home$("#pptx-workspace-name").textContent = data.source_pptx;
@@ -406,8 +416,8 @@ async function openPptxWorkspace(job, show = true) {
 
 function statusLabel(status) {
     return ({uploaded: "Ready to process", review: "Source review required", queued: "Queued", running: "Processing",
-        paused: "Paused", stopped: "Stopped · resumable", canceled: "Canceled", completed: "Completed",
-        completed_with_warnings: "Completed with warnings", failed: "Failed"})[status] || status;
+        paused: "Paused", stopped: "Stopped · resumable", canceled: "Canceled", completed: "Processing Completed",
+        completed_with_warnings: "Processing Completed · accuracy validation needs review", failed: "Failed"})[status] || status;
 }
 
 function historyJobControls(item) {
@@ -422,6 +432,12 @@ function historyJobControls(item) {
 }
 
 function renderHistory(data) {
+    const publicationLabel = (status, delivery) => ({delivered_review_required: "Delivered — Review Required",
+        delivered_validation_passed: "Delivered — Validation Passed"})[delivery] ||
+        ({published: "published", unchanged: "up to date",
+        unavailable: "destination unavailable", conflict: "destination conflict", failed: "publish failed",
+        review_required: "accuracy review needed", missing: "output missing", not_ready: "output not ready"}[status] ||
+        (status ? "not published" : "pending"));
     const pptxLink = item => item.pptx_download_url ? '<a class="btn" href="' +
         homeEsc(item.pptx_download_url) + '">Download PPTX</a>' : "";
     const items = [];
@@ -429,6 +445,7 @@ function renderHistory(data) {
         items.push({created: item.created, html: '<article class="history-item"><div class="history-item-main"><strong>' + homeEsc(item.filename) +
             '</strong><span class="history-item-meta">PDF · Phase ' + homeEsc(item.phase) + ' · ' +
             homeEsc(new Date(item.created).toLocaleString()) + (item.total ? ' · ' + homeEsc(item.done) + '/' + homeEsc(item.total) + ' pages' : '') +
+            (item.phase === "2" ? ' · Phase 2 output ' + homeEsc(publicationLabel(item.publication_status, item.publication_delivery_status)) : '') +
             '</span></div><span class="history-status ' + (item.status === "failed" ? "failed" : "") + '">' +
             homeEsc(statusLabel(item.status)) + '</span><div class="history-item-actions"><button class="btn" data-history-pdf="' +
             homeEsc(item.id) + '">Open ' + (item.source_pptx ? 'job' : 'PDF review') + '</button>' +
@@ -495,6 +512,39 @@ function renderHistory(data) {
 async function loadHistory() {
     const history = await workspaceFetch("/api/history");
     renderHistory(history);
+}
+
+function showHistoryConnectionError(error) {
+    const list = home$("#history-list");
+    let notice = list.querySelector("#history-connection-notice");
+    if (!notice) {
+        notice = document.createElement("p");
+        notice.id = "history-connection-notice";
+        notice.className = "notice";
+        notice.setAttribute("role", "status");
+        list.prepend(notice);
+    }
+    notice.textContent = error instanceof TypeError || error.message === "Failed to fetch" ?
+        "Connection to DocuSync AI was interrupted. Processing History will reconnect automatically." :
+        error.message;
+}
+
+function refreshVisibleHistory() {
+    clearTimeout(historyRefreshTimer);
+    if (home$("#history").hidden) return Promise.resolve();
+    if (historyRefreshInFlight) return historyRefreshInFlight;
+    historyRefreshInFlight = loadHistory().then(() => {
+        historyRetryDelay = 5000;
+    }).catch(error => {
+        showHistoryConnectionError(error);
+        historyRetryDelay = Math.min(30000, Math.max(5000, historyRetryDelay * 2));
+    }).finally(() => {
+        historyRefreshInFlight = null;
+        if (!home$("#history").hidden) {
+            historyRefreshTimer = setTimeout(() => refreshVisibleHistory(), historyRetryDelay);
+        }
+    });
+    return historyRefreshInFlight;
 }
 
 async function loadHomeOcrPreference() {

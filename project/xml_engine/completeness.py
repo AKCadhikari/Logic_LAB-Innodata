@@ -17,7 +17,9 @@ _UNIT = (r"(?:\s*(?:%|\u066a|\u2030|\u00b0\s*[CF]|\u2103|\u2109|"
          r"(?:km|cm|mm|nm|kg|mg|ug|g|ml|mL|L|ms|min|h|s|kW|MW|W|kJ|J|"
          r"MPa|kPa|Pa|MHz|kHz|Hz|mV|V|mA|A|mmol|mol|ppm|ppb|\u00b5m|\u03bcm)"
          r"(?:\s*/\s*(?:dL|L|mL|kg|g|mol|h|s))?))?")
-NUMBER = re.compile(rf"(?:{_DATE}|{_SCIENTIFIC}{_UNIT}|{_SIGN}{_DIGITS}(?:{_DECIMAL}{_DIGITS})*{_UNIT})")
+NUMBER = re.compile(
+    rf"(?<![\w])(?:{_DATE}|{_SCIENTIFIC}{_UNIT}|{_SIGN}{_DIGITS}(?:{_DECIMAL}{_DIGITS})*{_UNIT})(?![\w])"
+)
 
 
 def normalize_numeric_token(value: str) -> str:

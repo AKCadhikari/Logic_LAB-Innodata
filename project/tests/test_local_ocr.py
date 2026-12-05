@@ -53,6 +53,9 @@ def test_severe_mapping_with_false_latin_hint_uses_arabic_only_draft_probe(tmp_p
     clean_latin = Line("Cryptosporidium baileyi", (100, 100, 260, 125), source="native")
     corrupt_native = Line("\ufffd\x01\ufffd", (260, 100, 350, 125), source="native")
     monkeypatch.setattr(router_module.tesseract, "available_langs", lambda _settings: {"ara", "eng"})
+    monkeypatch.setattr(router_module.paddle.PaddleOCR, "recognise",
+                        lambda *_args, **_kwargs: (_ for _ in ()).throw(
+                            RecognitionError("Arabic PaddleOCR is unavailable.", unavailable=True)))
     calls = []
 
     def recognize(page, language, dpi, _settings, packs, **kwargs):
@@ -77,6 +80,48 @@ def test_severe_mapping_with_false_latin_hint_uses_arabic_only_draft_probe(tmp_p
     assert "Cryptosporidium baileyi" in extracted
     assert info["status"] == "accepted" and info["requires_review"] is True
     assert "verify the OCR-only regions" in info["review_reason"]
+
+
+def test_severe_arabic_mapping_uses_paddle_candidate_and_keeps_review_gate(tmp_path, settings, monkeypatch):
+    from layout.model import Line
+    from ocr import router as router_module
+
+    settings.ocr_backend = "automatic"
+    settings.ocr_language = ""
+    arabic = ("دراسة تجريبية توثق النتائج العلمية وتحافظ على ترتيب النص العربي في الصفحة "
+              "مع الأرقام والمصطلحات الإنجليزية والتحقق من تفاصيل المصدر قبل اعتماد النتيجة. "
+              "هذه فقرة طويلة كافية لاختبار الاستخراج واستعادة محتوى الصفحة باللغة العربية.")
+    candidate = Recognition(1, "paddleocr", lines=[
+        Line(arabic, (100, 100, 420, 125), source="ocr", conf=95, rtl=True)], confidence=95,
+        raw={"model": paddle.ARABIC_RECOGNIZER}, execution_ids=["arabic-paddle-exec"])
+    calls = []
+    monkeypatch.setattr(router_module.paddle.PaddleOCR, "recognise",
+                        lambda _engine, page, language, dpi: calls.append((language, dpi)) or candidate)
+    monkeypatch.setattr(router_module.tesseract, "ocr_page",
+                        lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("Paddle candidate passed")))
+    clean_latin = Line("Cryptosporidium baileyi", (110, 100, 245, 120), source="native")
+    corrupt_native = Line("\ufffd\x01\ufffd", (245, 100, 310, 120), source="native")
+    monkeypatch.setattr("layout.native.extract_lines", lambda _page: [clean_latin, corrupt_native])
+
+    router = OCRRouter(settings, tmp_path)
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        selected = router.recover_unmapped_text(
+            page, 200,
+            {"native_unmapped_characters": 120, "native_chars": 200, "pua_ratio": .6,
+             "ocr_language_hint": "en", "lang_hint": "en",
+             "native_language": {"script": "latin", "confidence": .8, "scripts": {"latin": 80}},
+             "health": "corrupt"}, lambda _engine: None)
+
+    assert calls == [("ar", 300)]
+    assert selected is not None
+    lines, info = selected
+    text = " ".join(line.text for line in lines)
+    assert arabic in text
+    assert "Cryptosporidium baileyi" in text
+    assert info["engine"] == "paddleocr" and info["status"] == "accepted"
+    assert info["requires_review"] is True and info["native_mapping_unverified"] is True
+    assert info["selected_execution_ids"] == ["arabic-paddle-exec"]
 
 
 def fixture_pdf(path, *, scanned):

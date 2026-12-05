@@ -35,7 +35,7 @@ No processing errors were recorded in that synthetic batch. The multilingual OCR
 
 ### Reproduce locally
 
-From the repository root in PowerShell:
+From `repository root` in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check

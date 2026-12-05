@@ -58,8 +58,10 @@ def test_both_installed_and_loaded_without_starting_another_server(tmp_path, fak
     manager.prepare()
     assert manager.report["services"][0]["source"] == "reused"
     assert manager.report["status"] == "ready"
-    assert len(resident) == 2
-    assert all(row["installed"] and row["loaded"] and row["warmup"] == "passed" for row in manager.report["models"])
+    assert len(resident) == 1
+    assert all(row["installed"] and row["warmup"] == "passed" for row in manager.report["models"])
+    assert manager.report["models"][0]["released_by_policy"]
+    assert manager.report["models"][1]["loaded"]
     generations = [payload for path, payload, _ in calls if path == "/api/generate"]
     assert generations[1]["images"] and generations[-1]["prompt"]
     audit = [json.loads(line) for line in (manager.logs / "startup.log").read_text().splitlines()]
@@ -137,15 +139,19 @@ def test_service_will_not_replace_port_or_launch_missing_executable(tmp_path, mo
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows launcher integration")
-@pytest.mark.parametrize("entry", ["workspace", "starter"])
-def test_windows_click_twice_shutdown_and_restart(tmp_path, entry):
+def test_windows_click_twice_shutdown_and_restart(tmp_path):
     port = free_port()
     storage, logs = tmp_path / "workspace", tmp_path / "logs"
-    batch = ["cmd.exe", "/d", "/c", "Start_DocuSync_AI.bat"]
+    phase2_root = tmp_path / "application-root"
+    input_dir, output_dir, run_dir = (tmp_path / "input", tmp_path / "output", tmp_path / "run")
+    for folder in (storage, logs, phase2_root / "phase-2" / "input", input_dir, output_dir, run_dir):
+        folder.mkdir(parents=True, exist_ok=True)
     ps = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "start_doc_sync.ps1"]
-    launcher_dir = (startup.ROOT if entry == "workspace" else
-                    startup.ROOT / "DocuSyncAI-starter" / "DocuSyncAI")
-    args = ["-NoBrowser", "-Port", str(port), "-Storage", str(storage), "-Logs", str(logs)]
+    launcher_dir = startup.ROOT
+    args = ["-NoBrowser", "-Port", str(port), "-Python", sys.executable,
+            "-Storage", str(storage), "-Logs", str(logs),
+            "-InputDir", str(input_dir), "-OutputDir", str(output_dir), "-RunDir", str(run_dir),
+            "-Phase2Root", str(phase2_root)]
     env = {**os.environ, "OLLAMA_STARTUP_ENABLED": "false"}
 
     def launch(command, extra=()):
@@ -154,20 +160,20 @@ def test_windows_click_twice_shutdown_and_restart(tmp_path, entry):
         assert result.returncode == 0, result.stdout + result.stderr
 
     with startup.startup_lock(logs):
-        launch(batch)
+        launch(ps)
         assert not startup.port_open("127.0.0.1", port)
     try:
-        launch(batch)
+        launch(ps)
         before = startup.read_json(logs / "owned-processes.json")["backend"]
-        launch(batch)
+        launch(ps)
         assert startup.read_json(logs / "owned-processes.json")["backend"] == before
-        launch(ps if entry == "workspace" else batch, ("-Action", "Restart"))
+        launch(ps, ("-Action", "Restart"))
         after = startup.read_json(logs / "owned-processes.json")["backend"]
         assert after != before
         assert startup.read_json(logs / "startup-status.json")["frontend_ready"]
     finally:
         if startup.port_open("127.0.0.1", port):
-            launch(ps if entry == "workspace" else batch, ("-Action", "Stop"))
+            launch(ps, ("-Action", "Stop"))
     assert not startup.port_open("127.0.0.1", port)
 
 

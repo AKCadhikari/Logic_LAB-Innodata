@@ -61,7 +61,7 @@ def available_languages(settings: Settings) -> list[str]:
     return [language for language in sorted(LANGUAGES) if readiness(discovered, language)["model_available"]]
 
 
-def worker(connection, detector: Path, recogniser: Path) -> None:
+def worker(connection, detector: Path, recogniser: Path, det_limit: int = 0) -> None:
     try:
         os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
         cache = Path(sys.prefix) / "ocr-models" / "paddle-cache"
@@ -72,8 +72,9 @@ def worker(connection, detector: Path, recogniser: Path) -> None:
         import cv2
         from paddleocr import PaddleOCR
 
-        detection_options = ({"text_det_limit_side_len": 1280, "text_det_limit_type": "max"}
-                             if recogniser.name == ARABIC_RECOGNIZER else {})
+        side_limit = det_limit or (1280 if recogniser.name == ARABIC_RECOGNIZER else 0)
+        detection_options = ({"text_det_limit_side_len": side_limit, "text_det_limit_type": "max"}
+                             if side_limit else {})
         ocr = PaddleOCR(device="cpu", use_doc_orientation_classify=False, use_doc_unwarping=False,
                         use_textline_orientation=False, enable_mkldnn=False, cpu_threads=2,
                         text_detection_model_name=detector.name, text_detection_model_dir=str(detector),
@@ -119,19 +120,23 @@ class PaddleOCR:
             raise RecognitionError(status["reason"], unavailable=True)
         weights = models(self.settings, language)
         deadline = time.monotonic() + max(1, self.settings.paddle_ocr_timeout_s)
+        load_seconds = 0.0
         if self.process is None or self.weights != weights:
             if status_update:
                 status_update("loading")
             self.close()
             context = multiprocessing.get_context("spawn")
             self.connection, child = context.Pipe()
-            self.process = context.Process(target=worker, args=(child, *weights), daemon=True)
+            load_start = time.monotonic()
+            self.process = context.Process(target=worker, args=(child, *weights, self.settings.paddle_ocr_det_limit),
+                                           daemon=True)
             try:
                 self.process.start()
             finally:
                 child.close()
             self.weights = weights
             self._receive(deadline)
+            load_seconds = time.monotonic() - load_start
         arabic_model = status["model"] == ARABIC_RECOGNIZER
         if arabic_model:
             # Keep detail in the line crops while bounding the full-page raster.
@@ -139,12 +144,23 @@ class PaddleOCR:
         else:
             max_dpi = int(1800 * 72 / max(page.rect.width, page.rect.height))
         effective_dpi = min(dpi, max(1, max_dpi))
-        image = render_gray(page, effective_dpi)
+        prepared = None
+        if self.settings.ocr_preprocessing == "original":
+            image = render_gray(page, effective_dpi)
+        else:
+            from ocr.preprocessing import prepare
+
+            prepared = prepare(page, dpi, self.settings, language=language,
+                               max_edge=None if arabic_model else 1800)
+            image = prepared.pixels
+            effective_dpi = prepared.scale * 72
         number = page.number + 1
+        preprocessing = prepared.details if prepared else None
         with audit.execution("page_ocr", "paddleocr", status["model"], page=number, language=language,
                              input_type="rendered_grayscale_pixels", input_sha256=audit.digest(image.tobytes()),
                              input_reference=f"pdf/page/{number}/render", image_shape=list(image.shape),
-                             runtime_versions=status.get("versions", {})) as event:
+                             runtime_versions=status.get("versions", {}), preprocessing=preprocessing,
+                             worker_load_seconds=round(load_seconds, 3)) as event:
             worker_process = None
             before = None
             if event:
@@ -158,8 +174,10 @@ class PaddleOCR:
                 event["request_status"] = "sent"
             if status_update:
                 status_update("requesting")
+            inference_start = time.monotonic()
             self.connection.send(image)
             payload = self._receive(deadline)
+            inference_seconds = time.monotonic() - inference_start
             audit.response(event, payload, executed=True)
             if event and worker_process:
                 try:
@@ -169,8 +187,12 @@ class PaddleOCR:
                         event["worker_cpu_seconds"] = round(max(0, clocks.user + clocks.system - before), 3)
                 except psutil.Error:
                     pass
-            result = parse(number, payload["output"], effective_dpi, status["model"])
-            if arabic_model and page.rotation:
+            result = parse(number, payload["output"], effective_dpi, status["model"],
+                           point=prepared.display_point if prepared else None)
+            result.raw.update(worker_load_seconds=round(load_seconds, 3), inference_seconds=round(inference_seconds, 3))
+            if preprocessing is not None:
+                result.raw["preprocessing"] = preprocessing
+            if (arabic_model or prepared) and page.rotation:
                 result.raw["coordinate_space"] = "rendered-page-points"
             if event:
                 result.execution_ids.append(event["execution_id"])
@@ -191,7 +213,7 @@ class PaddleOCR:
         return payload
 
 
-def parse(page: int, output: list, dpi: int, model: str) -> Recognition:
+def parse(page: int, output: list, dpi: float, model: str, *, point=None) -> Recognition:
     result = Recognition(page, "paddleocr", raw={"model": model, "dpi": dpi, "regions": []})
     texts, scores, polygons = output
     if not (len(texts) == len(scores) == len(polygons)):
@@ -205,8 +227,9 @@ def parse(page: int, output: list, dpi: int, model: str) -> Recognition:
         if len(coordinates) < 3:
             result.issues.append("PaddleOCR returned an invalid region.")
             continue
-        x, y = zip(*coordinates)
-        box = (min(x) * scale, min(y) * scale, max(x) * scale, max(y) * scale)
+        points = [point(x, y) if point else (x * scale, y * scale) for x, y in coordinates]
+        x, y = zip(*points)
+        box = (min(x), min(y), max(x), max(y))
         confidence = float(score) * 100
         result.raw["regions"].append({"text": text, "bbox": box, "confidence": confidence})
         result.lines.append(Line(text, box, size=max(1, (box[3] - box[1]) * 0.8),

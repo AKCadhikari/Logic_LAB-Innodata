@@ -32,7 +32,7 @@ function confirmJobAction(action) {
 window.jobActionButton = jobActionButton;
 window.confirmJobAction = confirmJobAction;
 const engineName = engine => ({"glm-ocr": "GLM-OCR", "paddleocr-vl": "PaddleOCR-VL (PaddleX)",
-    paddleocr: "PaddleOCR", tesseract: "Tesseract"}[engine] || "");
+    "pp-structure-v3": "PP-StructureV3", paddleocr: "PaddleOCR", tesseract: "Tesseract"}[engine] || "");
 const ocrModeName = mode => engineName(mode) || (mode === "automatic" ? "Automatic" : "");
 const ocrLanguageName = language => ({auto: "Auto Detect", en: "English", ar: "Arabic",
     "ar-en": "Mixed Arabic and English", und: "No language hint"}[language] || language || "");
@@ -56,7 +56,6 @@ async function loadLayoutHealth(retry = false) {
         $("#layout-model-status").textContent = error.message;
         $("#layout-check").hidden = false;
         $("#layout-home-status").textContent = "Layout Detection: Unavailable";
-        $("#pdf-advanced-status").textContent = "The layout model status could not be checked.";
     }
 }
 
@@ -64,8 +63,6 @@ function showLayoutHealth() {
     if (!layoutHealth) return;
     const readiness = {ready: "Ready", loading: "Checking"};
     $("#layout-home-status").textContent = "Layout Detection: " + (readiness[layoutHealth.status] || "Unavailable");
-    $("#pdf-advanced-status").textContent = [layoutHealth.model, layoutHealth.device?.toUpperCase(),
-        layoutHealth.checkpoint_available ? "model available" : "model missing"].filter(Boolean).join(" · ");
     const step = S.data?.jobs?.[0]?.processing;
     const runtime = step?.stage === "detection" && step.runtime_status;
     const state = runtime || layoutHealth.status;
@@ -243,15 +240,18 @@ function showOcrTimeline(job, active) {
     pane.hidden = !job || job.status === "uploaded";
     const seconds = job?.started ? (new Date(job.finished || Date.now()) - new Date(job.started)) / 1000 : null;
     const analysisStatus = step?.phases?.pptx_analysis?.status;
+    const reviewLabel = job?.final_export?.correction_review_required ? "PowerPoint corrections need review" :
+        job?.final_export?.draft_output || job?.final_export?.warnings ? "accuracy validation needs review" : "";
     const draftReady = !!job?.final_export?.archive_ready &&
-        (job.status === "review" || job.final_export?.draft_output);
-    const message = draftReady ?
-        (job.final_export?.correction_review_required ? "Draft ZIP ready; PowerPoint corrections need review" :
-            "Draft ZIP ready; source review warnings remain") : job?.status === "review" ?
+        (job?.status === "review" || job?.final_export?.draft_output);
+    const message = draftReady ? "Draft ZIP ready" + (reviewLabel ? " · " + reviewLabel : " · source review warnings remain") :
+        job?.status === "review" ?
         (
             analysisStatus === "completed" ? "Slide analysis complete; source review required before correction" :
             analysisStatus === "failed" ? "Slide analysis failed; reprocess to retry the analysis" :
                 "Source review required before slide analysis") :
+        ["completed", "completed_with_warnings"].includes(job?.status) ?
+            "Processing Completed" + (reviewLabel ? " · " + reviewLabel : "") :
         job?.status === "queued" ? "Waiting in queue" : job?.status === "paused" ? "Paused at a safe checkpoint" :
         job?.status === "stopped" ? "Stopped · validated pages saved" : active ?
         processingStatus(step) || "Starting PDF processing" : "Processing " + job?.status;
@@ -758,8 +758,8 @@ function workspaceViewer() {
         }).join("");
     }
     const dpi = Math.min(220, Math.round(100 * W.zoom / 100));
-    $("#viewer").innerHTML = '<div class="pl"><span>' + esc(page.source === "ocr" ?
-        engineName(page.ocr_engine) || "OCR" : "Native PDF") + ' · ' + W.zoom + '%</span>' +
+    $("#viewer").innerHTML = '<div class="pl"><span>' + esc(pageExtractionLabel(page)) +
+        ' · ' + W.zoom + '%</span>' +
         '<a class="workspace-link" target="_blank" rel="noopener" href="' + docUrl() + '/pdf#page=' + page.n +
         '">Open original</a></div><div class="page inspection-page" style="width:' + W.zoom + '%">' +
         '<img src="' + docUrl() + '/page/' + page.n + '.png?dpi=' + dpi + '" alt="Page ' + page.n + '">' +
@@ -791,10 +791,16 @@ function movePage(step) {
     updatePageInspector();
 }
 
+function pageExtractionLabel(page) {
+    const engine = engineName(page.ocr_engine || page.diag?.ocr?.engine) || "OCR";
+    if (page.source === "native+ocr") return "Native PDF + " + engine;
+    return page.source === "ocr" ? engine : "Native PDF";
+}
+
 function pageDiagnostics(page) {
     const diag = page.diag, ocr = diag.ocr;
     const confidence = diag.confidence == null ? "Confidence unavailable" : badge(diag.confidence * 100);
-    const selected = page.source === "ocr" ? engineName(page.ocr_engine || ocr?.engine) || "OCR" : "Native PDF";
+    const selected = pageExtractionLabel(page);
     const attempts = (ocr?.attempts || []).map(attempt => '<div>' + esc(attempt.model || engineName(attempt.engine)) +
         ' · ' + esc(attempt.status) + ' · ' + esc(attempt.seconds) + ' s' +
         (attempt.language_configuration === "model-default" ? ' · Model language defaults' :
@@ -885,9 +891,15 @@ async function reviewPanel() {
             failedLayoutPages ? "Failed on " + failedLayoutPages + " pages" : "Unavailable";
     const layoutCount = data.pages.reduce((total, item) => total + (item.layout_regions?.length || 0), 0);
     const layoutSeconds = data.jobs?.[0]?.processing?.phases?.detection?.seconds;
-    const selectedOcr = [...new Set(data.pages.map(item => item.ocr_engine).filter(Boolean))];
+    const selectedOcr = [...new Set(data.pages.filter(item => ["ocr", "native+ocr"].includes(item.source))
+        .map(item => item.ocr_engine || item.diag?.ocr?.engine).filter(Boolean))];
     const ocrLabel = selectedOcr.length ? selectedOcr.map(engineName).join(", ") : "Native PDF text";
     const savedXml = data.submission_export?.outputs?.xml;
+    const phase2Publication = data.submission_export?.publication;
+    const phase2PublicationNotice = data.phase === "2" ? '<div>Phase 2 output ' +
+        esc(phase2Publication?.status || "pending") +
+        (phase2Publication?.output_folder ? ' · ' + esc(phase2Publication.output_folder) : '') +
+        (phase2Publication?.error ? '<p class="notice">' + esc(phase2Publication.error) + '</p>' : '') + '</div>' : '';
     const advanced = '<div class="sec">Processing details</div><div class="card"><div>Phase ' + esc(data.phase) +
         ' | ' + esc(data.pages.length) + ' pages | OCR ' + esc(ocrLabel) + '</div>' +
         '<div>DocLayout-YOLO | ' + esc(layoutStatus) + ' | ' + layoutCount + ' detections' +
@@ -895,6 +907,7 @@ async function reviewPanel() {
         '<div>Processing time | ' + esc(data.seconds) + ' s</div>' +
         (savedXml ? '<div>XML saved to ' + esc(data.submission_export.output_folder) + '</div>' :
             data.submission_export?.error ? '<div class="notice">' + esc(data.submission_export.error) + '</div>' : '') + '</div>' +
+        phase2PublicationNotice +
         counts + '<div id="page-diagnostics">' + pageDiagnostics(page) + '</div>' +
         '<div class="sec">Validation</div><div class="card">XML ' +
         (data.validation.issues.length ? esc(data.validation.issues.join(", ")) : "passed structural checks") +
@@ -976,7 +989,7 @@ function exportCard(report, links) {
         completed: report.content_validation?.status === "validation_partial" ||
             report.content_validation?.presentation?.status === "manual_review_required" ?
             "XML and PowerPoint generated · content review required" : "XML and PowerPoint generated",
-        completed_with_warnings: "XML and PowerPoint generated · warnings need attention",
+        completed_with_warnings: "Processing Completed · accuracy validation needs review",
         manual_review_required: "Draft XML · manual review required",
         partial: report.outputs.pptx ? "XML and PowerPoint available · ZIP failed" : "XML available · PowerPoint failed",
         failed: "Export failed",
@@ -992,7 +1005,7 @@ function exportCard(report, links) {
                 '<a class="workspace-link" href="' + links[kind] + '">Download ' + label + '</a>';
         }).join("") +
         (["completed", "completed_with_warnings"].includes(report.status) && links.zip ? '<div><a class="workspace-link" href="' +
-            links.zip + '">Download both as ZIP</a></div>' : '') +
+            links.zip + '">Download Output (ZIP)</a></div>' : '') +
         (report.error ? '<div class="notice">' + esc(report.error) + '</div>' : '') + '</article>';
 }
 
@@ -1045,7 +1058,7 @@ function changesPanel(data) {
         history.innerHTML = (reports.length ? '<div class="sec">Export history</div>' : '') + reports.map(report => report.mode === "unified" ?
             '<div class="card">' + esc(new Date(report.created).toLocaleString()) + ' · ' + esc(report.status) +
                 (["completed", "completed_with_warnings"].includes(report.status) && report.archive?.valid ? '<div><a class="workspace-link" href="' +
-                    presentationLinks(url, report.id).zip + '">Download archived final ZIP</a></div>' : '') + '</div>' : report.outputs ?
+                    presentationLinks(url, report.id).zip + '">Download Output (ZIP)</a></div>' : '') + '</div>' : report.outputs ?
             exportCard(report, presentationLinks(url, report.id)) :
             '<div class="card"><a class="workspace-link" href="' + presentationLinks(url, report.id).pptx + '">' +
             esc(report.filename) + '</a> · ' + report.applied.length + ' edits · ' +
@@ -1293,6 +1306,52 @@ $("#batch").onclick = async () => {
 };
 let startupRefresh;
 
+async function loadAIModelStatus() {
+    const message = $("#ai-model-status-message"), list = $("#ai-model-status-list");
+    const refresh = $("#ai-model-status-refresh");
+    if (!message || !list) return;
+    if (refresh) refresh.disabled = true;
+    message.textContent = "Reading runtime readiness and saved execution records...";
+    list.replaceChildren();
+    try {
+        const data = await workspaceFetch("/api/model-status");
+        $("#ai-model-status-routing").textContent = data.routing;
+        const stateLabel = model => model.availability;
+        list.innerHTML = (data.models || []).map(model => {
+            const validation = model.inference?.validation || {};
+            const attempts = Object.entries(model.inference?.attempts || {});
+            const attemptText = attempts.length ? attempts.map(([status, count]) => status + " " + count).join(" · ") : "None recorded";
+            const languageText = model.languages?.length ? "Installed language packs: " + model.languages.join(", ") : "";
+            const modelText = model.model ? "Runtime model: " + model.model : "Runtime model name unavailable";
+            const installedText = model.installed === true ? "Runtime/model files detected" :
+                model.installed === false ? "Runtime/model files not detected" : "Installation state not reported";
+            const verified = model.verification || "No saved execution evidence";
+            const validationText = Object.keys(validation).length ?
+                "Execution outcomes: " + Object.entries(validation).map(([status, count]) => status + " " + count).join(" · ") : "";
+            return '<article class="ai-model-status-card"><header><strong>' + esc(model.name) +
+                '</strong><span class="ai-model-state" data-available="' + Boolean(model.available) + '">' +
+                esc(stateLabel(model)) + '</span></header><p>' + esc(installedText) + ' · ' + esc(modelText) + '</p><p><strong>Purpose:</strong> ' +
+                esc(model.purpose) + '</p><p><strong>Verification:</strong> ' + esc(verified) + '</p>' +
+                (validationText ? '<p>' + esc(validationText) + '</p>' : '') +
+                (attempts.length ? '<p><strong>Routing records:</strong> ' + esc(attemptText) + '</p>' : '') +
+                (languageText ? '<p>' + esc(languageText) + '</p>' : '') +
+                (model.id === "qwen3" ? '<p>Model startup warm-up is reported separately under System diagnostics.</p>' : '') +
+                '</article>';
+        }).join("");
+        message.textContent = "Read-only status refreshed. " + data.sampled_jobs +
+            " recent completed job records checked; no model inference was started.";
+    } catch (error) {
+        message.textContent = /404/.test(error.message) ?
+            "This running backend has not loaded the read-only model status endpoint yet. Restart DocuSync in its WksAdmin desktop session to load saved inference verification." :
+            "Model status could not be loaded: " + error.message;
+        $("#ai-model-status-routing").textContent = "The current Automatic OCR route could not be checked.";
+    } finally {
+        if (refresh) refresh.disabled = false;
+    }
+}
+
+$("#ai-model-status-refresh")?.addEventListener("click", loadAIModelStatus);
+
 async function loadDocumentAudit(startup) {
     const panel = $("#document-ai-audit"), id = S.id;
     if (W.batch || !id || !S.data?.pages) {
@@ -1385,9 +1444,10 @@ $("#startup-retry").onclick = async () => {
     }
 };
 
-$("#settings").onclick = () => {
+$("#settings")?.addEventListener("click", () => {
     $("#settings-dialog").showModal();
     loadOcrSettings();
+    loadAIModelStatus();
     loadStartupStatus().then(loadDocumentAudit);
     $("#settings-info").textContent = "Checking local processing settings…";
     $("#profile-status").textContent = "";
@@ -1409,7 +1469,7 @@ $("#settings").onclick = () => {
             "DocLayout-YOLO " + (health.doclayout?.status || "unavailable"),
         ].join(" · ");
     }).catch(error => { $("#settings-info").textContent = error.message; });
-};
+});
 $("#startup-button").onclick = () => {
     loadStartupStatus();
     $("#startup-status").scrollIntoView({block: "nearest"});

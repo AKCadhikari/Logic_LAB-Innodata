@@ -85,6 +85,75 @@ def test_absent_math_and_assets_are_not_applicable_and_clean_checks_pass():
     assert report["status"] == "passed"
 
 
+def test_source_review_does_not_fail_a_correct_page_count_and_order():
+    document = DocIR("case", "source.pdf", lang="en", pages=[
+        PageIR(1, 595, 842, [Block("p", "Source paragraph")]),
+    ])
+    xml = b'<document lang="en"><page n="1"><p>Source paragraph</p></page></document>'
+    review = {"checks": [{"category": "page_quality_gate", "status": RECOVERABLE,
+                          "page": 1, "reason": "A separate source-text check needs review."}]}
+
+    report = validation_report(
+        document, xml, {"well_formed": True, "issues": [], "pages": 1, "formulas": 0},
+        {"valid": True, "total_references": 0, "resolved_references": 0},
+        {"status": "matched_extraction", "totals": {"paragraph_expected": 1,
+                                                       "paragraph_represented": 1},
+         "issues": [], "mathematics": []},
+        {}, review, presentation={"presentation_validation": {"structure": {"preserved": True}},
+                                 "slides": 1}, source_order_recovery=native_source_check(),
+    )
+    checks = {check["category"]: check for check in report["checks"]}
+
+    assert checks["page_count_and_order"]["status"] == PASSED
+    assert checks["pdf_source_evidence"]["status"] == RECOVERABLE
+    assert report["status"] == "needs_source_review"
+
+
+def test_authors_and_references_match_across_pdf_wraps_and_superscript_spacing():
+    document = DocIR("case", "source.pdf", lang="en", pages=[PageIR(1, 595, 842, [
+        Block("p", "Akbarov Davlatalia, Nuritdinov Jalolxona,∗", kind="byline"),
+        Block("p", "aDepartment of Mathematics, Kokand University.", kind="affiliation"),
+        Block("p", "A study of singular integral equations and their sta\u00ad\nbility.",
+              kind="reference_entry"),
+    ])])
+    xml = (b'<document lang="en"><page n="1"><byline>Akbarov Davlatali a, '
+           b'Nuritdinov Jalolxon a, *</byline><affiliation>a Department of Mathematics, '
+           b'Kokand University.</affiliation><reference>A study of singular integral '
+           b'equations and their stability.</reference></page></document>')
+    report = validation_report(
+        document, xml, {"well_formed": True, "issues": [], "pages": 1, "formulas": 0},
+        {"valid": True, "total_references": 0, "resolved_references": 0},
+        {"status": "matched_extraction", "totals": {"paragraph_expected": 3,
+                                                       "paragraph_represented": 3},
+         "issues": [], "mathematics": []}, {}, {"checks": []},
+        presentation={"presentation_validation": {"structure": {"preserved": True}},
+                      "slides": 1}, source_order_recovery=native_source_check(),
+    )
+    checks = {check["category"]: check for check in report["checks"]}
+
+    assert checks["author_and_affiliation_content"]["status"] == PASSED
+    assert checks["citations_and_references"]["status"] == PASSED
+
+
+def test_source_name_match_requires_complete_xml_words():
+    document = DocIR("case", "source.pdf", lang="en", pages=[PageIR(1, 595, 842, [
+        Block("p", "Ann", kind="byline"),
+    ])])
+    report = validation_report(
+        document, b'<document lang="en"><page n="1"><p>Annual report</p></page></document>',
+        {"well_formed": True, "issues": [], "pages": 1, "formulas": 0},
+        {"valid": True, "total_references": 0, "resolved_references": 0},
+        {"status": "matched_extraction", "totals": {"paragraph_expected": 1,
+                                                       "paragraph_represented": 1},
+         "issues": [], "mathematics": []}, {}, {"checks": []},
+        presentation={"presentation_validation": {"structure": {"preserved": True}}, "slides": 1},
+        source_order_recovery=native_source_check(),
+    )
+    checks = {check["category"]: check for check in report["checks"]}
+
+    assert checks["author_and_affiliation_content"]["status"] == RECOVERABLE
+
+
 def test_formula_warning_is_noncritical_when_source_crop_is_available():
     document = DocIR("case", "source.pdf", pages=[
         PageIR(1, 595, 842, [Block("p", "x + y", kind="equation")])
@@ -129,6 +198,23 @@ def test_native_pdf_text_order_recovers_layout_reordering(tmp_path):
     assert report["pages_reordered"] == [1]
 
 
+def test_native_pdf_validation_refreshes_stale_numeric_inventory(tmp_path):
+    path = tmp_path / "numeric-source.pdf"
+    with pymupdf.open() as source:
+        page = source.new_page(width=400, height=400)
+        page.insert_text((40, 50), "COVID-19 | 15")
+        page.insert_text((40, 75), "starved")
+        source.save(path)
+    document = DocIR("numeric", str(path), "en", [PageIR(1, 400, 400, [
+        Block("p", "COVID-19 | 15 starved", source="native"),
+    ], source="native", diag={"native_numeric_inventory": {"-19": 1, "15s": 1}})])
+
+    result = reconcile_native_reading_order(document)
+
+    assert result["status"] == PASSED
+    assert document.pages[0].diag["native_numeric_inventory"] == {"19": 1, "15": 1}
+
+
 def test_native_pdf_text_missing_from_ir_is_recoverable(tmp_path):
     path = tmp_path / "source.pdf"
     with pymupdf.open() as source:
@@ -144,3 +230,8 @@ def test_native_pdf_text_missing_from_ir_is_recoverable(tmp_path):
     assert report["status"] == RECOVERABLE
     assert report["unresolved_pages"] == [1]
     assert "72" in report["pages"][0]["missing_source_tokens"]
+def test_native_reflow_tolerates_japanese_line_wraps_without_relaxing_korean_words():
+    from quality.source_validation import _reflow_tokens
+
+    assert _reflow_tokens("デジタル\nツイン技術") == _reflow_tokens("デジタルツイン技術")
+    assert _reflow_tokens("한국어 문장") != _reflow_tokens("한국어문장")

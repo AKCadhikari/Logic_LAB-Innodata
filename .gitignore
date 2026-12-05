@@ -4,6 +4,7 @@ __pycache__/
 *.pyo
 .venv/
 .venv-*/
+**/.venv/
 venv/
 ENV/
 env/
@@ -12,15 +13,19 @@ env/
 .ruff_cache/
 .coverage*
 
-# Local configuration, logs, caches, databases, backups, and temporary artifacts
+# Private configuration, runtime state, and generated artifacts
 .env
 *.env
 .env.*
 !.env.example
+config.json
+email_config.json
 *.log
 *.sqlite
 *.sqlite3
 *.db
+*.db-wal
+*.db-shm
 *.tmp
 *.temp
 *.bak
@@ -32,28 +37,53 @@ env/
 .docsync_cache/
 docsync_run/
 .cache/
+storage/
+logs/
+artifacts/
+accuracy-review/
 **/.recovery-backups/
 **/backup/
 **/backups/
-/hackathon-project/.resume_f857_batch.py
-/hackathon-project/.retry_fresh_batch.py
-storage/
-logs/
 
-# Competition inputs and generated phase outputs are local/private
+# Local or duplicate application workspaces and model files
+/.sample-inspect/
+/models/
+/DocuSyncAI-starter/
+/hackathon-project/
+/.legacy-archive/
+/.legacy-partial/
+
+# Phase submission data stays local; keep only empty folder markers tracked
 /phase-1/input/*
 !/phase-1/input/.gitkeep
 /phase-1/output/*
 !/phase-1/output/.gitkeep
 /phase-1/reports/*
 !/phase-1/reports/.gitkeep
+/phase-1/Assets/*
+!/phase-1/Assets/.gitkeep
 /phase-2/input/*
 !/phase-2/input/.gitkeep
 /phase-2/output/*
 !/phase-2/output/.gitkeep
 /phase-2/reports/*
 !/phase-2/reports/.gitkeep
+/phase-2/Assets/*
+!/phase-2/Assets/.gitkeep
 
-# In-place assets retained by the legacy local runtime
-/hackathon-project/models/layout/universal/DocLayout-YOLO-universal.pt
-/hackathon-project/third_party/DocLayout-YOLO-release-v2/
+# Internal sample materials and review evidence
+/project/config/verified_sample.json
+/docs/ARABIC_OCR_AUDIT.md
+/docs/BENCHMARKS.md
+/docs/LOCAL_SAMPLE_VERIFICATION.md
+/docs/benchmark_results.json
+/docs/screenshots/bulk-completed-results.png
+/docs/screenshots/bulk-folder-review.png
+/docs/screenshots/bulk-processing-queue.png
+/DEPLOYMENT_AND_ROLLBACK_PLAN.md
+/docs/OFFICIAL_SAMPLE_VALIDATION.md
+/docs/REPOSITORY_AUDIT.md
+/report/REPORT_EVIDENCE.md
+/Logic_LAB-Innodata.pdf
+/project-demo.mp4
+/report/

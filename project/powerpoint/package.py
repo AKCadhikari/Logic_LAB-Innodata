@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
+import os
 from pathlib import Path
 import posixpath
 from tempfile import TemporaryDirectory
@@ -18,6 +19,17 @@ TYPES = "http://schemas.openxmlformats.org/package/2006/content-types"
 IMAGE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
 MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 SUBTREE_TAGS = {qn("m:oMath"), qn("p:txBody"), qn("p:spTree")}
+
+
+def temporary_parent_for(parent: Path, filename: str, *, prefix: str = "tmp-") -> Path:
+    """Use a short same-volume ancestor when nested Windows paths approach MAX_PATH."""
+    candidate = Path(parent)
+    if os.name != "nt":
+        return candidate
+    reserve = len(prefix) + 8 + 1 + len(filename) + 16
+    while len(str(candidate)) + reserve > 240 and candidate.parent != candidate:
+        candidate = candidate.parent
+    return candidate
 
 
 @dataclass(frozen=True)
@@ -187,8 +199,10 @@ def write_deck(source: Path, target: Path, edits: dict[str, list[RunEdit]], slid
     if source.resolve() == target.resolve() or (target.exists() and target.samefile(source)):
         raise ValueError("Choose an output path different from the original presentation.")
     target.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix="deck-", dir=target.parent) as temp:
-        staged = Path(temp) / "validated.pptx"
+    prefix = "d-"
+    temp_parent = temporary_parent_for(target.parent, "v.pptx", prefix=prefix)
+    with TemporaryDirectory(prefix=prefix, dir=temp_parent) as temp:
+        staged = Path(temp) / "v.pptx"
         with ZipFile(source) as original, ZipFile(staged, "w") as output:
             pictures = pictures or {}
             media = media or {}

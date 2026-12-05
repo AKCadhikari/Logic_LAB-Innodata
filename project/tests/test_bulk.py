@@ -37,11 +37,13 @@ def test_bulk_warning_detection_ignores_resolved_checks():
     }, [])
 
 
-def documents(*, encrypted=False):
+def documents(*, encrypted=False, variant=""):
     with pymupdf.open() as document:
         page = document.new_page()
         page.insert_text((72, 72), "Quarterly review", fontsize=20)
         page.insert_text((72, 130), SOURCE)
+        if variant:
+            document.set_metadata({"producer": variant})
         options = {"encryption": pymupdf.PDF_ENCRYPT_AES_256, "user_pw": "test"} if encrypted else {}
         pdf = document.tobytes(**options)
     deck = Presentation()
@@ -77,9 +79,11 @@ def workspace(tmp_path, monkeypatch):
 def stage(client, folders, phase="2", *, upload=True):
     client.get(BASE)
     key = uuid4().hex
-    body = {"id": key, "phase": phase, "ocr_engine": "paddleocr",
+    body = {"id": key, "ocr_engine": "paddleocr",
             "folders": [{"name": folder, "files": [{"name": name, "size": len(data)} for name, data in files]}
                         for folder, files in folders]}
+    if phase is not None:
+        body["phase"] = phase
     response = client.post(BASE, json=body)
     assert response.status_code == 201, response.data
     url = f"{BASE}/{key}"
@@ -94,6 +98,35 @@ def stage(client, folders, phase="2", *, upload=True):
                     assert response.status_code == 200, response.data
                     assert client.put(path, data={"file": (BytesIO(data), name)}).json == response.json
     return url, client.get(url).json
+
+
+def test_bulk_phase_defaults_to_phase_two(workspace):
+    client, _ = workspace
+    pdf, deck = documents()
+    _url, batch = stage(client, [("Default phase", [("input.pdf", pdf), ("input.pptx", deck)])],
+                        phase=None, upload=False)
+    assert batch["phase"] == "2"
+
+
+def test_bulk_duplicate_pair_is_not_enqueued_or_exposed_by_id(workspace, monkeypatch):
+    client, open_workspace = workspace
+    ws = open_workspace()
+    pdf, deck = documents()
+    existing = ws.upload("existing.pdf", BytesIO(pdf), None, "another-owner", phase="2", defer=True,
+                         presentation=("existing.pptx", BytesIO(deck)))
+    submitted = []
+    monkeypatch.setattr(ws, "_submit", lambda *args, **kwargs: submitted.append(args[0]) or True)
+    url, _ = stage(client, [("Renamed duplicate", [("renamed.pdf", pdf), ("renamed.pptx", deck)])])
+    response = client.post(url + "/start")
+    assert response.status_code in {200, 202}, response.data
+    batch = client.get(url).json
+    assert batch["jobs"][0]["status"] == "duplicate"
+    assert batch["counts"]["duplicate"] == 1
+    assert "duplicate_of" not in batch["jobs"][0]
+    assert submitted == []
+    with ws.db() as db:
+        assert db.execute("SELECT COUNT(*) FROM documents WHERE phase='2'").fetchone()[0] == 1
+        assert db.execute("SELECT duplicate_of FROM bulk_jobs WHERE id=?", (batch["jobs"][0]["id"],)).fetchone()[0] == existing
 
 
 def wait_for(client, url, condition):
@@ -115,9 +148,10 @@ def test_folder_upload_pairing_and_ownership(workspace):
     assert client.get("/bulk").status_code == 200
     assert b"Bulk Processing" in client.get("/").data
     pdf, deck = documents()
+    second_pdf, _ = documents(variant="Second folder")
     valid = [("Different.PDF", pdf), ("Errata.PPTX", deck)]
     collection = [
-        ("2019001878574X", valid), ("PL202611162", valid),
+        ("2019001878574X", valid), ("PL202611162", [("Different.PDF", second_pdf), valid[1]]),
         ("Missing PDF", [("deck.pptx", deck)]), ("Missing PPTX", [("text.pdf", pdf)]),
         ("Unexpected", [*valid, ("notes.txt", b"notes")]),
         ("Two PDFs", [*valid, ("other.pdf", pdf)]), ("Two decks", [*valid, ("other.pptx", deck)]),
@@ -150,10 +184,15 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     client, restart = workspace
     pdf, deck = documents()
     bad_pdf, _ = documents(encrypted=True)
+    retry_pdf, _ = documents(variant="Retry")
+    following_pdf, _ = documents(variant="Following")
+    canceled_pdf, _ = documents(variant="Canceled")
     pair = [("source.pdf", pdf), ("error.pptx", deck)]
     url, _ = stage(client, [
         ("2019001878574X", pair), ("PL202611161", [("locked.pdf", bad_pdf), pair[1]]),
-        ("PL202611162", [("retry.pdf", pdf), pair[1]]), ("20190016080822", pair), ("20259008801743", pair),
+        ("PL202611162", [("retry.pdf", retry_pdf), pair[1]]),
+        ("20190016080822", [("source.pdf", following_pdf), pair[1]]),
+        ("20259008801743", [("source.pdf", canceled_pdf), pair[1]]),
     ])
     ws = app.extensions["workspace"]
     first_progress, proceed = Event(), Event()
@@ -202,17 +241,16 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     assert "encrypted" in failed["error"] and "PowerPoint" in partial["error"]
     assert set(partial["downloads"]) == {"xml"}
     assert canceled["downloads"] == {}
-    assert all(Path(ws.phase_output_dir("2") / "bulk" / result["id"] / job["folder"]).is_dir()
-               for job in (first, partial, following))
+    history = ws.phase_history_dir("2") / "bulk" / result["id"]
+    assert all((history / job["folder"]).is_dir() for job in (first, partial, following))
     assert result["jobs"][0]["started"] <= result["jobs"][0]["finished"]
     with ZipFile(BytesIO(client.get(result["download"]).data)) as zip_file:
         assert zip_file.testzip() is None
         assert set(zip_file.namelist()) == {
-            "2019001878574X/source.xml", "2019001878574X/source_repaired.pptx", "PL202611162/retry.xml",
-            "20190016080822/source.xml", "20190016080822/source_repaired.pptx", "bulk-report.json",
+            "2019001878574X/source.xml", "2019001878574X/source.pptx",
+            "20190016080822/source.xml", "20190016080822/source.pptx",
         }
-        manifest = json.loads(zip_file.read("bulk-report.json"))
-        assert manifest["jobs"][2]["status"] == "partial" and len(manifest["jobs"][2]["outputs"]) == 1
+        assert not any(name.lower().endswith((".json", ".txt")) for name in zip_file.namelist())
     xml_bytes = client.get(first["downloads"]["xml"]).data
     deck_bytes = client.get(first["downloads"]["pptx"]).data
     assert SOURCE in "".join(etree.fromstring(xml_bytes).itertext())
@@ -229,7 +267,7 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     recovered = wait_batch(client, url)
     assert recovered["jobs"][1]["status"] == "failed"
     assert recovered["jobs"][2]["status"] == "completed_with_warnings" and len(recovered["jobs"][2]["downloads"]) == 2
-    assert len(list((ws.phase_output_dir("2") / "bulk" / result["id"] / partial["folder"]).iterdir())) == 2
+    assert len(list((history / partial["folder"]).iterdir())) == 2
     assert client.post(f"{url}/jobs/{first['id']}/retry").status_code == 409
     ws.worker.shutdown()
     before = list(calls)
@@ -239,8 +277,9 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     assert client.get(first["downloads"]["xml"]).data == xml_bytes
     assert before == calls
 
+    browser_pdf, _ = documents(variant="Browser comparison")
     paired = client.post("/api/paired-jobs", data={"upload_key": str(uuid4()), "phase": "2",
-                         "ocr_engine": "paddleocr", "pdf": (BytesIO(pdf), "source.pdf"),
+                         "ocr_engine": "paddleocr", "pdf": (BytesIO(browser_pdf), "source.pdf"),
                          "pptx": (BytesIO(deck), "error.pptx")})
     assert paired.status_code == 202
     single_url = f"/api/documents/{paired.json['id']}"
@@ -248,7 +287,7 @@ def test_sequential_progress_failure_retry_and_downloads(workspace, monkeypatch)
     assert single["jobs"][0]["status"] == "completed"
     with ZipFile(BytesIO(client.get(single_url + "/final-output").data)) as zip_file:
         assert etree.tostring(etree.fromstring(zip_file.read("source.xml"))) == etree.tostring(etree.fromstring(xml_bytes))
-        with ZipFile(BytesIO(zip_file.read("source_repaired.pptx"))) as single_deck, ZipFile(BytesIO(deck_bytes)) as bulk_deck:
+        with ZipFile(BytesIO(zip_file.read("source.pptx"))) as single_deck, ZipFile(BytesIO(deck_bytes)) as bulk_deck:
             assert single_deck.read("ppt/slides/slide1.xml") == bulk_deck.read("ppt/slides/slide1.xml")
     assert [row["id"] for row in client.get("/api/history").json["pdfs"]] == [paired.json["id"]]
 
@@ -275,7 +314,7 @@ def test_pending_upload_and_cancel_claimed_but_not_running(workspace):
     assert client.post(f"{url}/jobs/{canceled['id']}/retry").status_code == 202
     result = wait_batch(client, url)
     assert result["counts"]["completed_with_warnings"] == 1
-    assert (ws.phase_output_dir("1") / "bulk" / result["id"] / canceled["folder"]).is_dir()
+    assert (ws.phase_history_dir("1") / "bulk" / result["id"] / canceled["folder"]).is_dir()
 
 
 def test_source_review_exports_marked_draft_warning_and_preserves_xml_assets(workspace, monkeypatch):
@@ -311,9 +350,10 @@ def test_source_review_exports_marked_draft_warning_and_preserves_xml_assets(wor
         assert job["source_review"]["summary"]["total"] == len(job["source_review"]["checks"])
         assert job["source_validation"]["status"] == "needs_source_review"
         with ZipFile(BytesIO(client.get(waiting["download"]).data)) as archive:
-            warning_name = "PL202611161/SOURCE_REVIEW_WARNING.txt"
-            assert warning_name in archive.namelist()
-            assert "Page 1: source_numeric_disagreement" in archive.read(warning_name).decode("utf-8")
+            names = set(archive.namelist())
+            assert "PL202611161/illustrated.xml" in names
+            assert "PL202611161/illustrated.pptx" in names
+            assert not any(name.lower().endswith((".json", ".txt")) for name in names)
 
     response = client.patch(f"/api/documents/{job['id']}/metadata",
                             json={"title": "Quarterly review", "lang": "en", "approved": True})
@@ -339,12 +379,8 @@ def test_source_review_exports_marked_draft_warning_and_preserves_xml_assets(wor
         assert assets
         for asset in assets:
             assert archive.read(f"PL202611161/{asset}").startswith(b"\x89PNG\r\n\x1a\n")
-        warning_name = "PL202611161/SOURCE_REVIEW_WARNING.txt"
-        assert warning_name in archive.namelist()
-        warning = archive.read(warning_name).decode("utf-8")
-        assert "Page 1: unverified_numeric_evidence" in warning
-        report = json.loads(archive.read("bulk-report.json"))
-        assert report["jobs"][0]["has_source_warnings"] is True
+        assert "PL202611161/illustrated.pptx" in archive.namelist()
+        assert not any(name.lower().endswith((".json", ".txt")) for name in archive.namelist())
     assert client.post(f"/api/documents/{job['id']}/layout").status_code == 202
     assert wait_batch(client, url)["jobs"][0]["status"] == "completed_with_warnings"
     assert len(client.get(f"/api/documents/{job['id']}").json["jobs"]) == 2
@@ -375,10 +411,11 @@ def test_bulk_correction_only_warning_is_marked_and_downloaded_as_draft(workspac
         assert job["draft_output"] and not job["has_source_warnings"]
         assert job["correction_review_count"] == 1
         with ZipFile(BytesIO(client.get(result["download"]).data)) as archive:
-            assert "Correction Review/SOURCE_REVIEW_WARNING.txt" in archive.namelist()
-            manifest = json.loads(archive.read("bulk-report.json"))["jobs"][0]
-            assert manifest["draft_output"] and not manifest["has_source_warnings"]
-            assert any(item["kind"] == "source_review_warning" for item in manifest["outputs"])
+            names = set(archive.namelist())
+            assert "Correction Review/review.xml" in names
+            assert "Correction Review/review.pptx" in names
+            assert not any(name.endswith("output_images/") for name in names)
+            assert not any(name.lower().endswith((".json", ".txt")) for name in names)
 
 
 def test_retry_reuses_saved_pair_and_targets_source_review_pages(workspace, monkeypatch):
@@ -458,8 +495,9 @@ def test_automatic_recovery_uses_one_bounded_targeted_retry(workspace, monkeypat
 def test_restart_recovers_pending_jobs_and_reports_interrupted_attempt(workspace, monkeypatch):
     client, restart = workspace
     pdf, deck = documents()
+    waiting_pdf, _ = documents(variant="Waiting")
     pair = [("sample.pdf", pdf), ("error.pptx", deck)]
-    url, _ = stage(client, [("Interrupted", pair), ("Waiting", pair)])
+    url, _ = stage(client, [("Interrupted", pair), ("Waiting", [("sample.pdf", waiting_pdf), pair[1]])])
     ws = app.extensions["workspace"]
     abandoned = Future()
     monkeypatch.setattr(ws.worker, "submit", lambda *args, **kwargs: abandoned)

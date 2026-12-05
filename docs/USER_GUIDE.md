@@ -30,8 +30,7 @@ python project\main.py --phase 1
 ```
 
 See [local OCR setup](LOCAL_OCR.md) for OCR engines, DocLayout-YOLO, optional Docling, and runtime controls.
-See the [historical AI Catalyst compliance checklist](archive/COMPLIANCE_CHECKLIST-2026-11-26.md) for the dated requirements review.
-See [local sample verification](LOCAL_SAMPLE_VERIFICATION.md) for the recorded DocLayout inference, XML comparison and PPTX reference results.
+See the [historical requirements traceability](REQUIREMENTS_TRACEABILITY.md) for the dated requirement mapping.
 
 * **Input**: any folder containing `*.pdf` (and optionally `*.pptx`). Nothing is hard-coded to file names.
 * **Output** (`--output`): each export has its own `<pdf stem>/<export id>/` folder containing
@@ -65,7 +64,7 @@ and unsupported equation structures require manual review. `--ai-review` adds ad
 selected unresolved items using local Ollama. Set `amend_embedding_model` in the project configuration to
 an installed local embedding model to supplement keyword and fuzzy retrieval.
 
-On Windows, double-click **[Start_DocuSync_AI.bat](../Start_DocuSync_AI.bat)**. The launcher finds or starts Ollama,
+On Windows, run **[start_doc_sync.ps1](../start_doc_sync.ps1)** from PowerShell. The launcher finds or starts Ollama,
 warms each configured model in turn, and verifies which models Ollama keeps loaded. It then starts the existing
 workspace, checks the backend and frontend, and opens [DocuSync AI](http://127.0.0.1:8765/) in the default browser.
 Open **AI startup** in the workspace to see each model's installation, residency and synthetic inference status.
@@ -73,6 +72,19 @@ Open **AI startup** in the workspace to see each model's installation, residency
 The launcher uses the built-in defaults. To override them, copy `.env.example` to `.env`. Both the launcher and the
 application read the same settings. When supplied, a JSON configuration is loaded first, then `.env`, then the
 process environment. A running workspace with changed settings needs a launcher restart.
+
+When Outlook notifications are enabled, start or restart DocuSync from the same signed-in Windows desktop session
+that owns the configured Classic Outlook profile. From PowerShell in the canonical repository, use the root
+virtual environment and managed startup controller:
+
+```powershell
+Set-Location (Read-Host 'Enter the DocuSync AI application root')
+& '.\.venv\Scripts\python.exe' -B '.\project\startup.py' restart --port 8765 --no-browser
+```
+
+The controller verifies the existing managed process before restarting it. If it cannot confirm ownership, it
+stops without killing an unrelated process or starting a duplicate instance. Outlook COM runs under the same
+Windows user that started the application; do not run this command through a different account or service.
 
 | Startup mode | Behavior |
 | --- | --- |
@@ -94,9 +106,9 @@ for output from an Ollama server started by the launcher.
 For controlled shutdown or restart, run one of these from the repository root. Shutdown leaves a workspace
 with active requests or document jobs running. Repeat the command after the work completes.
 
-```cmd
-Start_DocuSync_AI.bat -Action Stop
-Start_DocuSync_AI.bat -Action Restart
+```powershell
+.\start_doc_sync.ps1 -Action Stop
+.\start_doc_sync.ps1 -Action Restart
 ```
 
 If you originally started the backend directly from a terminal, close it from that terminal before using the
@@ -183,7 +195,7 @@ local DocLayout environment from the repository root.
 git lfs install
 git lfs pull
 git submodule update --init -- third_party/DocLayout-YOLO-release-v2
-Set-Location Logic_LAB-Innodata
+Set-Location <repository-root>
 py -3.11 -m venv .venv-doclayout
 .\.venv-doclayout\Scripts\python.exe -m pip install .\third_party\DocLayout-YOLO-release-v2
 ```
@@ -302,10 +314,19 @@ still requires visual review, especially for dates, units, and punctuation.
 ```
 project/            main.py, requirements.txt, config/ ingestion/ diagnostics/ ocr/ layout/ xml_engine/
                     comparison/ powerpoint/ agents/ quality/ reporting/ ui/ utils/ tests/
-phase-1/ phase-2/   input/ and output/ (inputs are git-ignored: the data is confidential)
-docs/               setup guides, historical verification and evaluation reports
+phase-1/            input/ output/ Assets/
+phase-2/            input/ output/ Assets/ (only these three directories at the submission root)
+accuracy-review/    phase-2/<document-id>/<job-attempt>/ (local unresolved cases; Git-ignored)
+docs/               traceability matrix, benchmarks
 ```
 
-Competition inputs may be confidential under organizer rules. Do not commit them or generated runtime data unless
-specifically authorized for this repository. Confirm repository visibility and reviewer access with the organizers.
-The `.gitignore` excludes local inputs and generated output bundles.
+Phase 2 `input/` preserves each original pair under its document folder. Eligible XML and PPTX files publish
+directly under `phase-2/output/`; referenced images go under `phase-2/Assets/phase-2-images/<document-id>/`.
+Drafts, source evidence, validation reports, and recovery details for unresolved cases are kept under
+`accuracy-review/phase-2/`, never inside `phase-2/`. Root `config.json` must point `output_path` and `images_path`
+to those submission destinations. The review root is derived from the canonical repository root and is not an
+editable submission path.
+
+Competition inputs are confidential. Keep this repository private and share only with authorized reviewers. The
+`.gitignore` intentionally excludes local inputs and generated output bundles; when preparing the official submission,
+stage only the required, generated examples in the designated private team repository after confirming access and privacy.

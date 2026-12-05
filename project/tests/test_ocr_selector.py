@@ -134,6 +134,37 @@ def test_text_rich_duplicate_full_page_result_skips_expensive_vl(tmp_path, monke
     assert "duplicate full-page output" in info["attempts"][1]["route_reason"]
 
 
+def test_digital_equation_dense_glm_result_skips_fullpage_vl_without_clearing_review(tmp_path, monkeypatch):
+    formulas = [rf"|f(\tau_{i}, \xi_{i})| \leq g(\tau) + C" for i in range(4)]
+    glm_output = Recognition(1, "glm-ocr", blocks=[Block("p", text, kind="equation") for text in formulas],
+                            confidence=72, raw={"model": "fixture-glm"})
+    settings = Settings(ocr_automatic_primary="glm-ocr", ocr_automatic_secondary="paddleocr-vl",
+                        ocr_automatic_tertiary="")
+    router = OCRRouter(settings, tmp_path)
+    monkeypatch.setattr(glm, "model_info", lambda _: {"ready": True})
+    monkeypatch.setattr(glm, "recognise", lambda *_args, **_kwargs: glm_output)
+    monkeypatch.setattr("ocr.router._result_issues",
+                        lambda *_args: ([], {"language": "en", "script": "latin", "scripts": {"latin": 60},
+                                            "direction": "ltr", "base_direction": "ltr", "confidence": .95}))
+    monkeypatch.setattr("ocr.router.pp_structure_v3.model_info", lambda _: {"ready": False})
+    monkeypatch.setattr("ocr.router.paddle_vl.model_info",
+                        lambda _: pytest.fail("A timed-out full-page VL parse should be skipped for native math."))
+
+    with pymupdf.open() as pdf:
+        output, info = router.recognise(
+            pdf.new_page(), "en", 180,
+            {"health": "corrupt", "native_chars": 2551, "native_unmapped_characters": 0,
+             "native_decoding_risk": False, "appears_scanned": False, "image_coverage": 0.0},
+            lambda _engine: None)
+
+    assert output is glm_output
+    assert output.text() == "\n".join(formulas)
+    assert info["requires_review"]
+    assert [attempt["status"] for attempt in info["attempts"]] == ["accepted", "skipped"]
+    assert info["attempts"][-1]["route_reason"] == "native text available and at least four display-equation candidates"
+    assert "localized equation and source validation" in info["attempts"][-1]["fallback_reason"]
+
+
 
 def test_automatic_arabic_prefers_configured_vision_engine_over_tesseract(tmp_path, monkeypatch):
     arabic = "\u0627\u0644\u0636\u063a\u0637 \u0627\u0644\u0645\u0633\u062c\u0644 \u0664\u0662 \u0643\u064a\u0644\u0648\u0628\u0627\u0633\u0643\u0627\u0644"

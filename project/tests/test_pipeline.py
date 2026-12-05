@@ -1,3 +1,4 @@
+import json
 import pymupdf
 import pytest
 from lxml import etree
@@ -6,6 +7,7 @@ from agents.orchestrator import process_pdf
 from diagnostics.page_diagnostics import analyze_page, text_health
 from layout.model import Line
 from layout.reconstruct import xy_cut
+from ocr.recognition import Recognition
 from xml_engine.validate import validate_xml
 from xml_engine.serializer import ALLOWED
 from pathlib import Path
@@ -45,6 +47,102 @@ def test_digital_pdf_to_valid_xml(tmp_path, settings, audit):
     assert root.findall(".//ul/li") and "first bullet" in "".join(root.find(".//ul/li").itertext())
     assert root.find(".//footer") is not None or root.find(".//page[@n='2']/footer") is not None
     assert res["validation"]["issues"] == []
+
+
+def test_mismatched_rtl_ocr_is_retained_as_a_review_draft(tmp_path, settings, audit, monkeypatch):
+    import agents.orchestrator as orchestrator
+    from ocr.router import OCRRouter
+
+    source = make_pdf(tmp_path / "rtl-candidates.pdf", [
+        lambda page: paragraph(page, 120, "Embedded text candidate records an audited total of 42 units.")
+    ])
+    original_analyze = orchestrator.analyze_page
+
+    def mark_rtl_comparison(page, current_settings, language="und"):
+        diagnostics = original_analyze(page, current_settings, language)
+        diagnostics.update(
+            health="healthy", decision="compare", ocr_required=True,
+            native_decoding_risk=False, lang_hint="ar",
+            scripts={"arab": 60, "latin": 0},
+            native_language={"language": "ar", "script": "arab", "direction": "rtl",
+                             "confidence": .95, "scripts": {"arab": 60}},
+        )
+        return diagnostics
+
+    arabic = "\u064a\u0633\u062c\u0644 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0642\u064a\u0645\u0629 42 \u0648\u062d\u062f\u0629."
+    recognition = Recognition(
+        1, "paddleocr", lines=[Line(arabic, (60, 100, 530, 140), source="ocr", rtl=True, conf=96)],
+        confidence=96, raw={"model": "fixture-arabic"},
+    )
+
+    def recognized(*_args, **_kwargs):
+        return recognition, {"engine": "paddleocr", "status": "accepted", "requires_review": False,
+                             "confidence": 96, "selected_engine": "automatic", "attempts": []}
+
+    monkeypatch.setattr(orchestrator, "analyze_page", mark_rtl_comparison)
+    monkeypatch.setattr(OCRRouter, "recognise", recognized)
+    settings.ocr_backend = "glm-ocr"
+    settings.doclayout_enabled = settings.docling_enabled = False
+
+    result = process_pdf(source, settings, tmp_path / "out", tmp_path / "work", audit)
+    page_result = result["page_log"][0]
+    output_text = "".join(etree.parse(str(tmp_path / "out" / "rtl-candidates.xml")).getroot().itertext())
+
+    assert arabic in output_text
+    assert page_result["review_required"]
+    assert page_result["ocr"]["requires_review"]
+    assert "disagree" in page_result["ocr"]["review_reason"].lower()
+    assert result["execution_evidence"]
+
+
+def test_figure_extraction_failure_marks_the_live_page_for_review(tmp_path, settings, audit, monkeypatch):
+    import agents.orchestrator as orchestrator
+
+    source = make_pdf(tmp_path / "figure-warning.pdf", [
+        lambda page: paragraph(page, 120, "Text remains available when figure extraction fails.")
+    ])
+
+    def failed_extraction(*_args, **_kwargs):
+        raise RuntimeError("figure map failed")
+
+    monkeypatch.setattr(orchestrator.native, "extract_figures", failed_extraction)
+    settings.doclayout_enabled = settings.docling_enabled = False
+
+    result = process_pdf(source, settings, tmp_path / "out", tmp_path / "work", audit)
+    saved_ir = json.loads((tmp_path / "work" / "ir" / "figure-warning.json").read_text(encoding="utf-8"))
+
+    assert result["ok"]
+    assert result["page_log"][0]["review_required"]
+    assert result["page_log"][0]["figure_extraction"]["issues"][0]["message"] == "figure map failed"
+    assert any("Figure extraction was incomplete" in reason
+               for reason in saved_ir["pages"][0]["diag"]["review_reasons"])
+    assert saved_ir["pages"][0]["diag"]["figure_extraction"]["issues"][0]["message"] == "figure map failed"
+
+
+def test_native_source_text_omission_is_visible_and_requires_review(tmp_path, settings, audit, monkeypatch):
+    import agents.orchestrator as orchestrator
+
+    source = make_pdf(tmp_path / "source-coverage.pdf", [lambda page: (
+        page.insert_text((60, 100), "First paragraph source text remains here."),
+        page.insert_text((60, 180), "Second paragraph source text must remain visible to reviewers."),
+    )])
+    original_extract = orchestrator.native.extract_lines
+
+    def omit_second_line(page):
+        return [line for line in original_extract(page) if "second paragraph" not in line.text.casefold()]
+
+    monkeypatch.setattr(orchestrator.native, "extract_lines", omit_second_line)
+    settings.doclayout_enabled = settings.docling_enabled = False
+
+    result = process_pdf(source, settings, tmp_path / "out", tmp_path / "work", audit)
+    output_text = "".join(etree.parse(str(tmp_path / "out" / "source-coverage.xml")).getroot().itertext())
+    source_check = result["source_text_validation"]
+
+    assert result["ok"]
+    assert "First paragraph" in output_text and "Second paragraph" not in output_text
+    assert source_check["unresolved_pages"] == [1]
+    assert result["page_log"][0]["review_required"]
+    assert any("source tokens missing" in reason for reason in result["page_log"][0]["review_reasons"])
 
 
 def test_two_column_reading_order():
@@ -133,6 +231,9 @@ endcmap"""
 
     monkeypatch.setattr(engine, "available_langs", lambda _settings: {pack, "eng"})
     monkeypatch.setattr(engine, "ocr_page", visual_ocr)
+    # Isolate the explicit language-pack route under test from the installed
+    # Arabic Paddle candidate, whose availability varies by workstation.
+    monkeypatch.setattr("ocr.router.OCRRouter._recover_arabic_mapping_with_paddle", lambda *_args: None)
     settings.doclayout_enabled = settings.docling_enabled = False
     out = tmp_path / "out"
     result = process_pdf(source, settings, out, tmp_path / "work", audit)

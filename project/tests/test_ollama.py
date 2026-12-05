@@ -84,7 +84,8 @@ def test_ollama_environment_configuration(monkeypatch):
     assert settings.glm_ocr_model == "glm-ocr:latest" and settings.ollama_model == "qwen3:test"
 
 
-def test_default_model_retention_allows_reuse_between_pages():
+def test_default_model_policy_uses_sequential_startup_and_one_resident_model():
     settings = Settings()
     assert settings.glm_ocr_keep_alive == settings.ollama_keep_alive == "30m"
     assert settings.ollama_startup_keep_alive == "30m"
+    assert settings.ollama_startup_mode == "sequential"

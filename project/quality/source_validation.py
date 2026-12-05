@@ -9,6 +9,7 @@ import unicodedata
 
 from lxml import etree
 from utils.textutil import norm_ws
+from xml_engine.completeness import numeric_values
 
 
 NOT_APPLICABLE = "not_applicable"
@@ -19,6 +20,7 @@ CRITICAL = "critical_error"
 NOT_EXECUTED = "validation_not_executed"
 FAILURE_STATUSES = {RECOVERABLE, CRITICAL, NOT_EXECUTED}
 _WORD = re.compile(r"[^\W_]+(?:['’][^\W_]*)*", re.UNICODE)
+_CJK_CHARACTER = re.compile(r"([\u3040-\u30ff\u3400-\u9fff])")
 _LINE_HYPHEN = re.compile(r"(?<=\w)[\-\u2010\u2011]\s*\r?\n\s*(?=\w)", re.UNICODE)
 _BLOCK_END_HYPHEN = re.compile(r"(?<=\w)[\-\u2010\u2011]\s*$", re.UNICODE)
 
@@ -34,8 +36,38 @@ def _tokens(text):
 
 
 def _reflow_tokens(text):
-    """Join words split by a printed hyphen at a PDF line boundary."""
-    return _tokens(_LINE_HYPHEN.sub("", text or ""))
+    """Ignore physical wraps in kana and Han while preserving other word boundaries."""
+    reflowed = _LINE_HYPHEN.sub("", text or "")
+    return _tokens(_CJK_CHARACTER.sub(r" \1 ", reflowed))
+
+
+def _source_content_tokens(text):
+    """Normalize PDF line wrapping while retaining word boundaries for source matching."""
+    normalized = unicodedata.normalize("NFKC", text or "").replace("\u00ad", "")
+    normalized = _LINE_HYPHEN.sub("", normalized)
+    return ["".join(char for char in token if char.isalnum())
+            for token in _tokens(normalized) if any(char.isalnum() for char in token)]
+
+
+def _source_content_present(source_text, xml_tokens):
+    """Match complete source words, tolerating footnote spacing and line reflow."""
+    source_tokens = _source_content_tokens(source_text)
+    if not source_tokens:
+        return True
+    target = "".join(xml_tokens)
+    source = "".join(source_tokens)
+    boundaries = {0}
+    offset = 0
+    for token in xml_tokens:
+        offset += len(token)
+        boundaries.add(offset)
+    start = target.find(source)
+    while start >= 0:
+        end = start + len(source)
+        if start in boundaries and end in boundaries:
+            return True
+        start = target.find(source, start + 1)
+    return False
 
 
 def _block_text(block):
@@ -102,6 +134,11 @@ def reconcile_native_reading_order(document):
                     continue
 
                 raw = pdf[page_ir.n - 1].get_text("text")
+                # Refresh persisted inventories with the active token rules. Older saved
+                # IR can contain false positives such as a page number joined to the
+                # next word or the hyphen in an identifier treated as a minus sign.
+                if raw:
+                    page_ir.diag["native_numeric_inventory"] = dict(numeric_values(raw))
                 source_tokens = _reflow_tokens(raw)
                 block_sequences = _block_sequences(page_ir.blocks)
                 extracted_tokens = [token for _, sequence in block_sequences for token in sequence]
@@ -441,7 +478,10 @@ def validation_report(document, xml_data, xml_validation, asset_report, complete
     author_blocks = source_blocks(lambda block: block.kind in {"author", "byline", "affiliation"})
     author_values = [block.text for block in author_blocks if block.text.strip()]
     xml_text = norm_ws(" ".join(xml_root.itertext())) if xml_root is not None else ""
-    author_missing = [value for value in author_values if norm_ws(value) not in xml_text] if xml_root is not None else []
+    xml_content_tokens = _source_content_tokens(xml_text)
+    author_missing = ([value for value in author_values
+                       if not _source_content_present(value, xml_content_tokens)]
+                      if xml_root is not None else [])
     if xml_root is None:
         author_status = NOT_EXECUTED
     elif not author_values:
@@ -456,7 +496,9 @@ def validation_report(document, xml_data, xml_validation, asset_report, complete
 
     reference_blocks = source_blocks(lambda block: block.kind == "reference_entry" or block.tag == "reference")
     reference_values = [block.text for block in reference_blocks if block.text.strip()]
-    reference_missing = [value for value in reference_values if norm_ws(value) not in xml_text] if xml_root is not None else []
+    reference_missing = ([value for value in reference_values
+                          if not _source_content_present(value, xml_content_tokens)]
+                         if xml_root is not None else [])
     if xml_root is None:
         reference_status = NOT_EXECUTED
     elif not reference_values:
@@ -473,24 +515,29 @@ def validation_report(document, xml_data, xml_validation, asset_report, complete
     page_expected = len(document.pages)
     page_nodes = xml_validation.get("pages") if isinstance(xml_validation, dict) else None
     page_count_ok = page_nodes == page_expected if page_nodes is not None else None
-    if page_count_ok is None:
+    page_nodes_xml = xml_root.xpath(".//page") if xml_root is not None else []
+    page_markers = [node.get("num") or node.get("n") for node in page_nodes_xml]
+    expected_markers = [str(page.n) for page in document.pages]
+    page_order_ok = page_markers == expected_markers if xml_root is not None else None
+    if page_count_ok is None or page_order_ok is None:
         page_status = NOT_EXECUTED
-    elif not page_count_ok:
+    elif not page_count_ok or not page_order_ok:
         page_status = CRITICAL
     else:
-        page_status = RECOVERABLE if source_failures else PASSED
+        # Page structure is an independent check. Other source review findings
+        # must not turn a correct page count and order into a page-order failure.
+        page_status = PASSED
     checks.append(_row("page_count_and_order", page_status, expected=page_expected,
                        checked=page_nodes or 0,
-                           evidence=[row for row in source_failures if row.get("category") == "page_quality_gate"] or
-                       [{"source_pages": page_expected, "xml_pages": page_nodes}]))
+                       evidence=[{"source_pages": page_expected, "xml_pages": page_nodes,
+                                  "xml_page_order": page_markers,
+                                  "expected_page_order": expected_markers}]))
 
     if xml_root is None:
         metadata_status = NOT_EXECUTED
         metadata_evidence = ["Page metadata could not be checked because the XML was unavailable."]
     else:
-        page_nodes_xml = xml_root.xpath(".//page")
-        markers = [node.get("num") or node.get("n") for node in page_nodes_xml]
-        expected_markers = [str(page.n) for page in document.pages]
+        markers = page_markers
         dimension_issues = []
         for node, page in zip(page_nodes_xml, document.pages):
             for key, expected_value in (("width", page.diag.get("source_width", page.width)),

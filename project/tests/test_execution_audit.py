@@ -16,6 +16,11 @@ from xml_engine.serializer import to_xml
 @contextmanager
 def fake_service(code, body, delay=0):
     class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'{"models":[]}')
+
         def do_POST(self):
             self.rfile.read(int(self.headers["Content-Length"]))
             sleep(delay)

@@ -46,7 +46,7 @@ class Line:
     conf: Confidence = 100.0
     source: str = "native"           # native | ocr
     rtl: bool = False
-    grp: int = -1                    # OCR paragraph group id (-1 = none)
+    grp: int = -1                    # Native text block or OCR paragraph id (-1 = none)
     original_text: str | None = None
     writing_mode: str = "horizontal"
 

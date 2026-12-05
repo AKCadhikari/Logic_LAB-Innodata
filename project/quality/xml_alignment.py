@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations
+import math
 import re
 import unicodedata
 
@@ -28,6 +29,7 @@ class Unit:
     parent: str
     figure_box: tuple | None
     section_levels: tuple
+    box: tuple | None = None
 
 
 def clean(value):
@@ -36,6 +38,20 @@ def clean(value):
 
 def positive_number(value, fallback):
     return int(value) if value and re.fullmatch(r"[0-9]{1,9}", value) and int(value) > 0 else fallback
+
+
+def node_box(node):
+    if node is None:
+        return None
+    raw = node.get("bbox") or node.get("data-bbox")
+    values = re.split(r"[,;\s]+", raw.strip()) if raw else [node.get(key) for key in ("x0", "y0", "x1", "y1")]
+    try:
+        x0, y0, x1, y1 = map(float, values)
+    except (TypeError, ValueError):
+        return None
+    if x0 < x1 and y0 < y1 and all(map(math.isfinite, (x0, y0, x1, y1))):
+        return x0, y0, x1, y1
+    return None
 
 
 def inventory(root):
@@ -67,16 +83,41 @@ def inventory(root):
             continue
         parent = node.getparent()
         image = parent.find("img") if node.tag == "figcaption" else None
-        box = tuple(image.get(edge) for edge in ("x0", "y0", "x1", "y1")) if image is not None else ()
-        try:
-            figure_box = tuple(map(float, box)) if box and all(box) else None
-        except ValueError:
-            figure_box = None
         result[position].append(Unit(xml.getpath(node), value, role, node.tag,
                                      int(node.tag[1]) if node.tag in HEADINGS else None,
-                                     parent.tag, figure_box,
-                                     tuple(parent.get("level") for parent in reversed(list(node.iterancestors("section"))))))
+                                     parent.tag, node_box(image),
+                                     tuple(parent.get("level") for parent in reversed(list(node.iterancestors("section")))),
+                                     node_box(node)))
     return result, numbers, counts
+
+
+def table_grid(root):
+    """Index cell text and spans by page, table number, and logical grid slot."""
+    cells = {}
+    page = 1
+    table_numbers = Counter()
+    for node in root.iter("page", "table"):
+        if node.tag == "page":
+            page = positive_number(node.get("n") or node.get("num"), page)
+            continue
+        position = positive_number(node.get("page"), page)
+        table_numbers[position] += 1
+        spans = []
+        for row_index, row in enumerate(node.xpath("./tr | ./thead/tr | ./tbody/tr | ./tfoot/tr")):
+            spans = [span for span in spans if span[2] > row_index]
+            column = 0
+            for cell in row.iterchildren("th", "td"):
+                for first, end, _ in sorted(spans):
+                    if first <= column < end:
+                        column = end
+                down = positive_number(cell.get("rowspan"), 1)
+                across = positive_number(cell.get("colspan"), 1)
+                cells[(position, table_numbers[position], row_index, column)] = (
+                    clean("".join(cell.itertext())), cell.tag, down, across)
+                if down > 1:
+                    spans.append((column, column + across, row_index + down))
+                column += across
+    return cells
 
 
 def align(expected, generated):
@@ -159,11 +200,19 @@ def evaluate_xml(expected_data, actual_data, *, labels=None):
     validation = validate_xml(actual_data, len(reference_pages), Settings(schema_profile=profile))
     compatibility = validation if profile == reference_profile else validate_xml(
         actual_data, len(reference_pages), Settings(schema_profile=reference_profile))
+    reference_cells, actual_cells = table_grid(expected), table_grid(actual)
+    tally.update(table_cells_expected=len(reference_cells), table_cells_generated=len(actual_cells),
+                 table_cells_exact=sum(cell == actual_cells.get(slot) for slot, cell in reference_cells.items()))
     for page in sorted(set(reference) | set(generated) | set(expected_equations) | set(generated_equations)):
         a, b = reference[page], generated[page]
         left, right = (" ".join(unit.text for unit in items) for items in (a, b))
-        tally.update(char_errors=Levenshtein.distance(left, right), chars=len(left),
-                     word_errors=Levenshtein.distance(left.split(), right.split()), words=len(left.split()),
+        char_errors = Levenshtein.distance(left, right)
+        word_errors = Levenshtein.distance(left.split(), right.split())
+        reference_counts = Counter(unit.text for unit in a)
+        actual_counts = Counter(unit.text for unit in b)
+        duplicates = sum(max(count - max(1, reference_counts[text]), 0) for text, count in actual_counts.items())
+        tally.update(char_errors=char_errors, chars=len(left),
+                     word_errors=word_errors, words=len(left.split()), duplicate_units=duplicates,
                      reference=len(a), generated=len(b),
                      references_expected=sum(unit.role == "reference_entry" for unit in a),
                      references_generated=sum(unit.role == "reference_entry" for unit in b),
@@ -183,6 +232,9 @@ def evaluate_xml(expected_data, actual_data, *, labels=None):
                 tally["references_correct"] += min(m, n) if "reference_entry" in roles_a else 0
             if m == n == 1:
                 u, v = left_units[0], right_units[0]
+                if (geometry := same_region(u.box, v.box)) is not None:
+                    tally["element_boxes_compared"] += 1
+                    tally["element_boxes_correct"] += geometry
                 tally["headings_correct"] += u.level is not None and u.level == v.level
                 tally["hierarchy_correct"] += u.level is not None and u.level == v.level and u.section_levels == v.section_levels
                 if u.tag == v.tag == "figcaption":
@@ -214,7 +266,9 @@ def evaluate_xml(expected_data, actual_data, *, labels=None):
                     tally["reviewed_latex_exact_tokens"] += parse(wanted["formula"]) == parse(matches[0]["formula"])
         if expected_labels or actual_labels:
             label_results.append({"page": page, "expected": dict(expected_labels), "generated": dict(actual_labels)})
-        detail.append({"page": page, "matched": rows,
+        detail.append({"page": page, "matched": rows, "character_error_rate": rate(char_errors, len(left)),
+                       "word_error_rate": rate(word_errors, len(left.split())),
+                       "content_recall": rate(len(aligned_a), len(a)), "duplicate_units": duplicates,
                        "unmatched_reference": [a[i].__dict__ for i in range(len(a)) if i not in aligned_a],
                        "unmatched_generated": [b[i].__dict__ for i in range(len(b)) if i not in aligned_b]})
     return {
@@ -228,6 +282,9 @@ def evaluate_xml(expected_data, actual_data, *, labels=None):
         "text_similarity": rate(tally["chars"] - tally["char_errors"], tally["chars"]),
         "content_recall": rate(tally["aligned_expected"], tally["reference"]),
         "content_precision": rate(tally["aligned_actual"], tally["generated"]),
+        "duplicate_text_rate": rate(tally["duplicate_units"], tally["generated"]),
+        "matched_bbox_iou_at_least_half": rate(tally["element_boxes_correct"], tally["element_boxes_compared"]),
+        "table_cell_accuracy": rate(tally["table_cells_exact"], tally["table_cells_expected"]),
         "semantic": prf(tally["semantic_correct"], tally["generated"], tally["reference"]),
         "references": prf(tally["references_correct"], tally["references_generated"], tally["references_expected"]),
         "matched_pair_reading_order": rate(tally["order_preserved"], tally["order_pairs"]),
@@ -242,5 +299,7 @@ def evaluate_xml(expected_data, actual_data, *, labels=None):
         "structural_diff_counts": compare_nodes(expected, actual)["diff_counts"], "pages": detail,
         "metric_scope": ("Text uses NFC and whitespace normalization with case and punctuation retained. "
                          "Formula text is evaluated separately. Reading order counts pairs among aligned units. "
-                         "Caption agreement uses matched captions and source-box intersection over union."),
+                         "Bounding box agreement uses one-to-one aligned text with a box on both sides. "
+                         "Duplicate text counts repetitions exceeding the reference on each page. "
+                         "Table cells compare text, header and spans by page, table order and grid slot."),
     }

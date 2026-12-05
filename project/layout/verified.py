@@ -14,14 +14,23 @@ def fingerprint(path: Path) -> str:
 
 
 @lru_cache(maxsize=1)
-def sample_evidence() -> dict:
+def sample_evidence() -> dict | None:
     path = Path(__file__).resolve().parents[1] / "config" / "verified_sample.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def evidence_for(pdf: Path, deck: Path | None = None) -> dict | None:
     data = sample_evidence()
-    if pdf.is_file() and fingerprint(pdf) == data["pdf_sha256"]:
-        if deck is None or fingerprint(deck) == data["deck_sha256"]:
+    if not data:
+        return None
+    pdf_sha256 = data.get("pdf_sha256")
+    deck_sha256 = data.get("deck_sha256")
+    if pdf_sha256 and pdf.is_file() and fingerprint(pdf) == pdf_sha256:
+        if deck is None or (deck_sha256 and fingerprint(deck) == deck_sha256):
             return data
     return None

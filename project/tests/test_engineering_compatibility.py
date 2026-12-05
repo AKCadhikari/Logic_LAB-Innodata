@@ -21,6 +21,19 @@ def test_evaluation_cannot_match_duplicate_unit_twice_and_handles_splits():
     assert result["content_recall"] == 1 and result["content_precision"] == .75
     assert result["counts"]["order_pairs"] == 1 and result["counts"].get("order_preserved", 0) == 0
     assert len(result["pages"][0]["unmatched_generated"]) == 1
+    assert result["duplicate_text_rate"] == 0.25
+
+
+def test_evaluation_checks_box_overlap_and_table_grid_including_empty_cells():
+    ref = b"""<document><body><page num="1"/>
+      <p page="1" bbox="10,10,40,20">Source paragraph.</p>
+      <table page="1"><tbody><tr><th rowspan="2">Heading</th><td>A</td></tr>
+      <tr><td/></tr></tbody></table></body></document>"""
+    actual = ref.replace(b'10,10,40,20', b'25,10,55,20').replace(b"<td/>", b"<td>B</td>")
+    result = evaluate_xml(ref, actual)
+    assert result["matched_bbox_iou_at_least_half"] == 0
+    assert result["table_cell_accuracy"] == .6667
+    assert result["counts"]["table_cells_expected"] == 3
 
 
 def test_pseudocode_uses_physical_line_positions_without_rewriting_text():

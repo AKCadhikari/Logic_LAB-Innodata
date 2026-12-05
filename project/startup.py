@@ -27,8 +27,9 @@ from config.settings import Settings
 from utils import ollama
 from utils.logs import AuditLog
 
-ROOT = Path(__file__).resolve().parent.parent
-WORKSPACE_API_VERSION = 3
+CODE_ROOT = Path(__file__).resolve().parent.parent
+ROOT = CODE_ROOT
+WORKSPACE_API_VERSION = 4
 MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*(?:/[A-Za-z0-9][A-Za-z0-9_.-]*)*:[A-Za-z0-9][A-Za-z0-9_.-]*")
 
 
@@ -187,8 +188,15 @@ def loaded_models(url):
 
 
 class StartupManager:
-    def __init__(self, settings, storage, logs, port):
+    def __init__(self, settings, storage, logs, port, *, input_dir=None, output_dir=None,
+                 run_dir=None, phase2_root=None):
         self.settings, self.storage, self.logs, self.port = settings, storage, logs, port
+        canonical = ROOT / "phase-1"
+        self.input_dir = Path(input_dir or canonical / "input").resolve()
+        self.output_dir = Path(output_dir or canonical / "output").resolve()
+        # Keep historical internal reports in their existing non-submission directory.
+        self.run_dir = Path(run_dir or ROOT / "storage" / "phase-1" / "docsync_run").resolve()
+        self.phase2_root = Path(phase2_root or ROOT).resolve()
         self.base = f"http://127.0.0.1:{port}"
         self.logs.mkdir(parents=True, exist_ok=True)
         self.audit = AuditLog(logs / "startup.log")
@@ -210,7 +218,7 @@ class StartupManager:
 
     def spawn(self, args, filename, env=None):
         with (self.logs / filename).open("ab") as log:
-            return subprocess.Popen(args, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=log,
+            return subprocess.Popen(args, cwd=CODE_ROOT, env=env, stdin=subprocess.DEVNULL, stdout=log,
                                     stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
     def wait_for(self, check, timeout, child=None):
@@ -295,7 +303,7 @@ class StartupManager:
         if not model["loaded_during_startup"]:
             raise StartupError(f"{name} did not appear in Ollama's running model list after loading.")
         model["warmup"] = "failed"
-        if release and not already:
+        if release:
             payload["keep_alive"] = "0"
         if model["role"] == "ocr":
             payload.update(prompt="OCR:" if model.get("is_paddle_vl") else "Text Recognition:", images=[probe_image()])
@@ -305,7 +313,7 @@ class StartupManager:
         if response.get("done") is not True or not re.search(r"(?<!\d)42(?!\d)", str(response.get("response", ""))):
             raise StartupError(f"{name} did not return the expected text on the synthetic inference check.")
         model["warmup"] = "passed"
-        model["released_by_policy"] = release and not already
+        model["released_by_policy"] = release
         self.event("startup_warmup", "inference_passed", model=name, synthetic=True,
                    elapsed_ns=response.get("total_duration"))
 
@@ -402,8 +410,11 @@ class StartupManager:
                 model["warmup"] = "on_demand"
                 continue
             try:
-                self.warm(model, release=s.ollama_startup_mode == "sequential" and model is not selected[-1],
-                          tag=tags[model["url"]][model["name"]])
+                selected_index = selected.index(model)
+                same_service_follows = any(later.get("url") == model.get("url")
+                                           for later in selected[selected_index + 1:])
+                release = (s.ollama_startup_mode == "sequential" and model is not selected[-1]) or same_service_follows
+                self.warm(model, release=release, tag=tags[model["url"]][model["name"]])
             except (OSError, ValueError, ollama.OllamaError, StartupError) as error:
                 model["warmup"] = "failed"
                 model["error"] = str(error)
@@ -470,8 +481,11 @@ class StartupManager:
                 source = "reused"
             else:
                 key = secrets.token_hex(32)
-                args = [sys.executable, "-B", str(ROOT / "project/ui/server.py"), "--storage", str(self.storage),
-                        "--port", str(self.port), "--startup-logs", str(self.logs)]
+                args = [sys.executable, "-B", str(CODE_ROOT / "project/ui/server.py"), "--storage", str(self.storage),
+                        "--run-dir", str(self.run_dir), "--input", str(self.input_dir),
+                        "--output", str(self.output_dir), "--phase2-root", str(self.phase2_root),
+                        "--port", str(self.port),
+                        "--startup-logs", str(self.logs)]
                 if config:
                     args.extend(["--config", str(config)])
                 child = self.spawn(args, "backend.log", {**os.environ, "DOCUSYNC_LAUNCHER_KEY": key})
@@ -524,6 +538,10 @@ def main():
     parser.add_argument("--config", type=Path)
     parser.add_argument("--storage", type=Path, default=ROOT / "storage")
     parser.add_argument("--logs", type=Path, default=ROOT / "logs")
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "storage" / "phase-1" / "docsync_run")
+    parser.add_argument("--input", type=Path, default=ROOT / "phase-1" / "input")
+    parser.add_argument("--output", type=Path, default=ROOT / "phase-1" / "output")
+    parser.add_argument("--phase2-root", type=Path, default=ROOT)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
@@ -533,7 +551,9 @@ def main():
         args.config = args.config.resolve()
     try:
         with startup_lock(args.logs):
-            manager = StartupManager(Settings(), args.storage.resolve(), args.logs.resolve(), args.port)
+            manager = StartupManager(Settings(), args.storage.resolve(), args.logs.resolve(), args.port,
+                                     input_dir=args.input.resolve(), output_dir=args.output.resolve(),
+                                     run_dir=args.run_dir.resolve(), phase2_root=args.phase2_root.resolve())
             try:
                 if args.action != "stop":
                     manager.settings = Settings.load(args.config, default_schema_profile="sample")

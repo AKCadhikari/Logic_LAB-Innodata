@@ -56,6 +56,11 @@ class Detector:
                "YOLO_OFFLINE": "True", "PYTHONIOENCODING": "utf-8"}
         self.responses = Queue()
         try:
+            lfs_pointer = b"version https://git-lfs.github.com/spec/v1"
+            with self.checkpoint.open("rb") as checkpoint:
+                if checkpoint.read(len(lfs_pointer)) == lfs_pointer:
+                    raise LayoutError(f"Checkpoint {self.checkpoint.name} is a Git LFS pointer. "
+                                      "Fetch the model weights with git lfs pull.")
             self.process = subprocess.Popen(
                 [str(self.python), "-B", "-u", str(Path(__file__).with_name("doclayout_worker.py")),
                  str(self.repo), str(self.checkpoint)],

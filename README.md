@@ -2,7 +2,7 @@
 
 DocuSync AI is a local document inspection and conversion workspace. It extracts text and structure from digital, scanned, and multilingual PDFs, produces validated XML, and helps users review and correct PowerPoint presentations.
 
-The browser workspace lives in the repository-root `project/` directory. If you are working in `DocuSyncAI-starter`, its Python entry point runs the original PDF-to-XML baseline. See the [starter setup guide](DocuSyncAI-starter/DocuSyncAI/README.md) for that command.
+The browser workspace and canonical CLI live in the repository-root `project/` directory. The nested Phase 1 starter source has been retired; see the [user guide](docs/USER_GUIDE.md) for current setup and commands.
 
 ## Technology stack
 
@@ -50,12 +50,12 @@ The browser workspace lives in the repository-root `project/` directory. If you 
    ```powershell
    ollama pull glm-ocr:q8_0
    ollama pull qwen3:4b
-   .\Start_DocuSync_AI.bat
+   .\start_doc_sync.ps1
    ```
 
 6. The launcher opens [DocuSync AI on localhost](http://127.0.0.1:8765/). Check **AI startup** in the workspace for model status. If startup fails, open `logs/startup.log`.
 
-After setup, run `.\Start_DocuSync_AI.bat` from the repository root to reopen the workspace. Run `.\Start_DocuSync_AI.bat -Action Stop` to shut it down. Existing local installs automatically reuse legacy Python and DocLayout assets when root-level equivalents are absent; those files stay in place. Existing storage, logs, and outputs also remain untouched. See the [detailed project guide](docs/USER_GUIDE.md) for settings and environment overrides. Use `-Python` or `DOCUSYNC_PYTHON` to select another interpreter. See [local OCR setup](docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
+After setup, run `.\start_doc_sync.ps1` from the repository root to reopen the workspace. Run `.\start_doc_sync.ps1 -Action Stop` to shut it down. The launcher uses the root `.venv`; use `-Python` or `DOCUSYNC_PYTHON` only when selecting a different interpreter. Local storage, logs, and outputs remain under the repository root. See [implementation notes](docs/IMPLEMENTATION_ROADMAP.md) for project setup and [local OCR setup](docs/LOCAL_OCR.md) for PaddleOCR, Docling, and Tesseract.
 
 ## Use the workspace
 
@@ -110,6 +110,20 @@ GLM-OCR is the standard local visual recognizer. To corroborate equations with a
 | `storage/` | Workspace database and local processing attempts |
 | `logs/` | Launcher and backend diagnostics |
 
+### Phase 2 submission and accuracy-review folders
+
+Keep the Phase 2 submission root limited to `phase-2/input/`, `phase-2/output/`, and `phase-2/Assets/`.
+Eligible, validated XML and PPTX files publish directly to the configured output folder; their referenced images
+publish under `phase-2/Assets/phase-2-images/<document-id>/`. Existing files are never overwritten when their
+hashes differ. A pair that still needs source or correction review is held outside the submission tree under
+`accuracy-review/phase-2/<document-id>/<job-attempt>/`, with its drafts, referenced images, source evidence,
+validation reports, and recovery evidence. The root `config.json` contains only the two submission destinations;
+the internal review path is derived by the application and cannot be selected as a submission destination.
+
+The internal accuracy-review directory is local, private, and excluded from Git and source-transfer archives.
+Final submission ZIPs contain only the eligible XML, corrected PPTX, and XML-referenced images; they do not include
+review files, logs, diagnostics, temporary files, or notification images.
+
 XML downloads may be ZIP files when the XML references extracted images. Keep the asset folder beside the XML after extracting the ZIP. Keep client documents, generated outputs, and local configuration out of Git.
 
 Run the automated tests from the repository root.
@@ -121,7 +135,7 @@ Run the automated tests from the repository root.
 If the browser reports missing preview routes after a code update, allow active jobs to finish, then restart the launcher and reload the page.
 
 ```powershell
-.\Start_DocuSync_AI.bat -Action Restart
+.\start_doc_sync.ps1 -Action Restart
 ```
 
 For a server started directly in a terminal, stop it from that terminal and start it again with the current checkout.
@@ -130,9 +144,8 @@ For a server started directly in a terminal, stop it from that terminal and star
 
 - [Project details](PROJECT_DETAILS.md)
 - [Technical approach and disclosures](TECHNICAL_APPROACH.md)
-- [Detailed setup, troubleshooting, and pipeline configuration](docs/USER_GUIDE.md)
+- [Detailed user guide](docs/USER_GUIDE.md)
 - [Local OCR setup](docs/LOCAL_OCR.md)
-- [Historical benchmarks and evaluation caveats](docs/BENCHMARKS.md)
-- [Official sample validation](docs/OFFICIAL_SAMPLE_VALIDATION.md)
-
-Benchmark and verification reports are dated snapshots; their results are not fresh runtime tests.
+- [Apple Silicon setup](MAC_SETUP.md)
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)

@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
+from typing import Iterable
 from zipfile import ZipFile
 
 from PIL import Image
@@ -19,9 +20,33 @@ def relative_path(value: str) -> bool:
                         for part in value.split("/")))
 
 
-def inspect_assets(data: bytes, folder: Path) -> dict:
+def _resolve_reference(folder: Path, source: str, allowed_roots: tuple[Path, ...]) -> tuple[Path | None, str | None]:
+    """Resolve a portable XML image path inside the document or an explicit asset root."""
+    if not isinstance(source, str) or not source or any(char in source for char in "\\:%?#<>|\"*"):
+        return None, "invalid"
+    parts = source.split("/")
+    if any(part in {"", "."}
+           or (part != ".." and (part != part.rstrip(" .") or PureWindowsPath(part).is_reserved()
+                                 or any(ord(char) < 32 for char in part))) for part in parts):
+        return None, "invalid"
+    if ".." not in parts:
+        if not relative_path(source):
+            return None, "invalid"
+        candidate = (folder / Path(*parts)).resolve(strict=False)
+        return (candidate, None) if candidate.is_relative_to(folder) else (None, "invalid")
+    if not allowed_roots:
+        return None, "invalid"
+    candidate = (folder / Path(*parts)).resolve(strict=False)
+    roots = tuple(Path(item).resolve(strict=False) for item in allowed_roots)
+    if not any(candidate.is_relative_to(root) for root in roots):
+        return None, "invalid"
+    return candidate, None
+
+
+def inspect_assets(data: bytes, folder: Path, *, allowed_roots: Iterable[Path] = ()) -> dict:
     root = tree(data)
     base = folder.resolve()
+    allowed = tuple(Path(item).resolve(strict=False) for item in allowed_roots)
     references, invalid, missing, unknown_geometry = [], [], [], []
     verified = {}
     for node in root.xpath("//*[local-name()='img' or local-name()='image']"):
@@ -39,13 +64,14 @@ def inspect_assets(data: bytes, folder: Path) -> dict:
             continue
         references.append(row)
         if source not in verified:
-            if not relative_path(source) or not (base / source).resolve().is_relative_to(base):
+            candidate, path_error = _resolve_reference(base, source, allowed)
+            if path_error or candidate is None or candidate.is_symlink():
                 verified[source] = "invalid"
-            elif not (base / source).is_file():
+            elif not candidate.is_file():
                 verified[source] = "missing"
             else:
                 try:
-                    with Image.open(base / source) as image:
+                    with Image.open(candidate) as image:
                         width, height = image.size
                         fmt = image.format.lower()
                         image.verify()

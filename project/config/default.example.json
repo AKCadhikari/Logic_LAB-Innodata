@@ -3,6 +3,11 @@
   "lang_format": "iso",
   "emit_kind": true,
   "ocr_dpi": 200,
+  "ocr_preprocessing": "original",
+  "ocr_preprocess_orientation": false,
+  "ocr_preprocess_threshold": false,
+  "glm_ocr_layout_recovery": false,
+  "paddle_ocr_det_limit": 0,
   "ocr_backend": "automatic",
   "ocr_automatic_tesseract_enabled": true,
   "ocr_automatic_tesseract_min_confidence": 98.0,
@@ -21,6 +26,12 @@
   "glm_ocr_keep_alive": "30m",
   "glm_ocr_retries": 0,
   "paddle_ocr_timeout_s": 90,
+  "pp_structure_v3_enabled": true,
+  "pp_structure_timeout_s": 360,
+  "pp_structure_max_pages_per_document": 3,
+  "pp_structure_render_dpi": 170,
+  "pp_structure_min_confidence": 92.0,
+  "pp_structure_min_agreement": 0.82,
   "doclayout_enabled": true,
   "docling_enabled": false,
   "workers": 0,
@@ -31,5 +42,6 @@
   "ollama_url": "http://127.0.0.1:11434",
   "ollama_model": "qwen3:4b",
   "ollama_timeout_s": 300,
-  "ollama_keep_alive": "30m"
+  "ollama_keep_alive": "30m",
+  "ollama_startup_mode": "sequential"
 }

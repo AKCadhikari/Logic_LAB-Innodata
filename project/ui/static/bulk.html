@@ -5,22 +5,29 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>DocuSync AI | Bulk Processing</title>
  <link rel="icon" type="image/png" href="/static/docu-sync-icon.png">
- <link rel="stylesheet" href="/static/workspace.css">
+ <link rel="stylesheet" href="/static/workspace.css?v=20261204-ai-model-status-layout-v2">
  <link rel="stylesheet" href="/static/bulk.css">
- <script src="/static/bulk.js?v=20261130-draft-outputs-2" defer></script>
+ <link rel="stylesheet" href="/static/seasonal-themes.css?v=20261204-seasonal-art-v1">
+ <script src="/static/bulk.js?v=20261203-phase2-canonical-3" defer></script>
+ <script src="/static/seasonal-themes.js?v=20261204-seasonal-art-v1" defer></script>
 </head>
 <body>
+<div class="seasonal-decoration" id="seasonal-decoration" aria-hidden="true" hidden>
+ <span class="seasonal-particles"></span>
+</div>
 <div class="app home-view">
  <header class="top">
   <h1 class="logo"><img class="logo-image" src="/static/docu-sync-logo.webp" alt="DocuSync AI"></h1>
   <nav class="main-nav" aria-label="Processing modes">
    <a href="/">Single Processing</a>
    <a href="/bulk" class="on" aria-current="page">Bulk Processing</a>
+   <a href="/?settings=1">Settings</a>
   </nav>
  </header>
  <main class="bulk-screen history-screen" aria-labelledby="bulk-heading">
   <header class="history-heading">
-   <div><h2 id="bulk-heading">Bulk Processing</h2><p>Process one PDF and one PowerPoint per folder.</p></div>
+   <div><h2 id="bulk-heading">Bulk Processing</h2><p>Process one PDF and one PowerPoint per folder.</p>
+    </div>
    <div class="bulk-history">
     <label for="bulk-history">Bulk history</label>
     <select id="bulk-history"><option value="">Select a batch</option></select>
@@ -38,10 +45,10 @@
     </button>
     <div class="bulk-options">
      <label for="bulk-phase">Submission phase
-      <select id="bulk-phase"><option value="1">Phase 1</option><option value="2">Phase 2</option></select>
+      <select id="bulk-phase"><option value="2" selected>Phase 2</option><option value="1">Phase 1</option></select>
      </label>
      <label for="bulk-engine">OCR engine
-      <select id="bulk-engine"><option value="automatic">Automatic (default)</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr">PaddleOCR</option></select>
+      <select id="bulk-engine"><option value="automatic">Automatic (recommended)</option><option value="glm-ocr">GLM-OCR</option><option value="paddleocr-vl">PaddleOCR-VL (on demand)</option><option value="paddleocr">PaddleOCR</option></select>
      </label>
      <label for="bulk-language">Document language
       <select id="bulk-language"><option value="auto">Auto Detect</option><option value="en">English</option><option value="ar">Arabic</option><option value="ar-en">Mixed Arabic and English</option></select>
@@ -59,7 +66,7 @@
      <div class="bulk-actions">
       <button class="btn" id="bulk-cancel" type="button" hidden>Cancel pending jobs</button>
       <button class="btn pri" id="bulk-start" type="button">Start bulk processing</button>
-      <a class="btn pri" id="bulk-download" hidden>Download All Results</a>
+      <a class="btn pri" id="bulk-download" hidden>Download Output (ZIP)</a>
      </div>
     </header>
     <dl class="bulk-stats" id="bulk-summary"></dl>

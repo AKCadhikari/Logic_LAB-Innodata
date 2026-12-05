@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [ValidateSet('Start', 'Stop', 'Restart')]
     [string]$Action = 'Start',
@@ -7,70 +7,56 @@ param(
     [string]$Storage,
     [string]$Logs,
     [string]$Python,
+    [string]$InputDir,
+    [string]$OutputDir,
+    [string]$RunDir,
+    [string]$Phase2Root,
     [switch]$NoBrowser
 )
 
 $ErrorActionPreference = 'Stop'
-$legacyRoot = Join-Path $PSScriptRoot 'hackathon-project'
+$workspaceRoot = $PSScriptRoot
 $pythonValue = if ($Python) { $Python } elseif ($env:DOCUSYNC_PYTHON) { $env:DOCUSYNC_PYTHON } else { $null }
 if ($pythonValue) {
-    $python = if ([IO.Path]::IsPathRooted($pythonValue)) { $pythonValue } else { Join-Path $PSScriptRoot $pythonValue }
+    $python = if ([IO.Path]::IsPathRooted($pythonValue)) { $pythonValue } else { Join-Path $workspaceRoot $pythonValue }
 } else {
-    # Prefer the app environment already used by the legacy workspace; fresh clones use root .venv.
-    $pythonCandidates = @(
-        (Join-Path $legacyRoot '.venv\Scripts\python.exe'),
-        (Join-Path $PSScriptRoot '.venv\Scripts\python.exe')
-    )
-    $python = $pythonCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-    if (-not $python) { $python = $pythonCandidates[1] }
+    $python = Join-Path $workspaceRoot '.venv\Scripts\python.exe'
 }
+$startupScript = Join-Path $workspaceRoot 'project\startup.py'
+$storageRoot = if ($Storage) {
+    if ([IO.Path]::IsPathRooted($Storage)) { $Storage } else { Join-Path $workspaceRoot $Storage }
+} else {
+    Join-Path $workspaceRoot 'storage'
+}
+if (-not $Storage) { $Storage = $storageRoot }
+$env:YOLO_CONFIG_DIR = Join-Path $storageRoot 'runtime\ultralytics'
+if ($Action -ne 'Stop') {
+    New-Item -ItemType Directory -Path $env:YOLO_CONFIG_DIR -Force | Out-Null
+}
+if (-not $InputDir)  { $InputDir = Join-Path $workspaceRoot 'phase-1\input' }
+if (-not $OutputDir) { $OutputDir = Join-Path $workspaceRoot 'phase-1\output' }
+if (-not $Logs)      { $Logs = Join-Path $workspaceRoot 'logs' }
+if (-not $RunDir)    { $RunDir = Join-Path $storageRoot 'phase-1\docsync_run' }
+if (-not $Phase2Root) { $Phase2Root = $workspaceRoot }
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
-    Write-Error "The DocuSync Python interpreter was not found at '$python'. Set up .venv using the project README, or pass -Python / set DOCUSYNC_PYTHON."
+    Write-Error "The DocuSync Python interpreter was not found at '$python'. Set up the root .venv, or pass -Python / set DOCUSYNC_PYTHON."
     exit 1
 }
 
-# Reuse existing local DocLayout assets in place when this is a legacy checkout.
-$layoutPython = Join-Path $PSScriptRoot '.venv-doclayout\Scripts\python.exe'
-$legacyLayoutPython = Join-Path $legacyRoot '.venv-doclayout\Scripts\python.exe'
-if (-not $env:DOCUSYNC_DOCLAYOUT_PYTHON -and -not (Test-Path -LiteralPath $layoutPython -PathType Leaf) -and
-    (Test-Path -LiteralPath $legacyLayoutPython -PathType Leaf)) {
-    $env:DOCUSYNC_DOCLAYOUT_PYTHON = $legacyLayoutPython
-}
-$layoutRepo = Join-Path $PSScriptRoot 'third_party\DocLayout-YOLO-release-v2'
-$legacyLayoutRepo = Join-Path $legacyRoot 'third_party\DocLayout-YOLO-release-v2'
-if (-not $env:DOCUSYNC_DOCLAYOUT_REPO -and
-    -not (Test-Path -LiteralPath (Join-Path $layoutRepo 'ultralytics\__init__.py') -PathType Leaf) -and
-    (Test-Path -LiteralPath (Join-Path $legacyLayoutRepo 'ultralytics\__init__.py') -PathType Leaf)) {
-    $env:DOCUSYNC_DOCLAYOUT_REPO = $legacyLayoutRepo
-}
-$layoutCheckpoint = Join-Path $PSScriptRoot 'models\layout\universal\DocLayout-YOLO-universal.pt'
-$legacyCheckpoint = Join-Path $legacyRoot 'models\layout\universal\DocLayout-YOLO-universal.pt'
-$rootCheckpointReady = $false
-$legacyCheckpointReady = $false
-if (Test-Path -LiteralPath $layoutCheckpoint -PathType Leaf) {
-    $rootCheckpointReady = (Get-Item -LiteralPath $layoutCheckpoint).Length -gt 1024
-}
-if (Test-Path -LiteralPath $legacyCheckpoint -PathType Leaf) {
-    $legacyCheckpointReady = (Get-Item -LiteralPath $legacyCheckpoint).Length -gt 1024
-}
-if (-not $env:DOCUSYNC_DOCLAYOUT_CHECKPOINT -and -not $rootCheckpointReady -and $legacyCheckpointReady) {
-    $env:DOCUSYNC_DOCLAYOUT_CHECKPOINT = $legacyCheckpoint
-}
-
-function Resolve-RepoPath([string]$value) {
-    if ([IO.Path]::IsPathRooted($value)) { return $value }
-    return [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $value))
-}
-
-$configPath = if ($Config) { Resolve-RepoPath $Config } else { $null }
-$storagePath = $Storage
-$logsPath = if ($Logs) { Resolve-RepoPath $Logs } else { $null }
-
-$launchArgs = @('-B', (Join-Path $PSScriptRoot 'project\startup.py'), $Action.ToLowerInvariant(), '--port', $Port)
-if ($configPath) { $launchArgs += @('--config', $configPath) }
-if ($storagePath) { $launchArgs += @('--storage', (Resolve-RepoPath $storagePath)) }
-if ($logsPath) { $launchArgs += @('--logs', $logsPath) }
+$launchArgs = @('-B', $startupScript, $Action.ToLowerInvariant(), '--port', $Port)
+$launchArgs += @('--input', $InputDir, '--output', $OutputDir, '--run-dir', $RunDir)
+$launchArgs += @('--phase2-root', $Phase2Root)
+if ($Config)  { $launchArgs += @('--config', $Config) }
+if ($Storage) { $launchArgs += @('--storage', $Storage) }
+if ($Logs)    { $launchArgs += @('--logs', $Logs) }
 if ($NoBrowser) { $launchArgs += '--no-browser' }
 
-& $python @launchArgs
-exit $LASTEXITCODE
+Push-Location $workspaceRoot
+try {
+    & $python @launchArgs
+    $exitCode = $LASTEXITCODE
+}
+finally {
+    Pop-Location
+}
+exit $exitCode

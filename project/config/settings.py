@@ -41,10 +41,17 @@ class Settings:
     paddle_vl_timeout_s: int = 300            # hard per-page limit for the isolated native PaddleX worker
     paddle_vl_keep_alive: str = "0"          # legacy Ollama setting retained for stored jobs
     paddle_ocr_timeout_s: int = 90
+    paddle_ocr_det_limit: int = 0         # override detector max side; 0 keeps the model route default
     paddle_det_model_dir: str = ""
     paddle_rec_model_dir: str = ""
     paddle_ocr_lang: str = ""              # override the language inferred from native text
     paddle_ocr_unknown_lang: str = "en"   # default for image-only pages without language evidence
+    pp_structure_v3_enabled: bool = True   # targeted CPU recovery; requires pre-provisioned PaddleX weights
+    pp_structure_timeout_s: int = 360      # isolated page worker; no downloads and hard deadline
+    pp_structure_max_pages_per_document: int = 3
+    pp_structure_render_dpi: int = 170
+    pp_structure_min_confidence: float = 92.0
+    pp_structure_min_agreement: float = 0.82
     workspace_workers: int = 1
     ocr_min_chars: int = 2
     ocr_max_chars: int = 42000
@@ -58,6 +65,10 @@ class Settings:
     ocr_dpi: int = 200                     # render DPI for OCR (CPU friendly)
     ocr_arabic_dpi: int = 300
     ocr_dpi_fast: int = 150                # used once the time budget is under pressure
+    ocr_preprocessing: str = "original"   # original | auto | digital | scan | arabic | table | small-text
+    ocr_preprocess_orientation: bool = False
+    ocr_preprocess_threshold: bool = False
+    glm_ocr_layout_recovery: bool = False  # corroborate one uncertain text region
     ocr_psm: int = 3
     compare_suspicious: bool = True        # OCR suspicious pages and pick the more reliable text
     native_ctrl_ratio_corrupt: float = 0.04
@@ -108,7 +119,7 @@ class Settings:
     ollama_timeout_s: int = 300
     ollama_keep_alive: str = "30m"
     ollama_startup_enabled: bool = True
-    ollama_startup_mode: str = "all"
+    ollama_startup_mode: str = "sequential"
     ollama_startup_timeout: int = 300
     ollama_model_timeout: int = 300
 
@@ -117,18 +128,45 @@ class Settings:
     ollama_executable: str = ""
     # --- naming ----------------------------------------------------------------------
     pptx_suffix_rule: str = "auto"         # auto | amendment_out | transformed_QA
+    # Phase 2 publication paths are snapshotted into each new job. The user-editable
+    # root config.json remains the source of truth for jobs submitted afterwards.
+    phase2_output_path: str = ""
+    phase2_images_path: str = ""
+    phase2_config_sha256: str = ""
+    phase2_config_error: str = ""
 
     def __post_init__(self):
+        if self.ocr_preprocessing not in {"original", "auto", "digital", "scan", "arabic", "table", "small-text"}:
+            raise ValueError(f"Unknown OCR preprocessing profile: {self.ocr_preprocessing}")
+        if self.paddle_ocr_det_limit and not 640 <= self.paddle_ocr_det_limit <= 3072:
+            raise ValueError("PaddleOCR detector side limit must be 0 or between 640 and 3072.")
         if str(self.paddle_vl_model).casefold() == "mediaibase/paddleocr-vl:0.9b":
             self.paddle_vl_model = "PaddleOCR-VL-0.9B"
             self.paddle_vl_pipeline_version = "v1"
         # Keep model timeouts configurable but finite, including local config overrides.
         for name, maximum in (("glm_ocr_timeout_s", 900), ("paddle_vl_timeout_s", 900),
+                              ("pp_structure_timeout_s", 900),
                               ("paddle_ocr_timeout_s", 900), ("ocr_timeout_s", 600)):
             try:
                 setattr(self, name, max(1, min(int(getattr(self, name)), maximum)))
             except (TypeError, ValueError):
                 setattr(self, name, 120)
+        try:
+            self.pp_structure_max_pages_per_document = max(0, min(20, int(self.pp_structure_max_pages_per_document)))
+        except (TypeError, ValueError):
+            self.pp_structure_max_pages_per_document = 3
+        try:
+            self.pp_structure_render_dpi = max(72, min(300, int(self.pp_structure_render_dpi)))
+        except (TypeError, ValueError):
+            self.pp_structure_render_dpi = 170
+        for name, default, lower, upper in (
+                ("pp_structure_min_confidence", 92.0, 0.0, 100.0),
+                ("pp_structure_min_agreement", .82, 0.0, 1.0)):
+            try:
+                value = float(getattr(self, name))
+                setattr(self, name, max(lower, min(upper, value)) if value == value else default)
+            except (TypeError, ValueError):
+                setattr(self, name, default)
 
     @classmethod
     def load(cls, path: str | None = None, *, env_file: Path | None = None,

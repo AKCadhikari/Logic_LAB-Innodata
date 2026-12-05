@@ -5,9 +5,13 @@ from layout.model import Line, Span, Cell, Block
 from utils.textutil import xml_safe, is_rtl, norm_cmp
 
 
-def _is_bold(font: str, flags: int) -> bool:
+def _is_bold(font: str, flags: int, char_flags: int = 0) -> bool:
     f = font.lower()
-    return bool(flags & 16) or any(k in f for k in ("bold", "black", "heavy", "semibold", "demi"))
+    # PyMuPDF's span flags describe the font; char_flags also catches bold
+    # glyphs synthesized by the PDF text renderer when the embedded font name
+    # does not advertise a bold face.
+    return bool(flags & 16 or char_flags & 8) or any(
+        k in f for k in ("bold", "black", "heavy", "semibold", "demi"))
 
 
 def _is_italic(font: str, flags: int) -> bool:
@@ -47,7 +51,7 @@ def extract_lines(page) -> list[Line]:
         pass
     segs = _hsegments(page)
     out: list[Line] = []
-    for b in d.get("blocks", []):
+    for block_index, b in enumerate(d.get("blocks", [])):
         if b.get("type") != 0:
             continue
         for ln in b.get("lines", []):
@@ -63,17 +67,27 @@ def extract_lines(page) -> list[Line]:
                 if not t:
                     continue
                 n = len(t.strip()) or 0
-                bold, ital = _is_bold(s["font"], s["flags"]), _is_italic(s["font"], s["flags"])
+                char_flags = s.get("char_flags", 0)
+                bold, ital = _is_bold(s["font"], s["flags"], char_flags), _is_italic(s["font"], s["flags"])
                 small = s["size"] < 0.85 * maxsize and len(t.strip()) <= 6 and len(ln["spans"]) > 1
                 sup = bool(s["flags"] & 1) or (small and s["origin"][1] < baseline - 0.2 * maxsize)
                 sub = small and (not sup) and s["origin"][1] > baseline + 0.1 * maxsize
                 sb = pymupdf.Rect(s["bbox"])
                 strike = False
+                underline = bool(char_flags & 2)
                 if sb.width > 2:
                     mid_lo, mid_hi = sb.y0 + 0.38 * sb.height, sb.y0 + 0.68 * sb.height
+                    underline_tolerance = max(1.5, 0.12 * s["size"])
+                    span_baseline = s["origin"][1]
                     for x0, x1, y in segs:
                         if mid_lo <= y <= mid_hi and min(x1, sb.x1) - max(x0, sb.x0) >= 0.7 * sb.width:
-                            strike = True; break
+                            strike = True
+                        if (0.02 * s["size"] <= y - span_baseline <= 0.24 * s["size"]
+                                and abs(x0 - sb.x0) <= underline_tolerance
+                                and abs(x1 - sb.x1) <= underline_tolerance):
+                            underline = True
+                        if strike and underline:
+                            break
                 href = ""
                 for r, uri in links:
                     if r.intersects(sb):
@@ -82,7 +96,7 @@ def extract_lines(page) -> list[Line]:
                 sans = any(name in font_name for name in ("sans", "verdana", "arial", "helvetica", "calibri"))
                 spans.append(Span(text=t, size=s["size"], bold=bold, italic=ital, sup=sup, sub=sub,
                                   strike=strike, link=href, font=s["font"], serif=bool(s["flags"] & 4) and not sans,
-                                  small_caps="smallcap" in font_name, underline=bool(s.get("char_flags", 0) & 2),
+                                  small_caps="smallcap" in font_name, underline=underline,
                                   color=f"#{s['color']:06x}" if isinstance(s.get("color"), int) else None))
                 texts.append(t)
                 tot += n; sizes.append((s["size"], n))
@@ -93,6 +107,7 @@ def extract_lines(page) -> list[Line]:
             wsz = sum(a * b for a, b in sizes) / max(sum(b for _, b in sizes), 1)
             out.append(Line(text=text.rstrip(), bbox=tuple(ln["bbox"]), size=wsz, bold=tot > 0 and bold_chars / tot > 0.6,
                             italic=tot > 0 and ital_chars / tot > 0.6, spans=spans, source="native", rtl=is_rtl(text),
+                            grp=block_index,
                             original_text="".join(span["text"] for span in ln["spans"]),
                             writing_mode="vertical" if ln.get("wmode") == 1 else "horizontal"))
     distinct = {}
@@ -240,7 +255,7 @@ def _remove_table_spacers(cells):
     return kept
 
 
-def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
+def extract_figures(page, settings, table_boxes, lines=None, *, issues=None) -> list[Block]:
     from hashlib import sha256
     import pymupdf
     from layout.reconstruct import CAPTION_RE, TABLE_WORDS
@@ -249,9 +264,15 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
     mn = settings.figure_min_pt
     def inside_table(r):
         return any(pymupdf.Rect(tb).contains(r) or pymupdf.Rect(tb).intersect(r).get_area() > 0.6 * r.get_area() for tb in table_boxes)
+    def record_issue(stage, error):
+        if issues is not None:
+            issues.append({"stage": stage, "error_type": type(error).__name__,
+                           "message": str(error)[:500] or "No error detail was provided."})
+
     try:
         infos = page.get_image_info(xrefs=True)
-    except Exception:
+    except Exception as error:
+        record_issue("raster_images", error)
         infos = []
     page_rect = page.rect
     # Image placement boxes are reported in the unrotated PDF coordinate space.
@@ -275,26 +296,30 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
             if not ir.is_empty:
                 tot += ir.get_area(); n += 1
         return tot / max(r.get_area(), 1.0), n
-    for i in infos:
-        raw_box = pymupdf.Rect(i["bbox"])
-        display_box = (raw_box * page.rotation_matrix).intersect(page_rect)
-        if display_box.get_area() > 0.92 * max(page_rect.get_area(), 1.0):
-            # Scanned/rotated page backdrops are not figure objects. Treating
-            # them as figures duplicates the OCR text and creates an invalid
-            # crop because the scan lies in the unrotated page coordinate space.
-            continue
-        r = raw_box.intersect(source_rect)                       # clip in source coordinates
-        if r.is_empty:
-            continue
-        ov, nl = text_overlap(r)
-        if nl >= 3 and ov > 0.10:                                # image under real text = scanned text strip, not a figure
-            continue
-        if ((min(r.width, r.height) < mn and not compact_figure(r)) or r.get_area() > 0.92 * W * H
-                or inside_table(r)):
-            continue
-        figs.append(Block(tag="figure", bbox=tuple(r), kind="figure", cls="raster",
-                          fingerprint=i.get("digest", b"").hex(),
-                          source_reference={"image": {"xref": i.get("xref"), "width": i.get("width"), "height": i.get("height")}}))
+    for index, image in enumerate(infos):
+        try:
+            raw_box = pymupdf.Rect(image["bbox"])
+            display_box = (raw_box * page.rotation_matrix).intersect(page_rect)
+            if display_box.get_area() > 0.92 * max(page_rect.get_area(), 1.0):
+                # Scanned/rotated page backdrops are not figure objects. Treating
+                # them as figures duplicates the OCR text and creates an invalid
+                # crop because the scan lies in the unrotated page coordinate space.
+                continue
+            r = raw_box.intersect(source_rect)                       # clip in source coordinates
+            if r.is_empty:
+                continue
+            ov, nl = text_overlap(r)
+            if nl >= 3 and ov > 0.10:                                # image under real text = scanned text strip, not a figure
+                continue
+            if ((min(r.width, r.height) < mn and not compact_figure(r)) or r.get_area() > 0.92 * W * H
+                    or inside_table(r)):
+                continue
+            figs.append(Block(tag="figure", bbox=tuple(r), kind="figure", cls="raster",
+                              fingerprint=image.get("digest", b"").hex(),
+                              source_reference={"image": {"xref": image.get("xref"), "width": image.get("width"),
+                                                          "height": image.get("height")}}))
+        except Exception as error:
+            record_issue(f"raster_image_{index + 1}", error)
     try:
         for r in page.cluster_drawings():
             r = pymupdf.Rect(r).intersect(page_rect)
@@ -310,8 +335,8 @@ def extract_figures(page, settings, table_boxes, lines=None) -> list[Block]:
                                       colorspace=pymupdf.csGRAY) if r.get_area() < 4_000_000 else None
             figs.append(Block(tag="figure", bbox=tuple(r), kind="figure", cls="vector",
                               fingerprint=sha256(preview.samples).hexdigest() if preview else ""))
-    except Exception:
-        pass
+    except Exception as error:
+        record_issue("vector_drawings", error)
     return figs
 
 

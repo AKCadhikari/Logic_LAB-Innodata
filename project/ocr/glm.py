@@ -205,15 +205,16 @@ PROMPTS = {"text": "Text Recognition:", "table": "Table Recognition:", "formula"
 
 
 def recognise_image(image: bytes, page: int, settings: Settings, mode: RecognitionMode = "text", *,
-                    input_reference: str | None = None, progress: Callable[[str], None] | None = None) -> Recognition:
-    payload = {"model": settings.glm_ocr_model, "prompt": PROMPTS[mode], "stream": progress is not None,
+                    input_reference: str | None = None, progress: Callable[[str], None] | None = None,
+                    prompt_override: str | None = None) -> Recognition:
+    payload = {"model": settings.glm_ocr_model, "prompt": prompt_override or PROMPTS[mode], "stream": progress is not None,
                "images": [base64.b64encode(image).decode("ascii")], "keep_alive": settings.glm_ocr_keep_alive,
                "options": {"temperature": 0,
                            "num_ctx": max(8192, settings.glm_ocr_tokens + 4096),
                            "num_predict": settings.glm_ocr_tokens}}
     with audit.execution("page_ocr", "ollama", settings.glm_ocr_model, page=page, input_type="rendered_png",
                          input_sha256=audit.digest(image), input_reference=input_reference or f"pdf/page/{page}/render",
-                         prompt_template=f"glm-ocr/{mode}/v1") as event:
+                         prompt_template=f"glm-ocr/{mode}/{'experiment' if prompt_override else 'v1'}") as event:
         if progress is None:
             data = request_json(settings, "/api/generate", payload)
         else:
@@ -233,6 +234,14 @@ def recognise_image(image: bytes, page: int, settings: Settings, mode: Recogniti
 def recognise(page, dpi: int, settings: Settings, *, progress: Callable[[str], None] | None = None) -> Recognition:
     import pymupdf
 
+    if settings.ocr_preprocessing != "original":
+        from ocr.preprocessing import prepare
+
+        image = prepare(page, dpi, settings, language=settings.ocr_language, max_edge=max(256, settings.glm_ocr_max_edge))
+        with audit.details(preprocessing=image.details):
+            result = recognise_image(image.png(), page.number + 1, settings, progress=progress)
+        result.raw["preprocessing"] = image.details
+        return result
     scale = min(dpi / 72, max(256, settings.glm_ocr_max_edge) / max(page.rect.width, page.rect.height))
     raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csGRAY, alpha=False)
     return recognise_image(raster.tobytes("png"), page.number + 1, settings, progress=progress)

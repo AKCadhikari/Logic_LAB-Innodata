@@ -15,6 +15,14 @@ def test_inline_formatting(settings):
     assert "".join(p.itertext()) == "H2O is vital and old x2"
 
 
+def test_uniformly_bold_and_italic_runs_keep_inline_markup(settings):
+    text = "This entire source paragraph is bold."
+    block = Block("p", text, kind="body", spans=[Span(text, bold=True, italic=True)])
+    paragraph = _xml([block], settings).find(".//p")
+    assert paragraph.findtext("strong/em") == text
+    assert " ".join("".join(paragraph.itertext()).split()) == text
+
+
 def test_table_structure_spans_and_header(settings):
     cells = [Cell("Group", 0, 0, colspan=2, header=True), Cell("C", 0, 2, header=True),
              Cell("a", 1, 0), Cell("b", 1, 1), Cell("tall", 1, 2, rowspan=2), Cell("c", 2, 0), Cell("d", 2, 1)]

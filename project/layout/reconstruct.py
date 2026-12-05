@@ -2,7 +2,7 @@
 from __future__ import annotations
 import math, re, statistics
 from dataclasses import dataclass, field, replace
-from layout.model import Line, Block, PageIR, Span, Cell
+from layout.model import Line, Block, PageIR, DocIR, Span, Cell
 from layout.kinds import ABSTRACT, CLASSIFICATION, KEYW, metadata_kind
 from utils.textutil import norm_cmp, norm_ws, is_rtl, xml_safe
 
@@ -110,9 +110,11 @@ def xy_cut(items: list, med_h: float, page_w: float, rtl: bool, depth: int = 0) 
         if rtl:
             columns.reverse()
         return [part for group in columns for part in xy_cut(group, med_h, page_w, rtl, depth + 1)]
-    # wide-item aware cut: a few full-width items (rules, spanning lines) must not hide a real column gutter
+    # A page-spanning item can hide a column gutter. A normal line in a
+    # recursively isolated column must not be treated as a spanning item.
     rx0 = min(_bb(i)[0] for i in items); rx1 = max(_bb(i)[2] for i in items)
-    wide = [i for i in items if (_bb(i)[2] - _bb(i)[0]) > 0.62 * (rx1 - rx0)]
+    spanning_width = max(0.62 * (rx1 - rx0), 0.5 * page_w)
+    wide = [i for i in items if (_bb(i)[2] - _bb(i)[0]) > spanning_width]
     wide_ids = {id(item) for item in wide}
     narrowed = [item for item in items if id(item) not in wide_ids]
     if wide and len(narrowed) >= 4 and column_groups(narrowed, med_h, page_w):
@@ -224,6 +226,26 @@ def _is_marker(text: str):
     return None, 0
 
 
+def _native_paragraph_start(line: Line, previous: Line, left: float, right: float) -> bool:
+    """Recognize an indented start at a native block boundary in either direction."""
+    if (line.source != "native" or previous.source != "native"
+            or line.grp < 0 or previous.grp < 0 or line.grp == previous.grp
+            or line.writing_mode != "horizontal"):
+        return False
+    if line.rtl:
+        indent = right - line.bbox[2]
+        previous_indent = right - previous.bbox[2]
+        trailing_space = previous.bbox[0] - left
+    else:
+        indent = line.bbox[0] - left
+        previous_indent = previous.bbox[0] - left
+        trailing_space = right - previous.bbox[2]
+    return (indent >= 0.65 * max(line.size, 6)
+            and previous_indent <= max(2, 0.3 * previous.size)
+            and (previous.text.rstrip().endswith((".", "!", "?", "。", "．", "！", "？", "؟"))
+                 or trailing_space >= 1.5 * max(previous.size, 6)))
+
+
 def _group_paragraphs(lines: list[Line], first_page: bool, page_height: float) -> list[list[Line]]:
     paras: list[list[Line]] = []
     left = min((l.bbox[0] for l in lines), default=0)
@@ -241,7 +263,8 @@ def _group_paragraphs(lines: list[Line], first_page: bool, page_height: float) -
                             and (metadata_kind(ln.text) or metadata_kind(prev.text)))
         if running_metadata or KEYW.match(ln.text) or CLASSIFICATION.match(ln.text) or ABSTRACT.fullmatch(ln.text.strip()):
             new = True
-        elif ln.grp != -1 and prev.grp != -1 and ln.grp != prev.grp and gap > 0.40 * ph:
+        elif (ln.source == prev.source == "ocr" and ln.grp != -1 and prev.grp != -1
+              and ln.grp != prev.grp and gap > 0.40 * ph):
             new = True
         elif gap > (0.62 if ocr_src else 0.55) * ph:
             new = True
@@ -250,6 +273,8 @@ def _group_paragraphs(lines: list[Line], first_page: bool, page_height: float) -
         elif ln.rtl != prev.rtl or ln.writing_mode != prev.writing_mode:
             new = True
         elif _is_marker(ln.text)[0]:
+            new = True
+        elif not _is_marker(cur[0].text)[0] and _native_paragraph_start(ln, prev, left, right):
             new = True
         elif not ocr_src and ln.bold != prev.bold and (prev.bold or ln.bold) and len(prev.text) < 110:
             new = True
@@ -262,7 +287,7 @@ def _group_paragraphs(lines: list[Line], first_page: bool, page_height: float) -
     return paras
 
 
-_CJK_END = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]$")
+_CJK_END = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]$")
 
 
 def join_lines(lines: list[Line], dehyphenate: bool = True) -> tuple[str, list[Span]]:
@@ -309,16 +334,14 @@ def _marker_strip(text: str, spans: list[Span], n: int) -> tuple[str, list[Span]
 
 # ---------------------------------------------------------------- page assembly
 def build_page(n: int, w: float, h: float, lines: list[Line], tables: list[Block], figures: list[Block], ctx: DocContext, settings, source: str, doc_rtl: bool = False) -> PageIR:
+    from layout.region_association import coverage
+
     page = PageIR(n=n, width=w, height=h, source=source)
     body = ctx.body.get(source) or ctx.body.get("native") or ctx.body.get("ocr") or 10.0
     hsizes = ctx.heading_sizes.get(source, [])
     hdr, ftr, flow = [], [], []
     band = settings.header_band
     tboxes = [t.bbox for t in tables]
-
-    def in_box(ln, boxes):
-        cx, cy = (ln.bbox[0] + ln.bbox[2]) / 2, (ln.bbox[1] + ln.bbox[3]) / 2
-        return any(b[0] - 1 <= cx <= b[2] + 1 and b[1] - 1 <= cy <= b[3] + 1 for b in boxes)
 
     for ln in lines:
         cy = (ln.bbox[1] + ln.bbox[3]) / 2
@@ -327,7 +350,7 @@ def build_page(n: int, w: float, h: float, lines: list[Line], tables: list[Block
         is_run = in_band and (sig in ctx.repeated or PAGENUM_RE.match(ln.text.strip()) is not None) and len(ln.text) < 160
         if is_run:
             (hdr if cy < h / 2 else ftr).append(ln); continue
-        if in_box(ln, tboxes):
+        if any(coverage(ln.bbox, box) >= .85 for box in tboxes):
             continue
         flow.append(ln)
 
@@ -373,6 +396,113 @@ def build_page(n: int, w: float, h: float, lines: list[Line], tables: list[Block
     blocks = _attach_captions(blocks)
     page.blocks = head_blocks + blocks + foot_blocks
     return page
+
+
+def restore_list_item_geometry(document: DocIR) -> list[dict]:
+    """Map OCR list children to the parent's ordered source line boxes.
+
+    Structured OCR often returns an accurate list and item text but only one
+    bbox for the complete list. The layout aligner separately retains the
+    ordered physical line boxes. Use those boxes to restore item geometry when
+    the mapping is unambiguous, while retaining inference evidence on each item.
+    """
+    recovered = []
+    for page in document.pages:
+        page_recovered = []
+        for block in page.blocks:
+            if block.tag not in {"ol", "ul"} or not block.children or not block.line_boxes:
+                continue
+            children = block.children
+            missing = [child for child in children if child.bbox is None]
+            if not missing:
+                continue
+            boxes = [tuple(box) for box in block.line_boxes
+                     if len(box) == 4 and box[0] < box[2] and box[1] < box[3]]
+            if len(boxes) < len(children):
+                continue
+            source_score = block.source_reference.get("geometry_score")
+            exact_partition = len(boxes) == len(children)
+            if not exact_partition:
+                try:
+                    if float(source_score) < 90:
+                        continue
+                except (TypeError, ValueError):
+                    continue
+
+            weights = [max(1, len((child.marker or "") + (child.text or "").strip()))
+                       for child in children]
+            total_weight = sum(weights)
+            total_width = sum(max(1.0, box[2] - box[0]) for box in boxes)
+            groups = []
+            start = 0
+            cumulative_weight = 0
+            allocation_error = 0.0
+            for index, weight in enumerate(weights):
+                cumulative_weight += weight
+                if index == len(children) - 1:
+                    end = len(boxes)
+                elif exact_partition:
+                    end = index + 1
+                else:
+                    remaining = len(children) - index - 1
+                    low, high = start + 1, len(boxes) - remaining
+                    target = total_width * cumulative_weight / total_weight
+                    prefixes = []
+                    width = 0.0
+                    for item in boxes[:high]:
+                        width += max(1.0, item[2] - item[0])
+                        prefixes.append(width)
+                    end = min(range(low, high + 1),
+                              key=lambda stop: abs(prefixes[stop - 1] - target))
+                    allocation_error = max(
+                        allocation_error,
+                        abs(prefixes[end - 1] / total_width - cumulative_weight / total_weight),
+                    )
+                groups.append(boxes[start:end])
+                start = end
+            if any(not group for group in groups):
+                continue
+
+            confidence = 1.0 if exact_partition else max(0.0, 1.0 - allocation_error)
+            try:
+                confidence = min(confidence, float(source_score) / 100.0)
+            except (TypeError, ValueError):
+                if not exact_partition:
+                    continue
+            if confidence < 0.65:
+                continue
+
+            for child, line_boxes in zip(children, groups):
+                if child.bbox is not None:
+                    continue
+                child.bbox = (
+                    min(box[0] for box in line_boxes), min(box[1] for box in line_boxes),
+                    max(box[2] for box in line_boxes), max(box[3] for box in line_boxes),
+                )
+                child.line_boxes = line_boxes
+                child.source_reference["bbox"] = list(child.bbox)
+                child.source_reference["geometry_recovery"] = {
+                    "method": "ordered_parent_line_boxes",
+                    "status": "inferred" if not exact_partition else "positionally_aligned",
+                    "confidence": round(confidence, 4),
+                    "source_geometry_score": source_score,
+                    "assigned_line_boxes": len(line_boxes),
+                }
+                if confidence < 0.9:
+                    page.requires_review = True
+                    reason = "A list item boundary was inferred from ordered source line geometry; verify the item box."
+                    reasons = page.diag.setdefault("review_reasons", [])
+                    if reason not in reasons:
+                        reasons.append(reason)
+                entry = {"page": page.n, "item": child.text[:160],
+                         "bbox": list(child.bbox), "confidence": round(confidence, 4),
+                         "line_boxes": len(line_boxes),
+                         "status": "inferred" if not exact_partition else "positionally_aligned"}
+                recovered.append(entry)
+                page_recovered.append(entry)
+        if page_recovered:
+            page.diag["list_geometry_recovery"] = page_recovered
+    return recovered
 
 
 def _lines_to_blocks(lines: list[Line], ctx, settings, body: float, hsizes: list[float], w: float, h: float, source: str, first_page: bool) -> list[Block]:

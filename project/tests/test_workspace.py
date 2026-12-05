@@ -15,6 +15,72 @@ from pptx import Presentation
 from pptx.util import Inches
 
 from ui.server import CFG, app, configure_workspace
+from ui.phase2_sync import LOCAL_PHASE2_OWNER, MAX_PUBLICATION_RETRIES
+from ui.workspace import export_requires_review
+
+
+def test_history_review_state_includes_unresolved_pptx_corrections():
+    assert export_requires_review({
+        "status": "completed_with_warnings",
+        "source_review": {"blocking_pages": [], "issues": [], "items": []},
+        "outputs": {"xml": {"draft": True}},
+        "review": [{"status": "MANUAL_REVIEW_REQUIRED"}],
+    })
+    assert not export_requires_review({
+        "status": "completed",
+        "source_review": {"blocking_pages": [], "issues": [], "items": []},
+        "outputs": {"xml": {"draft": False}},
+        "review": [],
+    })
+
+
+def test_history_does_not_hold_publication_for_explicit_noncritical_warnings():
+    export = {
+        "status": "completed_with_warnings",
+        "source_validation": {
+            "status": "completed_with_warnings",
+            "summary": {"warnings": 1, "recoverable_errors": 0, "critical_errors": 0, "not_executed": 0},
+            "checks": [{"category": "pdf_source_evidence", "status": "non_critical_warning"}],
+        },
+        "outputs": {"xml": {"valid": True, "draft": True}, "pptx": {"valid": True}},
+        "review": [],
+    }
+    assert not export_requires_review(export)
+
+
+def test_single_phase2_recovery_schedules_one_automatic_retry(workspace, monkeypatch):
+    _client, _root = workspace
+    ws = app.extensions["workspace"]
+    monkeypatch.setattr(ws.settings, "ocr_enabled", True)
+    document_id = f"auto-recovery-{uuid4().hex}"
+    result = {"processing": {"total": 4}, "final_export": {
+        "source_review": {"blocking_pages": [1, 2], "items": [
+            {"page": 2, "status": "recoverable_error", "kind": "source_extraction_requires_review"}]},
+        "source_validation": {"summary": {"recoverable_errors": 1}},
+    }}
+    with ws.db() as db:
+        db.execute("INSERT INTO documents(id,filename,created,owner,phase,source_pptx) VALUES (?,?,?,?,?,?)",
+                   (document_id, "source.pdf", "2026-12-04T00:00:00+00:00",
+                    LOCAL_PHASE2_OWNER, "2", "source.pptx"))
+        job_id = ws._create_job(db, document_id, status="review")
+        db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(result), job_id))
+
+    try:
+        queued = []
+        monkeypatch.setattr(ws, "enqueue", lambda doc, **kwargs: queued.append((doc, kwargs)) or True)
+        assert ws._schedule_phase2_recovery(document_id, job_id)
+        assert queued == [(document_id, {"engine": "automatic"})]
+
+        with ws.db() as db:
+            settings = json.loads(db.execute("SELECT settings FROM jobs WHERE id=?", (job_id,)).fetchone()["settings"])
+            settings["ocr_retry_pages"] = [2]
+            db.execute("UPDATE jobs SET settings=? WHERE id=?", (json.dumps(settings), job_id))
+        assert not ws._schedule_phase2_recovery(document_id, job_id)
+        assert len(queued) == 1
+    finally:
+        with ws.db() as db:
+            db.execute("DELETE FROM jobs WHERE document_id=?", (document_id,))
+            db.execute("DELETE FROM documents WHERE id=?", (document_id,))
 
 
 @pytest.fixture(scope="module")
@@ -41,11 +107,9 @@ def pdf_with_text(text: str) -> bytes:
 
 
 def upload(client, data: bytes, filename="report.pdf", previous=None, phase="1"):
-    form = {"pdf": (io.BytesIO(data), filename)}
+    form = {"pdf": (io.BytesIO(data), filename), "phase": phase}
     if previous:
         form["previous_id"] = previous
-    if phase != "1":
-        form["phase"] = phase
     response = client.post("/api/documents", data=form)
     assert response.status_code == 202, response.data
     return "/api/documents/" + response.json["id"]
@@ -68,6 +132,12 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
     client = app.test_client()
     client.get("/api/documents")
     ws = app.extensions["workspace"]
+    # This test exercises review/resume and publishing; model routing is covered
+    # separately, so avoid two CPU-heavy layout inferences on its synthetic PDF.
+    monkeypatch.setattr(ws.settings, "doclayout_enabled", False)
+    # Automatic page-targeted retries have their own test; keep this review/
+    # approval scenario to one attempt so its saved-job assertions stay isolated.
+    monkeypatch.setattr(ws, "_schedule_phase2_recovery", lambda *_args, **_kwargs: False)
     source = "The regional inventory contains 260 units verified by the audit coordinator."
     deck = Presentation()
     slide = deck.slides.add_slide(deck.slide_layouts[6])
@@ -102,21 +172,22 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         assert submit().json["id"] == document_id
         base = f"/api/documents/{document_id}"
         paused = wait_for_attempt(client, base)
-        job, = paused["jobs"]
+        assert len(paused["jobs"]) == 1, paused["jobs"]
+        job = paused["jobs"][0]
         assert job["status"] == "review", job
         assert paused["pages"] and job["final_export"]["xml_ready"]
         draft_download = client.get(base + "/final-output")
         assert draft_download.status_code == 200
         with ZipFile(io.BytesIO(draft_download.data)) as draft_archive:
             assert draft_archive.testzip() is None
-            assert {"unified-review.xml", "unified-review_repaired.pptx", "manifest.json",
-                    "source_review_report.json", "correction_report.json", "SOURCE_REVIEW_WARNING.txt",
-                    "validation_report.json", "reports/source_validation_report.json"} <= set(draft_archive.namelist())
-            draft_manifest = json.loads(draft_archive.read("manifest.json"))
-            assert draft_manifest["draft"] and draft_manifest["source_review_required"]
+            assert set(draft_archive.namelist()) == {
+                "unified-review.xml", "unified-review.pptx"}
+            assert not any(name.lower().endswith((".json", ".txt")) for name in draft_archive.namelist())
+        assert paused["jobs"][0]["final_export"]["draft_output"]
         assert client.get("/api/history").json["presentations"] == []
         assert (root / document_id / "source.pptx").read_bytes() == original
-        assert (root / "phase-2/input/unified-original.pptx").read_bytes() == original
+        assert (root / "phase-2/input" / document_id / "unified-review.pdf").is_file()
+        assert (root / "phase-2/input" / document_id / "unified-original.pptx").read_bytes() == original
         approval = client.patch(base + "/metadata", json={"title": "Quarterly review", "lang": "en", "approved": True})
         assert approval.status_code == 200, approval.data
         finished = wait_for_attempt(client, base)
@@ -129,12 +200,9 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         assert download.status_code == 200
         with ZipFile(io.BytesIO(download.data)) as archive:
             names = set(archive.namelist())
-            assert {"unified-review.xml", "unified-review_repaired.pptx",
-                    "output_images/unified-review/", "manifest.json", "validation_report.json",
-                    "correction_report.json", "source_review_report.json",
-                    "reports/source_validation_report.json", "reports/xml_validation_report.json",
-                    "reports/equations.json"} <= names
-            corrected = Presentation(io.BytesIO(archive.read("unified-review_repaired.pptx")))
+            assert names == {"unified-review.xml", "unified-review.pptx"}
+            assert not any(name.lower().endswith((".json", ".txt")) for name in names)
+            corrected = Presentation(io.BytesIO(archive.read("unified-review.pptx")))
             assert corrected.slides[0].shapes[0].text == source
             assert corrected.slides[0].shapes[0].text_frame.paragraphs[0].runs[0].font.bold
         assert app.test_client().get(base + "/final-output").status_code == 404
@@ -158,9 +226,9 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
         assert blocked_draft.status_code == 200
         with ZipFile(io.BytesIO(blocked_draft.data)) as archive:
             assert archive.testzip() is None
-            manifest = json.loads(archive.read("manifest.json"))
-            assert manifest["draft"] and manifest["source_review_required"]
-            assert "SOURCE_REVIEW_WARNING.txt" in archive.namelist()
+            assert set(archive.namelist()) == {
+                "unified-review.xml", "unified-review.pptx"}
+            assert not any(name.lower().endswith((".json", ".txt")) for name in archive.namelist())
 
 
 def test_deferred_pdf_upload_can_be_inspected_before_processing(workspace):
@@ -254,7 +322,8 @@ def test_ocr_source_review_exports_preserved_draft_until_approved(workspace, mon
     assert draft.json["archive"]["valid"]
     with ZipFile(draft.json["archive"]["path"]) as archive:
         assert archive.testzip() is None
-        assert "SOURCE_REVIEW_WARNING.txt" in archive.namelist()
+        assert set(archive.namelist()) == {"source-review.xml", "source-review.pptx"}
+        assert not any(name.lower().endswith((".json", ".txt")) for name in archive.namelist())
         pptx_name, = [name for name in archive.namelist() if name.endswith(".pptx")]
         preserved = Presentation(io.BytesIO(archive.read(pptx_name)))
         slide_text = " ".join(shape.text for shape in preserved.slides[0].shapes if shape.has_text_frame)
@@ -370,6 +439,7 @@ def test_upload_review_export_compare_and_sync(workspace):
     other_slide.shapes.add_textbox(Inches(1), Inches(1), Inches(8), Inches(1)).text = "Keep this slide"
     contents = io.BytesIO()
     deck.save(contents)
+    original_upload = contents.getvalue()
     contents.seek(0)
     response = client.post(new + "/presentations", data={
         "previous_id": old_doc["id"], "pptx": (contents, "summary.pptx")
@@ -409,7 +479,7 @@ def test_upload_review_export_compare_and_sync(workspace):
     assert "report_repaired.pptx" in exported.headers["Content-Disposition"]
     with ZipFile(io.BytesIO(client.get(url + "/zip").data)) as archive:
         assert archive.read("report.xml") == xml.data
-        assert archive.read("report_repaired.pptx") == exported.data
+        assert archive.read("report.pptx") == exported.data
     assert client.get(new + "/presentations").json[0]["outputs"] == files
     assert client.get(old + "/presentations/" + report["id"] + "/xml").status_code == 404
     other = app.test_client()
@@ -420,12 +490,17 @@ def test_upload_review_export_compare_and_sync(workspace):
 
     repair = io.BytesIO()
     deck.save(repair)
+    repeated_upload = repair.getvalue()
     repair.seek(0)
     response = client.post(new + "/presentations", data={"mode": "source", "pptx": (repair, "summary.pptx")})
     assert response.status_code == 201, response.data
     result = response.json
     assert result["mode"] == "source" and result["status"] == "completed_with_warnings" and result["presentation_status"] == "updated"
-    assert (root / "phase-1" / "input" / "summary.pptx").is_file()
+    canonical = root / "phase-1" / "input" / new.split("/")[-1] / "summary.pptx"
+    assert canonical.read_bytes() == original_upload
+    history = app.extensions["workspace"].phase_input_history_dir("1") / new.split("/")[-1]
+    repeated, = history.glob("*/summary.pptx")
+    assert repeated.read_bytes() == repeated_upload
     assert result["output_folder"] != report["output_folder"]
     assert len(result["applied"]) == 1 and result["applied"][0]["source"]["page"] == 1
     evidence = client.get(f'{new}/presentations/{result["id"]}/evidence.xml')
@@ -499,7 +574,7 @@ def test_reports_encrypted_pdf_without_exposing_local_paths(workspace):
     assert client.get(url + "/page/1.png").status_code == 422
 
 
-def test_phase_two_upload_is_archived_and_xml_is_published_to_phase_two(workspace):
+def test_phase_two_standalone_exports_stay_in_history_and_download(workspace):
     client, root = workspace
     url = upload(client, pdf_with_text("Phase two reports an audited total of 260 units."),
                  "phase-two.pdf", phase="2")
@@ -507,12 +582,15 @@ def test_phase_two_upload_is_archived_and_xml_is_published_to_phase_two(workspac
 
     assert document["phase"] == "2"
     assert document["jobs"][0]["status"] == "completed", document["jobs"][0]
-    assert (root / "phase-2" / "input" / "phase-two.pdf").is_file()
+    assert (root / "phase-2" / "input" / document["id"] / "phase-two.pdf").is_file()
     export = document["submission_export"]
     assert export["phase"] == "2" and export["outputs"]["xml"]
     output = Path(export["outputs"]["xml"]["path"])
     assert output.is_file()
-    assert output.is_relative_to(root / "phase-2" / "output")
+    history = app.extensions["workspace"].phase_history_dir("2")
+    assert output.is_relative_to(history)
+    assert not (root / "phase-2" / "output" / "phase-two.xml").exists()
+
     assert etree.parse(str(output)).getroot().tag == "document"
 
     deck = Presentation()
@@ -528,9 +606,9 @@ def test_phase_two_upload_is_archived_and_xml_is_published_to_phase_two(workspac
         "mode": "source", "pptx": (contents, "phase-two.pptx")
     })
     assert response.status_code == 201, response.data
-    assert (root / "phase-2" / "input" / "phase-two.pptx").is_file()
+    assert (root / "phase-2" / "input" / document["id"] / "phase-two.pptx").is_file()
     deck_output = Path(response.json["outputs"]["pptx"]["path"])
-    assert deck_output.is_file() and deck_output.is_relative_to(root / "phase-2" / "output")
+    assert deck_output.is_file() and deck_output.is_relative_to(history)
     corrected = Presentation(deck_output)
     assert "260 units" in corrected.slides[0].shapes[0].text
     history_row = next(item for item in client.get("/api/history").json["pdfs"] if item["id"] == document["id"])
@@ -540,6 +618,38 @@ def test_phase_two_upload_is_archived_and_xml_is_published_to_phase_two(workspac
     deck_output.unlink()
     history_row = next(item for item in client.get("/api/history").json["pdfs"] if item["id"] == document["id"])
     assert "pptx_download_url" not in history_row
+
+
+def test_manual_pdf_upload_without_phase_defaults_to_phase_two(workspace, monkeypatch):
+    client, root = workspace
+    ws = app.extensions["workspace"]
+    monkeypatch.setattr(ws, "_submit", lambda *args, **kwargs: True)
+    response = client.post("/api/documents", data={
+        "pdf": (io.BytesIO(pdf_with_text("An unclassified upload is Phase 2 by default.")), "default.pdf")
+    })
+    assert response.status_code == 202, response.data
+    assert response.json["phase"] == "2"
+    assert (root / "phase-2" / "input" / response.json["id"] / "default.pdf").is_file()
+
+
+def test_paired_upload_without_phase_defaults_to_phase_two(workspace, monkeypatch):
+    client, root = workspace
+    ws = app.extensions["workspace"]
+    monkeypatch.setattr(ws, "_submit", lambda *args, **kwargs: True)
+    deck = Presentation()
+    deck.slides.add_slide(deck.slide_layouts[6])
+    contents = io.BytesIO()
+    deck.save(contents)
+    response = client.post("/api/paired-jobs", data={
+        "upload_key": str(uuid4()),
+        "pdf": (io.BytesIO(pdf_with_text("A paired upload without phase is Phase 2.")), "pair.pdf"),
+        "pptx": (io.BytesIO(contents.getvalue()), "pair.pptx"),
+    })
+    assert response.status_code == 202, response.data
+    assert response.json["phase"] == "2"
+    folder = root / "phase-2" / "input" / response.json["id"]
+    assert (folder / "pair.pdf").is_file()
+    assert (folder / "pair.pptx").is_file()
 
 
 def test_standalone_pptx_job_needs_no_pdf_and_downloads_corrected_output(workspace, monkeypatch):
@@ -630,3 +740,56 @@ def test_standalone_pptx_job_needs_no_pdf_and_downloads_corrected_output(workspa
     finally:
         thread_worker.shutdown(wait=True)
         ws.settings.ollama_enabled = prior_enabled
+
+
+def test_phase2_publication_retries_are_bounded_and_notify_after_exhaustion(tmp_path, monkeypatch, request):
+    import ui.workspace as workspace_module
+    from config.settings import Settings
+
+    root = tmp_path
+    ws = workspace_module.Workspace(root / "storage", Settings(), phase2_root=root)
+    request.addfinalizer(ws.worker.shutdown)
+    ws.notifications.dispatch_background = False
+    document_id = "retry-" + uuid4().hex
+    folder = root / "saved-phase2-export"
+    folder.mkdir()
+    (folder / "processing_report.json").write_text(json.dumps({"eligible": True}), encoding="utf-8")
+    result = {
+        "submission_export": {"output_folder": str(folder), "publication": {"status": "failed"}},
+        "final_export": {"draft_output": False, "correction_review_required": False},
+        "validation": {"issues": []},
+    }
+    with ws.db() as db:
+        db.execute("INSERT INTO documents(id,filename,created,owner,phase) VALUES (?,?,?,?,?)",
+                   (document_id, "retry.pdf", "2026-12-04T00:00:00+00:00", "retry-owner", "2"))
+        cursor = db.execute("""INSERT INTO jobs(document_id,status,created,started,finished,result,settings)
+                             VALUES (?,?,?,?,?,?,?)""",
+                            (document_id, "completed", "2026-12-04T00:00:00+00:00",
+                             "2026-12-04T00:00:00+00:00", "2026-12-04T00:01:00+00:00",
+                             json.dumps(result), "{}"))
+        job_id = cursor.lastrowid
+
+    calls = []
+    def transient_failure(*_args, **_kwargs):
+        calls.append(True)
+        return {"status": "failed", "error": "temporary destination lock"}
+
+    monkeypatch.setattr(workspace_module, "publish_phase2_outputs", transient_failure)
+    for _attempt in range(MAX_PUBLICATION_RETRIES):
+        with ws.db() as db:
+            row = db.execute("SELECT result FROM jobs WHERE id=?", (job_id,)).fetchone()
+            saved = json.loads(row["result"])
+            retry = saved.get("publication_retry") or {}
+            retry["next_retry_at"] = "2000-01-01T00:00:00+00:00"
+            saved["publication_retry"] = retry
+            db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(saved), job_id))
+        assert len(ws.retry_transient_phase2_publications()) == 1
+
+    with ws.db() as db:
+        saved = json.loads(db.execute("SELECT result FROM jobs WHERE id=?", (job_id,)).fetchone()[0])
+        notification_count = db.execute("SELECT count(*) FROM email_notifications WHERE event_ref=?",
+                                        (f"{document_id}:{job_id}",)).fetchone()[0]
+    assert len(calls) == MAX_PUBLICATION_RETRIES
+    assert saved["publication_retry"]["exhausted"] is True
+    assert notification_count == 1
+    assert ws.retry_transient_phase2_publications() == []

@@ -21,7 +21,8 @@ from rapidfuzz.distance import Levenshtein
 from comparison.differ import TOK, STOPWORDS, Alignment, align_correct, has_nonlatin, ws_lower
 from config.settings import Settings
 from layout.model import DocIR, ir_from_dict
-from powerpoint.package import RunEdit, find_patch, open_deck, parse, patch_value, set_patch_value, write_deck
+from powerpoint.package import (RunEdit, find_patch, open_deck, parse, patch_value, set_patch_value,
+                                temporary_parent_for, write_deck)
 from powerpoint.evidence import EvidenceIndex
 from powerpoint import bullets, compatibility, equation_images, formulas, structured
 from powerpoint import missing_content
@@ -1523,7 +1524,9 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
     if progress:
         progress("pptx_correction", len(deck.slides), len(deck.slides))
     target.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix="pptx-repair-", dir=target.parent) as temp:
+    prefix = "p-"
+    temp_parent = temporary_parent_for(target.parent, target.name, prefix=prefix)
+    with TemporaryDirectory(prefix=prefix, dir=temp_parent) as temp:
         staged = Path(temp) / target.name
         write_deck(source, staged, edits, len(deck.slides), media=media)
         validation = verify_presentation(source, staged, edits, records, settings.amend_render_validation, media=media)

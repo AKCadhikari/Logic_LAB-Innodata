@@ -37,14 +37,31 @@ def test_native_document_blocks_are_consumed_with_model_provenance(monkeypatch):
 
 
 def test_native_pipeline_timeout_is_reported_as_timeout(tmp_path, monkeypatch):
-    from subprocess import TimeoutExpired
+    class HangingWorker:
+        pid = 999999
+        returncode = None
 
-    monkeypatch.setattr(paddle_vl.subprocess, "run", lambda *args, **kwargs:
-                        (_ for _ in ()).throw(TimeoutExpired("paddle-vl", kwargs["timeout"])))
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def poll(self):
+            return self.returncode
+
+        def terminate(self):
+            self.returncode = -15
+
+        def wait(self, timeout=None):
+            return self.returncode
+
+        def kill(self):
+            self.returncode = -9
+
+    monkeypatch.setattr(paddle_vl.subprocess, "Popen", HangingWorker)
     with pymupdf.open() as pdf:
         with pytest.raises(RecognitionError) as failure:
             paddle_vl.recognise(pdf.new_page(), 175, Settings(paddle_vl_timeout_s=1))
     assert getattr(failure.value, "status", None) == "timeout"
+    assert "worker_start" in str(failure.value)
 
 
 def test_strict_native_mode_stops_when_runtime_is_not_ready(tmp_path, monkeypatch):

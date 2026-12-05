@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+WORKSPACE_ROOT = HERE.parents[1].resolve()
 sys.path.insert(0, str(HERE.parent))
 
 from flask import Flask, abort, g, jsonify, request, send_file, send_from_directory, Response
@@ -310,16 +311,26 @@ def reprocess(doc_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", default=str(HERE.parents[1] / "phase-1" / "docsync_run"))
-    ap.add_argument("--input", default=str(HERE.parents[1] / "phase-1" / "input"))
-    ap.add_argument("--output", default=str(HERE.parents[1] / "phase-1" / "output"))
-    ap.add_argument("--storage", default=str(HERE.parents[1] / "storage"))
+    ap.add_argument("--run-dir", default=str(WORKSPACE_ROOT / "storage" / "phase-1" / "docsync_run"))
+    ap.add_argument("--input", default=str(WORKSPACE_ROOT / "phase-1" / "input"))
+    ap.add_argument("--output", default=str(WORKSPACE_ROOT / "phase-1" / "output"))
+    ap.add_argument("--storage", default=str(WORKSPACE_ROOT / "storage"))
+    ap.add_argument("--phase2-root", type=Path, default=WORKSPACE_ROOT)
     ap.add_argument("--config", help="Path to local document processing settings")
-    ap.add_argument("--startup-logs", type=Path, default=HERE.parents[1] / "logs")
+    ap.add_argument("--startup-logs", type=Path, default=WORKSPACE_ROOT / "logs")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
     CFG.update(run=Path(a.run_dir).resolve(), input=Path(a.input).resolve(), output=Path(a.output).resolve())
-    configure_workspace(Path(a.storage).resolve(), a.config, CFG["output"])
+    phase2_root = a.phase2_root.resolve()
+    configure_workspace(Path(a.storage).resolve(), a.config, CFG["output"], phase2_root=phase2_root)
+    from ui.phase2_sync import Phase2FolderWatcher
+    from ui.phase2_sync import load_config as load_phase2_config
+
+    load_phase2_config(phase2_root)
+    app.extensions["phase2_reconciliation"] = app.extensions["workspace"].reconcile_existing_phase2()
+    watcher = Phase2FolderWatcher(app.extensions["workspace"])
+    app.extensions["phase2_folder_watcher"] = watcher
+    watcher.start()
     app.extensions["startup_logs"] = a.startup_logs.resolve()
     app.extensions["startup_port"] = a.port
     print(f"DocuSync review UI on http://127.0.0.1:{a.port}  (run dir: {CFG['run']})")
@@ -335,11 +346,13 @@ def main():
     try:
         server.serve_forever()
     finally:
+        watcher.stop()
         server.server_close()
         app.extensions["workspace"].worker.shutdown(wait=True)
 
 
-def configure_workspace(storage: Path, config: str | None = None, output: Path | None = None):
+def configure_workspace(storage: Path, config: str | None = None, output: Path | None = None,
+                        *, phase2_root: Path | None = None):
     from config.settings import Settings
     from ui.workspace import Workspace
     from ui.workspace_routes import api
@@ -347,7 +360,8 @@ def configure_workspace(storage: Path, config: str | None = None, output: Path |
 
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024 * 1024
     app.config["TRUSTED_HOSTS"] = ["127.0.0.1", "localhost", "[::1]"]
-    app.extensions["workspace"] = Workspace(storage, Settings.load(config, default_schema_profile="sample"), output)
+    app.extensions["workspace"] = Workspace(storage, Settings.load(config, default_schema_profile="sample"),
+                                             output, phase2_root=phase2_root)
     if api.name not in app.blueprints:
         app.register_blueprint(api)
         app.register_blueprint(bulk_api)

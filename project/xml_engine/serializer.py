@@ -75,9 +75,6 @@ def _inline(el: etree._Element, text: str, spans: list[Span], *, sample: bool = 
     if sample:
         el.text = ""
     runs = _runs(spans)
-    tot = sum(len(r.text.strip()) for r in runs) or 1
-    base_bold = sum(len(r.text.strip()) for r in runs if r.bold) / tot > 0.85
-    base_ital = sum(len(r.text.strip()) for r in runs if r.italic) / tot > 0.85
     last = None
     for r, caps in _styled_segments(runs, sample):
         t = xml_safe(r.text)
@@ -86,8 +83,8 @@ def _inline(el: etree._Element, text: str, spans: list[Span], *, sample: bool = 
         wrappers = []
         if r.formula: wrappers.append(("span", {"kind": "equation"}))
         if r.link: wrappers.append(("a", {"href": xml_safe(r.link)}))
-        if r.bold and not base_bold and t.strip(): wrappers.append(("strong", {}))
-        if r.italic and not base_ital and t.strip(): wrappers.append(("em", {}))
+        if r.bold and t.strip(): wrappers.append(("strong", {}))
+        if r.italic and t.strip(): wrappers.append(("em", {}))
         if r.underline and t.strip(): wrappers.append(("u", {}))
         if r.sup: wrappers.append(("sup", {}))
         if r.sub: wrappers.append(("sub", {}))

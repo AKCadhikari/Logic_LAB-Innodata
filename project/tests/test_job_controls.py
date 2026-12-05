@@ -169,6 +169,7 @@ def test_bulk_cancel_running_folder_prevents_retry_and_starts_next(control_works
     active_doc, active_job = add_document(ws, owner, bulk_path=f"bulk/{batch_id}/active")
     next_doc = uuid4().hex
     entered, release, next_started = Event(), Event(), Event()
+    next_finished = Event()
     with ws.db() as db:
         db.execute("INSERT INTO bulk_batches(id,owner,phase,created) VALUES (?,?,?,?)",
                    (batch_id, owner, "1", now()))
@@ -191,6 +192,14 @@ def test_bulk_cancel_running_folder_prevents_retry_and_starts_next(control_works
         return {"ok": False, "error": "fixture ended", "page_log": [], "validation": {"issues": []}}
 
     monkeypatch.setattr("ui.workspace.process_pdf", fake_process_pdf)
+    finish = ws.bulk._finished
+
+    def track_finished(document_id):
+        finish(document_id)
+        if document_id == next_doc:
+            next_finished.set()
+
+    monkeypatch.setattr(ws.bulk, "_finished", track_finished)
     assert ws._submit(active_doc, active_job, on_done=lambda: ws.bulk._finished(active_doc))
     assert entered.wait(5)
     canceled = client.post(f"/api/bulk/batches/{batch_id}/jobs/{active_doc}/cancel")
@@ -198,6 +207,7 @@ def test_bulk_cancel_running_folder_prevents_retry_and_starts_next(control_works
     release.set()
     wait_status(ws, active_job, "canceled")
     assert next_started.wait(5)
+    assert next_finished.wait(5)
     with ws.db() as db:
         active = db.execute("SELECT status,control FROM jobs WHERE id=?", (active_job,)).fetchone()
         canceled_folder = db.execute("SELECT active,canceled,auto_retries,pending FROM bulk_jobs WHERE id=?",

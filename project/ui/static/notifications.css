@@ -1,0 +1,21 @@
+.email-notifications-panel{margin:18px 0;padding:18px 20px;border:1px solid #cddbcf;border-radius:12px;background:#f8fbf7;color:#183d2e}
+.email-notifications-panel>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.email-notifications-panel h3{margin:0 0 5px;font-size:1.05rem}
+.email-notifications-panel p{margin:4px 0;color:#52695d}
+.email-notifications-panel ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.email-notification-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:8px;background:#edf3ed}
+.email-notification-row p{margin:3px 0 0;font-size:.9rem}
+.email-notification-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.email-notification-panel a{color:#175d43}
+#settings-dialog{width:min(1040px,calc(100vw - 32px));max-height:92vh;overflow:auto}
+.settings-section{margin:18px 0;padding:16px 18px;border:1px solid #d6dfd6;border-radius:12px;background:#fffefb}
+.settings-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-section-heading h3{margin:0;color:#173c33;font:normal 18px/1.25 Georgia,"Times New Roman",serif}
+.settings-paths,.email-config-grid{display:grid;grid-template-columns:minmax(135px,max-content) minmax(0,1fr);gap:5px 14px;margin:12px 0}
+.settings-paths dt,.email-config-grid dt{font-weight:650;color:#52615b}
+.settings-paths dd,.email-config-grid dd{margin:0;overflow-wrap:anywhere;font-family:Consolas,ui-monospace,monospace;font-size:12px}
+.settings-errors{margin:10px 0 0;padding-left:20px;color:#52615b}
+.email-settings-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#email-config-edit-note{font-size:12px}
+#email-preview-frame{display:block;width:100%;height:min(850px,72vh);margin-top:12px;border:1px solid #d7ded7;border-radius:8px;background:white}
+@media(max-width:640px){.email-notifications-panel>header,.email-notification-row{align-items:stretch;flex-direction:column}}

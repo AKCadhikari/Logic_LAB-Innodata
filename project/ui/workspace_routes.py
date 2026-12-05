@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import sqlite3
 from threading import Lock, Thread
 from dataclasses import replace
 from hashlib import sha256
@@ -20,8 +21,10 @@ from werkzeug.exceptions import HTTPException
 from comparison.differ import compare_ir
 from layout.model import DocIR
 from reporting.exports import (materialize_assets, output_stem, publish_document, requires_manual_review,
-                               save_original_images, write_zip)
+                               save_original_images, write_clean_final_zip, write_zip)
 from ui.workspace import Workspace, now
+from ui.phase2_sync import LOCAL_PHASE2_OWNER, load_config as load_phase2_config
+from ui.email_notifications import load_email_config, RETRYABLE
 from utils.textutil import xml_safe
 from xml_engine.assets import inspect_assets, validate_archive
 from xml_engine.completeness import compare_content
@@ -112,6 +115,191 @@ def health():
                    docling=layout_readiness(ws.settings))
 
 
+@api.get("/model-status")
+def model_status():
+    """Read-only runtime readiness and saved inference summary for Settings."""
+    from comparison.ollama import model_info as qwen_model_info
+    from layout.doclayout import Detector
+    from ocr import glm, paddle, paddle_vl, pp_structure_v3
+    from ocr.engine import available_langs
+
+    ws = workspace()
+    settings = ws.settings
+    try:
+        tesseract_languages = sorted(available_langs(settings))
+    except (OSError, RuntimeError, ValueError, TimeoutExpired):
+        tesseract_languages = []
+
+    definitions = {
+        "doclayout-yolo": {
+            "name": "DocLayout-YOLO", "purpose": "Page layout detection, block regions, and reading order; it is not an OCR text recognizer.",
+        },
+        "glm-ocr": {
+            "name": "GLM-OCR", "purpose": "Automatic OCR primary, with quality-gated fallbacks; also selectable directly.",
+        },
+        "paddleocr-vl": {
+            "name": "PaddleOCR-VL", "purpose": "Automatic secondary OCR on demand; also selectable directly when needed.",
+        },
+        "paddleocr": {
+            "name": "PaddleOCR", "purpose": "Automatic tertiary OCR and language-specific local OCR fallback; also selectable directly.",
+        },
+        "pp-structure-v3": {
+            "name": "PP-StructureV3", "purpose": "Targeted recovery for risky pages; a candidate is kept only when confidence and cross-model agreement gates pass.",
+        },
+        "tesseract": {
+            "name": "Tesseract", "purpose": "Automatic high-confidence OCR for suitable simple pages, plus language-specific fallback; not a manual dropdown mode.",
+        },
+        "qwen3": {
+            "name": "Qwen3", "purpose": "Optional semantic comparison and review assistance; it is not part of OCR or Automatic OCR routing.",
+        },
+    }
+    states = {
+        "doclayout-yolo": (ws._layout_health.copy() if ws._layout_health is not None else
+                           {**Detector(settings, ws.root).state, "status": "unchecked"}),
+        "glm-ocr": glm.model_info(settings),
+        "paddleocr-vl": paddle_vl.model_info(settings),
+        "paddleocr": paddle.readiness(settings),
+        "pp-structure-v3": pp_structure_v3.model_info(settings),
+        "tesseract": {"ready": bool(tesseract_languages), "installed": bool(tesseract_languages),
+                      "languages": tesseract_languages, "model": "Tesseract CLI"},
+        "qwen3": qwen_model_info(settings),
+    }
+    states["qwen3"]["enabled"] = bool(settings.ollama_enabled)
+
+    metrics = {key: {"calls": 0, "responses": 0, "executed": 0, "validation": {},
+                     "attempts": {}, "last_at": None, "last_model": None}
+               for key in definitions}
+
+    def model_key(provider, model):
+        provider, model = str(provider or "").casefold(), str(model or "")
+        folded = model.casefold()
+        if provider == "doclayout-yolo":
+            return "doclayout-yolo"
+        if provider in {"pp-structure-v3", "paddlex"} and "pp-structure" in folded:
+            return "pp-structure-v3"
+        if provider == "paddleocr-vl" or "paddleocr-vl" in folded:
+            return "paddleocr-vl"
+        if provider == "paddleocr":
+            return "paddleocr"
+        if provider == "tesseract":
+            return "tesseract"
+        if "qwen3" in folded:
+            return "qwen3"
+        if provider == "glm-ocr" or "glm-ocr" in folded:
+            return "glm-ocr"
+        return None
+
+    sampled = 0
+    seen_executions = set()
+    database_path = (ws.root / "workspace.sqlite3").resolve()
+    db = sqlite3.connect(f"file:{database_path.as_posix()}?mode=ro", uri=True)
+    db.row_factory = sqlite3.Row
+    try:
+        rows = db.execute("""SELECT result, finished FROM jobs
+                            WHERE finished IS NOT NULL AND result IS NOT NULL
+                            ORDER BY finished DESC LIMIT 200""").fetchall()
+    finally:
+        db.close()
+    sampled = len(rows)
+    for row in rows:
+        try:
+            result = json.loads(row["result"] or "{}")
+        except (TypeError, ValueError):
+            continue
+        evidence = result.get("execution_evidence") or {}
+        for event in evidence.get("executions", []):
+            execution_id = event.get("execution_id")
+            if not execution_id or execution_id in seen_executions or event.get("historical") or event.get("mode") == "MOCKED_TEST":
+                continue
+            seen_executions.add(execution_id)
+            key = model_key(event.get("provider"), event.get("model"))
+            if not key:
+                continue
+            item = metrics[key]
+            item["calls"] += event.get("request_status") in {"attempted", "sent"}
+            item["responses"] += event.get("response_status") == "received"
+            item["executed"] += bool(event.get("executed"))
+            validation = str(event.get("validation") or "not_checked")
+            item["validation"][validation] = item["validation"].get(validation, 0) + 1
+            completed = event.get("completed_at")
+            if completed and (item["last_at"] is None or completed > item["last_at"]):
+                item["last_at"], item["last_model"] = completed, event.get("returned_model") or event.get("model")
+        for page in result.get("page_log", []):
+            for attempt in (page.get("ocr") or {}).get("attempts", []):
+                key = model_key(attempt.get("engine"), attempt.get("model"))
+                if not key:
+                    continue
+                state = str(attempt.get("status") or "unknown")
+                bucket = metrics[key]["attempts"]
+                bucket[state] = bucket.get(state, 0) + 1
+
+    automatic_order = [settings.ocr_automatic_primary, settings.ocr_automatic_secondary,
+                       settings.ocr_automatic_tertiary]
+    if settings.ocr_backend == "automatic":
+        routing = "Automatic order: " + " > ".join(automatic_order) + ". Tesseract is a separate confidence- and layout-gated local route; Arabic or damaged-script pages may reorder local OCR candidates."
+    else:
+        routing = f"Current preference: {settings.ocr_backend}. Automatic routing remains { ' > '.join(automatic_order) }; Tesseract remains conditional."
+
+    models = []
+    for key, definition in definitions.items():
+        state = states[key]
+        ready = bool(state.get("ready", state.get("status") == "ready"))
+        if key == "doclayout-yolo":
+            ready = state.get("status") == "ready" and bool(state.get("checkpoint_available"))
+        elif key == "paddleocr":
+            ready = bool(state.get("ready") and state.get("installed") and state.get("model_available"))
+        elif key == "qwen3":
+            ready = bool(settings.ollama_enabled and state.get("ready"))
+        inference = metrics[key]
+        validation = inference["validation"]
+        if inference["responses"]:
+            verification = (f"Saved inference verified: {inference['responses']} responses across the latest "
+                            f"{sampled} completed jobs; {validation.get('passed', 0)} passed validation, "
+                            f"{validation.get('review_required', 0)} require review, "
+                            f"{validation.get('rejected', 0)} were rejected. "
+                            f"Last: {inference['last_at'] or 'timestamp unavailable'}.")
+        elif sum(inference["attempts"].values()):
+            verification = "Routed in saved job traces, but no completed inference response was recorded in the sample."
+        elif key == "qwen3" and state.get("ready"):
+            verification = "Runtime readiness is verified; no Qwen document inference was recorded in the latest completed-job sample."
+        else:
+            verification = "No completed inference was recorded in the latest saved-job sample."
+        installed = state.get("installed")
+        if key == "doclayout-yolo":
+            installed = bool(state.get("checkpoint_available"))
+        elif key == "glm-ocr":
+            installed = bool(state.get("digest"))
+        elif key == "pp-structure-v3":
+            installed = bool(state.get("ready"))
+        elif key == "qwen3":
+            installed = bool(state.get("digest"))
+        if ready:
+            if inference["responses"]:
+                availability = "Runtime ready · inference recorded"
+            elif sum(inference["attempts"].values()):
+                availability = "Runtime ready · prior inference incomplete"
+            else:
+                availability = "Runtime ready · no saved inference"
+            if key == "paddleocr-vl":
+                availability += " · on demand"
+        elif key == "qwen3" and not settings.ollama_enabled:
+            availability = "Disabled in settings"
+        elif state.get("status") == "unchecked":
+            availability = "Readiness not checked"
+        else:
+            availability = "Unavailable" + (": " + str(state.get("reason")) if state.get("reason") else "")
+        models.append({"id": key, **definition, "installed": installed,
+                       "available": ready, "availability": availability,
+                       "model": state.get("model") or state.get("checkpoint") or state.get("name"),
+                       "verification": verification, "inference": inference,
+                       "languages": state.get("languages") if key == "tesseract" else None,
+                       "warmup": state.get("warmup") if key == "qwen3" else None})
+
+    return jsonify(models=models, sampled_jobs=sampled, automatic_order=automatic_order,
+                   current_ocr_preference=settings.ocr_backend, routing=routing,
+                   read_only=True, inference_started=False)
+
+
 @api.get("/startup")
 def startup_status():
     from startup import ROOT, StartupManager, configured_models
@@ -168,6 +356,186 @@ def retry_startup_models():
 @api.get("/documents")
 def documents():
     return jsonify(workspace().documents(browser_owner(create=True)))
+
+
+@api.get("/phase2/config")
+def phase2_config_status():
+    ws = workspace()
+    config = load_phase2_config(ws.phase2_root)
+    return jsonify(status="error" if config.error else "ready",
+                   config_path=str(ws.phase2_root / "config.json"),
+                   output_path=str(config.output_path) if config.output_path else None,
+                   images_path=str(config.images_path) if config.images_path else None,
+                   input_path=str(ws.phase_input_dir("2")), error=config.error)
+
+
+@api.get("/phase2/folders")
+def phase2_folder_status():
+    watcher = current_app.extensions.get("phase2_folder_watcher")
+    return jsonify(input_path=str(workspace().phase_input_dir("2")),
+                   events=([*current_app.extensions.get("phase2_reconciliation", []),
+                            *(watcher.events if watcher else [])]),
+                   watching=bool(watcher and watcher._thread and watcher._thread.is_alive()))
+
+
+@api.get("/email/config")
+def email_config_status():
+    ws = workspace()
+    config, digest, error = load_email_config(ws.phase2_root)
+    public = {key: config.get(key) for key in (
+        "enabled", "method", "from", "to", "cc", "subject_format", "date_format",
+        "send_on_single_completion", "send_on_bulk_completion", "send_on_folder_batch_completion",
+        "attach_status_image", "attach_document_outputs")}
+    verification = current_app.extensions.get("email_account_verification", {
+        "status": "not_checked", "connection": "not_checked"})
+    return jsonify(status="error" if error else "ready", config=public, sha256=digest,
+                   config_path=str(ws.phase2_root / "email_config.json"),
+                   outlook_account_verification=verification, error=error)
+
+
+@api.post("/email/verify-account")
+def verify_email_account():
+    result = workspace().notifications.verify_outlook_account()
+    if "connection" not in result:
+        result["connection"] = "offline" if result.get("status") == "outlook_offline" else (
+            "unavailable" if result.get("status") != "sender_verified" else "online")
+    current_app.extensions["email_account_verification"] = {**result, "checked_at": now()}
+    status = 200 if result.get("status") == "sender_verified" else 409
+    return jsonify(result), status
+
+
+@api.get("/notifications")
+def email_notifications():
+    owner = browser_owner(create=True)
+    rows = workspace().notifications.list_for_owner(owner)
+    items = []
+    for row in rows:
+        item = {key: row.get(key) for key in (
+            "id", "event_type", "name", "subject", "status", "created", "updated",
+            "attempt_count", "error", "submitted_at", "outlook_entry_id")}
+        item["retryable"] = row["status"] in RETRYABLE
+        item["preview_url"] = (f"/api/notifications/{row['id']}/preview"
+                               if row.get("preview_path") else None)
+        items.append(item)
+    return jsonify(notifications=items)
+
+
+@api.post("/notifications/<notification_id>/verify-delivery")
+def verify_notification_delivery(notification_id: str):
+    owner = browser_owner(create=True)
+    result = workspace().notifications.verify_delivery(notification_id, owner)
+    if result is None:
+        return fail("Notification not found.", 404)
+    result = {key: result.get(key) for key in (
+        "id", "status", "updated", "submitted_at", "outlook_entry_id", "error", "verification_error")}
+    return jsonify(result)
+
+
+@api.post("/email/preview")
+def preview_latest_email():
+    owner = browser_owner(create=True)
+    notifier = workspace().notifications
+    source = notifier.latest_preview_source(owner)
+    if not source:
+        return fail("There is no saved terminal processing result to preview.", 404)
+    try:
+        preview = notifier.preview(*source, owner=owner)
+    except (OSError, ValueError) as error:
+        return fail(str(error), 409)
+    preview_id = Path(preview["html_path"]).stem
+    return jsonify(status=preview["status"], subject=preview["subject"],
+                   summary=preview["summary"], recipients=preview["recipients"],
+                   outlook_account_verified=False,
+                   preview_url=f"/api/email/preview/{preview_id}")
+
+
+@api.get("/email/preview/<preview_id>")
+def open_email_preview(preview_id: str):
+    if not re.fullmatch(r"preview-[a-f0-9]{24}", preview_id):
+        return fail("Email preview not found.", 404)
+    root = (workspace().notifications.previews).resolve()
+    path = (root / f"{preview_id}.html").resolve()
+    if not path.is_relative_to(root) or not path.is_file():
+        return fail("Email preview not found.", 404)
+    metadata_path = root / f"{preview_id}.json"
+    try:
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fail("Email preview not found.", 404)
+    if not metadata.get("owner") or metadata["owner"] != browser_owner(create=True):
+        return fail("Email preview not found.", 404)
+    return send_file(path, mimetype="text/html")
+
+
+@api.get("/email/preview/<preview_id>/image")
+def open_email_preview_image(preview_id: str):
+    if not re.fullmatch(r"preview-[a-f0-9]{24}", preview_id):
+        return fail("Email preview image not found.", 404)
+    notifier = workspace().notifications
+    root = notifier.previews.resolve()
+    metadata_path = root / f"{preview_id}.json"
+    try:
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fail("Email preview image not found.", 404)
+    if not metadata.get("owner") or metadata["owner"] != browser_owner(create=True):
+        return fail("Email preview image not found.", 404)
+    filename = metadata.get("png")
+    if not isinstance(filename, str) or Path(filename).name != filename or Path(filename).suffix.casefold() != ".png":
+        return fail("Email preview image not found.", 404)
+    image_root = notifier.images.resolve()
+    image_path = (image_root / filename).resolve()
+    if not image_path.is_relative_to(image_root) or not image_path.is_file():
+        return fail("Email preview image not found.", 404)
+    return send_file(image_path, mimetype="image/png", conditional=True)
+
+
+@api.get("/notifications/<notification_id>/preview")
+def open_notification_preview(notification_id: str):
+    if not re.fullmatch(r"[a-f0-9]{32}", notification_id):
+        return fail("Email preview not found.", 404)
+    notifier, owner = workspace().notifications, browser_owner(create=True)
+    row = notifier.get(notification_id)
+    if not row or row["owner"] not in {owner, LOCAL_PHASE2_OWNER}:
+        return fail("Email preview not found.", 404)
+    root = notifier.previews.resolve()
+    path = Path(row["preview_path"] or "").resolve()
+    if not path.is_relative_to(root) or not path.is_file():
+        return fail("Email preview not found.", 404)
+    return send_file(path, mimetype="text/html")
+
+
+@api.get("/notifications/<notification_id>/image")
+def open_notification_image(notification_id: str):
+    if not re.fullmatch(r"[a-f0-9]{32}", notification_id):
+        return fail("Notification image not found.", 404)
+    notifier, owner = workspace().notifications, browser_owner(create=True)
+    row = notifier.get(notification_id)
+    if not row or row["owner"] not in {owner, LOCAL_PHASE2_OWNER}:
+        return fail("Notification image not found.", 404)
+    image_root = notifier.images.resolve()
+    image_path = Path(row.get("png_path") or "").resolve()
+    if not image_path.is_relative_to(image_root) or not image_path.is_file():
+        return fail("Notification image not found.", 404)
+    return send_file(image_path, mimetype="image/png", conditional=True)
+
+
+@api.post("/notifications/<notification_id>/retry")
+def retry_email_notification(notification_id: str):
+    if not re.fullmatch(r"[a-f0-9]{32}", notification_id):
+        return fail("Notification not found.", 404)
+    result = workspace().notifications.retry(notification_id, browser_owner())
+    if result is None:
+        return fail("Notification not found.", 404)
+    return jsonify(result), 202 if result.get("status") == "queued" else 409
+
+
+@api.post("/documents/<document_id>/publication/retry")
+def retry_phase2_publication(document_id: str):
+    result = workspace().retry_phase2_publication(document_id, browser_owner())
+    if result is None:
+        return fail("Document not found.", 404)
+    return jsonify(result), 200 if result.get("status") in {"published", "review_required", "not_ready"} else 409
 
 
 @api.route("/layout-health", methods=["GET", "POST"])
@@ -255,7 +623,7 @@ def create_document():
         engine, language = requested_ocr(request.form.get("ocr_engine"), request.form.get("ocr_language"))
     except ValueError as error:
         return fail(str(error), 400)
-    phase = request.form.get("phase", "1")
+    phase = request.form.get("phase", "2")
     if phase not in {"1", "2"}:
         return fail("Choose Phase 1 or Phase 2.", 400)
     uploaded, error = upload_file("pdf", ".pdf", b"%PDF-")
@@ -266,15 +634,21 @@ def create_document():
     if previous and not ws.owns(previous, browser_owner()):
         return fail("The previous document version does not exist.", 400)
     filename, stream = uploaded
-    document_id = ws.upload(filename, stream, previous, browser_owner(create=True), phase=phase,
-                            engine=engine, language=language, defer=request.form.get("defer") == "1")
+    try:
+        document_id = ws.upload(filename, stream, previous, browser_owner(create=True), phase=phase,
+                                engine=engine, language=language, defer=request.form.get("defer") == "1")
+    except ValueError as error:
+        from ui.workspace import Phase2DuplicateSubmission
+        if isinstance(error, Phase2DuplicateSubmission):
+            return fail(str(error), 409)
+        raise
     return jsonify(ws.get(document_id)), 202
 
 
 @api.post("/paired-jobs")
 def create_paired_job():
     request.max_content_length = 129 * 1024 * 1024
-    phase = request.form.get("phase", "1")
+    phase = request.form.get("phase", "2")
     if phase not in {"1", "2"}:
         return fail("Choose Phase 1 or Phase 2.", 400)
     key = request.form.get("upload_key", "")
@@ -296,6 +670,11 @@ def create_paired_job():
     try:
         document_id = ws.upload(*pdf_file, None, browser_owner(create=True), phase=phase, engine=engine,
                                 language=language, presentation=deck, upload_key=key)
+    except ValueError as error:
+        from ui.workspace import Phase2DuplicateSubmission
+        if isinstance(error, Phase2DuplicateSubmission):
+            return fail(str(error), 409)
+        raise
     except OSError:
         current_app.logger.exception("Could not archive the document pair")
         return fail("The document pair could not be saved in the selected phase folder.", 500)
@@ -315,7 +694,7 @@ def processing_history():
     for pdf in pdfs:
         if pdf["source_pptx"]:
             continue
-        folder = ws.phase_output_dir(pdf["phase"]) / output_stem(pdf["filename"])
+        folder = ws.history_export_dir(pdf["phase"], pdf["filename"])
         if folder not in reports_by_folder:
             reports_by_folder[folder] = list(export_manifests(folder))
         reports = [(path, report) for path, report in reports_by_folder[folder] if report.get("document_id") == pdf["id"]]
@@ -338,7 +717,7 @@ def processing_history():
 
 @api.post("/presentations")
 def create_standalone_presentation():
-    phase = request.form.get("phase", "1")
+    phase = request.form.get("phase", "2")
     if phase not in {"1", "2"}:
         return fail("Choose Phase 1 or Phase 2.", 400)
     owner = browser_owner(create=True)
@@ -744,7 +1123,8 @@ def download_saved_xml(path, *, force_zip=False, images=None, reports=None):
         if assets["files"] or force_zip or request.args.get("format") == "zip":
             archive = SpooledTemporaryFile(max_size=8 * 1024 * 1024)
             try:
-                write_zip(archive, path.parent, [path.name, *assets["files"], *assets.get("original_files", [])], reports)
+                write_zip(archive, path.parent,
+                          [path.name, *assets["files"]])
                 if not validate_archive(archive, path.name)["valid"]:
                     raise ValueError("The extracted XML has unresolved image references.")
                 archive.seek(0)
@@ -853,7 +1233,7 @@ def export_root(document_id: str) -> Path:
     ws = workspace()
     with ws.db() as db:
         info = db.execute("SELECT phase,filename,bulk_path FROM documents WHERE id=?", (document_id,)).fetchone()
-    return ws.document_export_path(ws.output, info["phase"], info["filename"], info["bulk_path"])
+    return ws.history_export_dir(info["phase"], info["filename"], info["bulk_path"])
 
 
 @api.post("/documents/<document_id>/presentations")
@@ -884,6 +1264,7 @@ def sync_deck(document_id: str):
             return fail("Choose two different processed documents.", 409)
         if previous[0].meta.get("ocr_metadata_version") != 2:
             return fail("Retry extraction for the previous PDF before applying version changes.", 409)
+    stream = None
     if mode == "generate":
         if not info["approved"]:
             return fail("Submit the metadata review before generating PowerPoint.", 409)
@@ -898,11 +1279,6 @@ def sync_deck(document_id: str):
         if error:
             return fail(error, 400)
         filename, stream = uploaded
-        try:
-            ws.save_phase_input(filename, stream, info["phase"])
-        except OSError:
-            current_app.logger.exception("Could not archive the uploaded PowerPoint input")
-            return fail("The PowerPoint input could not be saved in the selected phase folder.", 500)
     export_id = uuid4()
     stem = output_stem(info["filename"])
 
@@ -916,20 +1292,20 @@ def sync_deck(document_id: str):
     def transform(output: Path) -> dict:
         if mode == "generate":
             return ws.worker.submit(render_presentation, ir, output).result()
-        if info["source_pptx"]:
-            return transform_deck(source_path, output)
-        with TemporaryDirectory(prefix="presentation-", dir=ws.source(document_id).parent) as temp:
-            source = Path(temp) / "source.pptx"
-            with source.open("xb") as file:
-                while chunk := stream.read(1024 * 1024):
-                    file.write(chunk)
-            return transform_deck(source, output)
+        return transform_deck(source_path, output)
 
     with ws.export_lock:
         if document_id in ws.export_progress:
             return fail("An export for this PDF is already running.", 409)
         ws.export_progress[document_id] = {}
     try:
+        if stream is not None:
+            try:
+                source_path = ws.save_phase_input(filename, stream, info["phase"], document_id=document_id,
+                                                  archive_existing=True)
+            except OSError:
+                current_app.logger.exception("Could not archive the uploaded PowerPoint input")
+                return fail("The PowerPoint input could not be saved in the selected phase folder.", 500)
         summary = publish_document(export_root(document_id) / export_id.hex,
                                    stem, ir, settings, extraction,
                                    {"id": str(export_id), "document_id": document_id, "filename": filename,
@@ -1027,10 +1403,22 @@ def unified_archive(document_id: str, info):
 
 @api.get("/documents/<document_id>/final-output")
 def final_output(document_id: str):
-    target = unified_archive(document_id, workspace().get(document_id))
-    if target is None:
+    ws = workspace()
+    info = ws.get(document_id)
+    found = latest_unified_export(document_id, info) if info else None
+    if not found or found[1]["status"] not in {"completed", "completed_with_warnings"}:
         return fail("The validated final output is not available.", 409)
-    return send_file(target, mimetype="application/zip", as_attachment=True, download_name=target.name)
+    folder, report = found
+    archive = SpooledTemporaryFile(max_size=8 * 1024 * 1024, mode="w+b")
+    try:
+        package = write_clean_final_zip(archive, folder, report)
+        archive.seek(0)
+        return send_file(archive, mimetype="application/zip", as_attachment=True,
+                         download_name=f"{Path(package['xml']).stem}.zip")
+    except (OSError, ValueError, RuntimeError):
+        archive.close()
+        current_app.logger.exception("Could not rebuild a clean final output ZIP")
+        return fail("The validated outputs could not be packaged cleanly.", 422)
 
 
 @api.get("/documents/<document_id>/presentations/<uuid:export_id>")
@@ -1046,7 +1434,9 @@ def download_export(document_id: str, export_id: UUID):
                 return send_file(file, mimetype="text/plain", as_attachment=False)
             if kind == "xml" and request.args.get("format") in {"auto", "zip"}:
                 return download_saved_xml(file)
-            return send_file(file, as_attachment=True, download_name=item["filename"])
+            name = (f"{output_stem(report.get('filename', document_id))}.pptx"
+                    if kind == "pptx" and report.get("mode") == "unified" else item["filename"])
+            return send_file(file, as_attachment=True, download_name=name)
     else:
         legacy = workspace().source(document_id).parent / "presentations" / export_id.hex
         report_file = legacy / "report.json"
@@ -1064,30 +1454,13 @@ def download_bundle(document_id: str, export_id: UUID):
     if not found or found[1]["status"] not in {"completed", "completed_with_warnings"}:
         return fail("A complete export is required to download the ZIP.", 404)
     folder, report = found
-    if info := report.get("archive"):
-        archive = export_file(folder, info["filename"])
-        if not archive:
-            return fail("The validated ZIP is missing from the output folder.", 404)
-        return send_file(archive, mimetype="application/zip", as_attachment=True, download_name=archive.name)
-
-    from xml_engine.assets import inspect_assets, validate_archive
-
-    xml_name, deck_name = (report["outputs"][kind]["filename"] for kind in ("xml", "pptx"))
-    assets = inspect_assets((folder / xml_name).read_bytes(), folder)
-    if not assets["valid"]:
-        return fail("The XML has unresolved assets. Re-export this document to rebuild the ZIP.", 422)
-    files = [xml_name, deck_name, *assets["files"]]
-    if not all(export_file(folder, name) for name in files):
-        return fail("An export file is missing.", 404)
     archive = SpooledTemporaryFile(max_size=8 * 1024 * 1024, mode="w+b")
     try:
-        write_zip(archive, folder, files)
-        if not validate_archive(archive, xml_name, deck_name)["valid"]:
-            archive.close()
-            return fail("ZIP validation failed.", 422)
+        package = write_clean_final_zip(archive, folder, report)
         archive.seek(0)
         return send_file(archive, mimetype="application/zip", as_attachment=True,
-                         download_name=f"{folder.parent.name}.zip")
-    except BaseException:
+                         download_name=f"{Path(package['xml']).stem}.zip")
+    except (OSError, ValueError, RuntimeError):
         archive.close()
-        raise
+        current_app.logger.exception("Could not rebuild a clean export ZIP")
+        return fail("The validated outputs could not be packaged cleanly.", 422)

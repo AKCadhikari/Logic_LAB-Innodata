@@ -4,7 +4,7 @@ Historical audit snapshot: implementation, environment, and verification stateme
 
 ## Canonical implementation
 
-Use [project](../project) for the application. It already contains the most complete deterministic PDF pipeline, a local Flask dashboard, tests and PowerPoint repair. Its batch CLI and dashboard share extraction code. The single-document workspace extends that dashboard and uses the same intermediate representation and XML serializer. The starter remains the simpler native-text baseline.
+Use [project](../project) for the application. It already contains the most complete deterministic PDF pipeline, a local Flask dashboard, tests and PowerPoint repair. Its batch CLI and dashboard share extraction code. The single-document workspace extends that dashboard and uses the same intermediate representation and XML serializer. The nested Phase 1 starter source was later retired; the following inventory describes it historically.
 
 ## Documentation and authority
 
@@ -14,7 +14,7 @@ Use [project](../project) for the application. It already contains the most comp
 | [Detailed user guide](USER_GUIDE.md), [project details](../PROJECT_DETAILS.md), [technical approach](../TECHNICAL_APPROACH.md) | Runtime instructions, implementation history, and design/disclosure notes. |
 | [Archived requirements traceability](archive/REQUIREMENTS_TRACEABILITY.md) | Historical requirement-to-module mapping for the original batch prototype. |
 | [Benchmarks](BENCHMARKS.md) and [raw results](benchmark_results.json) | Historical Linux measurements on 13 PDFs and 13 decks. Quality metrics use one reference document and deck. |
-| [Starter README](../DocuSyncAI-starter/DocuSyncAI/README.md), [Project details](../DocuSyncAI-starter/DocuSyncAI/PROJECT_DETAILS.md), [Technical approach](../DocuSyncAI-starter/DocuSyncAI/TECHNICAL_APPROACH.md) | Baseline behavior and early design proposals. |
+| [Canonical README](../README.md), [project details](../PROJECT_DETAILS.md), [technical approach](../TECHNICAL_APPROACH.md) | These root-level documents supersede the nested starter copies; the original baseline is summarized below as historical context. |
 
 At the time of the earlier audit, the available inventory contained no organizer brief, XSD, golden example PDF/XML/PPTX or authorized evaluation corpus. The current repository now has its root README, demo video, and Phase 1 submissions; application source and phase directories have since been aligned to the repository root. Both phases use the shared batch entry point. Source code, manifests, settings, tests, generated-fixture helpers, existing frontend and cached or virtual-environment directories were inventoried. Vendored dependencies and caches were excluded from application code review.
 

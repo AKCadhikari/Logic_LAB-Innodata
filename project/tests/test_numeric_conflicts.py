@@ -51,6 +51,12 @@ def test_dates_percentages_measurements_and_scientific_values_are_compared():
                              "The value was 1.2e-3 in the report.") == []
 
 
+def test_numeric_inventory_does_not_join_a_page_number_to_the_next_word():
+    assert numeric_values("ACADEME | SPRING 2021 | 15\nstarved") == {"2021": 1, "15": 1}
+    assert numeric_values("The delay was 15s.") == {"15s": 1}
+    assert numeric_values("DOI csd.21847Development") == {}
+
+
 def test_arabic_indic_decimal_and_percent_values_normalize_without_losing_scale():
     arabic_value = "\u0661\u0662\u066b\u0665\u066a"
     assert numeric_values(arabic_value) == numeric_values("12.5%")

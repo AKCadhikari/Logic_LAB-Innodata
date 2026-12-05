@@ -1,4 +1,4 @@
-import json, shutil
+import json, os, shutil
 from pathlib import Path
 from zipfile import ZipFile
 from pptx import Presentation
@@ -6,10 +6,29 @@ from pptx.util import Inches, Pt
 from tests.helpers import make_pdf, paragraph
 from comparison.differ import align_correct, compare_documents
 from powerpoint.amend import amend_deck, apply_text_edit
+from powerpoint.package import write_deck
 from collections import Counter
 
 SRC = ("The Whale Optimization Algorithm guides each agent toward the best solution found so far. "
        "The population size was set to 150 in all experiments and the maximum number of iterations was 500.")
+
+
+def test_write_deck_stages_under_a_short_ancestor_on_windows(tmp_path):
+    source = tmp_path / "source.pptx"
+    deck = Presentation()
+    deck.slides.add_slide(deck.slide_layouts[6])
+    deck.save(source)
+
+    parent = tmp_path
+    while len(str(parent)) < 245:
+        remaining = 245 - len(str(parent)) - 1
+        parent = parent / ("x" * max(1, min(24, remaining)))
+    parent.mkdir(parents=True)
+    target = parent / "result.pptx"
+    if os.name == "nt":
+        assert len(str(target)) < 260
+    write_deck(source, target, {}, 1)
+    assert target.is_file() and len(Presentation(target).slides) == 1
 
 
 def vocab(t):
@@ -191,12 +210,5 @@ def test_cli_paired_input_publishes_complete_final_package(tmp_path, settings, m
     with ZipFile(archives[0]) as archive:
         assert archive.testzip() is None
         names = set(archive.namelist())
-        assert any(name.endswith(".xml") for name in names)
-        assert any(name.endswith(".pptx") for name in names)
-        assert {"manifest.json", "correction_report.json", "validation_report.json",
-                "multilingual_validation_report.json", "reports/source_validation_report.json",
-                "reports/xml_validation_report.json", "reports/equations.json",
-                "source_review_report.json", "SOURCE_REVIEW_WARNING.txt"} <= names
-        assert "source_review_report.json" in names and "SOURCE_REVIEW_WARNING.txt" in names
-        manifest = json.loads(archive.read("manifest.json"))
-        assert manifest["status"] == "completed_with_warnings" and manifest["draft"]
+        assert names == {"paper.xml", "paper.pptx"}
+        assert not any(name.endswith((".json", ".txt")) for name in names)

@@ -31,8 +31,8 @@
 .bulk-table tbody th, .bulk-file { overflow-wrap: anywhere; }
 .bulk-table tbody th { width: 20%; }
 .bulk-table td:nth-child(5) { min-width: 150px; }
-.bulk-table td:last-child { min-width: 130px; }
-.bulk-table td .bulk-actions { gap: 4px 9px; }
+.bulk-table td:last-child { min-width: 300px; }
+.bulk-table td .bulk-actions { flex-wrap: nowrap; gap: 4px; white-space: nowrap; }
 .bulk-actions .job-control-btn { min-height: 31px; padding: 5px 8px; gap: 5px; font-size: 11px; }
 .bulk-actions .job-control-btn svg { width: 13px; height: 13px; }
 .bulk-retry { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--mute); }

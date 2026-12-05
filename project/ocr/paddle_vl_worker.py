@@ -6,9 +6,28 @@ import os
 import sys
 import traceback
 from pathlib import Path
+from time import monotonic
 
 MAX_TRACEBACK_CHARS = 8000
 MAX_DIAGNOSTIC_CHARS = 12000
+
+# This isolated worker is beside ``ocr/paddle.py``; keep the adapter from
+# shadowing PaddlePaddle's top-level ``paddle`` package during PaddleX imports.
+_worker_dir = Path(__file__).resolve().parent
+sys.path = [entry for entry in sys.path if not entry or Path(entry).resolve() != _worker_dir]
+
+
+def _save_telemetry(path: Path | None, started: float, events: list[dict], stage: str, **fields) -> None:
+    if path is None:
+        return
+    events.append({"stage": stage, "elapsed_seconds": round(monotonic() - started, 3), **fields})
+    payload = {"last_stage": stage, "events": events}
+    temporary = path.with_suffix(".tmp")
+    try:
+        temporary.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(path)
+    except OSError:
+        temporary.unlink(missing_ok=True)
 
 
 def _bounded_text(value: str, limit: int) -> str:
@@ -55,19 +74,30 @@ def _worker_diagnostics(error: BaseException) -> dict:
             break
     return details
 
-def main(image_path: str, settings_path: str, result_path: str) -> int:
+
+def main(image_path: str, settings_path: str, result_path: str, telemetry_path: str | None = None) -> int:
     target = Path(result_path)
+    telemetry = Path(telemetry_path) if telemetry_path else None
+    started, events = monotonic(), []
+    _save_telemetry(telemetry, started, events, "worker_started")
     try:
         import cv2
 
         from config.settings import Settings
         from ocr.paddle_vl import _pipeline
+        _save_telemetry(telemetry, started, events, "runtime_imported")
 
         settings = Settings(**json.loads(Path(settings_path).read_text(encoding="utf-8")))
         image = cv2.imread(image_path, cv2.IMREAD_COLOR)
         if image is None:
             raise RuntimeError("The rendered page image could not be read.")
-        rows = list(_pipeline(settings).predict(image))
+        _save_telemetry(telemetry, started, events, "image_loaded", image_shape=list(image.shape))
+        _save_telemetry(telemetry, started, events, "model_initialization_started")
+        pipeline = _pipeline(settings)
+        _save_telemetry(telemetry, started, events, "model_initialized")
+        _save_telemetry(telemetry, started, events, "inference_started")
+        rows = list(pipeline.predict(image))
+        _save_telemetry(telemetry, started, events, "inference_completed", result_count=len(rows))
         if len(rows) != 1:
             raise RuntimeError(f"PaddleOCR-VL returned {len(rows)} results for one page.")
         raw = rows[0].json
@@ -75,8 +105,11 @@ def main(image_path: str, settings_path: str, result_path: str) -> int:
         if not isinstance(data, dict):
             raise RuntimeError("PaddleOCR-VL returned an invalid page result.")
         target.write_text(json.dumps({"ok": True, "result": data}, ensure_ascii=False), encoding="utf-8")
+        _save_telemetry(telemetry, started, events, "result_saved")
         return 0
     except BaseException as error:
+        _save_telemetry(telemetry, started, events, "worker_failed",
+                        error_type=type(error).__name__, error=str(error)[:400])
         try:
             target.write_text(json.dumps({"ok": False,
                                           "error": f"{type(error).__name__}: {str(error)[:500]}",

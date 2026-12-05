@@ -10,7 +10,9 @@ from shutil import copyfileobj
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
+from ui.phase2_sync import phase2_pair_key
 from ui.workspace import now
+from utils.cache import file_key
 from xml_engine.assets import relative_path
 
 MAX_FILE_BYTES = 64 * 1024 * 1024
@@ -85,7 +87,7 @@ class BulkQueue:
                     id TEXT PRIMARY KEY, batch_id TEXT NOT NULL REFERENCES bulk_batches(id),
                     folder TEXT NOT NULL, folder_issue TEXT, pending TEXT, queued_at TEXT,
                     active INTEGER NOT NULL DEFAULT 0, canceled INTEGER NOT NULL DEFAULT 0,
-                    ocr_engine TEXT, ocr_language TEXT, error TEXT, finished TEXT
+                    ocr_engine TEXT, ocr_language TEXT, error TEXT, finished TEXT, duplicate_of TEXT
                 );
                 CREATE INDEX IF NOT EXISTS bulk_jobs_batch ON bulk_jobs(batch_id);
                 CREATE UNIQUE INDEX IF NOT EXISTS bulk_jobs_one_active ON bulk_jobs(active) WHERE active=1;
@@ -101,6 +103,8 @@ class BulkQueue:
                 db.execute("ALTER TABLE bulk_jobs ADD COLUMN auto_retries INTEGER NOT NULL DEFAULT 0")
             if "retry_pages" not in columns:
                 db.execute("ALTER TABLE bulk_jobs ADD COLUMN retry_pages TEXT NOT NULL DEFAULT '[]'")
+            if "duplicate_of" not in columns:
+                db.execute("ALTER TABLE bulk_jobs ADD COLUMN duplicate_of TEXT")
             db.execute("UPDATE bulk_jobs SET active=0 WHERE active=1")
 
     def contains(self, document_id):
@@ -339,6 +343,8 @@ class BulkQueue:
                 return ()
             finally:
                 db.execute("RELEASE prepare_bulk_job")
+            if job is None:
+                return ()
             db.execute("UPDATE bulk_jobs SET active=1,pending=NULL,retry_pages='[]' WHERE id=?", (document_id,))
         return document_id, job, entry["phase"], entry["pending"] == "resume", layout_from
 
@@ -365,15 +371,31 @@ class BulkQueue:
                                                           (document_id,))}
             if set(files) != {"pdf", "pptx"}:
                 raise ValueError("The saved pair is unavailable.")
+            content_key = None
+            if entry["phase"] == "2":
+                pdf_path = self.file_path(entry["batch_id"], files["pdf"]["id"])
+                deck_path = self.file_path(entry["batch_id"], files["pptx"]["id"])
+                pdf_hash, deck_hash = file_key(pdf_path), file_key(deck_path)
+                content_key = phase2_pair_key(pdf_hash, deck_hash)
+                duplicate_id = self.ws.find_phase2_duplicate(db, content_key, pdf_hash, deck_hash)
+                if duplicate_id:
+                    db.execute("UPDATE bulk_jobs SET duplicate_of=?,pending=NULL,finished=?,error=NULL WHERE id=?",
+                               (duplicate_id, now(), document_id))
+                    return None, None
             source, deck = self.ws.source(document_id), self.ws.paired_source(document_id)
             source.parent.mkdir(exist_ok=True)
             for kind, target in (("pdf", source), ("pptx", deck)):
                 if not target.exists():
                     link(self.file_path(entry["batch_id"], files[kind]["id"]), target)
+            if entry["phase"] == "2":
+                self.ws.save_phase2_input_pair(document_id, source, deck,
+                                               files["pdf"]["name"], files["pptx"]["name"])
             path = f"bulk/{entry['batch_id']}/{entry['folder']}"
             db.execute("""
-                INSERT INTO documents(id,filename,created,owner,phase,source_pptx,bulk_path) VALUES (?,?,?,?,?,?,?)
-            """, (document_id, files["pdf"]["name"], now(), entry["owner"], entry["phase"], files["pptx"]["name"], path))
+                INSERT INTO documents(id,filename,created,owner,phase,source_pptx,bulk_path,content_key)
+                VALUES (?,?,?,?,?,?,?,?)
+            """, (document_id, files["pdf"]["name"], now(), entry["owner"], entry["phase"],
+                  files["pptx"]["name"], path, content_key))
         db.execute("UPDATE documents SET approved=0 WHERE id=?", (document_id,))
         job = self.ws._create_job(db, document_id, entry["engine"], entry["language"])
         if job is None:
@@ -406,7 +428,7 @@ class BulkQueue:
         with self.ws.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("""
-                SELECT k.active,k.pending,k.canceled,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
+                SELECT k.batch_id,k.active,k.pending,k.canceled,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
                     j.status,j.result
                 FROM bulk_jobs k JOIN bulk_batches b ON b.id=k.batch_id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
@@ -437,6 +459,11 @@ class BulkQueue:
             if not queued_recovery:
                 db.execute("UPDATE bulk_jobs SET active=0 WHERE id=?", (document_id,))
         self.kick()
+        if row:
+            try:
+                self.ws.notifications.bulk_completed(row["batch_id"])
+            except Exception:
+                LOGGER.exception("Bulk completion notification preparation failed for batch %s", row["batch_id"])
 
     def kick(self):
         while (entry := self._claim()) is not None:
@@ -470,6 +497,9 @@ class BulkQueue:
                     json_extract(j.result,'$.final_export.source_warnings') AS source_warnings,
                     json_extract(j.result,'$.final_export.applied') AS applied_corrections,
                     json_extract(j.result,'$.submission_export.status') AS submission_status,
+                    json_extract(j.result,'$.submission_export.publication.status') AS publication_status,
+                    json_extract(j.result,'$.submission_export.publication.delivery_status') AS publication_delivery_status,
+                    json_extract(j.result,'$.submission_export.publication.error') AS publication_error,
                     json_extract(j.result,'$.final_export.error') AS export_error,
                     json_extract(j.result,'$.final_export.status') AS final_status,
                     json_extract(j.result,'$.final_export.draft_output') AS final_draft,
@@ -487,6 +517,9 @@ class BulkQueue:
                     json_extract(j.result,'$.submission_export.outputs') AS outputs,
                     json_extract(j.result,'$.submission_export.xml_assets') AS assets,
                     json_extract(j.result,'$.submission_export.error') AS export_error,
+                    json_extract(j.result,'$.submission_export.publication.status') AS publication_status,
+                    json_extract(j.result,'$.submission_export.publication.delivery_status') AS publication_delivery_status,
+                    json_extract(j.result,'$.submission_export.publication.error') AS publication_error,
                     json_extract(j.result,'$.final_export.status') AS final_status,
                     json_extract(j.result,'$.final_export.archive_ready') AS archive_ready,
                     json_extract(j.result,'$.final_export.deck_ready') AS deck_ready,
@@ -496,8 +529,8 @@ class BulkQueue:
                   AND json_extract(j.result,'$.submission_export.status') IN ('completed','completed_with_warnings','partial')
                 ORDER BY j.id DESC
             """, (batch_id,)):
-                draft_ready = (row["status"] == "review" and row["final_status"] == "completed_with_warnings"
-                               and row["archive_ready"] and row["deck_ready"] and row["xml_ready"])
-                if row["status"] == "completed" or draft_ready or row["error"] == row["export_error"]:
-                    exports[row["document_id"]].append(row)
+                # A processing or accuracy-review status must not hide a valid
+                # individual output. bulk_routes validates each file, its size,
+                # XML assets, and its owning history folder before exposing it.
+                exports[row["document_id"]].append(row)
         return dict(batch), rows, files, exports

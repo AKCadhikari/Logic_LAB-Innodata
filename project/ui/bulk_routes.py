@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from flask import Blueprint, current_app, jsonify, request, send_file
 from werkzeug.exceptions import HTTPException
 
+from reporting.exports import output_stem
 from ui.bulk import MAX_FILE_BYTES, pairing
 from ui.workspace_routes import (browser_owner, download_saved_xml, export_file, fail, http_error,
                                  requested_ocr, set_browser_cookie, validate_presentation_upload, workspace)
@@ -57,7 +58,7 @@ def create_batch():
     body = request.get_json(silent=True)
     if not isinstance(body, dict) or not isinstance(body.get("id"), str) or not re.fullmatch("[a-f0-9]{32}", body["id"]):
         return fail("Select a valid folder collection.", 400)
-    phase = body.get("phase", "1")
+    phase = body.get("phase", "2")
     if phase not in ("1", "2"):
         return fail("Choose Phase 1 or Phase 2.", 400)
     worker = workspace().bulk
@@ -151,20 +152,33 @@ def retry(batch_id, job_id):
     return jsonify(queued=True), 202
 
 
-def validated_exports(root, attempts):
-    """Find the newest published, finalized artifacts, keeping a prior valid version if needed."""
+@bulk_api.post("/batches/<batch_id>/jobs/<job_id>/publication/retry")
+def retry_publication(batch_id, job_id):
+    ws = workspace()
+    owner = browser_owner()
+    if not ws.bulk.owns_job(batch_id, job_id, owner):
+        return fail("Folder not found.", 404)
+    result = ws.retry_phase2_publication(job_id, owner)
+    if result is None:
+        return fail("Document not found.", 404)
+    return jsonify(result), 200 if result.get("status") in {
+        "published", "unchanged", "review_required", "not_ready"
+    } else 409
+
+
+def validated_exports(root, attempts, *, legacy_roots=()):
+    """Find validated artifacts from newest to oldest, including review-marked drafts."""
     root = root.resolve()
+    allowed_roots = {root, *(Path(item).resolve() for item in legacy_roots)}
     for attempt in attempts:
         folder = Path(attempt["folder"]).resolve()
-        if folder.parent != root:
+        if folder.parent not in allowed_roots:
             continue
         saved = json.loads(attempt["outputs"])
-        allow_draft = (attempt["final_status"] == "completed_with_warnings"
-                       and attempt["archive_ready"] and attempt["deck_ready"] and attempt["xml_ready"])
         outputs = {}
         for kind in ("xml", "pptx"):
             item = saved.get(kind)
-            if not item or not item["valid"] or (item.get("draft") and not allow_draft):
+            if not item or not item["valid"]:
                 continue
             target = export_file(folder, item["filename"])
             try:
@@ -183,6 +197,8 @@ def validated_exports(root, attempts):
 def job_status(batch, row, issues, pending, outputs):
     if not batch["started"]:
         return "checking" if pending else "needs_review" if issues else "ready"
+    if row["duplicate_of"]:
+        return "duplicate"
     if issues:
         return "needs_review"
     if row["pending"] or row["active"] and row["attempt_status"] == "queued":
@@ -198,7 +214,7 @@ def job_status(batch, row, issues, pending, outputs):
     if (row["attempt_status"] == "review" and row["final_status"] == "completed_with_warnings"
             and row["archive_ready"] and row["deck_ready"] and row["xml_ready"] and len(outputs) == 2):
         return "completed_with_warnings"
-    if row["attempt_status"] == "review" and not row["error"]:
+    if row["attempt_status"] == "review" and not row["error"] and len(outputs) == 2:
         return "source_review"
     if not row["error"] and row["attempt_status"] == "completed" and len(outputs) == 2:
         return "completed_with_warnings" if row["warnings"] or row["submission_status"] == "completed_with_warnings" else "completed"
@@ -292,6 +308,7 @@ def batch_view(batch_id, owner):
         files = all_files[key]
         groups, issues, pending = pairing(row, files)
         summary.update({"folders": 1, "complete_pairs": int(not pending and not issues),
+                        "duplicate": int(bool(row["duplicate_of"])),
                         "missing_pdf": int(not groups["pdf"]), "missing_pptx": int(not groups["pptx"]),
                         "review": int(bool(issues))})
         for file in files:
@@ -299,8 +316,11 @@ def batch_view(batch_id, owner):
         previous = exports.get(key)
         outputs = {}
         if previous:
-            root = ws.document_export_path(ws.output, batch["phase"], row["source_pdf"], row["bulk_path"])
-            for candidate in validated_exports(root, previous):
+            root = ws.history_export_dir(batch["phase"], row["source_pdf"], row["bulk_path"])
+            legacy_roots = ()
+            if legacy := ws.legacy_phase_output_dir(batch["phase"]):
+                legacy_roots = (legacy / (row["bulk_path"] or output_stem(row["source_pdf"])),)
+            for candidate in validated_exports(root, previous, legacy_roots=legacy_roots):
                 if len(candidate) == 2:
                     outputs = candidate
                     break
@@ -349,6 +369,8 @@ def batch_view(batch_id, owner):
                      "source_validation": source_validation,
                      "source_warnings": source_warnings,
                       "has_source_warnings": has_source_warnings,
+                     "publication_status": row["publication_status"],
+                     "publication_error": row["publication_error"],
                      "correction_review_count": len(correction_reviews), "visual_check_count": visual_checks,
                      "view": f"/?job={key}" if row["bulk_path"] else None,
                      "downloads": {kind: f"{base}/download/{kind}" for kind in outputs},
@@ -357,7 +379,7 @@ def batch_view(batch_id, owner):
         if outputs:
             artifacts[key] = outputs
     count_keys = ("queued", "processing", "paused", "stopped", "completed", "completed_with_warnings",
-                  "failed", "partial", "canceled", "source_review")
+                  "failed", "partial", "canceled", "source_review", "duplicate")
     summary_keys = ("folders", "pdf", "pptx", "complete_pairs", "missing_pdf", "missing_pptx", "invalid", "review", "pending")
     public = {**batch, "summary": {key: summary[key] for key in summary_keys},
               "counts": {"total": len(rows), **{key: counts[key] for key in count_keys}},
@@ -378,7 +400,11 @@ def download(batch_id, job_id, kind):
     if not item:
         return fail("The validated output is not available.", 404)
     path, _ = item
-    return download_saved_xml(path) if kind == "xml" else send_file(path, as_attachment=True)
+    if kind == "xml":
+        return download_saved_xml(path)
+    job = next((entry for entry in found[0]["jobs"] if entry["id"] == job_id), {})
+    stem = output_stem(job.get("pdf", [path.stem])[0])
+    return send_file(path, as_attachment=True, download_name=f"{stem}.pptx")
 
 
 @bulk_api.get("/batches/<batch_id>/download")
@@ -392,31 +418,24 @@ def download_all(batch_id):
     archive = SpooledTemporaryFile(max_size=1024 * 1024)
     try:
         with ZipFile(archive, "w") as zip_file:
-            manifest = []
-            names = {job["folder"].casefold() for job in public["jobs"] if job["id"] in artifacts}
-            report_name = "bulk-report.json"
-            number = 1
-            while report_name in names:
-                number += 1
-                report_name = f"bulk-report-{number}.json"
             for job in public["jobs"]:
-                saved = []
-                for kind, (path, assets) in artifacts.get(job["id"], {}).items():
-                    target = f"{job['folder']}/{path.name}"
-                    zip_file.write(path, target)
-                    saved.append({"kind": kind, "path": target})
-                    for relative, asset in assets.items():
-                        zip_file.write(asset, f"{job['folder']}/{relative}")
-                if job["draft_output"] or job["has_source_warnings"]:
-                    warning = source_warning_text(job)
-                    warning_path = f"{job['folder']}/SOURCE_REVIEW_WARNING.txt"
-                    zip_file.writestr(warning_path, warning)
-                    saved.append({"kind": "source_review_warning", "path": warning_path})
-                manifest.append({key: job[key] for key in
-                                 ("id", "folder", "pdf", "pptx", "files", "status", "draft_output", "has_source_warnings", "issues", "error", "warnings",
-                                  "started", "finished")} | {"outputs": saved})
-            zip_file.writestr(report_name, json.dumps({"batch": batch_id, "phase": public["phase"],
-                                                      "jobs": manifest}, ensure_ascii=False, indent=2))
+                outputs = artifacts.get(job["id"], {})
+                if not {"xml", "pptx"} <= set(outputs) or not job.get("pdf"):
+                    continue
+                folder = str(job.get("folder", "")).replace("\\", "/").strip("/")
+                if not relative_path(folder):
+                    raise ValueError("A bulk document folder is not a safe relative path.")
+                stem = output_stem(job["pdf"][0])
+                xml_path, xml_assets = outputs["xml"]
+                deck_path, _ = outputs["pptx"]
+                if any(not path.is_file() for path in [xml_path, deck_path, *xml_assets.values()]):
+                    raise ValueError("A validated bulk output or referenced image is missing.")
+                zip_file.write(xml_path, f"{folder}/{stem}.xml")
+                zip_file.write(deck_path, f"{folder}/{stem}.pptx")
+                for relative, asset in xml_assets.items():
+                    if not relative_path(relative):
+                        raise ValueError("A bulk image path is not a safe relative path.")
+                    zip_file.write(asset, f"{folder}/{relative}")
         archive.seek(0)
     except (OSError, ValueError):
         archive.close()

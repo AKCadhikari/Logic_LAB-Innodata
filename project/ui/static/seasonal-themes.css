@@ -1,0 +1,218 @@
+/* Seasonal artwork is local, decorative, and only present while the theme is enabled. */
+html[data-seasonal-theme] {
+    --paper: #fffdf8f2;
+    --shell: #f8f4eaf2;
+    --canvas: #eee8dc;
+    --line: #dcd8c9;
+    background-color: var(--seasonal-background);
+}
+
+html[data-seasonal-theme="january"] {
+    --seasonal-background: #fff8e9;
+    --seasonal-image: url("/static/assets/seasonal/theme-january.jpg");
+}
+html[data-seasonal-theme="february"] {
+    --seasonal-background: #fbf7eb;
+    --seasonal-image: url("/static/assets/seasonal/theme-february.jpg");
+}
+html[data-seasonal-theme="march"] {
+    --seasonal-background: #eff8f1;
+    --seasonal-image: url("/static/assets/seasonal/theme-march.jpg");
+}
+html[data-seasonal-theme="april"] {
+    --seasonal-background: #fff2e9;
+    --seasonal-image: url("/static/assets/seasonal/theme-april.jpg");
+}
+html[data-seasonal-theme="may"] {
+    --seasonal-background: #f8f5fb;
+    --seasonal-image: url("/static/assets/seasonal/theme-may.jpg");
+}
+html[data-seasonal-theme="june"] {
+    --seasonal-background: #f1f7e9;
+    --seasonal-image: url("/static/assets/seasonal/theme-june.jpg");
+}
+html[data-seasonal-theme="july"] {
+    --seasonal-background: #eff6fa;
+    --seasonal-image: url("/static/assets/seasonal/theme-july.jpg");
+}
+html[data-seasonal-theme="august"] {
+    --seasonal-background: #faf5e9;
+    --seasonal-image: url("/static/assets/seasonal/theme-august.jpg");
+}
+html[data-seasonal-theme="september"] {
+    --seasonal-background: #f7f1e7;
+    --seasonal-image: url("/static/assets/seasonal/theme-september.jpg");
+}
+html[data-seasonal-theme="october"] {
+    --seasonal-background: #f8f5f0;
+    --seasonal-image: url("/static/assets/seasonal/theme-october.jpg");
+}
+html[data-seasonal-theme="november"] {
+    --seasonal-background: #f5f1f9;
+    --seasonal-image: url("/static/assets/seasonal/theme-november.jpg");
+}
+html[data-seasonal-theme="december"] {
+    --seasonal-background: #f2f7fb;
+    --seasonal-image: url("/static/assets/seasonal/theme-december.jpg");
+}
+
+html[data-seasonal-theme] body { background: var(--seasonal-background); }
+html[data-seasonal-theme] .app { position: relative; z-index: 1; background: transparent; }
+html[data-seasonal-theme] :is(.home-screen, .bulk-screen, #history) { background: transparent; }
+html[data-seasonal-theme] :is(.upload-card, .pane, .side, .job-control-dialog) {
+    background-color: var(--paper);
+}
+
+.seasonal-decoration {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    background-color: var(--seasonal-background, transparent);
+    background-image:
+        linear-gradient(90deg, #ffffff14 0%, #ffffff38 26%, #ffffff38 74%, #ffffff14 100%),
+        var(--seasonal-image, none);
+    background-position: center, center;
+    background-size: 100% 100%, cover;
+    background-repeat: no-repeat;
+}
+.seasonal-decoration[hidden] { display: none; }
+.seasonal-decoration::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, #fff8 0%, #fff5 46%, #fff0 82%);
+}
+.seasonal-particles {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+}
+html[data-seasonal-theme="april"] .seasonal-particles,
+html[data-seasonal-theme="september"] .seasonal-particles {
+    opacity: .18;
+    background-image:
+        radial-gradient(ellipse 3px 5px at center, #b96f73 0 72%, transparent 100%),
+        radial-gradient(ellipse 3px 5px at center, #d69b56 0 72%, transparent 100%);
+    background-size: 180px 210px, 220px 240px;
+    background-position: 8% 15%, 88% 23%;
+    background-repeat: repeat;
+}
+html[data-seasonal-theme="july"] .seasonal-particles {
+    opacity: .1;
+    background-image: repeating-linear-gradient(112deg, transparent 0 60px, #54798a 61px 62px, transparent 63px 130px);
+}
+html[data-seasonal-theme="december"] .seasonal-particles {
+    opacity: .17;
+    background-image:
+        radial-gradient(circle, #fff 0 2px, transparent 2.8px),
+        radial-gradient(circle, #fff 0 1.5px, transparent 2.4px);
+    background-size: 92px 108px, 137px 131px;
+    background-position: 13px 20px, 49px 61px;
+}
+html[data-seasonal-theme="march"] .seasonal-particles,
+html[data-seasonal-theme="may"] .seasonal-particles,
+html[data-seasonal-theme="november"] .seasonal-particles {
+    opacity: .12;
+    background-image:
+        radial-gradient(ellipse at 14% 20%, #ffd66a80 0 2%, transparent 11%),
+        radial-gradient(ellipse at 86% 18%, #ffd66a70 0 2%, transparent 11%),
+        radial-gradient(ellipse at 82% 84%, #ffd66a55 0 2%, transparent 12%);
+}
+
+html[data-seasonal-motion="on"][data-seasonal-page="visible"] .seasonal-particles {
+    animation: seasonal-drift 46s ease-in-out infinite alternate;
+}
+html[data-seasonal-processing="active"] .seasonal-particles,
+html[data-seasonal-page="hidden"] .seasonal-particles {
+    animation-play-state: paused !important;
+}
+@keyframes seasonal-drift {
+    from { transform: translate3d(0, -3px, 0); }
+    to { transform: translate3d(0, 5px, 0); }
+}
+
+.seasonal-settings { border-color: #d7dfd8; }
+.seasonal-settings > .settings-section-heading { margin-bottom: 8px; }
+.seasonal-toggle-row,
+.seasonal-motion-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--ink);
+    cursor: pointer;
+}
+.seasonal-toggle-row { padding: 9px 0; }
+.seasonal-toggle-row span,
+.seasonal-motion-row span { display: grid; gap: 2px; }
+.seasonal-toggle-row strong,
+.seasonal-motion-row strong { font-size: 14px; }
+.seasonal-toggle-row small,
+.seasonal-motion-row small { color: var(--mute); font-size: 12px; }
+.seasonal-toggle-row input[role="switch"],
+.seasonal-motion-row input[role="switch"] {
+    appearance: none;
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    border: 1px solid #97a69c;
+    border-radius: 999px;
+    background: #e6e9e4;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+.seasonal-toggle-row input[role="switch"]::before,
+.seasonal-motion-row input[role="switch"]::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #24332e30;
+    transition: transform .18s ease;
+}
+.seasonal-toggle-row input[role="switch"]:checked,
+.seasonal-motion-row input[role="switch"]:checked { border-color: #2b705b; background: #2b705b; }
+.seasonal-toggle-row input[role="switch"]:checked::before,
+.seasonal-motion-row input[role="switch"]:checked::before { transform: translateX(20px); }
+.seasonal-toggle-row input[role="switch"]:focus-visible,
+.seasonal-motion-row input[role="switch"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.seasonal-theme-options {
+    display: grid;
+    grid-template-columns: minmax(110px, .36fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 14px;
+    padding: 11px 0 4px;
+    border-top: 1px solid var(--line);
+}
+.seasonal-theme-options > label:first-child { color: var(--mute); font-weight: 600; }
+.seasonal-theme-options select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--paper);
+}
+.seasonal-motion-row { grid-column: 1 / -1; padding-top: 3px; }
+.seasonal-theme-status { min-height: 1.35em; margin-top: 7px; color: var(--mute); font-size: 12px; }
+
+@media (max-width: 600px) {
+    .seasonal-decoration { background-position: center, 48% center; }
+    .seasonal-theme-options { grid-template-columns: 1fr; gap: 7px; }
+    .seasonal-motion-row { grid-column: 1; margin-top: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-particles { animation: none !important; scroll-behavior: auto !important; }
+}

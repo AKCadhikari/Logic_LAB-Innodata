@@ -9,8 +9,8 @@ const uploadProgress = bulk("#bulk-upload-progress");
 const statusName = {
     checking: "Checking files", ready: "Ready", needs_review: "Needs file review",
     queued: "Queued", processing: "Processing", paused: "Paused", stopped: "Stopped · resumable",
-    completed: "Completed", failed: "Failed",
-    completed_with_warnings: "Completed with warnings", partial: "Partially completed",
+    completed: "Processing Completed", duplicate: "Already submitted", failed: "Failed",
+    completed_with_warnings: "Processing Completed · accuracy validation needs review", partial: "Partially completed",
     source_review: "Needs source review", canceled: "Canceled"
 };
 const stageName = {
@@ -23,11 +23,14 @@ const stageName = {
 };
 const summaryLabels = {
     folders: "Folders", pdf: "Valid PDFs", pptx: "Valid PPTX", complete_pairs: "Complete pairs",
-    missing_pdf: "Missing PDF", missing_pptx: "Missing PPTX", invalid: "Invalid files", review: "Need file review"
+    missing_pdf: "Missing PDF", missing_pptx: "Missing PPTX", invalid: "Invalid files", review: "Need file review",
+    duplicate: "Already submitted"
 };
 const countLabels = {
-    total: "Total jobs", queued: "Queued", processing: "Processing", paused: "Paused", stopped: "Stopped", completed: "Completed",
-    completed_with_warnings: "Completed with warnings", failed: "Failed", partial: "Partial",
+    total: "Total jobs", queued: "Queued", processing: "Processing", paused: "Paused", stopped: "Stopped",
+    completed: "Processing Completed", duplicate: "Already submitted",
+    completed_with_warnings: "Processing Completed · accuracy validation needs review",
+    failed: "Failed", partial: "Partial",
     source_review: "Source review", canceled: "Canceled"
 };
 const stamp = new Intl.DateTimeFormat(undefined, {dateStyle: "medium", timeStyle: "short"});
@@ -59,6 +62,27 @@ function confirmBulkAction(action) {
         dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {once: true});
         dialog.showModal();
     });
+}
+
+async function refreshPhase2Config() {
+    const target = bulk("#phase2-config-status");
+    if (!target) return;
+    try {
+        const [config, folders] = await Promise.all([api("/api/phase2/config"), api("/api/phase2/folders")]);
+        const attention = (folders.events || []).filter(event => ["ambiguous", "invalid", "missing_pair",
+            "duplicate_pair", "already_registered", "conflict", "missing_source", "missing_output",
+            "unavailable", "failed", "queued_error"].includes(event.status)).slice(-2);
+        target.className = config.status === "ready" && !attention.length ? "layout-ready" : "bulk-error";
+        target.textContent = (config.status === "ready" ?
+            "Phase 2 destinations ready" :
+            `Phase 2 publishing unavailable · ${config.error}`) +
+            (folders.watching ? " · Local folder monitoring active" : " · Local folder monitoring unavailable") +
+            (attention.length ? " · Folder attention: " + attention.map(event =>
+                `${event.folder || event.document_id || "document"}: ${event.error || event.status}`).join("; ") : "");
+    } catch (error) {
+        target.className = "bulk-error";
+        target.textContent = `Phase 2 configuration could not be checked · ${error.message}`;
+    }
 }
 
 function escapeText(value) {
@@ -183,8 +207,8 @@ function liveProgress(job) {
     if (job.draft_output) return job.correction_review_count ?
         "Draft XML and PowerPoint ready · PowerPoint corrections need review" :
         "Draft XML and PowerPoint ready · source review required";
-    if (job.status === "completed") return "Completed · final ZIP is ready";
-    if (job.status === "completed_with_warnings") return "Completed with warnings · final ZIP is ready";
+    if (job.status === "completed") return "Processing Completed · final ZIP is ready";
+    if (job.status === "completed_with_warnings") return "Processing Completed · final ZIP is ready · accuracy validation needs review";
     if (job.status === "failed") return "Failed · retry uses the saved PDF and PowerPoint";
     if (job.status === "partial") return "Partial output · retry uses the saved PDF and PowerPoint";
     if (job.status === "canceled") return "Canceled";
@@ -201,7 +225,7 @@ function liveProgress(job) {
         `<progress aria-label="${label}"></progress>`}`;
 }
 
-function jobRow(job) {
+function jobRow(job, phase) {
     const issues = [...job.issues, ...job.files.filter(file => file.kind === "unexpected")
         .map(file => file.name + " — " + file.error)];
     const sourceReview = job.source_review;
@@ -306,6 +330,7 @@ function jobRow(job) {
             ${validationMarkup}
             ${sourceWarningsMarkup}
             ${job.correction_review_count ? `<small>${job.correction_review_count} PowerPoint correction${job.correction_review_count === 1 ? "" : "s"} need review</small>` : ""}
+            ${phase === "2" && job.publication_status ? `<small>Phase 2 output ${escapeText(({delivered_review_required: "Delivered — Review Required", delivered_validation_passed: "Delivered — Validation Passed"})[job.publication_delivery_status] || job.publication_status)}${job.publication_error ? ` · ${escapeText(job.publication_error)}` : ""}</small>` : ""}
             ${job.visual_check_count ? `<small>${job.visual_check_count} saved change${job.visual_check_count === 1 ? "" : "s"} need a visual check</small>` : ""}</td>
         <td>${liveProgress(job)}</td>
         <td><div class="bulk-actions">
@@ -341,14 +366,14 @@ function render(batch) {
     bulk("#bulk-quality").hidden = !started;
     if (started) {
         countDisplay.innerHTML = statCards(countLabels, counts);
-        const finished = counts.completed + counts.completed_with_warnings + counts.failed + counts.partial;
+        const finished = counts.completed + counts.completed_with_warnings + counts.failed + counts.partial + counts.duplicate;
         bulk("#bulk-failure-rate").textContent = finished ? percent.format(counts.failed / finished) : "—";
         bulk("#bulk-failure-detail").textContent = finished
             ? `${counts.failed} of ${finished} finished ${finished === 1 ? "job" : "jobs"} failed`
             : "Awaiting finished jobs";
     }
     const list = bulk("#bulk-jobs");
-    const markup = batch.jobs.map(jobRow).join("");
+    const markup = batch.jobs.map(job => jobRow(job, batch.phase)).join("");
     if (markup === previousMarkup) return;
     const focused = list.contains(document.activeElement) && document.activeElement.id;
     const open = new Set([...list.querySelectorAll("details[open]")].map(node => node.dataset.folder));
@@ -481,3 +506,5 @@ bulk("#bulk-jobs").onclick = event => {
     }
 };
 historyList().then(() => refresh()).catch(error => message(error.message, true));
+refreshPhase2Config();
+setInterval(refreshPhase2Config, 30000);

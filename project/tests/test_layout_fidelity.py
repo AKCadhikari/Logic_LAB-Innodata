@@ -1,4 +1,5 @@
 from lxml import etree
+import pytest
 
 from config.settings import Settings
 from diagnostics.profile import decorate_document
@@ -51,6 +52,68 @@ def test_persistent_gutter_preserves_order_across_aligned_column_gaps_and_spanni
     items = [right[0], left[1], heading, left[0], right[1]]
     assert [item for group in xy_cut(items, 11, 595, False) for item in group] == [heading, *left, *right]
     assert [item for group in xy_cut(items, 11, 595, True) for item in group] == [heading, *right, *left]
+
+
+def test_wide_lines_inside_a_column_are_not_page_spanning():
+    lines = [Line(f"Body line {number}", (46, y, 286, y + 13))
+             for number, y in enumerate(range(60, 130, 14))]
+    # Short pieces occur on both sides of the same column (e.g. an equation).
+    fragments = [Line(str(index), box) for index, box in enumerate((
+        (46, 134, 105, 146), (168, 134, 205, 146),
+        (46, 149, 105, 161), (168, 149, 205, 161),
+    ))]
+    regions = xy_cut([*lines, *fragments], 13, 595, False)
+    assert all(line in regions[0] for line in lines)
+
+
+def test_doclayout_reports_an_unhydrated_git_lfs_checkpoint(tmp_path):
+    import sys
+
+    from layout.doclayout import Detector, LayoutError
+
+    checkpoint = tmp_path / "layout.pt"
+    checkpoint.write_bytes(b"version https://git-lfs.github.com/spec/v1\nsize 119638270\n")
+    module = tmp_path / "ultralytics"
+    module.mkdir()
+    (module / "__init__.py").touch()
+    settings = Settings(doclayout_checkpoint=str(checkpoint), doclayout_repo=str(tmp_path),
+                        doclayout_python=sys.executable)
+    with pytest.raises(LayoutError, match="Git LFS pointer"), Detector(settings, tmp_path) as detector:
+        detector.start()
+
+
+def test_native_indent_starts_a_paragraph_in_both_reading_directions():
+    from layout.reconstruct import _group_paragraphs, join_lines
+
+    ltr = [Line("The earlier paragraph ends.", (50, 60, 125, 71), grp=0),
+           Line("An indented paragraph", (63, 72, 265, 83), grp=1),
+           Line("continues at the margin.", (50, 84, 265, 95), grp=1)]
+    rtl = [Line("نهاية الفقرة الأولى.", (185, 60, 265, 71), rtl=True, grp=0),
+           Line("تبدأ فقرة جديدة", (50, 72, 252, 83), rtl=True, grp=1),
+           Line("وتستمر حتى نهاية السطر.", (50, 84, 265, 95), rtl=True, grp=1)]
+    for lines in (ltr, rtl):
+        paragraphs = _group_paragraphs(lines, False, 800)
+        assert paragraphs == [lines[:1], lines[1:]]
+        assert join_lines(paragraphs[1])[0] == f"{lines[1].text} {lines[2].text}"
+
+
+def test_join_lines_preserves_korean_word_spacing():
+    from layout.reconstruct import join_lines
+
+    lines = [Line("한국어 문장", (40, 60, 220, 70)),
+             Line("다음 어절", (40, 72, 130, 82))]
+    assert join_lines(lines)[0] == "한국어 문장 다음 어절"
+
+
+def test_table_does_not_discard_a_line_that_crosses_the_table_boundary():
+    from layout.reconstruct import DocContext, build_page
+
+    outside = Line("This line crosses a proposed table region.", (20, 60, 390, 71))
+    cell_line = Line("A cell", (160, 80, 220, 91))
+    table = Block("table", bbox=(120, 50, 285, 140), cells=[Cell("A cell", 0, 0)])
+    page = build_page(2, 595, 842, [outside, cell_line], [table], [], DocContext(), Settings(), "native")
+    assert [block.text for block in page.blocks if block.tag == "p"] == [outside.text]
+    assert table in page.blocks
 
 
 def test_numbered_ocr_headings_build_nested_sections_and_formula_is_not_a_language():

@@ -364,7 +364,11 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
             analysis_started = monotonic()
             stage("pptx_analysis", "running", analysis_started)
             try:
-                with TemporaryDirectory(prefix="pptx-analysis-", dir=folder) as scratch:
+                from powerpoint.package import temporary_parent_for
+
+                prefix = "a-"
+                scratch_parent = temporary_parent_for(folder, deck_path.name, prefix=prefix)
+                with TemporaryDirectory(prefix=prefix, dir=scratch_parent) as scratch:
                     analysis = analyze(Path(scratch) / deck_path.name)
                 result["slide_analysis"] = {
                     "status": "completed_with_source_review",
@@ -578,9 +582,12 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
         else:
             package_reports = None
         try:
-            directories = (f"output_images/{stem}",) if final_package and not result["xml_assets"] else ()
-            write_zip(temp_zip, folder, files, package_reports, directories=directories)
-            validation["zip"] = validate_archive(temp_zip, xml_path.name, deck_name, allow_directories=final_package)
+            archive_deck_name = f"{stem}.pptx" if final_package and deck_name else deck_name
+            aliases = {deck_name: archive_deck_name} if final_package and deck_name else None
+            write_zip(temp_zip, folder, files, None if final_package else package_reports,
+                      aliases=aliases)
+            validation["zip"] = validate_archive(temp_zip, xml_path.name, archive_deck_name,
+                                                 allow_directories=False)
             if not validation["zip"]["valid"]:
                 raise ValueError("Image references are missing after extracting the ZIP.")
             if not final_package:
@@ -609,12 +616,16 @@ def publish_document(folder: Path, stem: str, ir, settings, extraction: dict, re
     return result
 
 
-def write_zip(target, folder: Path, files: list[str], reports: dict | None = None, *, directories=()) -> None:
+def write_zip(target, folder: Path, files: list[str], reports: dict | None = None, *, directories=(),
+              aliases: dict[str, str] | None = None) -> None:
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
         for relative in dict.fromkeys(files):
             if not relative_path(relative) or not (folder / relative).resolve().is_relative_to(folder.resolve()):
                 raise ValueError("An archive member is outside its output folder.")
-            archive.write(folder / relative, relative)
+            archive_name = (aliases or {}).get(relative, relative)
+            if not relative_path(archive_name):
+                raise ValueError("An archive alias is not a portable relative path.")
+            archive.write(folder / relative, archive_name)
         for name, data in (reports or {}).items():
             if isinstance(data, str):
                 archive.writestr(name, data.encode("utf-8"))
@@ -624,3 +635,34 @@ def write_zip(target, folder: Path, files: list[str], reports: dict | None = Non
             if not relative_path(name):
                 raise ValueError("An archive directory is outside its output folder.")
             archive.writestr(name + "/", b"")
+
+
+def write_clean_final_zip(target, folder: Path, report: dict) -> dict:
+    """Rebuild a user download from validated outputs without internal reports."""
+    outputs = report.get("outputs") or {}
+    xml_item, deck_item = outputs.get("xml"), outputs.get("pptx")
+    if not (xml_item and xml_item.get("valid") and deck_item and deck_item.get("valid")):
+        raise ValueError("A clean final package requires validated XML and PowerPoint outputs.")
+    xml_name, deck_name = xml_item.get("filename"), deck_item.get("filename")
+    if not all(isinstance(name, str) and relative_path(name) for name in (xml_name, deck_name)):
+        raise ValueError("The saved output filenames are invalid.")
+    xml_path, deck_path = ((folder / name).resolve() for name in (xml_name, deck_name))
+    base = folder.resolve()
+    if any(not path.is_relative_to(base) or not path.is_file() for path in (xml_path, deck_path)):
+        raise ValueError("A validated output is missing from its saved export folder.")
+    asset_report = inspect_assets(xml_path.read_bytes(), folder)
+    if not asset_report.get("valid"):
+        raise ValueError("The XML has unresolved image references.")
+    assets = asset_report.get("files", [])
+    if any(not isinstance(name, str) or not relative_path(name)
+           or not (folder / name).resolve().is_relative_to(base) or not (folder / name).is_file()
+           for name in assets):
+        raise ValueError("A referenced image asset is unavailable.")
+    stem = output_stem(xml_name)
+    xml_alias, deck_alias = f"{stem}.xml", f"{stem}.pptx"
+    write_zip(target, folder, [xml_name, deck_name, *assets],
+              aliases={xml_name: xml_alias, deck_name: deck_alias})
+    validation = validate_archive(target, xml_alias, deck_alias)
+    if not validation.get("valid"):
+        raise ValueError("The clean output ZIP failed XML asset validation.")
+    return {"xml": xml_alias, "pptx": deck_alias, "assets": assets, "validation": validation}

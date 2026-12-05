@@ -9,8 +9,12 @@ import sys
 import tempfile
 import threading
 import uuid
+from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from time import monotonic, sleep
+
+import psutil
 
 from layout.model import Block
 from ocr import glm
@@ -22,6 +26,12 @@ PIPELINE_VERSION = "v1"
 MODEL_NAME = "PaddleOCR-VL-0.9B"
 _PIPELINE = None
 _PIPELINE_LOCK = threading.RLock()
+
+
+@dataclass
+class WorkerPrediction:
+    result: dict
+    telemetry: dict
 
 
 def cache_root() -> Path:
@@ -112,8 +122,10 @@ def _pipeline(settings):
                     use_queues=False,
                 )
             except Exception as error:
+                missing_module = getattr(error, "name", None)
+                detail = f" missing module {missing_module}" if missing_module else ""
                 raise RecognitionError(
-                    f"PaddleOCR-VL could not initialize its native PaddleX pipeline ({type(error).__name__}).",
+                    f"PaddleOCR-VL could not initialize its native PaddleX pipeline ({type(error).__name__}{detail}).",
                     unavailable=True,
                 ) from error
         return _PIPELINE
@@ -184,7 +196,13 @@ def recognise(page, dpi, settings):
                          input_reference=f"pdf/page/{number}/render", image_shape=list(image.shape),
                          prompt_template="PaddleOCRVL/v1/document-parse") as event:
         try:
-            data = _predict_with_deadline(pix, settings)
+            predicted = _predict_with_deadline(pix, settings)
+            if isinstance(predicted, WorkerPrediction):
+                data, telemetry = predicted.result, predicted.telemetry
+                if event is not None:
+                    event["worker_telemetry"] = telemetry
+            else:  # Backwards-compatible adapter seam for test doubles.
+                data = predicted
             if isinstance(data, dict) and isinstance(data.get("res"), dict):
                 data = data["res"]
             if not isinstance(data, dict):
@@ -194,8 +212,12 @@ def recognise(page, dpi, settings):
             if event:
                 audit.response(event, data, executed=True)
                 result.execution_ids.append(event["execution_id"])
+                if "worker_telemetry" in event:
+                    result.raw["worker_telemetry"] = event["worker_telemetry"]
             return result
-        except RecognitionError:
+        except RecognitionError as error:
+            if event is not None and isinstance(getattr(error, "worker_telemetry", None), dict):
+                event["worker_telemetry"] = error.worker_telemetry
             raise
         except subprocess.TimeoutExpired as error:
             raise RecognitionError(
@@ -278,24 +300,112 @@ def _predict_with_deadline(pix, settings):
         folder = Path(scratch)
         image_path, settings_path, result_path = (folder / "page.png", folder / "settings.json",
                                                    folder / "result.json")
+        telemetry_path, log_path = folder / "telemetry.json", folder / "worker.log"
         pix.save(str(image_path))
         settings_path.write_text(json.dumps(settings.to_dict(), ensure_ascii=False), encoding="utf-8")
         project_root = str(Path(__file__).resolve().parents[1])
         env = os.environ.copy()
         env["PYTHONPATH"] = project_root + os.pathsep + env.get("PYTHONPATH", "")
         command = [sys.executable, "-m", "ocr.paddle_vl_worker",
-                   str(image_path), str(settings_path), str(result_path)]
+                   str(image_path), str(settings_path), str(result_path), str(telemetry_path)]
         parent_context = {"python_executable": sys.executable, "working_directory": project_root,
                           "worker_entrypoint": "python -m ocr.paddle_vl_worker",
                           "pythonpath": env.get("PYTHONPATH", "")}
-        completed = subprocess.run(command, cwd=project_root, env=env, capture_output=True,
-                                   timeout=limit, check=False)
+        started = monotonic()
+        peak_rss = peak_cpu = 0.0
+        process = None
+        with log_path.open("wb") as output:
+            process = subprocess.Popen(command, cwd=project_root, env=env, stdout=output,
+                                       stderr=subprocess.STDOUT)
+            try:
+                owned = psutil.Process(process.pid)
+            except psutil.Error:
+                owned = None
+            timed_out = False
+            while process.poll() is None:
+                if owned is not None:
+                    try:
+                        tree = [owned, *owned.children(recursive=True)]
+                        peak_rss = max(peak_rss, float(sum(item.memory_info().rss for item in tree)))
+                        peak_cpu = max(peak_cpu, float(sum(
+                            item.cpu_times().user + item.cpu_times().system for item in tree)))
+                    except psutil.Error:
+                        pass
+                if monotonic() - started >= limit:
+                    timed_out = True
+                    _stop_worker_tree(process, owned)
+                    break
+                sleep(.2)
+            if process.poll() is None:
+                process.wait(timeout=5)
+            return_code = process.returncode
+        elapsed = monotonic() - started
+        telemetry = _read_worker_telemetry(telemetry_path)
+        telemetry.update(worker_elapsed_seconds=round(elapsed, 3),
+                         peak_process_tree_rss_bytes=int(peak_rss),
+                         peak_process_tree_rss_gib=round(peak_rss / 1024**3, 3),
+                         sampled_process_tree_cpu_seconds=round(peak_cpu, 3))
+        if timed_out:
+            stage = telemetry.get("last_stage", "worker_start")
+            message = (f"PaddleOCR-VL exceeded its {limit}s page limit during '{stage}' after {elapsed:.1f}s; "
+                       f"sampled process-tree peak RSS was {telemetry['peak_process_tree_rss_gib']:.2f} GiB.")
+            error = RecognitionError(message, status="timeout")
+            error.worker_telemetry = telemetry
+            raise error
         if not result_path.is_file():
-            detail = _worker_failure_detail(None, parent_context)
-            raise RecognitionError("PaddleOCR-VL worker exited without a result: " + detail,
-                                   status="rejected")
+            detail = _worker_log_tail(log_path)
+            diagnostic = _worker_failure_detail(None, parent_context)
+            error = RecognitionError("PaddleOCR-VL worker exited without a result: " + diagnostic +
+                                     (" " + detail if detail else ""), status="rejected")
+            error.worker_telemetry = telemetry
+            raise error
         payload = json.loads(result_path.read_text(encoding="utf-8"))
-        if completed.returncode or not payload.get("ok"):
+        if return_code or not payload.get("ok"):
             detail = _worker_failure_detail(payload, parent_context)
-            raise RecognitionError("PaddleOCR-VL worker failed: " + detail, status="rejected")
-        return payload.get("result")
+            error = RecognitionError("PaddleOCR-VL worker failed: " + detail, status="rejected")
+            error.worker_telemetry = telemetry
+            raise error
+        return WorkerPrediction(payload.get("result"), telemetry)
+
+
+def _read_worker_telemetry(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _worker_log_tail(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")[-800:].strip()
+    except OSError:
+        return ""
+
+
+def _stop_worker_tree(process, owned) -> None:
+    children = []
+    if owned is not None:
+        try:
+            children = owned.children(recursive=True)
+        except psutil.Error:
+            pass
+    for child in reversed(children):
+        try:
+            child.terminate()
+        except psutil.Error:
+            pass
+    if children:
+        _, remaining = psutil.wait_procs(children, timeout=2)
+        for child in remaining:
+            try:
+                child.kill()
+            except psutil.Error:
+                pass
+    if process.poll() is None:
+        process.terminate()
+    try:
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=3)

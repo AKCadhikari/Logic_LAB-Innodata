@@ -52,6 +52,23 @@ def tokens(text: str) -> list[str]:
     return TOKEN.findall(text)
 
 
+def math_linear(node) -> str:
+    """Linear text of Office math, including delimiter objects that hold no text run."""
+    tag = etree.QName(node).localname if isinstance(node.tag, str) else ""
+    if tag == "t":
+        return node.text or ""
+    if tag.endswith("Pr"):
+        return ""
+    inner = "".join(math_linear(child) for child in node)
+    if tag == "d":
+        properties = node.find(f"{M}dPr")
+        def mark(name, default):
+            item = properties.find(f"{M}{name}") if properties is not None else None
+            return item.get(f"{M}val", default) if item is not None else default
+        return mark("begChr", "(") + inner + mark("endChr", ")")
+    return inner
+
+
 def _paragraph(node) -> dict | None:
     has_math = next(node.iter(f"{M}oMath"), None) is not None
     automatic = {id(item) for field in node.iter(f"{A}fld") for item in field.iter(f"{A}t")}
@@ -59,7 +76,8 @@ def _paragraph(node) -> dict | None:
     if not text.strip():
         return None
     return {"text": normalise(text, math=False), "math": has_math,
-            "math_text": normalise("".join(item.text or "" for item in node.iter(f"{M}t")), math=True)}
+            "math_text": normalise("".join(math_linear(item) for item in node.iter(f"{M}oMath")
+                                           if next(item.iterancestors(f"{M}oMath"), None) is None), math=True)}
 
 
 def slide_content(path: Path) -> list[dict]:
@@ -113,8 +131,11 @@ def compare_slides(produced: list[dict], reference: list[dict]) -> dict:
                 expected = right[j1 + offset] if j1 + offset < j2 else None
                 if mine is not None and expected is not None:
                     is_math = ours[i1 + offset]["math"] or theirs[j1 + offset]["math"]
-                    if is_math and normalise(mine, math=True) == normalise(expected, math=True):
+                    if is_math and (normalise(mine, math=True) == normalise(expected, math=True)
+                                    or ours[i1 + offset]["math_text"] == theirs[j1 + offset]["math_text"]):
                         continue
+                    if is_math:
+                        mine, expected = ours[i1 + offset]["math_text"], theirs[j1 + offset]["math_text"]
                     differences.append({"type": "equation" if is_math else "text", "produced": mine,
                                         "reference": expected, "words": _word_diff(mine, expected)})
                 elif mine is not None:

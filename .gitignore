@@ -12,6 +12,9 @@ env/
 .mypy_cache/
 .ruff_cache/
 .coverage*
+!.coveragerc
+coverage.xml
+sonar-pytest.xml
 
 # Private configuration, runtime state, and generated artifacts
 .env

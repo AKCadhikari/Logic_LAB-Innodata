@@ -1,0 +1,28 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff production checks
+        entry: ruff check project --exclude project/tests --select E,F,B,C90,SIM,S,PL
+        language: system
+        pass_filenames: false
+      - id: pylint
+        name: Pylint
+        entry: python -m pylint project
+        language: system
+        pass_filenames: false
+      - id: bandit
+        name: Bandit
+        entry: python -m bandit -r project -x project/tests
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: Mypy
+        entry: python -m mypy project
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: Tests and coverage
+        entry: python -m pytest -q project/tests --cov=project --cov-report=xml:coverage.xml --cov-fail-under=80 --junitxml=sonar-pytest.xml
+        language: system
+        pass_filenames: false

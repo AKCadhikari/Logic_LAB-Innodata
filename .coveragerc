@@ -1,0 +1,8 @@
+[run]
+branch = True
+source = project
+omit =
+    project/tests/*
+
+[report]
+show_missing = True

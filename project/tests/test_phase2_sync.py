@@ -406,6 +406,60 @@ def test_startup_reconciliation_delivers_warning_only_saved_case_without_ai_reru
         workspace.worker.shutdown(wait=True)
 
 
+def test_final_publication_selects_best_of_three_attempts(tmp_path, monkeypatch):
+    from ui import workspace as workspace_module
+
+    root = tmp_path / "repo"
+    write_config(root, root / "phase-2" / "output", root / "phase-2" / "Assets" / "phase-2-images")
+    ws = Workspace(tmp_path / "storage", Settings(ocr_enabled=False, doclayout_enabled=False,
+                                                    docling_enabled=False, ollama_enabled=False),
+                   root / "phase-1" / "output", phase2_root=root)
+    try:
+        document_id = "three-rounds"
+        with ws.db() as db:
+            db.execute("INSERT INTO documents(id,filename,created,owner,phase,source_pptx) VALUES (?,?,?,?,?,?)",
+                       (document_id, "three-rounds.pdf", "2026-12-05", "browser-owner", "2", "three-rounds.pptx"))
+            jobs = []
+            for round_number, findings in enumerate((2, 0, 1), 1):
+                folder = tmp_path / f"attempt-{round_number}"
+                folder.mkdir()
+                report = {"status": "completed", "outputs": {"xml": {"valid": True}, "pptx": {"valid": True}},
+                          "source_validation": {"summary": {"critical_errors": 0,
+                                                           "recoverable_errors": findings, "not_executed": 0}}}
+                (folder / "processing_report.json").write_text(json.dumps(report), encoding="utf-8")
+                result = {"phase2_provisional_status": "review", "submission_export": {
+                    "output_folder": str(folder), "outputs": report["outputs"]}, "final_export": {}}
+                cursor = db.execute("INSERT INTO jobs(document_id,status,created,settings,result) VALUES (?,?,?,?,?)",
+                                    (document_id, "finalizing" if round_number == 3 else "review",
+                                     "2026-12-05", "{}", json.dumps(result)))
+                jobs.append(cursor.lastrowid)
+        published = []
+
+        def publish(_root, _config, _id, folder, _report, **_options):
+            published.append(folder)
+            return {"status": "published", "accuracy_review_required": True}
+
+        monkeypatch.setattr(workspace_module, "publish_phase2_outputs", publish)
+        result = ws.finalize_phase2_document(document_id)
+        assert result["status"] == "published"
+        assert published == [tmp_path / "attempt-2"]
+        with ws.db() as db:
+            saved = db.execute("SELECT status,result FROM jobs WHERE id=?", (jobs[-1],)).fetchone()
+        final = json.loads(saved["result"])
+        assert saved["status"] == "review"
+        assert final["submission_export"]["selected_job_id"] == jobs[1]
+        assert final["final_export"]["archive_ready"]
+
+        with ws.db() as db:
+            db.execute("INSERT INTO phase2_cleared_documents(document_id,cleared_at) VALUES (?,?)",
+                       (document_id, "2026-12-05"))
+        assert ws.reconcile_existing_phase2(notify=False) == []
+        assert ws.finalize_phase2_document(document_id)["status"] == "not_ready"
+        assert len(published) == 1
+    finally:
+        ws.worker.shutdown(wait=True)
+
+
 def test_watcher_retries_transient_phase2_publication_automatically(tmp_path):
     root = tmp_path / "repo"
     phase2_output = root / "phase-2" / "output"

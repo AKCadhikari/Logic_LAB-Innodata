@@ -938,10 +938,6 @@ class Phase2FolderWatcher:
         config = load_config(self.workspace.phase2_root, check_writable=False)
         if config.sha256 != self._config_sha:
             self._config_sha = config.sha256
-            for event in self.workspace.reconcile_existing_phase2():
-                self.events.append(event)
-                self.on_event(event)
-            self.events[:] = self.events[-100:]
         if monotonic() >= self._publication_retry_at:
             retry_publications = getattr(self.workspace, "retry_transient_phase2_publications", None)
             if callable(retry_publications):

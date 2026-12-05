@@ -19,7 +19,7 @@ from pptx.oxml.ns import qn
 from rapidfuzz import fuzz, process
 from rapidfuzz.distance import Levenshtein
 
-from comparison.differ import TOK, STOPWORDS, Alignment, align_correct, has_nonlatin, ws_lower
+from comparison.differ import rephrased, TOK, STOPWORDS, Alignment, align_correct, has_nonlatin, ws_lower
 from config.settings import Settings
 from layout.model import DocIR, ir_from_dict
 from powerpoint.package import (RunEdit, find_patch, open_deck, parse, patch_value, set_patch_value,
@@ -52,6 +52,7 @@ class Unit:
     bbox: tuple | None = None
     language: str = ""
     section: tuple = ()
+    parts: tuple = ()      # the two page-bound units of a paragraph that continues across a page break
 
     def reference(self) -> dict:
         return {"page": self.page, "xml_node": self.node, "text": self.text,
@@ -103,6 +104,7 @@ def build_evidence(ir: DocIR, settings: Settings) -> list[Unit]:
     to_xml(ir, settings, locations)
     evidence = []
     headings = {}
+    flow = {}
     for page in ir.pages:
         if page.diag.get("error"):
             continue
@@ -131,6 +133,23 @@ def build_evidence(ir: DocIR, settings: Settings) -> list[Unit]:
                                      tuple(item.source_reference.get("execution_ids", block.source_reference.get("execution_ids", []))),
                                      item.kind, (block.source_reference.get("caption_bbox") or item.bbox or block.bbox),
                                      item.lang or block.lang, tuple(headings.values())))
+                if block.tag == "p" and block.kind in ("", "body", "abstract"):
+                    flow.setdefault(page.n, []).append(evidence[-1])
+    # A paragraph cut by a page break is two blocks in the source. Slide text
+    # taken from the whole sentence needs both halves as one passage.
+    for number in sorted(flow):
+        if number + 1 not in flow:
+            continue
+        first, second = flow[number][-1], flow[number + 1][0]
+        if re.search(r"[.!?:][\"'\u201d\u2019)\]]*$", first.text) or not second.text[:1].islower():
+            continue
+        hyphenated = bool(re.search(r"[^\W\d_]-$", first.text))
+        text = (first.text[:-1] + second.text) if hyphenated else f"{first.text} {second.text}"
+        evidence.append(Unit(text, ws_lower(text), first.page, first.node, min(first.confidence, second.confidence),
+                             first.source if first.source == second.source else "ocr",
+                             first.reliable and second.reliable, first.engine, first.block_id,
+                             first.execution_ids + second.execution_ids, first.kind, first.bbox,
+                             first.language, first.section, (first, second)))
     return evidence
 
 
@@ -244,8 +263,19 @@ def record_text_edit(slide, paragraph, new: str, edits: dict[str, list[RunEdit]]
         raise ValueError("The edited runs do not reproduce the approved paragraph.")
     root = slide._element.getroottree()
     part = str(slide.part.partname).lstrip("/")
-    edits[part].extend(RunEdit(root.getelementpath(node), old, node.text or "")
-                       for node, old in zip(nodes, originals) if (node.text or "") != old)
+    for node, old in zip(nodes, originals):
+        if (node.text or "") == old:
+            continue
+        path = root.getelementpath(node)
+        # A second correction in the same run replaces the first patch so the
+        # saved edit still starts from the text in the original presentation.
+        prior = next((edit for edit in edits[part] if edit.path == path and edit.tag == qn("a:t")
+                      and edit.attribute is None and not edit.position), None)
+        if prior is not None:
+            edits[part].remove(prior)
+            old = prior.old
+        if old != (node.text or ""):
+            edits[part].append(RunEdit(path, old, node.text or ""))
 
 
 def candidate_matches(text: str, evidence: list[Unit], normalized: list[str],
@@ -431,6 +461,8 @@ def short_source_alignment(slide_text: str, source_text: str):
     score, candidate = ranked[0]
     if len(ranked) > 1 and score - ranked[1][0] < 4:
         return None
+    closing = re.search(r"[,.;:!?]*$", slide_text.rstrip())[0]
+    candidate = re.sub(r"[,.;:!?]+$", "", candidate) + closing
     old_words, new_words = word_tokens(slide_text), word_tokens(candidate)
     if slide_text[:1].isupper() and candidate[:1].islower():
         candidate = candidate[:1].upper() + candidate[1:]
@@ -442,6 +474,8 @@ def short_source_alignment(slide_text: str, source_text: str):
             continue
         old = " ".join(old_words[i:j])
         new = " ".join(new_words[x:y])
+        if tag == "replace" and rephrased(old_words[i:j], new_words[x:y]):
+            return None
         if tag == "insert" and 1 <= y - x <= 2:
             edits.append({"type": "missing_words", "old": "", "new": new,
                           "oov": True, "applied": True})
@@ -487,7 +521,7 @@ def window_source_alignment(slide_text: str, source_text: str):
                     break
                 old = window[window_spans[i1].start() - left:window_spans[i2 - 1].end() - left]
                 new = source_text[source_spans[j1].start():source_spans[j2 - 1].end()]
-                if not old.strip() or not new.strip():
+                if not old.strip() or not new.strip() or rephrased(word_tokens(old), word_tokens(new)):
                     valid = False
                     break
                 if old.isupper():
@@ -746,7 +780,8 @@ def positioned_context_phrases(revised: str, edit: dict) -> list[tuple[str, bool
             # into the middle of an unrelated sentence (common in RTL captions
             # and references split across PDF blocks).
             windows = [(min(4, left), min(3, len(words) - right)),
-                       (min(2, left), min(2, len(words) - right))]
+                       (min(2, left), min(2, len(words) - right)),
+                       (1, min(3, len(words) - right))]
         elif has_left and has_right:
             # Same-length entity substitutions (for example a city name) can
             # be verified in a tightly positioned crop when the crop ends at
@@ -780,7 +815,17 @@ def confirm_ocr(ir: DocIR, match: Match, replacements: list[dict], settings: Set
     unit = match.unit
     if (unit.confidence < 86 and unit.engine not in {"glm-ocr", "paddleocr-vl"}) or not settings.ocr_enabled:
         return False
+    if unit.parts:
+        return bool(replacements) and all(
+            any(verify_positioned_text(ir, unit, phrase, settings, cache, excerpt=True)
+                for phrase, _ in positioned_context_phrases(match.alignment.new_text, edit))
+            for edit in replacements)
     if positioned_only:
+        # A source line that is exactly the corrected slide line ("Population
+        # size: 150") is its own context: both reads must contain all of it.
+        if (unit.bbox and replacements and word_tokens(unit.text) == word_tokens(match.alignment.new_text)
+                and verify_positioned_text(ir, unit, match.alignment.new_text, settings, cache, excerpt=True)):
+            return True
         # Prefer a crop for short, positioned passages. OCR paragraphs can span
         # most of the page, however, making their crop too wide to read safely.
         # In that case the independent page OCR below must confirm the replacement
@@ -852,6 +897,10 @@ def verify_positioned_text(ir, unit, revised, settings, cache, *, excerpt=False,
     from ocr.engine import available_langs, ocr_image
     from utils.textutil import ISO_TO_TESS
 
+    if unit.parts:
+        return any(part.bbox and verify_positioned_text(ir, part, revised, settings, cache, excerpt=excerpt,
+                                                         terminal=terminal, interval=interval, forbidden=forbidden)
+                   for part in unit.parts)
     pack = ISO_TO_TESS.get(unit.language) or ISO_TO_TESS.get(ir.lang)
     key = (unit.page, tuple(unit.bbox), pack)
     if key not in cache:
@@ -868,7 +917,11 @@ def verify_positioned_text(ir, unit, revised, settings, cache, *, excerpt=False,
                     image = page.get_pixmap(dpi=dpi, clip=box, colorspace=pymupdf.csGRAY, alpha=False)
                     raster = np.frombuffer(image.samples, dtype=np.uint8).reshape(image.height, image.width)
                     with model_audit.details(page=unit.page, purpose="verify_pptx_source_crop"):
-                        lines = ocr_image(raster, pack, dpi, settings, psm=7 if box.height < 30 else 6)
+                        lines = ocr_image(raster, pack, dpi, settings, psm=7 if box.height < 16 else 6)
+                        if box.height < 16 and not any(confidence >= 60 for confidence in
+                                                       (line.conf for line in lines)):
+                            # Two short lines also fit under 30 points; reread as a block.
+                            lines = ocr_image(raster, pack, dpi, settings, psm=6)
                     cache[key].append([(line.text, line.conf) for line in lines])
         except (OSError, RuntimeError, ValueError, TimeoutExpired):
             return False
@@ -899,6 +952,10 @@ def verify_positioned_text(ir, unit, revised, settings, cache, *, excerpt=False,
     wanted = meaningful(word_tokens(revised))
     if len(cache[key]) != 2:
         return False
+    # Engine confidence is low for URLs and names that are not dictionary words.
+    # A phrase of four or more words found verbatim in both reads is agreement
+    # between independent reads, which is the evidence this check exists for.
+    floor = 78 if len(wanted) < 4 or terminal else 25
     excluded = word_tokens(forbidden) if forbidden else []
     for lines in cache[key]:
         if not lines or (not excerpt and min(confidence for _, confidence in lines) < 78):
@@ -907,7 +964,7 @@ def verify_positioned_text(ir, unit, revised, settings, cache, *, excerpt=False,
         line_words = []
         line_ends = []
         for line, confidence in lines:
-            if excerpt and confidence < 78:
+            if excerpt and confidence < floor:
                 if terminal:
                     return False
                 continue
@@ -998,20 +1055,32 @@ def has_local_bbox(unit: Unit) -> bool:
 
 
 def distant_edit_has_context(slide_text: str, revised_text: str, edit: dict, minimum: int = 3) -> bool:
-    """Check that a distant replacement keeps several exact neighboring slide words."""
+    """Check that a replacement keeps several exact neighbouring slide words."""
     old = word_tokens(edit.get("old", ""))
     new = word_tokens(edit.get("new", ""))
     before, after = word_tokens(slide_text), word_tokens(revised_text)
-    matcher = SequenceMatcher(None, before, after, autojunk=False)
-    opcodes = matcher.get_opcodes()
-    for index, (tag, i1, i2, j1, j2) in enumerate(opcodes):
-        if tag != "replace" or before[i1:i2] != old or after[j1:j2] != new:
+    opcodes = SequenceMatcher(None, before, after, autojunk=False).get_opcodes()
+    unchanged = [False] * len(before)
+    for tag, i1, i2, _, _ in opcodes:
+        if tag == "equal":
+            unchanged[i1:i2] = [True] * (i2 - i1)
+
+    def within(words, phrase):
+        return not phrase or any(words[start:start + len(phrase)] == phrase
+                                 for start in range(len(words) - len(phrase) + 1))
+
+    for tag, i1, i2, j1, j2 in opcodes:
+        if tag == "equal" or not within(before[i1:i2], old) or not within(after[j1:j2], new):
             continue
-        left = (opcodes[index - 1][2] - opcodes[index - 1][1]
-                if index and opcodes[index - 1][0] == "equal" else 0)
-        right = (opcodes[index + 1][2] - opcodes[index + 1][1]
-                 if index + 1 < len(opcodes) and opcodes[index + 1][0] == "equal" else 0)
-        return left + right >= minimum
+        # Neighbouring corrections in the same phrase (a mistyped author list)
+        # do not weaken the unchanged words around them.
+        return sum(unchanged[max(0, i1 - 6):i1]) + sum(unchanged[i2:i2 + 6]) >= minimum
+    if old and sorted(old) == sorted(new):
+        # Reordered words: the same position holds the same words in another order.
+        for start in range(len(before) - len(old) + 1):
+            if before[start:start + len(old)] == old and after[start:start + len(new)] == new:
+                return (sum(unchanged[max(0, start - 6):start])
+                        + sum(unchanged[start + len(old):start + len(old) + 6])) >= minimum
     return False
 
 
@@ -1120,6 +1189,151 @@ def remove_unsupported_bullet(slide, shape, number, evidence, ir, settings, chec
     return removals
 
 
+def align_enumerations(slide, shape, number, evidence, pages, ir, settings, checked_pages, records):
+    """Correct a bullet list against the single source enumeration its siblings identify.
+
+    Every replacement or restored item is copied from the source passage, and an
+    OCR-backed passage must be reread independently before anything is applied.
+    Returns the changed text body, or ``None`` when the slide was left untouched.
+    """
+    from copy import deepcopy
+    from powerpoint.enumerations import align_bullets
+
+    paragraphs = list(shape.text_frame.paragraphs)
+
+    def marker(paragraph):
+        props = paragraph._p.find(qn("a:pPr"))
+        bullet = props.find(qn("a:buChar")) if props is not None else None
+        return (bullet.get("char"), props.get("lvl", "0"), props.get("marL")) if bullet is not None else None
+
+    groups, current = [], []
+    for index, paragraph in enumerate(paragraphs):
+        value = marker(paragraph)
+        if current and value != marker(current[-1][1]):
+            groups.append(current)
+            current = []
+        if value is not None and editable_paragraph(paragraph) and para_text(paragraph).strip():
+            current.append((index, paragraph))
+        elif current:
+            groups.append(current)
+            current = []
+    if current:
+        groups.append(current)
+    body = shape.text_frame._txBody
+    changed = False
+    removals, additions = [], []
+    for group in groups:
+        if len(group) < 2 or group[0][0] == 0:
+            continue
+        texts = [para_text(paragraph).strip() for _, paragraph in group]
+        intro = para_text(paragraphs[group[0][0] - 1])
+        found = []
+        for unit in evidence:
+            if pages and unit.page not in pages:
+                continue
+            proposal = align_bullets(texts, unit.text, intro)
+            if proposal:
+                found.append((proposal, unit))
+        if not found:
+            continue
+        found.sort(key=lambda row: (row[0].anchors, row[0].exact), reverse=True)
+        proposal, unit = found[0]
+        signature = [(op.kind, op.index, ws_lower(op.new)) for op in proposal.operations]
+        if any((other.anchors, other.exact) == (proposal.anchors, proposal.exact)
+               and [(op.kind, op.index, ws_lower(op.new)) for op in other.operations] != signature
+               for other, _ in found[1:]):
+            continue
+        for operation in proposal.operations:
+            index, paragraph = group[min(operation.index, len(group) - 1)]
+            if operation.kind == "remove" and any(
+                    contains_words(" ".join(word_tokens(other.text)), word_tokens(operation.old))
+                    for other in evidence):
+                continue
+            verified = unit.reliable or bool(
+                settings.ocr_enabled and unit.bbox and verify_positioned_text(
+                    ir, unit, operation.evidence, settings, checked_pages, excerpt=True,
+                    forbidden=operation.old if operation.kind == "remove" else None))
+            reason = ("Sibling bullets and the introducing line identify one source enumeration; "
+                      + ("the native PDF text supplies this item." if unit.reliable else
+                         "two independent OCR reads confirm this item in sequence.")
+                      if verified else
+                      "The source enumeration suggests this change, but an independent read did not confirm it.")
+            kind = {"replace": "word_error", "remove": "extra_text", "insert": "missing_bullet"}[operation.kind]
+            position = index + 1 if operation.kind != "insert" else group[operation.index][0] + 1
+            record = change_record(ir, number, shape, position, operation.old,
+                                   operation.new if verified else "", .97 if verified else .6,
+                                   "applied" if verified else "review", reason, unit, change_type=kind)
+            record["proposals"] = [{"type": kind, "old": operation.old, "new": operation.new,
+                                    "applied": verified, "oov": True}]
+            record["source"].update(source_enumeration=proposal.sentence, verified_text=operation.evidence,
+                                    anchors=proposal.anchors)
+            if operation.kind == "insert":
+                record["original_bullets"] = list(texts)
+            if not verified:
+                record["proposed_content"] = operation.new or None
+            prior = next((row for row in reversed(records)
+                          if row.get("slide") == number and row.get("shape_id") == shape.shape_id
+                          and row.get("paragraph") == position and row.get("action") == "review"
+                          and row.get("old_content") == operation.old and operation.kind != "insert"), None)
+            if prior is not None:
+                prior.clear()
+                prior.update(record)
+            else:
+                records.append(record)
+            if not verified:
+                continue
+            changed = True
+            if operation.kind == "replace":
+                apply_text_edit(paragraph, operation.new)
+            elif operation.kind == "remove":
+                removals.append(paragraph._p)
+            else:
+                template = group[operation.index - 1][1]
+                clone = deepcopy(template._p)
+                runs = clone.findall(qn("a:r"))
+                for extra in runs[1:]:
+                    clone.remove(extra)
+                runs[0].find(qn("a:t")).text = operation.new
+                additions.append((group[operation.index][1]._p, clone))
+    for target, clone in additions:
+        target.addprevious(clone)
+    for node in removals:
+        body.remove(node)
+    if not changed:
+        return None
+    return slide._element.getroottree().getelementpath(body), body, shape.shape_id
+
+
+CITATION = re.compile(r"\(([^()]*?(?<!\d)(?:1[89]|20)\d{2}[a-z]?)\)")
+
+
+def citation_keys(text: str) -> list[tuple[tuple[str, ...], str]]:
+    """(normalised words, printed text) for every author-year citation in the text."""
+    return [(tuple(word_tokens(part)), part.strip())
+            for match in CITATION.finditer(text) for part in match[1].split(";") if part.strip()]
+
+
+def citation_repairs(text: str, units: list[Unit], known: set) -> list[tuple[str, str | None, Unit | None]]:
+    """Slide citations the document does not contain, with the unique close source citation.
+
+    The replacement is copied from the matched source passage. ``None`` means no
+    single source citation is clearly the intended one; that goes to review.
+    """
+    repairs = []
+    for key, printed in citation_keys(text):
+        if len(key) < 2 or key in known:
+            continue
+        replacement = None
+        for unit in units:
+            ranked = sorted({(fuzz.ratio(" ".join(key), " ".join(other)), value)
+                             for other, value in citation_keys(unit.text)}, reverse=True)
+            if ranked and ranked[0][0] >= 72 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= 6):
+                replacement = (ranked[0][1], unit)
+                break
+        repairs.append((printed, *(replacement or (None, None))))
+    return repairs
+
+
 def source_pages(slide, total: int) -> set[int]:
     if not slide.has_notes_slide or slide.notes_slide.notes_text_frame is None:
         return set()
@@ -1159,6 +1373,7 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
     evidence = build_evidence(ir, settings)
     retrieval = EvidenceIndex(evidence, settings)
     vocab = Counter(token.lower() for unit in evidence for token in TOK.findall(unit.text) if token.isalnum())
+    known_citations = {key for unit in evidence for key, _ in citation_keys(unit.text)}
     deck = open_deck(source)
     records = []
     edits = defaultdict(list)
@@ -1279,6 +1494,27 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                                           and any(edit.get("applied") for edit in match.alignment.edits)]
                     if visual_corrections:
                         matches = visual_corrections
+                for printed, replacement, unit in (citation_repairs(
+                        text, [match.unit for match in matches[:3]], known_citations) if matches else ()):
+                    confirmed = bool(replacement) and (unit.reliable or bool(
+                        settings.ocr_enabled and unit.bbox
+                        and verify_positioned_text(ir, unit, replacement, settings, checked_pages, excerpt=True)))
+                    revised = text.replace(printed, replacement, 1) if confirmed else text
+                    record = change_record(
+                        ir, number, shape, index, text, revised if confirmed else "", .95 if confirmed else .5,
+                        "applied" if confirmed else "review",
+                        "The citation differs from the single matching citation in the source passage, which "
+                        "an independent read confirms." if confirmed else
+                        "This citation does not occur in the source and no single source citation is clearly meant.",
+                        unit or matches[0].unit, change_type="citation")
+                    record["proposals"] = [{"type": "citation", "old": printed, "new": replacement or "",
+                                            "applied": confirmed, "oov": True}]
+                    records.append(record)
+                    if confirmed:
+                        record_text_edit(slide, paragraph, revised, edits)
+                        text = revised
+                        matches = candidate_matches(text, shortlisted, [item.norm for item in shortlisted],
+                                                    vocab, settings)
                 if not matches:
                     if sum(char.isalpha() for char in text) >= 25:
                         records.append(change_record(ir, number, shape, index, text, "", 0, "review",
@@ -1315,8 +1551,9 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                     # threshold even when its exact replacement and neighboring
                     # words are confirmed by independent visual OCR below.
                     score_threshold = max(settings.amend_review_match, score_threshold - 5)
+                anchored_only = alignment.mode == "mid" and all(edit.get("anchored") for edit in applied_edits)
                 supported = (not conflicting and not numeric_source_conflict and bool(applied_edits) and safe_edits
-                             and alignment.mode == "high" and best.score >= score_threshold)
+                             and (alignment.mode == "high" or anchored_only) and best.score >= score_threshold)
                 nonlatin_native = (best.unit.source == "native" and not settings.amend_nonlatin_auto and
                                    any(has_nonlatin(edit["old"] + edit["new"]) for edit in applied_edits))
                 distant_context_supported = all(
@@ -1347,6 +1584,13 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                 record = change_record(ir, number, shape, index, text, alignment.new_text if apply else "",
                                        best.confidence, "applied" if apply else "review", reason, best.unit)
                 record["proposals"] = applied_edits if apply else proposals
+                record["gate"] = {
+                    "match_score": round(float(best.score), 1), "score_threshold": score_threshold,
+                    "alignment_mode": alignment.mode, "has_applied_edit": bool(applied_edits),
+                    "local_edits": safe_edits, "conflicting_sources": len(conflicting),
+                    "numeric_source_conflict": bool(numeric_source_conflict),
+                    "context_supported": bool(distant_context_supported),
+                    "second_read_required": bool(requires_ocr), "second_read_agrees": bool(verified_ocr)}
                 if not apply:
                     record["proposed_content"] = alignment.new_text if alignment.new_text != text else None
                 if len(record["proposals"]) == 1:
@@ -1358,7 +1602,11 @@ def _repair_presentation(ir, source, target, settings, progress=None, *, analysi
                            if row.get("page") == best.unit.page and row["validation"] == "passed"]
                     record["source"]["execution_ids"].extend(ids)
                 records.append(record)
-            restored = bullets.missing_bullet(slide, shape, lists, edits.get(part, ()))
+            enumerated = align_enumerations(slide, shape, number, evidence, hints, ir, settings,
+                                            checked_pages, records)
+            if enumerated:
+                removed_text_bodies[(part, enumerated[0])] = enumerated[1:]
+            restored = None if enumerated else bullets.missing_bullet(slide, shape, lists, edits.get(part, ()))
             if restored:
                 index, proof, patch = restored
                 source_unit = next((unit for unit in evidence if unit.page == proof["page"]

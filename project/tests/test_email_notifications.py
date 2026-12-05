@@ -622,6 +622,21 @@ def test_phase2_watcher_notification_preview_and_retry_are_accessible(tmp_path, 
         assert listed.status_code == 200
         assert any(item["id"] == notification_id and item["retryable"]
                    for item in listed.json["notifications"])
+        sent_id = "b" * 32
+        with workspace.db() as db:
+            db.execute("""INSERT INTO email_notifications
+                (id,event_key,event_type,event_ref,owner,name,subject,status,created,updated,attempt_count,
+                 config_sha256,summary_json,png_path,preview_path,error,submitted_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (sent_id, "single:sent", "single", "sent", LOCAL_PHASE2_OWNER, "Sent report",
+                 "Sent summary", "sent_confirmed", "2026-12-04T08:01:00+00:00",
+                 "2026-12-04T08:01:00+00:00", 1, "{}", "{}", preview["png_path"],
+                 preview["html_path"], None, "2026-12-04T08:01:00+00:00"))
+        assert sent_id in {item["id"] for item in client.get("/api/notifications").json["notifications"]}
+        settings_list = client.get("/api/notifications?hide_sent=1")
+        assert settings_list.status_code == 200
+        assert {item["id"] for item in settings_list.json["notifications"]} == {notification_id}
+        assert workspace.notifications.list_for_owner(None, limit=1, include_sent=False)[0]["id"] == notification_id
         assert client.get(f"/api/notifications/{notification_id}/preview").status_code == 200
         image = client.get(f"/api/notifications/{notification_id}/image")
         assert image.status_code == 200

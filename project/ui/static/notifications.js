@@ -45,16 +45,17 @@
   async function refresh() {
     try {
       const [config, result] = await Promise.all([
-        request("/api/email/config"), request("/api/notifications")
+        request("/api/email/config"), request("/api/notifications?hide_sent=1")
       ]);
       showConfig(config);
       list.replaceChildren();
-      if (!result.notifications.length) {
+      const notifications = result.notifications.filter(item => item.status !== "sent_confirmed");
+      if (!notifications.length) {
         const empty = document.createElement("li");
-        empty.textContent = "No saved notification attempts yet.";
+        empty.textContent = "No pending or failed notifications.";
         list.append(empty);
       }
-      for (const item of result.notifications) {
+      for (const item of notifications) {
         const row = document.createElement("li");
         row.className = "email-notification-row";
         const details = document.createElement("div");

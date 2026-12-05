@@ -407,7 +407,8 @@ def verify_email_account():
 @api.get("/notifications")
 def email_notifications():
     owner = browser_owner(create=True)
-    rows = workspace().notifications.list_for_owner(owner)
+    rows = workspace().notifications.list_for_owner(
+        owner, include_sent=request.args.get("hide_sent") != "1")
     items = []
     for row in rows:
         item = {key: row.get(key) for key in (

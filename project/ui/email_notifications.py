@@ -867,12 +867,15 @@ class EmailNotifier:
             row = db.execute("SELECT * FROM email_notifications WHERE id=?", (notification_id,)).fetchone()
         return dict(row) if row else None
 
-    def list_for_owner(self, owner: str | None, limit: int = 30) -> list[dict]:
+    def list_for_owner(self, owner: str | None, limit: int = 30,
+                       include_sent: bool = True) -> list[dict]:
         with self.workspace.db() as db:
             rows = db.execute("""SELECT id,event_type,name,subject,status,created,updated,attempt_count,
                                        config_sha256,png_path,preview_path,error,submitted_at
-                                FROM email_notifications WHERE owner=? OR owner=?
-                                ORDER BY created DESC LIMIT ?""", (owner, LOCAL_PHASE2_OWNER, limit)).fetchall()
+                                FROM email_notifications
+                                WHERE (owner=? OR owner=?) AND (? OR status != 'sent_confirmed')
+                                ORDER BY created DESC LIMIT ?""",
+                              (owner, LOCAL_PHASE2_OWNER, include_sent, limit)).fetchall()
         return [dict(row) for row in rows]
 
     def retry(self, notification_id: str, owner: str | None) -> dict | None:

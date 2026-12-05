@@ -80,9 +80,7 @@ accuracy-review/
 /docs/BENCHMARKS.md
 /docs/LOCAL_SAMPLE_VERIFICATION.md
 /docs/benchmark_results.json
-/docs/screenshots/bulk-completed-results.png
-/docs/screenshots/bulk-folder-review.png
-/docs/screenshots/bulk-processing-queue.png
+/docs/screenshots/bulk-*.png
 /DEPLOYMENT_AND_ROLLBACK_PLAN.md
 /docs/OFFICIAL_SAMPLE_VALIDATION.md
 /docs/REPOSITORY_AUDIT.md

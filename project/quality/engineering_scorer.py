@@ -34,6 +34,7 @@ SEMANTIC_TAGS = {
 INLINE_TAGS = {
     "strong", "em", "u", "del", "ins", "sup", "sub", "br", "code",
     "a", "span", "all-caps", "small-caps", "fragment",
+    "bold", "italic", "underline",
 }
 _WS = re.compile(r"\s+")
 

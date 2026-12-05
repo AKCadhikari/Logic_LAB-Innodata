@@ -34,6 +34,11 @@ def wrap(kind, contents):
 
 def latex_tokens(text):
     """Parse a conservative TeX subset. Unknown commands never authorize edits."""
+    # Multi-row forms (piecewise definitions, aligned systems) become a row
+    # marker per line; "\\left." and "\\right." draw nothing.
+    text = re.sub(r"\\(?:left|right)\s*\.", " ", text)
+    text = re.sub(r"\\begin\s*\{(?:array|cases|aligned|matrix)\}(?:\s*\{[^{}]*\})?", r"\\beginrows ", text)
+    text = re.sub(r"\\end\s*\{(?:array|cases|aligned|matrix)\}", " ", text)
     parts = iter(re.findall(r"\\[A-Za-z]+|\\.|[^\s]", text))
 
     def item(token):
@@ -54,6 +59,8 @@ def latex_tokens(text):
             name = token[1:]
             if name in {"left", "right", ",", "!", ";", "quad", "qquad"}:
                 return []
+            if name in {"beginrows", "\\"}:
+                return ["@row"]
             if name in {"mathrm", "text", "operatorname"}:
                 return item(next(parts))
             if name in FUNCTIONS:
@@ -61,6 +68,8 @@ def latex_tokens(text):
             if name in SYMBOLS:
                 return [SYMBOLS[name]]
             raise ValueError("Unsupported TeX command")
+        if token == "&":
+            return []                                   # column alignment mark
         return list(normalized(token))
 
     def sequence(group=False):
@@ -85,14 +94,22 @@ def latex_tokens(text):
 class Tape:
     tokens: list
     leaves: list
+    owners: list = None     # element after which a following term would be inserted
+
+    def __post_init__(self):
+        if self.owners is None:
+            self.owners = []
 
 
 def office_tokens(node):
     tape = Tape([], [])
 
-    def structural(token):
+    rows = [0]
+
+    def structural(token, owner=None):
         tape.tokens.append(token)
         tape.leaves.append(None)
+        tape.owners.append(owner)
 
     def emit(element):
         if element is None or not isinstance(element.tag, str):
@@ -100,9 +117,12 @@ def office_tokens(node):
         tag = element.tag.rsplit("}", 1)[-1]
         if tag == "t":
             for offset, char in enumerate(element.text or ""):
+                if rows[0] and char == "&":
+                    continue                            # alignment mark inside an equation array
                 for token in normalized(char):
                     tape.tokens.append(token)
                     tape.leaves.append((element, offset))
+                    tape.owners.append(element.getparent())
         elif tag in {"sSup", "sSub", "sSubSup"}:
             emit(element.find(qn("m:e")))
             for field, kind in (("sub", "sub"), ("sup", "power")):
@@ -111,7 +131,13 @@ def office_tokens(node):
                     start, end = MARKERS[kind]
                     structural(start)
                     emit(child)
-                    structural(end)
+                    structural(end, element)
+        elif tag == "eqArr":
+            rows[0] += 1
+            for child in element.findall(qn("m:e")):
+                structural("@row")
+                emit(child)
+            rows[0] -= 1
         elif tag == "acc":
             char = element.find("./" + qn("m:accPr") + "/" + qn("m:chr"))
             if char is None or char.get(qn("m:val")) not in {"→", "⃗", "⟶"}:
@@ -119,7 +145,7 @@ def office_tokens(node):
             start, end = MARKERS["vector"]
             structural(start)
             emit(element.find(qn("m:e")))
-            structural(end)
+            structural(end, element)
         elif tag == "d":
             for field, default in (("begChr", "("), ("e", ""), ("endChr", ")")):
                 if field == "e":
@@ -131,7 +157,7 @@ def office_tokens(node):
                     child = element.find("./" + qn("m:dPr") + "/" + qn("m:" + field))
                     value = child.get(qn("m:val"), default) if child is not None else default
                     for token in normalized(value):
-                        structural(token)
+                        structural(token, element if field == "endChr" else None)
         elif tag in {"f", "rad"}:
             if tag == "rad" and (degree := element.find(qn("m:deg"))) is not None and "".join(degree.itertext()).strip():
                 raise ValueError("Unsupported root index")
@@ -141,7 +167,7 @@ def office_tokens(node):
             if tag == "f":
                 structural("@denominator")
                 emit(element.find(qn("m:den")))
-            structural(end)
+            structural(end, element)
         elif tag in {"oMath", "oMathPara", "e", "num", "den", "sup", "sub", "r", "func", "fName"}:
             for child in element:
                 emit(child)
@@ -243,10 +269,89 @@ def append_verified_terms(node, tape, expected, root):
     return []
 
 
+def insert_verified_terms(node, tape, expected, root):
+    """Restore one dropped term ("· D") inside an equation, at its source position.
+
+    The equation must otherwise equal the verified source expression, and the
+    rebuilt equation must tokenise to exactly that expression.
+    """
+    changes = [op for op in SequenceMatcher(None, tape.tokens, expected, autojunk=False).get_opcodes()
+               if op[0] != "equal"]
+    if len(changes) != 1 or changes[0][0] != "insert" or changes[0][1] == 0:
+        return []
+    _, position, _, start, end = changes[0]
+    missing = expected[start:end]
+    # The same insertion can be reported one token early or late when the term
+    # ends with the token that precedes it; slide it until it starts at an operator.
+    for _ in range(len(missing)):
+        if missing[0] in {"·", "×", "+", "-"}:
+            break
+        if position < len(tape.tokens) and tape.tokens[position] == missing[0]:
+            missing, position = missing[1:] + missing[:1], position + 1
+        elif tape.tokens[position - 1] == missing[-1]:
+            missing, position = missing[-1:] + missing[:-1], position - 1
+        else:
+            break
+    if not 2 <= len(missing) <= 12 or missing[0] not in {"·", "×", "+", "-"}:
+        return []
+    anchor = tape.owners[position - 1]
+    leaf = tape.leaves[position - 1]
+    if anchor is None or (leaf is not None and leaf[1] != len(leaf[0].text) - 1):
+        return []
+    clone = deepcopy(node)
+    steps, current = [], anchor
+    while current is not node:
+        parent = current.getparent()
+        if parent is None:
+            return []
+        steps.append(parent.index(current))
+        current = parent
+    mirror = clone
+    for step in reversed(steps):
+        mirror = mirror[step]
+    if mirror is clone:
+        return []
+    sample = next((item for item in node.iter(qn("m:r")) if item.find(qn("m:t")) is not None), None)
+    sample_vector = next(node.iter(qn("m:acc")), None)
+
+    def new_run(value):
+        run = etree.Element(qn("m:r"))
+        if sample is not None:
+            for child in sample:
+                if child.tag in {qn("m:rPr"), qn("a:rPr")}:
+                    run.append(deepcopy(child))
+        etree.SubElement(run, qn("m:t")).text = "−" if value == "-" else value
+        return run
+
+    created, index = [], 0
+    while index < len(missing):
+        token = missing[index]
+        if (token == "@vector" and sample_vector is not None and index + 2 < len(missing)
+                and len(missing[index + 1]) == 1 and missing[index + 2] == "@endvector"):
+            vector = etree.Element(qn("m:acc"))
+            props = sample_vector.find(qn("m:accPr"))
+            if props is not None:
+                vector.append(deepcopy(props))
+            etree.SubElement(vector, qn("m:e")).append(new_run(missing[index + 1]))
+            created.append(vector)
+            index += 3
+        elif len(token) == 1:
+            created.append(new_run(token))
+            index += 1
+        else:
+            return []
+    for element in reversed(created):
+        mirror.addnext(element)
+    checked = office_tokens(clone)
+    if checked and checked.tokens == expected:
+        return [RunEdit(root.getelementpath(node), canonical(node), canonical(clone), qn("m:oMath"))]
+    return []
+
+
 def equation_evidence(ir):
     for row, root in source_equations(ir):
         if (row["kind"] != "display" or not row["bbox"] or root is None or row["status"] not in
-                {"two_pass_agreement", "source_reviewed", "native_text"}):
+                {"two_pass_agreement", "page_crop_agreement", "source_reviewed", "native_text"}):
             continue
         expected = latex_tokens(row["latex"])
         yield row["number"] or "", expected, {"page": row["page"], "bbox": row["bbox"],
@@ -364,7 +469,8 @@ def inspect_formulas(root, evidence, hinted):
             continue
         competing = any(score - candidate[0] < .075 and candidate[2] != expected for candidate in candidates[1:])
         changes = [] if competing else (edits_for(tape, expected, root.getroottree())
-                                        or append_verified_terms(node, tape, expected, root.getroottree()))
+                                        or append_verified_terms(node, tape, expected, root.getroottree())
+                                        or insert_verified_terms(node, tape, expected, root.getroottree()))
         if labelled and not competing and not changes:
             replacement = native_equation(proof["equation_latex"], expected, node)
             if replacement is not None:

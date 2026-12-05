@@ -71,6 +71,54 @@ def split_affiliations(page, lines, anchors):
         ]
 
 
+def split_page_furniture(page, lines, anchors):
+    """Detach footer lines that the recognizer appended to the last paragraph of a page.
+
+    The page recognizer reads top to bottom and can run a footer (journal line,
+    site address, page number) into the paragraph above it. Independently
+    positioned lines show the break: the trailing lines sit in the bottom margin
+    and are set apart horizontally from the paragraph's own lines.
+    """
+    if not anchors:
+        return 0
+    index = max(anchors, key=lambda key: anchors[key][1])
+    start, end = anchors[index]
+    block, matched = page.blocks[index], lines[start:end]
+    if block.tag != "p" or block.source != "ocr" or block.spans or len(matched) < 2:
+        return 0
+    left, right = min(line.bbox[0] for line in matched), max(line.bbox[2] for line in matched)
+    inset = page.width * .08
+    cut = len(matched)
+    while (cut > 1 and matched[cut - 1].bbox[1] > page.height * .85
+           and matched[cut - 1].bbox[0] >= left + inset and matched[cut - 1].bbox[2] <= right - inset):
+        cut -= 1
+    body, trailing = matched[:cut], matched[cut:]
+    if not trailing or right - left < page.width * .5:
+        return 0
+    wanted = text_key(" ".join(line.text for line in trailing))
+    text = block.text
+    best = None
+    for match in re.finditer(r"\s+", text):
+        score = fuzz.ratio(text_key(text[match.end():]), wanted)
+        if score >= 90 and (best is None or score > best[0]):
+            best = (score, match.start(), match.end())
+    if best is None:
+        return 0
+    footer_text = text[best[2]:].strip()
+    footer = Block(tag="footer", kind=metadata_kind(footer_text) or "publication_metadata",
+                   text=" ".join(footer_text.split()), original_text=footer_text, bbox=box_of(trailing),
+                   source="ocr", ocr_engine=block.ocr_engine, conf=block.conf,
+                   size=median(line.size for line in trailing), line_boxes=[line.bbox for line in trailing],
+                   lang=block.lang,
+                   source_reference={**block.source_reference, "recovery": "trailing-page-furniture"})
+    kept = text[:best[1]].rstrip()
+    page.blocks[index:index + 1] = [
+        replace(block, text=kept, original_text=kept, bbox=box_of(body), line_boxes=[line.bbox for line in body],
+                source_reference=dict(block.source_reference)),
+        footer]
+    return 1
+
+
 def recover_masthead(page, lines, anchors):
     """Use independently read lines when they form an identified masthead above anchored content."""
     if page.n != 1:
@@ -153,8 +201,10 @@ def align_blocks(page, lines):
     aligned = sum(page.blocks[index].source_reference.get("geometry_method") ==
                   "tesseract-text-alignment" for index in anchors)
     starts = {index: start for index, (start, _) in anchors.items()}
+    furniture = split_page_furniture(page, lines, anchors)
     split_affiliations(page, lines, anchors)
-    return {"aligned": aligned, "recovered_headers": recover_masthead(page, lines, starts)}
+    return {"aligned": aligned, "recovered_headers": recover_masthead(page, lines, starts),
+            "detached_footers": furniture}
 
 
 def position_page(source, page, settings, packs, *, positioned_lines=None):

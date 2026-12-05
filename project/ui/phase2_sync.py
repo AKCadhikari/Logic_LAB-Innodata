@@ -454,7 +454,7 @@ def _validate_saved_pair(source_folder: Path, report: dict, xml_path: Path, deck
         if (not xml_result.get("well_formed") or xml_result.get("issues")
                 or not (xml_result.get("xsd") or {}).get("valid")):
             raise ValueError("The saved XML failed its current local schema and structural validation.")
-        expected_slides = report.get("slides") or (validation.get("pptx") or {}).get("slides")
+        expected_slides = report.get("slides") or ((report.get("validation") or {}).get("pptx") or {}).get("slides")
         if not isinstance(expected_slides, int) or expected_slides < 1:
             raise ValueError("The saved PowerPoint slide-count evidence is unavailable.")
         deck_slides = validate_deck(deck_path, expected_slides)

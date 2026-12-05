@@ -38,6 +38,30 @@ def _fold(s: str) -> str:
                    if not unicodedata.combining(c))
 
 
+INFLECTIONS = {"", "s", "es", "d", "ed", "ing", "e", "y", "ies", "ied"}
+
+
+def inflection_variant(first: str, second: str) -> bool:
+    """True when two words differ only by a regular grammatical ending.
+
+    A deck that summarises its source changes tense and number freely ("we
+    discuss" becomes "discusses"). Such differences are wording, not errors.
+    """
+    first, second = _fold(first), _fold(second)
+    if first == second:
+        return False
+    common = 0
+    for left, right in zip(first, second):
+        if left != right:
+            break
+        common += 1
+    return common >= 3 and first[common:] in INFLECTIONS and second[common:] in INFLECTIONS
+
+
+def rephrased(old_words, new_words) -> bool:
+    return any(inflection_variant(old, new) for old in old_words for new in new_words)
+
+
 def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, ocr: bool = False,
                   nonlatin_auto: bool = False, trusted_native: bool = False) -> Alignment:
     """Align `slide_text` against the evidence unit and return a conservatively corrected text."""
@@ -73,10 +97,40 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
     mode = "high" if high else "mid" if mid else "low"
     out, edits = [], []
     ops = sm2.get_opcodes()
+
+    def equal_words(index: int) -> int:
+        if not 0 <= index < len(ops) or ops[index][0] != "equal":
+            return 0
+        return sum(1 for token in tS[ops[index][1]:ops[index][2]] if _is_word(token))
+
+    skip = 0
     for k, (tag, i1, i2, j1, j2) in enumerate(ops):
+        if skip:
+            skip -= 1
+            continue
         a, b = tS[i1:i2], tW[j1:j2]
         if tag == "equal":
             out += a; continue
+        left_anchor, right_anchor = equal_words(k - 1), equal_words(k + 1)
+        if (tag in ("insert", "delete") and k + 2 < len(ops) and ops[k + 1][0] == "equal"
+                and ops[k + 2][0] == ("delete" if tag == "insert" else "insert")):
+            # "swarm particle" for "particle swarm": the same word sits on the
+            # other side of one or two unchanged words.
+            moved = [_fold(t) for t in (b if tag == "insert" else a) if _is_word(t)]
+            last = ops[k + 2]
+            other = [_fold(t) for t in (tS[last[1]:last[2]] if tag == "insert" else tW[last[3]:last[4]]) if _is_word(t)]
+            pivot = equal_words(k + 1)
+            if moved and moved == other and len(moved) <= 2 and 1 <= pivot <= 2:
+                after = equal_words(k + 3)
+                swap = (not strict and (high or mid) and left_anchor >= 1 and after >= 1
+                        and left_anchor + after >= 3 and not has_nonlatin("".join(a) + "".join(b)))
+                old_tokens, new_tokens = tS[i1:last[2]], tW[j1:last[4]]
+                out += new_tokens if swap else old_tokens
+                edits.append({"type": "word_error", "old": "".join(old_tokens).strip(),
+                              "new": "".join(new_tokens).strip(), "applied": swap, "oov": True,
+                              "anchored": swap})
+                skip = 2
+                continue
         a_txt, b_txt = "".join(a), "".join(b)
         if not a_txt.strip() and not b_txt.strip():      # whitespace-only difference
             out += a; continue
@@ -87,7 +141,7 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
         b_words = [t for t in b if _is_word(t)]
         a_oov = any(w.lower() not in vocab for w in a_words)
         digits = bool(re.search(r"\d", a_txt + b_txt))
-        apply, ctype = False, "word_error"
+        apply, ctype, anchored = False, "word_error", False
         nonlat = has_nonlatin(a_txt + b_txt)
         pure_num = bool(re.fullmatch(r"[\d\s.,]+", a_txt.strip() or "x")) and bool(re.fullmatch(r"[\d\s.,]+", b_txt.strip() or "x"))
         if nonlat and not nonlatin_auto and not trusted_native and not pure_num:
@@ -96,6 +150,8 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
             apply = False
         elif not a_words and not b_words:                # punctuation-only differences are style, never errors
             apply = False
+        elif tag == "replace" and rephrased(a_words, b_words):
+            apply = False                                  # tense/number change: wording, not an error
         elif tag == "replace":
             al_, bl_ = a_txt.lower().strip(), b_txt.lower().strip()
             sim = Levenshtein.normalized_similarity(al_, bl_)
@@ -117,6 +173,14 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
                 # from the correct word. Exact neighboring words in a healthy native
                 # PDF passage make that single-token replacement source-grounded.
                 apply = True
+            elif (not strict and (high or mid) and len(a_words) == len(b_words) <= 2
+                  and all(w.lower() not in STOPWORDS for w in a_words + b_words)
+                  and left_anchor >= 1 and right_anchor >= 1
+                  and left_anchor + right_anchor >= (3 if a_oov else 4)):
+                # A different content word between unchanged neighbours on both
+                # sides ("the bee colony algorithm" for "the ant colony algorithm").
+                # The caller still requires an independent read of the source.
+                apply = anchored = True
         elif tag == "delete":
             ctype = "extra_text"
             inner = 0 < k < len(ops) - 1
@@ -126,11 +190,20 @@ def align_correct(slide_text: str, ev_text: str, vocab, strict: bool = False, oc
             inner = 0 < k < len(ops) - 1
             content = [w for w in b_words if w.lower() not in STOPWORDS and len(w) > 2]
             apply = (high and inner and not strict and 1 <= len(b_words) <= 2 and len(content) == len(b_words))
+            joined = [t for t in b if t.strip() and not _is_word(t)]
+            if (not apply and inner and not strict and (high or mid) and len(b_words) == 1 == len(content)
+                    and joined and all(t in "/-" for t in joined) and left_anchor >= 1 and right_anchor >= 1
+                    and left_anchor + right_anchor >= 4):
+                # "parent relationships" for "parent/child relationships": the
+                # dropped word is the other half of a compound in the source.
+                apply = anchored = True
         if apply:
             out += b
         else:
             out += a
         edits.append({"type": ctype, "old": a_txt, "new": b_txt, "applied": apply, "oov": a_oov})
+        if anchored:
+            edits[-1]["anchored"] = True
     return Alignment("".join(out), frac, edits, mode)
 
 
@@ -229,10 +302,10 @@ def compare_ir(old: DocIR, new: DocIR) -> list[dict]:
                 and replacement["fingerprint"] and unit["fingerprint"] != replacement["fingerprint"]):
             changes.append({**_rec(new.doc_id, "modified", unit, replacement, 1, "review"),
                             "category": "figure appearance"})
-    for field, a, b in (("language", old.lang, new.lang), ("page count", len(old.pages), len(new.pages))):
+    for category, a, b in (("language", old.lang, new.lang), ("page count", len(old.pages), len(new.pages))):
         if a != b:
             changes.append({**_rec(new.doc_id, "modified", {"text": str(a)}, {"text": str(b)}, 1, "review"),
-                            "category": field})
+                            "category": category})
     return changes
 
 

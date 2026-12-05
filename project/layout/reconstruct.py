@@ -675,6 +675,8 @@ def _sequence_visual_target(caption_text, is_table, blocks, choices):
         return None
     direction = "rtl" if any("\u0600" <= char <= "\u06ff" for char in caption_text) else "ltr"
     reading_key = lambda block: (block.bbox[1], -block.bbox[0] if direction == "rtl" else block.bbox[0])
+    if reference not in identifiers:
+        return None        # the caption being placed is not one of the page's paragraph captions
     expected_index = sorted(identifiers).index(reference)
     expected_visual = sorted(visuals, key=reading_key)[expected_index]
     return expected_visual if any(visual is expected_visual for _, visual in choices) else None

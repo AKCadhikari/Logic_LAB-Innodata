@@ -169,6 +169,11 @@ def sample_xml(doc: DocIR, settings, locations: dict | None, assets: dict | None
                     and kind not in {"title", "publication_metadata", "rights", "byline", "affiliation"})):
                 front = False
             target = parent()
+            if (tag == "header" and front and page.n == 1
+                    and block.source_reference.get("recovery") == "leading-publication-metadata"):
+                # The masthead printed once above the title is front matter, not a
+                # running header that repeats on every page.
+                tag = "p"
             if tag in ("header", "footer"):
                 tag = f"page_{tag}"
             box = source_box(block.bbox, page, block.source)
@@ -259,7 +264,7 @@ def sample_xml(doc: DocIR, settings, locations: dict | None, assets: dict | None
                     nodes[id(child)] = item
                 nodes[id(block)] = listing
             elif tag == "table":
-                _emit(target, block, {}, doc.lang, settings, nodes,
+                _emit(target, block, {"sample": True}, doc.lang, settings, nodes,
                       page_direction=page.language.get("base_direction", "und"))
                 table = nodes[id(block)]
                 table.attrib.update({"page": str(page.n), "id": identifier("T"), **geometry(box)})

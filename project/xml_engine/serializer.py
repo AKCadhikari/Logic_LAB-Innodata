@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 from collections import Counter
+import regex
 from dataclasses import replace
 from pathlib import Path
 from lxml import etree
@@ -34,8 +35,38 @@ def _runs(spans: list[Span]) -> list[Span]:
     return out
 
 
-CAPS = re.compile(r"(?<!\w)(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|[A-Z][A-Z0-9]+|[A-Z]\.|"
-                  r"[A-Z]*\d[A-Z0-9]*[A-Z][A-Z0-9]*)(?!\w)(?:[ \t]+[A-Z][A-Z0-9]+(?!\w))*")
+# Upper-case runs use Unicode letter properties so accented capitals (for example
+# "URBANISTICKÝ OBVOD" or "ČÍSLO") are recognized like ASCII ones. The reference
+# XML marks every upper-case token, including one-letter words and initials, and
+# keeps neighbouring capital words in one run.
+_UP = r"\p{Lu}"
+_UPN = r"[\p{Lu}0-9]"
+CAPS_TOKEN = regex.compile(
+    rf"(?<![\w.'’-])(?:"
+    rf"(?P<word>{_UP}{_UPN}*(?:-{_UPN}+)+|{_UP}{_UPN}+|{_UP}*\d{_UPN}*{_UP}{_UPN}*)(?![\w])"
+    rf"|(?P<initial>{_UP}\.)(?![\w])"
+    rf"|(?P<single>{_UP})(?![\w'’-]))")
+_CAPS_GAP = regex.compile(r"[ 	]+")
+
+
+def caps_runs(text: str) -> list[tuple[int, int]]:
+    """Return the character ranges of upper-case runs in reading order."""
+    runs: list[list] = []
+    for match in CAPS_TOKEN.finditer(text):
+        kind = match.lastgroup
+        if runs:
+            start, end, previous = runs[-1]
+            joins = (previous == "word" or (previous == "single" and kind in {"word", "single"})
+                     or (previous == "initial" and kind in {"word", "initial"}))
+            if joins and _CAPS_GAP.fullmatch(text, end, match.start()):
+                runs[-1][1:] = [match.end(), kind]
+                continue
+        runs.append([match.start(), match.end(), kind])
+    return [(start, end) for start, end, _ in runs]
+
+
+# Inline element names used by the organizer's reference XML (sample profile).
+SAMPLE_INLINE_NAMES = {"strong": "bold", "em": "italic", "u": "underline"}
 SUPERSCRIPTS = re.compile(r"[\u00b9\u00b2\u00b3\u2070\u2074-\u2079]+")
 SUBSCRIPTS = re.compile(r"[\u2080-\u2089]+")
 
@@ -56,13 +87,20 @@ def _styled_segments(runs, sample):
                 yield replace(run, text=segment), "small-caps"
                 continue
             offset = 0
-            for match in CAPS.finditer(segment):
-                if match.start() > offset:
-                    yield replace(run, text=segment[offset:match.start()]), ""
-                yield replace(run, text=match[0]), "all-caps"
-                offset = match.end()
+            for start, end in caps_runs(segment):
+                if start > offset:
+                    yield replace(run, text=segment[offset:start]), ""
+                yield replace(run, text=segment[start:end]), "all-caps"
+                offset = end
             if offset < len(segment):
                 yield replace(run, text=segment[offset:]), ""
+
+
+def _append_text(node: etree._Element, text: str) -> None:
+    if len(node):
+        node[-1].tail = (node[-1].tail or "") + text
+    else:
+        node.text = (node.text or "") + text
 
 
 def _inline(el: etree._Element, text: str, spans: list[Span], *, sample: bool = False):
@@ -74,31 +112,55 @@ def _inline(el: etree._Element, text: str, spans: list[Span], *, sample: bool = 
         spans = [Span(text=text)]
     if sample:
         el.text = ""
+    if sample:
+        # The reference marks emphasis that differs from its surroundings. A style
+        # carried by the whole block is block typography, not inline markup.
+        visible = [span for span in spans if span.text.strip()]
+        uniform = {name: bool(visible) and all(getattr(span, name) for span in visible)
+                   for name in ("bold", "italic", "underline")}
+        if any(uniform.values()):
+            spans = [replace(span, **{name: False for name, flag in uniform.items() if flag}) for span in spans]
     runs = _runs(spans)
-    last = None
-    for r, caps in _styled_segments(runs, sample):
-        t = xml_safe(r.text)
-        if not t:
-            continue
-        wrappers = []
-        if r.formula: wrappers.append(("span", {"kind": "equation"}))
-        if r.link: wrappers.append(("a", {"href": xml_safe(r.link)}))
-        if r.bold and t.strip(): wrappers.append(("strong", {}))
-        if r.italic and t.strip(): wrappers.append(("em", {}))
-        if r.underline and t.strip(): wrappers.append(("u", {}))
-        if r.sup: wrappers.append(("sup", {}))
-        if r.sub: wrappers.append(("sub", {}))
-        if r.strike: wrappers.append(("del", {}))
-        if caps: wrappers.append((caps, {}))
-        if not wrappers:
-            if last is None: el.text = (el.text or "") + t
-            else: last.tail = (last.tail or "") + t
-            continue
-        parent = el; node = None
-        for tag, attrs in wrappers:
-            node = etree.SubElement(parent, tag, **attrs); parent = node
-        node.text = t
-        last = el[-1]
+    # In the sample profile one style wrapper covers its whole run and upper-case
+    # segments nest inside it, so a styled phrase is reported once with its full text.
+    open_key, open_node = None, None
+    for run in runs:
+        styled = bool(run.text.strip())
+        for r, caps in _styled_segments([run], sample):
+            t = xml_safe(r.text)
+            if not t:
+                continue
+            visible = styled if sample else bool(t.strip())
+            wrappers = []
+            if r.formula: wrappers.append(("span", {"kind": "equation"}))
+            if r.link: wrappers.append(("a", {"href": xml_safe(r.link)}))
+            if r.bold and visible: wrappers.append(("strong", {}))
+            if r.italic and visible: wrappers.append(("em", {}))
+            if r.underline and visible: wrappers.append(("u", {}))
+            if r.sup: wrappers.append(("sup", {}))
+            if r.sub: wrappers.append(("sub", {}))
+            if r.strike: wrappers.append(("del", {}))
+            if sample:
+                wrappers = [(SAMPLE_INLINE_NAMES.get(tag, tag), attrs) for tag, attrs in wrappers]
+            elif caps:
+                wrappers.append((caps, {}))
+                caps = ""
+            if not wrappers and not caps:
+                _append_text(el, t)
+                open_key = None
+                continue
+            key = tuple((tag, tuple(sorted(attrs.items()))) for tag, attrs in wrappers)
+            if sample and wrappers and key == open_key:
+                container = open_node
+            else:
+                container = el
+                for tag, attrs in wrappers:
+                    container = etree.SubElement(container, tag, **attrs)
+                open_key, open_node = (key, container) if wrappers else (None, None)
+            if caps:
+                etree.SubElement(container, caps).text = t
+            else:
+                _append_text(container, t)
 
 
 def _attrs(b: Block, cfg, doc_lang: str, settings) -> dict:
@@ -141,7 +203,8 @@ def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None, p
     if t in ("ul", "ol"):
         el = etree.SubElement(parent, t, **_attrs(b, cfg, doc_lang, settings))
         for li in b.children:
-            e = etree.SubElement(el, "li", **_attrs(li, cfg, doc_lang, settings)); _inline(e, li.text, li.spans)
+            e = etree.SubElement(el, "li", **_attrs(li, cfg, doc_lang, settings))
+            _inline(e, li.text, li.spans, sample=bool(cfg.get("sample")))
             if nodes is not None:
                 nodes[id(li)] = e
     elif t == "table":
@@ -182,7 +245,7 @@ def _emit(parent, b: Block, cfg, doc_lang, settings, nodes, image_source=None, p
                     cell_spans = ([replace(span, strike=True) for span in cell_spans]
                                   if cell_spans and "".join(span.text for span in cell_spans) == xml_safe(c.text)
                                   else [Span(text=c.text, strike=True)])
-                _inline(cell, c.text, cell_spans)
+                _inline(cell, c.text, cell_spans, sample=bool(cfg.get("sample")))
                 if nodes is not None:
                     nodes[id(c)] = cell
     elif t == "figure":

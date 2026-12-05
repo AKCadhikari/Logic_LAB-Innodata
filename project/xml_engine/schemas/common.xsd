@@ -77,6 +77,9 @@
       <xs:element name="span" type="Inline"/>
       <xs:element name="all-caps" type="Inline"/>
       <xs:element name="small-caps" type="Inline"/>
+      <xs:element name="bold" type="Inline"/>
+      <xs:element name="italic" type="Inline"/>
+      <xs:element name="underline" type="Inline"/>
     </xs:choice>
     <xs:attribute name="kind" type="xs:string"/>
     <xs:attribute name="href" type="xs:string"/>
@@ -96,6 +99,9 @@
       <xs:element name="span" type="Inline"/>
       <xs:element name="all-caps" type="Inline"/>
       <xs:element name="small-caps" type="Inline"/>
+      <xs:element name="bold" type="Inline"/>
+      <xs:element name="italic" type="Inline"/>
+      <xs:element name="underline" type="Inline"/>
     </xs:choice>
     <xs:attributeGroup ref="Metadata"/>
     <xs:attributeGroup ref="Math"/>
@@ -142,6 +148,9 @@
       <xs:element name="span" type="Inline"/>
       <xs:element name="all-caps" type="Inline"/>
       <xs:element name="small-caps" type="Inline"/>
+      <xs:element name="bold" type="Inline"/>
+      <xs:element name="italic" type="Inline"/>
+      <xs:element name="underline" type="Inline"/>
     </xs:choice>
     <xs:attributeGroup ref="Metadata"/>
     <xs:attribute name="rowspan" type="xs:positiveInteger"/>

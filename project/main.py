@@ -48,6 +48,9 @@ def publish_batch_document(pdf: Path, extraction: dict, decks: list[Path], out: 
     export_settings = settings
     ir = (ir_from_dict(json.loads((work / "ir" / f"{pdf.stem}.json").read_text(encoding="utf-8")))
           if extraction.get("ok") else None)
+    if ir is None:
+        # One unreadable PDF is reported as failed; the rest of the batch continues.
+        raise ValueError(extraction.get("error") or "The PDF could not be extracted.")
     stem = output_stem(pdf.name)
     export_id = uuid4()
     amendment = None

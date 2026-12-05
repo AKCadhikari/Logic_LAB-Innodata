@@ -102,6 +102,22 @@ def config_path(phase2_root: Path) -> Path:
     return phase2_root.resolve() / "config.json"
 
 
+def phase2_directory_paths(phase2_root: Path) -> dict[str, Path]:
+    root = Path(phase2_root).resolve()
+    return {
+        "input": root / "phase-2" / "input",
+        "output": root / "phase-2" / "output",
+        "images": root / "phase-2" / "Assets" / "phase-2-images",
+    }
+
+
+def ensure_phase2_directories(phase2_root: Path) -> dict[str, Path]:
+    paths = phase2_directory_paths(phase2_root)
+    for path in paths.values():
+        path.mkdir(parents=True, exist_ok=True)
+    return paths
+
+
 def _beneath(path: Path, parent: Path) -> bool:
     try:
         path.relative_to(parent)
@@ -127,7 +143,6 @@ def _validate_paths(output: Path, images: Path, root: Path) -> None:
         root / ".legacy-archive",
         root / ".legacy-partial",
         root / "artifacts" / "recovery-backups",
-        Path("D:/pac-desk"),
     ]
     for path in (output, images):
         lowered_parts = {part.casefold() for part in path.parts}
@@ -158,7 +173,16 @@ def load_config(phase2_root: Path, *, check_writable: bool = True) -> Destinatio
     path = config_path(root)
     digest = ""
     try:
-        raw = path.read_bytes()
+        try:
+            raw = path.read_bytes()
+        except FileNotFoundError:
+            defaults = phase2_directory_paths(root)
+            output, images = defaults["output"], defaults["images"]
+            _validate_paths(output, images, root)
+            if check_writable:
+                _probe_writable(output)
+                _probe_writable(images)
+            return DestinationConfig(output, images, digest)
         digest = sha256(raw).hexdigest()
         data = json.loads(raw.decode("utf-8-sig"))
         if not isinstance(data, dict) or set(data) != {"output_path", "images_path"}:

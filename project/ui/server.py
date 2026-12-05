@@ -323,9 +323,10 @@ def main():
     CFG.update(run=Path(a.run_dir).resolve(), input=Path(a.input).resolve(), output=Path(a.output).resolve())
     phase2_root = a.phase2_root.resolve()
     configure_workspace(Path(a.storage).resolve(), a.config, CFG["output"], phase2_root=phase2_root)
-    from ui.phase2_sync import Phase2FolderWatcher
+    from ui.phase2_sync import Phase2FolderWatcher, ensure_phase2_directories
     from ui.phase2_sync import load_config as load_phase2_config
 
+    ensure_phase2_directories(phase2_root)
     load_phase2_config(phase2_root)
     app.extensions["phase2_reconciliation"] = app.extensions["workspace"].reconcile_existing_phase2()
     watcher = Phase2FolderWatcher(app.extensions["workspace"])

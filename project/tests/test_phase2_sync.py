@@ -12,7 +12,7 @@ import pytest
 
 from config.settings import Settings
 from ui.phase2_sync import (DestinationConfig, Phase2FolderWatcher, load_config,
-                            publish_outputs, publication_blockers)
+                            ensure_phase2_directories, publish_outputs, publication_blockers)
 from ui.workspace import Workspace
 from xml_engine.assets import inspect_assets
 
@@ -53,7 +53,7 @@ def test_root_config_reloads_and_rejects_protected_destinations(tmp_path):
     assert "protected" in load_config(root, check_writable=False).error.casefold()
     write_config(root, root / "phase-2" / "output", root / "phase-2" / "input" / "images")
     assert "input" in load_config(root, check_writable=False).error.casefold()
-    write_config(root, Path("D:/pac-desk/output"), second_images)
+    write_config(root, root / "pac-desk" / "output", second_images)
     assert "protected" in load_config(root, check_writable=False).error.casefold()
     write_config(root, root, second_images)
     assert "repository root" in load_config(root, check_writable=False).error.casefold()
@@ -61,6 +61,30 @@ def test_root_config_reloads_and_rejects_protected_destinations(tmp_path):
     assert "protected" in load_config(root, check_writable=False).error.casefold()
     write_config(root, root / "accuracy-review" / "phase-2", second_images)
     assert "internal accuracy-review" in load_config(root, check_writable=False).error.casefold()
+
+
+def test_missing_config_uses_portable_defaults_and_startup_creates_directories(tmp_path):
+    root = tmp_path / "repo"
+
+    paths = ensure_phase2_directories(root)
+    assert paths == {
+        "input": (root / "phase-2" / "input").resolve(),
+        "output": (root / "phase-2" / "output").resolve(),
+        "images": (root / "phase-2" / "Assets" / "phase-2-images").resolve(),
+    }
+    assert all(path.is_dir() for path in paths.values())
+
+    config = load_config(root)
+    assert config.error == ""
+    assert config.output_path == paths["output"]
+    assert config.images_path == paths["images"]
+    assert (root / "config.json").is_file() is False
+
+    custom_output, custom_images = tmp_path / "custom-output", tmp_path / "custom-images"
+    write_config(root, custom_output, custom_images)
+    custom = load_config(root, check_writable=False)
+    assert custom.output_path == custom_output.resolve()
+    assert custom.images_path == custom_images.resolve()
 
 
 def test_phase2_publisher_preserves_relative_assets_and_never_overwrites(tmp_path):

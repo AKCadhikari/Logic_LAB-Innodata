@@ -70,6 +70,9 @@ accuracy-review/
 !/phase-2/reports/.gitkeep
 /phase-2/Assets/*
 !/phase-2/Assets/.gitkeep
+!/phase-2/Assets/phase-2-images/
+/phase-2/Assets/phase-2-images/*
+!/phase-2/Assets/phase-2-images/.gitkeep
 
 # Internal sample materials and review evidence
 /project/config/verified_sample.json

@@ -112,13 +112,16 @@ GLM-OCR is the standard local visual recognizer. To corroborate equations with a
 
 ### Phase 2 submission and accuracy-review folders
 
-Keep the Phase 2 submission root limited to `phase-2/input/`, `phase-2/output/`, and `phase-2/Assets/`.
+Keep the Phase 2 submission root limited to `phase-2/input/`, `phase-2/output/`, and
+`phase-2/Assets/phase-2-images/`. Startup recreates these directories when missing.
 Eligible, validated XML and PPTX files publish directly to the configured output folder; their referenced images
 publish under `phase-2/Assets/phase-2-images/<document-id>/`. Existing files are never overwritten when their
 hashes differ. A pair that still needs source or correction review is held outside the submission tree under
 `accuracy-review/phase-2/<document-id>/<job-attempt>/`, with its drafts, referenced images, source evidence,
 validation reports, and recovery evidence. The root `config.json` contains only the two submission destinations;
-the internal review path is derived by the application and cannot be selected as a submission destination.
+when it is absent, the application defaults to `phase-2/output/` and `phase-2/Assets/phase-2-images/`.
+Existing custom destinations in `config.json` remain authoritative. The internal review path is derived by the
+application and cannot be selected as a submission destination.
 
 The internal accuracy-review directory is local, private, and excluded from Git and source-transfer archives.
 Final submission ZIPs contain only the eligible XML, corrected PPTX, and XML-referenced images; they do not include

@@ -315,7 +315,7 @@ still requires visual review, especially for dates, units, and punctuation.
 project/            main.py, requirements.txt, config/ ingestion/ diagnostics/ ocr/ layout/ xml_engine/
                     comparison/ powerpoint/ agents/ quality/ reporting/ ui/ utils/ tests/
 phase-1/            input/ output/ Assets/
-phase-2/            input/ output/ Assets/ (only these three directories at the submission root)
+phase-2/            input/ output/ Assets/phase-2-images/ (the three submission destinations)
 accuracy-review/    phase-2/<document-id>/<job-attempt>/ (local unresolved cases; Git-ignored)
 docs/               traceability matrix, benchmarks
 ```
@@ -323,9 +323,11 @@ docs/               traceability matrix, benchmarks
 Phase 2 `input/` preserves each original pair under its document folder. Eligible XML and PPTX files publish
 directly under `phase-2/output/`; referenced images go under `phase-2/Assets/phase-2-images/<document-id>/`.
 Drafts, source evidence, validation reports, and recovery details for unresolved cases are kept under
-`accuracy-review/phase-2/`, never inside `phase-2/`. Root `config.json` must point `output_path` and `images_path`
-to those submission destinations. The review root is derived from the canonical repository root and is not an
-editable submission path.
+`accuracy-review/phase-2/`, never inside `phase-2/`. Startup creates the three Phase 2 directories if missing.
+Without a root `config.json`, destinations default to `phase-2/output/` and
+`phase-2/Assets/phase-2-images/`; when the file exists, its custom absolute `output_path` and `images_path`
+remain authoritative. The review root is derived from the canonical repository root and is not an editable
+submission path.
 
 Competition inputs are confidential. Keep this repository private and share only with authorized reviewers. The
 `.gitignore` intentionally excludes local inputs and generated output bundles; when preparing the official submission,

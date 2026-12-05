@@ -86,6 +86,10 @@ def main(argv=None) -> int:
                              ocr_enabled=False if args.no_ocr else None, ocr_backend=args.ocr_backend,
                              ocr_language=args.ocr_language)
     phase_dir = HERE.parent / f"phase-{args.phase}"
+    if args.phase == "2":
+        from ui.phase2_sync import ensure_phase2_directories
+
+        ensure_phase2_directories(HERE.parent)
     inp = Path(args.input or phase_dir / "input").resolve()
     out = Path(args.output or phase_dir / "output").resolve()
     work = Path(args.work_dir).resolve() if args.work_dir else out.parent / "docsync_run"

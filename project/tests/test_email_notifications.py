@@ -4,6 +4,7 @@ import json
 import sys
 import types
 from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -123,7 +124,7 @@ def test_email_body_contains_only_accessible_inline_summary_image():
     assert "<p>" not in html and "<ul>" not in html
 
 
-def test_review_status_png_lists_actual_review_reasons(tmp_path, monkeypatch):
+def test_review_status_png_omits_internal_review_reasons(tmp_path, monkeypatch):
     payload = {
         "name": "2021000599786X", "date": "04-Dec-2026",
         "summary": {"submitted": 1, "processed": 1, "published": 0, "successfully_completed": 0, "unsuccessful": 1,
@@ -145,14 +146,15 @@ def test_review_status_png_lists_actual_review_reasons(tmp_path, monkeypatch):
     target = render_summary_png(payload, tmp_path / "missing-logo.webp", tmp_path / "summary.png")
 
     assert "Unsuccessful document reasons" in written
-    assert any("Held for accuracy review" in text for text in written)
-    assert not any("Published" in text or "Review required" in text or "Publication pending" in text for text in written)
+    assert any("Output not delivered" in text for text in written)
+    assert not any("accuracy review" in text.lower() or "source review" in text.lower()
+                   for text in written)
     with Image.open(target) as image:
         assert image.format == "PNG"
         assert image.size[0] == 1600 and image.size[1] >= 1060
 
 
-def test_delivered_review_png_shows_delivery_and_remaining_review(tmp_path, monkeypatch):
+def test_delivered_review_png_reports_success_without_review_details(tmp_path, monkeypatch):
     written = []
     original = ImageDraw.ImageDraw.text
 
@@ -172,9 +174,8 @@ def test_delivered_review_png_shows_delivery_and_remaining_review(tmp_path, monk
                         "reason": "Outputs were delivered; accuracy findings remain under review."}],
     }
     target = render_summary_png(payload, tmp_path / "missing-logo.webp", tmp_path / "review.png")
-    assert any("Accuracy review required  1" in text for text in written)
-    assert any("Delivered documents requiring accuracy review" in text for text in written)
-    assert any("doc-review.pdf" in text for text in written)
+    assert any("SUCCESS" in text and "output delivered" in text for text in written)
+    assert not any("review" in text.lower() for text in written)
     with Image.open(target) as image:
         assert image.format == "PNG"
 
@@ -457,6 +458,34 @@ def test_email_retry_repeats_only_safe_pre_send_failures(tmp_path, settings, mon
         workspace.worker.shutdown(wait=True)
 
 
+def test_retry_refreshes_saved_delivery_summary_before_sending(tmp_path, settings):
+    workspace, _repo = notification_workspace(tmp_path, settings)
+    try:
+        job_id, result = seed_completed_job(workspace)
+        result["submission_export"]["publication"] = {"status": "not_ready"}
+        with workspace.db() as db:
+            db.execute("UPDATE jobs SET status='review',result=? WHERE id=?", (json.dumps(result), job_id))
+        notifier = EmailNotifier(workspace, dispatcher=lambda *_args, **_kwargs: (
+            _ for _ in ()).throw(AssertionError("Retry preparation must not send email")),
+            dispatch_background=False)
+        notification_id = notifier.completed_job("doc-1", job_id)
+        original = notifier.get(notification_id)
+        assert json.loads(original["summary_json"])["summary"]["successfully_completed"] == 0
+        result["submission_export"]["publication"] = {"status": "published",
+                                                        "accuracy_review_required": True}
+        with workspace.db() as db:
+            db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(result), job_id))
+            db.execute("UPDATE email_notifications SET status='outlook_unavailable' WHERE id=?",
+                       (notification_id,))
+        assert notifier.retry(notification_id, "browser-owner")["status"] == "queued"
+        refreshed = notifier.get(notification_id)
+        assert refreshed["png_path"] != original["png_path"]
+        assert json.loads(refreshed["summary_json"])["summary"]["successfully_completed"] == 1
+        assert json.loads(refreshed["summary_json"])["summary"]["review_required"] == 1
+    finally:
+        workspace.worker.shutdown(wait=True)
+
+
 def test_phase2_completion_email_waits_for_transient_publication_retry(tmp_path, settings):
     workspace, _repo = notification_workspace(tmp_path, settings)
     try:
@@ -478,6 +507,53 @@ def test_phase2_completion_email_waits_for_transient_publication_retry(tmp_path,
                                           (notification_id,)).fetchone()[0])
         assert saved["summary"]["successfully_completed"] == 1
         assert saved["summary"]["unsuccessful"] == 0
+    finally:
+        workspace.worker.shutdown(wait=True)
+
+
+def test_folder_email_uses_intact_delivery_when_automatic_recovery_cannot_publish(tmp_path, settings):
+    workspace, repo = notification_workspace(tmp_path, settings)
+    try:
+        first_job, first_result = seed_completed_job(workspace, owner=LOCAL_PHASE2_OWNER)
+        output = repo / "phase-2" / "output"
+        output.mkdir(parents=True)
+        xml = output / "doc-1.xml"
+        deck = output / "doc-1.pptx"
+        source_deck = tmp_path / "source.pptx"
+        xml.write_text("<document/>", encoding="utf-8")
+        deck.write_bytes(b"published PowerPoint")
+        source_deck.write_bytes(deck.read_bytes())
+        first_result["submission_export"]["outputs"]["pptx"]["path"] = str(source_deck)
+        first_result["submission_export"]["publication"] = {
+            "status": "published", "output_folder": str(output),
+            "files": [str(xml), str(deck)], "xml_sha256": sha256(xml.read_bytes()).hexdigest(),
+            "accuracy_review_required": True,
+        }
+        first_result["final_export"]["source_review_required"] = True
+        retry_result = {"submission_export": {"outputs": {"xml": {"valid": True}, "pptx": {}},
+                                               "publication": {"status": "not_ready"}},
+                        "final_export": {"source_review_required": True}}
+        with workspace.db() as db:
+            db.execute("UPDATE documents SET phase='2' WHERE id='doc-1'")
+            db.execute("UPDATE jobs SET status='review',result=? WHERE id=?",
+                       (json.dumps(first_result), first_job))
+            db.execute("INSERT INTO phase2_folder_batches(batch_id,document_id,folder_name,source_path,created) "
+                       "VALUES (?,?,?,?,?)", ("folder-1", "doc-1", "doc-1", "input/doc-1",
+                                               "2026-12-03T08:00:00+00:00"))
+            db.execute("""INSERT INTO jobs(document_id,status,created,started,finished,result,settings)
+                         VALUES (?,?,?,?,?,?,?)""",
+                       ("doc-1", "review", "2026-12-03T08:01:00+00:00", "2026-12-03T08:01:00+00:00",
+                        "2026-12-03T08:02:00+00:00", json.dumps(retry_result),
+                        json.dumps({"ocr_retry_pages": [1]})))
+        notifier = EmailNotifier(workspace, dispatch_background=False)
+        delivered = notifier._folder_payload("folder-1")
+        assert delivered["summary"]["successfully_completed"] == 1
+        assert delivered["summary"]["unsuccessful"] == 0
+        assert delivered["summary"]["review_required"] == 1
+        xml.unlink()
+        missing = notifier._folder_payload("folder-1")
+        assert missing["summary"]["successfully_completed"] == 0
+        assert missing["summary"]["unsuccessful"] == 1
     finally:
         workspace.worker.shutdown(wait=True)
 

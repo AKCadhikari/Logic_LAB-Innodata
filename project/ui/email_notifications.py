@@ -222,6 +222,39 @@ def _job_assessment(status: str, error: str, result: dict, *, files=None,
             "validation_passed": False, "published": False}
 
 
+def _published_pair_still_delivered(result: dict) -> bool:
+    """Check a prior Phase 2 delivery before using it in a completion email."""
+    submission = result.get("submission_export") or {}
+    publication = submission.get("publication") or {}
+    outputs = submission.get("outputs") or {}
+    if (publication.get("status") not in {"published", "unchanged"}
+            or not all((outputs.get(kind) or {}).get("valid") is True for kind in ("xml", "pptx"))):
+        return False
+    folder = Path(publication.get("output_folder") or "").resolve(strict=False)
+    files = publication.get("files") or []
+    if not isinstance(files, list) or not files:
+        return False
+    delivered = [Path(path).resolve(strict=False) for path in files if isinstance(path, str)]
+    xml = [path for path in delivered if path.parent == folder and path.suffix.casefold() == ".xml"]
+    deck = [path for path in delivered if path.parent == folder and path.suffix.casefold() == ".pptx"]
+    if len(xml) != 1 or len(deck) != 1 or any(not path.is_file() for path in delivered):
+        return False
+    original_deck = Path((outputs.get("pptx") or {}).get("path") or "")
+    if not original_deck.is_file():
+        return False
+    def digest(path: Path) -> str:
+        with path.open("rb") as stream:
+            checksum = sha256()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                checksum.update(chunk)
+            return checksum.hexdigest()
+    try:
+        return (digest(xml[0]) == publication.get("xml_sha256")
+                and digest(deck[0]) == digest(original_deck))
+    except OSError:
+        return False
+
+
 def _html_body(payload: dict) -> str:
     # The actual summary, including any concise failure reasons, is rendered
     # into this single accessible inline image. Keep the message body free of
@@ -248,11 +281,11 @@ def _font(size: int, *, bold=False):
 
 def render_summary_png(payload: dict, logo_path: Path, target: Path) -> Path:
     attention = [item for item in payload.get("documents", []) if item.get("state") == "unsuccessful"]
-    review_items = [item for item in payload.get("documents", [])
-                    if item.get("published") and item.get("review_required")]
     detail_rows = []
-    for item in [*attention, *review_items]:
-        status = f"{item.get('name', 'Document')}: {item.get('reason') or item.get('label', 'Accuracy review required')}"
+    for item in attention:
+        reason = ("Output not delivered." if item.get("review_required")
+                  else item.get("reason") or item.get("label", "Output not delivered"))
+        status = f"{item.get('name', 'Document')}: {reason}"
         status_lines = textwrap.wrap(status, width=165)
         detail_rows.append(status_lines)
     detail_height = 60 + sum(24 * len(status) + 8 for status in detail_rows)
@@ -304,8 +337,8 @@ def render_summary_png(payload: dict, logo_path: Path, target: Path) -> Path:
     duration = summary.get("duration_seconds")
     duration_text = "Not recorded" if duration is None else f"{duration / 60:.1f} minutes"
     draw.text((104, 790), f"Total processing duration  {duration_text}", font=_font(20), fill=pale)
-    draw.text((104, 822),
-              f"Accuracy review required  {summary.get('review_required', 0)}    ·    Validation passed  {summary.get('validation_passed', 0)}",
+    delivery_complete = bool(summary.get("submitted") and summary.get("published") == summary.get("submitted"))
+    draw.text((104, 822), "SUCCESS — output delivered" if delivery_complete else "Output delivery incomplete",
               font=_font(18, bold=True), fill=gold)
     draw.line((104, 864, width - 104, 864), fill=(87, 131, 98), width=2)
     y = 886
@@ -317,15 +350,7 @@ def render_summary_png(payload: dict, logo_path: Path, target: Path) -> Path:
                 draw.text((104, y), line, font=_font(16), fill=cream)
                 y += 24
             y += 8
-    if review_items:
-        draw.text((104, y), "Delivered documents requiring accuracy review", font=_font(22, bold=True), fill=gold)
-        y += 35
-        for status_lines in detail_rows[len(attention):]:
-            for line in status_lines:
-                draw.text((104, y), line, font=_font(16), fill=cream)
-                y += 24
-            y += 8
-    elif not attention:
+    if not attention:
         draw.text((104, y), "All submitted outputs are available in the configured folders.",
                   font=_font(18), fill=cream)
         y += 30
@@ -434,11 +459,12 @@ class EmailNotifier:
 
     def _folder_payload(self, batch_id: str) -> dict | None:
         with self.workspace.db() as db:
-            row = db.execute("""SELECT f.batch_id,f.document_id,f.folder_name,d.filename,d.owner,
-                                      j.id job_id,j.status,j.error,j.started,j.finished,j.result
+            rows = db.execute("""SELECT f.batch_id,f.document_id,f.folder_name,d.filename,d.owner,
+                                      j.id job_id,j.status,j.error,j.started,j.finished,j.result,j.settings
                                FROM phase2_folder_batches f JOIN documents d ON d.id=f.document_id
                                JOIN jobs j ON j.document_id=d.id
-                               WHERE f.batch_id=? ORDER BY j.id DESC LIMIT 1""", (batch_id,)).fetchone()
+                               WHERE f.batch_id=? ORDER BY j.id DESC""", (batch_id,)).fetchall()
+        row = rows[0] if rows else None
         if not row or row["status"] not in TERMINAL_JOB or not row["finished"]:
             return None
         try:
@@ -446,7 +472,25 @@ class EmailNotifier:
         except (TypeError, ValueError):
             result = {}
         assessed = _job_assessment(row["status"], row["error"] or "", result)
-        document = {"name": row["filename"], **assessed, "started": row["started"], "finished": row["finished"]}
+        started = row["started"]
+        if not assessed["published"]:
+            try:
+                retry_pages = json.loads(row["settings"] or "{}").get("ocr_retry_pages")
+            except (TypeError, ValueError):
+                retry_pages = None
+            if retry_pages:
+                for prior in rows[1:]:
+                    try:
+                        prior_result = json.loads(prior["result"] or "{}")
+                    except (TypeError, ValueError):
+                        continue
+                    if not _published_pair_still_delivered(prior_result):
+                        continue
+                    prior_assessment = _job_assessment(prior["status"], prior["error"] or "", prior_result)
+                    if prior_assessment["published"]:
+                        assessed, started = prior_assessment, prior["started"]
+                        break
+        document = {"name": row["filename"], **assessed, "started": started, "finished": row["finished"]}
         return self._summary_payload("folder_batch", batch_id, row["owner"], row["folder_name"], [document])
 
     def _summary_payload(self, event_type: str, event_ref: str, owner: str | None,
@@ -877,14 +921,30 @@ class EmailNotifier:
 
     def retry(self, notification_id: str, owner: str | None) -> dict | None:
         with self.workspace.db() as db:
-            row = db.execute("SELECT owner,status FROM email_notifications WHERE id=?", (notification_id,)).fetchone()
+            row = db.execute("SELECT owner,status,event_type,event_ref,submitted_at,outlook_entry_id "
+                             "FROM email_notifications WHERE id=?", (notification_id,)).fetchone()
             if not row or (row["owner"] not in {owner, LOCAL_PHASE2_OWNER}):
                 return None
-            if row["status"] not in RETRYABLE:
+            if row["status"] not in RETRYABLE or row["submitted_at"] or row["outlook_entry_id"]:
                 return {"status": row["status"], "retryable": False,
                         "error": "This notification is not safe to retry. Check Outlook Sent Items for uncertain submissions."}
-            db.execute("UPDATE email_notifications SET status='queued',updated=?,error=NULL WHERE id=?",
-                       (now(),notification_id))
+        payload = self._event_payload(row["event_type"], row["event_ref"])
+        refreshed = None
+        if payload and not payload.get("config_error"):
+            png, preview = self._write_artifacts(notification_id, payload)
+            refreshed = (payload["subject"], json.dumps(payload, ensure_ascii=False), str(png), str(preview))
+        with self.workspace.db() as db:
+            if refreshed:
+                updated = db.execute("""UPDATE email_notifications SET status='queued',updated=?,error=NULL,
+                                      subject=?,summary_json=?,png_path=?,preview_path=?
+                                      WHERE id=? AND status=?""",
+                                     (now(), *refreshed, notification_id, row["status"]))
+            else:
+                updated = db.execute("UPDATE email_notifications SET status='queued',updated=?,error=NULL "
+                                     "WHERE id=? AND status=?", (now(), notification_id, row["status"]))
+            if not updated.rowcount:
+                return {"status": "changed", "retryable": False,
+                        "error": "This notification changed before it could be retried."}
         if self.dispatch_background:
             self._start_thread(notification_id)
         return {"status": "queued", "retryable": True}

@@ -87,7 +87,8 @@ def slide_content(path: Path) -> list[dict]:
         names = sorted((name for name in package.namelist() if SLIDE.fullmatch(name)),
                        key=lambda name: int(SLIDE.fullmatch(name)[1]))
         for name in names:
-            root = etree.fromstring(package.read(name))
+            root = etree.fromstring(package.read(name), parser=etree.XMLParser(
+                resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False))
             for fallback in list(root.iter(f"{MC}Fallback")):
                 fallback.getparent().remove(fallback)
             paragraphs, pictures = [], 0
@@ -165,7 +166,8 @@ def compare_slides(produced: list[dict], reference: list[dict]) -> dict:
 
 def xml_blocks(path: Path) -> list[tuple[str, str, str]]:
     """(tag, kind, normalised text) for every leaf content element."""
-    root = etree.parse(str(path)).getroot()
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False)
+    root = etree.parse(str(path), parser=parser).getroot()
     rows = []
     for node in root.iter():
         if not isinstance(node.tag, str):

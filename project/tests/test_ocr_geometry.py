@@ -19,7 +19,7 @@ def test_ocr_geometry_restores_masthead_even_with_issn_repeated_in_footer():
         line("ISSN 4242-7516", 200),
     ]
     result = align_blocks(page, lines)
-    assert result == {"aligned": 2, "recovered_headers": 4}
+    assert result == {"aligned": 2, "recovered_headers": 4, "detached_footers": 0}
     *headers, heading, paragraph = page.blocks
     assert [header.text for header in headers] == masthead
     assert [header.kind for header in headers] == ["publication_metadata"] * 3 + ["rights"]
@@ -34,5 +34,6 @@ def test_repeated_or_uncorroborated_text_gets_no_guessed_box_or_header():
     text = "Quarterly lab notes"
     page = PageIR(1, 500, 700, [Block("p", text, source="ocr")], source="ocr")
     assert align_blocks(page, [line("Volume 3, Issue 2", 30), line("Copyright © 2026", 45),
-                               line(text, 125), line(text, 400)]) == {"aligned": 0, "recovered_headers": 0}
+                               line(text, 125), line(text, 400)]) == {
+                                   "aligned": 0, "recovered_headers": 0, "detached_footers": 0}
     assert page.blocks[0].bbox is None

@@ -1,0 +1,44 @@
+name: Code quality
+
+on:
+  push:
+    branches: [fix/phase1-evaluation-feedback]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project and analysis tools
+        run: |
+          python -m pip install -r project/requirements.txt
+          python -m pip install ruff pylint bandit mypy pytest-cov
+      - name: Ruff
+        if: success() || failure()
+        run: ruff check project --exclude project/tests --select E,F,B,C90,SIM,S,PL
+      - name: Pylint
+        if: success() || failure()
+        run: python -m pylint project
+      - name: Bandit
+        if: success() || failure()
+        run: python -m bandit -r project -x project/tests
+      - name: Mypy
+        if: success() || failure()
+        run: python -m mypy project
+      - name: Tests and coverage
+        if: success() || failure()
+        run: python -m pytest -q project/tests --cov=project --cov-report=xml:coverage.xml --cov-fail-under=80 --junitxml=sonar-pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-reports
+          path: |
+            coverage.xml
+            sonar-pytest.xml

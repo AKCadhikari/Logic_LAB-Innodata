@@ -907,7 +907,6 @@ class OCRRouter:
                         )
                         return result, info
                     if provisional:
-                        from rapidfuzz import fuzz
                         a, b = provisional[0].text(), result.text()
                         similarity = fuzz.ratio(norm_cmp(a), norm_cmp(b))
                         info["fallback_similarity"] = round(similarity / 100, 3)

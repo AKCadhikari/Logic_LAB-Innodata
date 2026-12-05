@@ -7,8 +7,6 @@ as estimates; it must not be presented as an official mark.
 """
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass
 import re
 from pathlib import Path
 
@@ -118,9 +116,10 @@ def _nodes(root: etree._Element) -> list[dict]:
 
 
 def _parse(path_or_bytes) -> etree._Element:
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False)
     if isinstance(path_or_bytes, bytes):
-        return etree.fromstring(path_or_bytes)
-    return etree.parse(str(Path(path_or_bytes))).getroot()
+        return etree.fromstring(path_or_bytes, parser=parser)
+    return etree.parse(str(Path(path_or_bytes)), parser=parser).getroot()
 
 
 def compare(predicted, reference, *, iou_threshold: float = 0.5,

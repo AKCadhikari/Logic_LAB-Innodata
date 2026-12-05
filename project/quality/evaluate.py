@@ -1,7 +1,6 @@
 """Benchmark helpers against a reference XML (schema independent: compares text units, not tag names).
 Metrics: whole-document normalised edit similarity, unit-level precision/recall/F1 (fuzzy), reading-order rank correlation."""
 from __future__ import annotations
-import re
 from lxml import etree
 from rapidfuzz import fuzz, process
 from rapidfuzz.distance import Levenshtein
@@ -11,7 +10,9 @@ UNIT_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "figcaption", "capti
 
 
 def units(path_or_bytes, skip_running: bool = False) -> list[str]:
-    root = etree.fromstring(path_or_bytes) if isinstance(path_or_bytes, bytes) else etree.parse(str(path_or_bytes)).getroot()
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False)
+    root = (etree.fromstring(path_or_bytes, parser=parser) if isinstance(path_or_bytes, bytes)
+            else etree.parse(str(path_or_bytes), parser=parser).getroot())
     out = []
     for e in root.iter():
         if not isinstance(e.tag, str) or e.tag not in UNIT_TAGS:
@@ -28,7 +29,9 @@ def units(path_or_bytes, skip_running: bool = False) -> list[str]:
 
 
 def full_text(path_or_bytes) -> str:
-    root = etree.fromstring(path_or_bytes) if isinstance(path_or_bytes, bytes) else etree.parse(str(path_or_bytes)).getroot()
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, dtd_validation=False)
+    root = (etree.fromstring(path_or_bytes, parser=parser) if isinstance(path_or_bytes, bytes)
+            else etree.parse(str(path_or_bytes), parser=parser).getroot())
     return norm_cmp(" ".join(root.itertext()))
 
 

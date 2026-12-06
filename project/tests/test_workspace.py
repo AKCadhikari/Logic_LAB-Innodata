@@ -183,7 +183,8 @@ def test_paired_job_reuses_inputs_after_review_and_exports_one_valid_zip(workspa
             assert set(draft_archive.namelist()) == {
                 "unified-review.xml", "unified-review.pptx"}
             assert not any(name.lower().endswith((".json", ".txt")) for name in draft_archive.namelist())
-        assert paused["jobs"][0]["final_export"]["draft_output"]
+        assert not paused["jobs"][0]["final_export"]["draft_output"]
+        assert paused["jobs"][0]["publication"]["status"] in {"published", "unchanged"}
         assert client.get("/api/history").json["presentations"] == []
         assert (root / document_id / "source.pptx").read_bytes() == original
         assert (root / "phase-2/input" / document_id / "unified-review.pdf").is_file()

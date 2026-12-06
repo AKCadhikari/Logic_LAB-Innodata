@@ -328,7 +328,8 @@ def main():
 
     ensure_phase2_directories(phase2_root)
     load_phase2_config(phase2_root)
-    app.extensions["phase2_reconciliation"] = app.extensions["workspace"].reconcile_existing_phase2()
+    app.extensions["phase2_reconciliation"] = []
+    app.extensions["phase2_finalization_recovery"] = app.extensions["workspace"].recover_pending_phase2_finalizations()
     watcher = Phase2FolderWatcher(app.extensions["workspace"])
     app.extensions["phase2_folder_watcher"] = watcher
     watcher.start()

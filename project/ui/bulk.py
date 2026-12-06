@@ -428,7 +428,7 @@ class BulkQueue:
         with self.ws.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("""
-                SELECT k.batch_id,k.active,k.pending,k.canceled,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
+                SELECT k.batch_id,b.phase,k.active,k.pending,k.canceled,k.auto_retries,COALESCE(k.ocr_engine,b.ocr_engine) AS engine,
                     j.status,j.result
                 FROM bulk_jobs k JOIN bulk_batches b ON b.id=k.batch_id
                 LEFT JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=k.id)
@@ -436,9 +436,12 @@ class BulkQueue:
             """, (document_id,)).fetchone()
             queued_recovery = False
             if (row and row["active"] and not row["pending"] and not row["canceled"]
-                    and row["status"] == "review" and row["auto_retries"] < 1):
+                    and row["status"] in {"review", "finalizing"} and row["auto_retries"] < 1):
                 try:
-                    final = (json.loads(row["result"] or "{}").get("final_export") or {})
+                    saved = json.loads(row["result"] or "{}")
+                    if saved.get("phase2_provisional_status", row["status"]) != "review":
+                        raise ValueError("No recoverable review is pending")
+                    final = saved.get("final_export") or {}
                     report = final.get("source_validation") or {}
                     review = final.get("source_review") or {}
                     recoverable = (report.get("summary") or {}).get("recoverable_errors", 0)
@@ -458,6 +461,14 @@ class BulkQueue:
                     """, (now(), json.dumps(pages), document_id)).rowcount == 1
             if not queued_recovery:
                 db.execute("UPDATE bulk_jobs SET active=0 WHERE id=?", (document_id,))
+            else:
+                db.execute("UPDATE jobs SET status='review' WHERE document_id=? AND status='finalizing'",
+                           (document_id,))
+        if row and row["phase"] == "2" and not queued_recovery:
+            try:
+                self.ws.finalize_phase2_document(document_id)
+            except Exception:
+                LOGGER.exception("Phase 2 final publication failed for %s", document_id)
         self.kick()
         if row:
             try:

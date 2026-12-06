@@ -249,6 +249,9 @@ class Workspace:
                     migration_key TEXT PRIMARY KEY, created TEXT NOT NULL,
                     updated_rows INTEGER NOT NULL, backup_path TEXT
                 );
+                CREATE TABLE IF NOT EXISTS phase2_cleared_documents (
+                    document_id TEXT PRIMARY KEY REFERENCES documents(id), cleared_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS phase2_folder_batches (
                     batch_id TEXT PRIMARY KEY, document_id TEXT NOT NULL UNIQUE REFERENCES documents(id),
                     folder_name TEXT NOT NULL, source_path TEXT NOT NULL, created TEXT NOT NULL
@@ -448,11 +451,14 @@ class Workspace:
     def find_phase2_duplicate(self, db: sqlite3.Connection, content_key: str,
                               pdf_sha256: str, pptx_sha256: str | None) -> str | None:
         """Find identical Phase 2 content, including older records without a saved hash."""
-        row = db.execute("SELECT id FROM documents WHERE phase='2' AND content_key=? ORDER BY created,id LIMIT 1",
+        row = db.execute("""SELECT id FROM documents WHERE phase='2' AND content_key=?
+                            AND id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                            ORDER BY created,id LIMIT 1""",
                          (content_key,)).fetchone()
         if row:
             return row["id"]
-        rows = db.execute("SELECT id,source_pptx FROM documents WHERE phase='2' AND content_key IS NULL").fetchall()
+        rows = db.execute("""SELECT id,source_pptx FROM documents WHERE phase='2' AND content_key IS NULL
+                             AND id NOT IN (SELECT document_id FROM phase2_cleared_documents)""").fetchall()
         for row in rows:
             pdf, deck = self.source(row["id"]), self.paired_source(row["id"])
             if not pdf.is_file() or file_key(pdf) != pdf_sha256:
@@ -599,6 +605,10 @@ class Workspace:
         with self.db() as db:
             existing = db.execute("SELECT phase,filename,source_pptx FROM documents WHERE id=?",
                                   (document_id,)).fetchone()
+            if existing and db.execute("SELECT 1 FROM phase2_cleared_documents WHERE document_id=?",
+                                       (document_id,)).fetchone():
+                document_id = f"{folder.name[:88]}-{uuid4().hex[:8]}"
+                existing = None
             if existing:
                 saved_pdf, saved_deck = self.source(document_id), self.paired_source(document_id)
                 same = (existing["phase"] == "2" and existing["source_pptx"] is not None
@@ -631,7 +641,7 @@ class Workspace:
                                                        "2", deck.name, upload_key, upload_key))
                 job = self._create_job(db, document_id, status="queued")
                 if job:
-                    batch_id = sha256(f"phase2-folder\n{folder}\n{upload_key}".encode()).hexdigest()[:32]
+                    batch_id = sha256(f"phase2-folder\n{folder}\n{upload_key}\n{document_id}".encode()).hexdigest()[:32]
                     db.execute("INSERT INTO phase2_folder_batches(batch_id,document_id,folder_name,source_path,created) "
                                "VALUES (?,?,?,?,?)", (batch_id, document_id, folder.name, str(folder), now()))
             except Exception:
@@ -796,7 +806,9 @@ class Workspace:
         with self.db() as db:
             rows = db.execute("""SELECT d.id,j.id AS job_id,j.status,j.result FROM documents d
                                 JOIN jobs j ON j.id=(SELECT MAX(id) FROM jobs WHERE document_id=d.id)
-                                WHERE d.phase='2' AND j.status IN ('completed','review') ORDER BY d.created""").fetchall()
+                                WHERE d.phase='2' AND j.status IN ('completed','review')
+                                  AND d.id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                                ORDER BY d.created""").fetchall()
         events = []
         for row in rows:
             try:
@@ -865,7 +877,9 @@ class Workspace:
                                        j.status,j.result
                                 FROM documents d LEFT JOIN jobs j ON j.id=(
                                     SELECT MAX(id) FROM jobs WHERE document_id=d.id)
-                                WHERE d.phase='2' ORDER BY d.created""").fetchall()
+                                WHERE d.phase='2'
+                                  AND d.id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                                ORDER BY d.created""").fetchall()
         config = load_phase2_config(self.phase2_root)
         for row in rows:
             document_id = row["id"]
@@ -1088,11 +1102,8 @@ class Workspace:
             pptx_hash = self._stream_sha256(presentation[1]) if presentation else None
             content_hashes = pdf_hash, pptx_hash
             content_key = phase2_pair_key(pdf_hash, pptx_hash) if pptx_hash else phase2_pdf_key(pdf_hash)
-        document_id = uuid4().hex
-        source = self.source(document_id)
         filename = Path(filename).name
-        input_dir = self.phase_input_dir(phase) / document_id
-        input_path = input_dir / filename
+        document_id = uuid4().hex
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             if content_key:
@@ -1102,9 +1113,18 @@ class Workspace:
                     if existing and existing["owner"] in {owner, LOCAL_PHASE2_OWNER}:
                         return existing_id
                     raise Phase2DuplicateSubmission("This unchanged pair has already been submitted in Phase 2.")
-            if upload_key and (existing := db.execute("SELECT id FROM documents WHERE owner=? AND phase=? AND upload_key=?",
+            if upload_key and (existing := db.execute("""SELECT id FROM documents WHERE owner=? AND phase=? AND upload_key=?
+                                                        AND id NOT IN (SELECT document_id FROM phase2_cleared_documents)""",
                                                       (owner, phase, upload_key)).fetchone()):
                 return existing["id"]
+            if phase == "2" and presentation:
+                stem = Path(filename).stem
+                if safe_document_id(stem):
+                    document_id = stem if not db.execute("SELECT 1 FROM documents WHERE id=?", (stem,)).fetchone() else (
+                        f"{stem[:88]}-{document_id[:8]}")
+            source = self.source(document_id)
+            input_dir = self.phase_input_dir(phase) / document_id
+            input_path = input_dir / filename
             if input_path.exists():
                 input_path = input_dir / f"{Path(filename).stem}_{document_id[:8]}{Path(filename).suffix}"
             db.execute("INSERT INTO documents(id, filename, created, previous_id, owner, phase, source_pptx, upload_key, content_key) "
@@ -1359,10 +1379,15 @@ class Workspace:
                     except Exception:
                         logging.getLogger(__name__).exception(
                             "Automatic Phase 2 recovery could not be scheduled for %s", document_id)
+                if automatically_retried:
+                    with self.db() as db:
+                        db.execute("UPDATE jobs SET status='review' WHERE id=? AND status='finalizing'", (job,))
                 try:
                     # Notify once the bounded recovery settles instead of
                     # sending an interim review email for the first attempt.
-                    if not automatically_retried:
+                    if phase == "2" and not automatically_retried:
+                        self.finalize_phase2_document(document_id)
+                    if not automatically_retried and on_done is None:
                         with self.db() as db:
                             row = db.execute("SELECT document_id FROM jobs WHERE id=?", (job,)).fetchone()
                         if row:
@@ -1391,13 +1416,116 @@ class Workspace:
             future.add_done_callback(finished)
             return True
 
+    def finalize_phase2_document(self, document_id: str) -> dict:
+        """Publish the best complete attempt after automatic recovery has settled."""
+        with self.publication_lock:
+            with self.db() as db:
+                rows = db.execute("""SELECT j.id,j.status,j.result FROM jobs j JOIN documents d
+                                     ON d.id=j.document_id WHERE j.document_id=? AND d.phase='2'
+                                     AND d.id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                                     ORDER BY j.id DESC""", (document_id,)).fetchall()
+            if not rows or rows[0]["status"] not in {"finalizing", "completed", "review", "failed"}:
+                return {"status": "not_ready"}
+
+            candidates = []
+            for row in rows:
+                try:
+                    result = json.loads(row["result"] or "{}")
+                    folder = Path((result.get("submission_export") or {})["output_folder"])
+                    report = json.loads((folder / "processing_report.json").read_text(encoding="utf-8"))
+                except (KeyError, OSError, TypeError, ValueError):
+                    continue
+                outputs = report.get("outputs") or {}
+                if not all(isinstance(outputs.get(kind), dict) and outputs[kind].get("valid")
+                           for kind in ("xml", "pptx")):
+                    continue
+                summary = (report.get("source_validation") or {}).get("summary") or {}
+                try:
+                    findings = sum(int(summary.get(kind, 0)) for kind in
+                                   ("critical_errors", "recoverable_errors", "not_executed"))
+                except (TypeError, ValueError):
+                    findings = 10**9
+                score = (report.get("status") in {"completed", "completed_with_warnings"},
+                         -findings, row["id"])
+                candidates.append((score, row, result, folder, report))
+
+            publication = {"status": "not_ready", "error": "No complete validated XML and PowerPoint pair is available."}
+            chosen = None
+            config = load_phase2_config(self.phase2_root)
+            for _, row, result, folder, report in sorted(candidates, key=lambda item: item[0], reverse=True):
+                publication = publish_phase2_outputs(
+                    self.phase2_root, config, document_id, folder, report,
+                    replace_existing=self._owned_prior_phase2_files(document_id, rows[0]["id"], config),
+                    recovery_dir=(self.phase2_root / "accuracy-review" / "phase-2" / document_id
+                                  / "recovery" / "prior-delivery"))
+                if publication.get("status") in {"published", "unchanged"}:
+                    chosen = row, result, report
+                    break
+                if publication.get("status") in {"unavailable", "conflict"}:
+                    break
+
+            latest = rows[0]
+            latest_result = json.loads(latest["result"] or "{}")
+            provisional_status = latest_result.pop("phase2_provisional_status", latest["status"])
+            submitted = latest_result.setdefault("submission_export", {})
+            final = latest_result.setdefault("final_export", {})
+            submitted["publication"] = publication
+            final["publication"] = publication
+            if chosen:
+                chosen_row, chosen_result, chosen_report = chosen
+                selected_export = chosen_result.get("submission_export") or {}
+                submitted.update({"outputs": selected_export.get("outputs"),
+                                  "output_folder": selected_export.get("output_folder"),
+                                  "selected_job_id": chosen_row["id"]})
+                selected_final = chosen_result.get("final_export") or {}
+                final.update({key: selected_final.get(key) for key in
+                              ("source_review", "source_validation", "review", "slides", "slide_analysis",
+                               "warnings", "source_warnings")})
+                final.update(status=chosen_report.get("status", "completed"), error="", draft_output=False,
+                             archive_ready=True,
+                             source_review_required=bool(publication.get("accuracy_review_required")),
+                             accuracy_review_required=bool(publication.get("accuracy_review_required")))
+            with self.db() as db:
+                db.execute("UPDATE jobs SET status=?,result=? WHERE id=?",
+                           ("review" if chosen and publication.get("accuracy_review_required") else
+                            "completed" if chosen else provisional_status,
+                            json.dumps(latest_result, ensure_ascii=False), latest["id"]))
+            return publication
+
+    def recover_pending_phase2_finalizations(self) -> list[dict]:
+        """Finish an attempt interrupted between worker completion and final publication."""
+        with self.db() as db:
+            rows = db.execute("""SELECT j.id AS job_id,j.document_id FROM jobs j JOIN documents d
+                                 ON d.id=j.document_id WHERE j.status='finalizing' AND d.phase='2'
+                                 AND d.id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                                 ORDER BY j.id""").fetchall()
+        events = []
+        for row in rows:
+            document_id, job_id = row["document_id"], row["job_id"]
+            try:
+                if self.bulk.contains(document_id):
+                    self.bulk._finished(document_id)
+                    events.append({"document_id": document_id, "status": "bulk_resumed"})
+                elif self._schedule_phase2_recovery(document_id, job_id):
+                    with self.db() as db:
+                        db.execute("UPDATE jobs SET status='review' WHERE id=? AND status='finalizing'", (job_id,))
+                    events.append({"document_id": document_id, "status": "retry_queued"})
+                else:
+                    publication = self.finalize_phase2_document(document_id)
+                    self.notifications.completed_job(document_id, job_id)
+                    events.append({"document_id": document_id, **publication})
+            except Exception:
+                logging.getLogger(__name__).exception("Phase 2 finalization recovery failed for %s", document_id)
+                events.append({"document_id": document_id, "status": "failed"})
+        return events
+
     def _schedule_phase2_recovery(self, document_id: str, job_id: int) -> bool:
         """Queue one automatic, page-targeted retry for recoverable Phase 2 findings."""
         with self.db() as db:
             row = db.execute("""SELECT d.phase,j.status,j.result FROM documents d JOIN jobs j
                                 ON j.document_id=d.id WHERE d.id=? AND j.id=?""",
                              (document_id, job_id)).fetchone()
-            if not row or row["phase"] != "2" or row["status"] != "review":
+            if not row or row["phase"] != "2" or row["status"] not in {"review", "finalizing"}:
                 return False
             # BulkQueue tracks retries and ownership in bulk_jobs, so leave its
             # established policy in charge and never create a competing retry.
@@ -1416,6 +1544,8 @@ class Workspace:
             try:
                 result = json.loads(row["result"] or "{}")
             except (TypeError, ValueError):
+                return False
+            if result.get("phase2_provisional_status", row["status"]) != "review":
                 return False
             final = result.get("final_export") or {}
             review = final.get("source_review") or {}
@@ -1730,45 +1860,11 @@ class Workspace:
                         "warnings": (export.get("source_validation") or {}).get("summary", {}).get("warnings", 0),
                     }
                     if phase == "2":
-                        configured = DestinationConfig(
-                            Path(settings.phase2_output_path).resolve() if settings.phase2_output_path else None,
-                            Path(settings.phase2_images_path).resolve() if settings.phase2_images_path else None,
-                            settings.phase2_config_sha256, settings.phase2_config_error)
-                        publish_report = {**export, "eligible": not needs_review}
-                        # A targeted accuracy retry may have been queued just as an
-                        # earlier attempt finished publishing. Re-read the persisted
-                        # delivery ownership at publish time so a valid prior output
-                        # from this same Phase 2 record can be safely superseded and
-                        # archived. The enqueue-time snapshot alone can be stale.
-                        replacement_files = dict(owned_prior_files or {})
-                        try:
-                            ownership_view = Workspace.__new__(Workspace)
-                            ownership_view.root = root
-                            ownership_view.phase2_root = (phase2_root or output.parent.parent).resolve()
-                            replacement_files.update(ownership_view._owned_prior_phase2_files(
-                                document_id, job, configured))
-                        except (OSError, RuntimeError, TypeError, ValueError):
-                            logging.getLogger(__name__).exception(
-                                "Could not refresh prior Phase 2 delivery ownership for %s", document_id)
-                        publication = publish_phase2_outputs(
-                            phase2_root or output.parent.parent, configured, document_id,
-                            Path(export["output_folder"]), publish_report,
-                            replace_existing=replacement_files,
-                            recovery_dir=((phase2_root or output.parent.parent) / "accuracy-review" / "phase-2" / document_id
-                                          / "recovery" / "prior-delivery"))
+                        publication = {"status": "deferred", "error": "Waiting for automatic recovery to settle."}
                         result["submission_export"]["publication"] = publication
                         result["final_export"]["publication"] = publication
-                        delivered = publication.get("status") in {"published", "unchanged"}
-                        needs_review = bool(needs_review or publication.get("accuracy_review_required"))
-                        result["final_export"]["draft_output"] = not delivered
-                        result["final_export"]["accuracy_review_required"] = bool(
-                            publication.get("accuracy_review_required", needs_review))
-                        result["final_export"]["source_review_required"] = bool(
-                            result["final_export"].get("source_review_required") or needs_review)
-                        result["final_export"]["correction_review_required"] = bool(
-                            result["final_export"].get("correction_review_required") or export.get("review"))
-                        if delivered:
-                            result["final_export"]["archive_ready"] = True
+                        result["final_export"]["draft_output"] = True
+                        result["final_export"]["archive_ready"] = False
                     if export["status"] not in {"completed", "completed_with_warnings"} and not needs_review:
                         error = export.get("error") or "The final package could not be validated."
                 if not export["outputs"].get("xml"):
@@ -1808,9 +1904,12 @@ class Workspace:
             phases[name] = {"status": "failed" if error else "completed", "at": now(),
                             "seconds": round(monotonic() - started, 2)}
         result["processing"] = snapshot
+        provisional_status = "failed" if error else "review" if needs_review else "completed"
+        if phase == "2":
+            result["phase2_provisional_status"] = provisional_status
         with connect(root) as db:
             db.execute("UPDATE jobs SET status=?, finished=?, error=?, result=? WHERE id=? AND run_token=?",
-                       ("failed" if error else "review" if needs_review else "completed", now(), error,
+                       ("finalizing" if phase == "2" else provisional_status, now(), error,
                         json.dumps(result), job, run_token))
 
     def extracted(self, document_id: str, *, reviewed: bool = True) -> tuple[DocIR, Settings, dict] | None:

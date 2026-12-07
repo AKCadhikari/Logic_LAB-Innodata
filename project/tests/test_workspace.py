@@ -53,30 +53,43 @@ def test_single_phase2_recovery_schedules_one_automatic_retry(workspace, monkeyp
     ws = app.extensions["workspace"]
     monkeypatch.setattr(ws.settings, "ocr_enabled", True)
     document_id = f"auto-recovery-{uuid4().hex}"
-    result = {"processing": {"total": 4}, "final_export": {
-        "source_review": {"blocking_pages": [1, 2], "items": [
-            {"page": 2, "status": "recoverable_error", "kind": "source_extraction_requires_review"}]},
+    result = {"phase2_provisional_status": "review", "final_export": {
+        "source_review": {"blocking_pages": [1, 2, 5], "items": [
+            {"page": 2, "status": "recoverable_error", "kind": "source_extraction_requires_review"}],
+            "checks": [{"evidence": {"page": 3}, "status": "recoverable_error"}]},
         "source_validation": {"summary": {"recoverable_errors": 1}},
     }}
     with ws.db() as db:
         db.execute("INSERT INTO documents(id,filename,created,owner,phase,source_pptx) VALUES (?,?,?,?,?,?)",
                    (document_id, "source.pdf", "2026-12-04T00:00:00+00:00",
                     LOCAL_PHASE2_OWNER, "2", "source.pptx"))
-        job_id = ws._create_job(db, document_id, status="review")
-        db.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(result), job_id))
+        job_id = ws._create_job(db, document_id, language="ar", status="finalizing")
+        db.execute("UPDATE jobs SET total=4,result=? WHERE id=?", (json.dumps(result), job_id))
 
     try:
-        queued = []
-        monkeypatch.setattr(ws, "enqueue", lambda doc, **kwargs: queued.append((doc, kwargs)) or True)
+        submissions = []
+
+        def record_submission(doc, retry_id, _layout_from=None, *, phase):
+            with ws.db() as db:
+                original = db.execute("SELECT status FROM jobs WHERE id=?", (job_id,)).fetchone()
+                retry = db.execute("SELECT settings FROM jobs WHERE id=?", (retry_id,)).fetchone()
+            submissions.append((doc, retry_id, phase, original["status"], json.loads(retry["settings"])))
+            return True
+
+        monkeypatch.setattr(ws, "_submit", record_submission)
         assert ws._schedule_phase2_recovery(document_id, job_id)
-        assert queued == [(document_id, {"engine": "automatic"})]
+        assert len(submissions) == 1
+        doc, retry_id, phase, prior_status, settings = submissions[0]
+        assert (doc, phase, prior_status) == (document_id, "2", "review")
+        assert settings["ocr_retry_pages"] == [1, 2, 3]
+        assert settings["ocr_backend"] == "automatic"
+        assert settings["ocr_language"] == "ar"
 
         with ws.db() as db:
-            settings = json.loads(db.execute("SELECT settings FROM jobs WHERE id=?", (job_id,)).fetchone()["settings"])
-            settings["ocr_retry_pages"] = [2]
-            db.execute("UPDATE jobs SET settings=? WHERE id=?", (json.dumps(settings), job_id))
+            db.execute("UPDATE jobs SET status='finalizing',result=? WHERE id=?", (json.dumps(result), retry_id))
         assert not ws._schedule_phase2_recovery(document_id, job_id)
-        assert len(queued) == 1
+        assert not ws._schedule_phase2_recovery(document_id, retry_id)
+        assert len(submissions) == 1
     finally:
         with ws.db() as db:
             db.execute("DELETE FROM jobs WHERE document_id=?", (document_id,))

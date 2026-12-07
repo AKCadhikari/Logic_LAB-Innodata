@@ -1292,19 +1292,21 @@ class Workspace:
         return True
 
     def _create_job(self, db: sqlite3.Connection, document_id: str, engine: str | None = None,
-                    language: str | None = None, *, status: str = "queued") -> int | None:
-        phase_row = db.execute("SELECT phase FROM documents WHERE id=?", (document_id,)).fetchone()
-        phase_snapshot = load_phase2_config(self.phase2_root, check_writable=False).snapshot() \
-            if phase_row and phase_row["phase"] == "2" else {}
-        document_language = language if language in {"auto", "en", "ar", "ar-en"} else None
-        if document_language in {"ar", "ar-en"}:
-            engine = "automatic"
-        paddle_language = self.settings.paddle_ocr_lang
-        if language is not None and language != "auto":
-            paddle_language = "" if document_language else language
-        settings = replace(self.settings, ocr_backend=engine or self.settings.ocr_backend,
-                           ocr_language=document_language or self.settings.ocr_language,
-                           paddle_ocr_lang=paddle_language, **phase_snapshot)
+                    language: str | None = None, *, status: str = "queued",
+                    settings: Settings | None = None) -> int | None:
+        if settings is None:
+            phase_row = db.execute("SELECT phase FROM documents WHERE id=?", (document_id,)).fetchone()
+            phase_snapshot = load_phase2_config(self.phase2_root, check_writable=False).snapshot() \
+                if phase_row and phase_row["phase"] == "2" else {}
+            document_language = language if language in {"auto", "en", "ar", "ar-en"} else None
+            if document_language in {"ar", "ar-en"}:
+                engine = "automatic"
+            paddle_language = self.settings.paddle_ocr_lang
+            if language is not None and language != "auto":
+                paddle_language = "" if document_language else language
+            settings = replace(self.settings, ocr_backend=engine or self.settings.ocr_backend,
+                               ocr_language=document_language or self.settings.ocr_language,
+                               paddle_ocr_lang=paddle_language, **phase_snapshot)
         cursor = db.execute("""
             INSERT INTO jobs(document_id, status, created, settings)
             SELECT ?, ?, ?, ? WHERE NOT EXISTS(
@@ -1379,9 +1381,6 @@ class Workspace:
                     except Exception:
                         logging.getLogger(__name__).exception(
                             "Automatic Phase 2 recovery could not be scheduled for %s", document_id)
-                if automatically_retried:
-                    with self.db() as db:
-                        db.execute("UPDATE jobs SET status='review' WHERE id=? AND status='finalizing'", (job,))
                 try:
                     # Notify once the bounded recovery settles instead of
                     # sending an interim review email for the first attempt.
@@ -1410,7 +1409,7 @@ class Workspace:
             future = self.worker.submit(self._process, self.root, self.output, document_id, job, layout_from,
                                         phase, resume, run_token, self.phase2_root, owned_prior_files)
         except RuntimeError:
-            self._worker_failed(job)
+            self._worker_failed(job, run_token)
             return False
         else:
             future.add_done_callback(finished)
@@ -1507,8 +1506,6 @@ class Workspace:
                     self.bulk._finished(document_id)
                     events.append({"document_id": document_id, "status": "bulk_resumed"})
                 elif self._schedule_phase2_recovery(document_id, job_id):
-                    with self.db() as db:
-                        db.execute("UPDATE jobs SET status='review' WHERE id=? AND status='finalizing'", (job_id,))
                     events.append({"document_id": document_id, "status": "retry_queued"})
                 else:
                     publication = self.finalize_phase2_document(document_id)
@@ -1522,10 +1519,12 @@ class Workspace:
     def _schedule_phase2_recovery(self, document_id: str, job_id: int) -> bool:
         """Queue one automatic, page-targeted retry for recoverable Phase 2 findings."""
         with self.db() as db:
-            row = db.execute("""SELECT d.phase,j.status,j.result FROM documents d JOIN jobs j
-                                ON j.document_id=d.id WHERE d.id=? AND j.id=?""",
-                             (document_id, job_id)).fetchone()
-            if not row or row["phase"] != "2" or row["status"] not in {"review", "finalizing"}:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT d.phase,j.id,j.status,j.result,j.settings,j.total FROM documents d
+                                JOIN jobs j ON j.document_id=d.id WHERE d.id=?
+                                AND d.id NOT IN (SELECT document_id FROM phase2_cleared_documents)
+                                ORDER BY j.id DESC LIMIT 1""", (document_id,)).fetchone()
+            if not row or row["id"] != job_id or row["phase"] != "2" or row["status"] not in {"review", "finalizing"}:
                 return False
             # BulkQueue tracks retries and ownership in bulk_jobs, so leave its
             # established policy in charge and never create a competing retry.
@@ -1553,14 +1552,15 @@ class Workspace:
             if not review or (source_validation.get("summary") or {}).get("recoverable_errors", 0) <= 0:
                 return False
 
-            page_count = max(0, int(result.get("processing", {}).get("total") or 0))
-            pages: set[int] = set()
+            page_count = max(0, int(row["total"] or (result.get("processing") or {}).get("total") or 0))
+            pages = {int(page) for page in review.get("blocking_pages", []) if str(page).isdigit()}
 
             def collect(value):
                 if isinstance(value, dict):
                     if value.get("status", "recoverable_error") in {
                             "recoverable_error", "critical_error", "validation_not_executed"}:
-                        page = value.get("page") or (value.get("evidence") or {}).get("page")
+                        evidence = value.get("evidence")
+                        page = value.get("page") or (evidence.get("page") if isinstance(evidence, dict) else None)
                         if isinstance(page, int) or (isinstance(page, str) and page.isdigit()):
                             pages.add(int(page))
                     for key in ("evidence", "items", "issues", "checks", "pages"):
@@ -1571,19 +1571,29 @@ class Workspace:
 
             for key in ("items", "issues", "checks"):
                 collect(review.get(key))
-            if not pages:
-                pages.update(int(page) for page in review.get("blocking_pages", [])
-                             if isinstance(page, int) or (isinstance(page, str) and page.isdigit()))
-            pages = {page for page in pages if page > 0 and (not page_count or page <= page_count)}
-            if not pages:
+            retry_pages = tuple(sorted(page for page in pages if page > 0 and (not page_count or page <= page_count)))
+            if not retry_pages:
                 return False
 
-        # enqueue() creates a new history attempt and reuses the saved page IR
-        # outside this set. Automatic routing chooses the engines per page.
-        queued = self.enqueue(document_id, engine="automatic")
+            try:
+                original_settings = Settings(**json.loads(row["settings"]))
+            except (TypeError, ValueError):
+                return False
+            if not original_settings.ocr_enabled:
+                return False
+            settings = replace(original_settings, ocr_backend="automatic", ocr_retry_pages=retry_pages)
+            retry_id = self._create_job(db, document_id, settings=settings)
+            if retry_id is None:
+                return False
+            # The worker looks for a saved review or completed attempt to reuse.
+            # Commit that status together with the retry's page targets before submitting it.
+            db.execute("UPDATE jobs SET status='review' WHERE id=? AND status='finalizing'", (job_id,))
+            db.execute("UPDATE documents SET approved=0 WHERE id=?", (document_id,))
+
+        queued = self._submit(document_id, retry_id, phase="2")
         if queued:
             logging.getLogger(__name__).info(
-                "Queued bounded Phase 2 source recovery for %s on pages %s", document_id, sorted(pages))
+                "Queued bounded Phase 2 source recovery for %s on pages %s", document_id, list(retry_pages))
         return queued
 
     def _check_worker(self, task: Future, job: int, run_token: str) -> None:

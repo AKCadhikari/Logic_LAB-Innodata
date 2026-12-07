@@ -316,6 +316,12 @@ def _extract_pdf(pdf, settings, out_dir, work_dir, audit, deadline, progress, pr
                                   "execution_trace_id": "checkpoint-recovery"})
         audit.event("cache", "page_checkpoint_recovery", doc=doc_id,
                     reused_pages=sorted(reuse_pages), invalidated_retry_pages=sorted(retry_pages))
+    if settings.ocr_retry_pages:
+        missing_pages = set(range(1, n + 1)) - retry_pages - reuse_pages
+        if not retry_pages or missing_pages:
+            audit.event("cache", "targeted_retry_blocked", doc=doc_id,
+                        retry_pages=sorted(retry_pages), missing_saved_pages=sorted(missing_pages))
+            raise ValueError("Flagged-page retry requires valid page targets and saved results for every other page.")
     if progress:
         progress(0, n)
     res["pages"] = n

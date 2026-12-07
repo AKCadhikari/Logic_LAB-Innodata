@@ -99,3 +99,20 @@ def test_targeted_retry_reuses_legacy_fingerprint_ir_only_outside_retry_pages(tm
     assert analyzed == [2]
     audit_text = (work / "audit.jsonl").read_text(encoding="utf-8")
     assert '"action": "legacy_page_ir_reused"' in audit_text
+
+
+def test_targeted_retry_stops_when_an_unflagged_page_has_no_saved_result(tmp_path, monkeypatch):
+    source = tmp_path / "two-pages.pdf"
+    make_pdf(source)
+    settings = Settings(ocr_enabled=False, ocr_backend="tesseract", ocr_retry_pages=(2,),
+                        doclayout_enabled=False, docling_enabled=False)
+    work = tmp_path / "retry"
+    monkeypatch.setattr(orchestrator, "analyze_page", lambda *_: pytest.fail("A page was processed without saved results."))
+
+    with pytest.raises(ValueError, match="Flagged-page retry requires valid page targets and saved results"):
+        orchestrator.process_pdf(source, settings, tmp_path / "out", work, AuditLog(work / "audit.jsonl"))
+
+    events = [json.loads(line) for line in (work / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
+    blocked = next(event for event in events if event["action"] == "targeted_retry_blocked")
+    assert blocked["retry_pages"] == [2]
+    assert blocked["missing_saved_pages"] == [1]
